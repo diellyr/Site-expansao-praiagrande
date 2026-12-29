@@ -38,7 +38,7 @@ const FERRAMENTAS: { nome: string; rotulo: ReactNode; aplicar: (t: string) => st
   { nome: 'Itálico', rotulo: <i>I</i>, aplicar: (t) => `_${t || 'itálico'}_` },
   { nome: 'Título', rotulo: 'Título', linha: true, aplicar: (t) => (t || 'Título').split('\n').map((l) => `# ${l.replace(/^#+\s*/, '')}`).join('\n') },
   { nome: 'Lista', rotulo: 'Lista', linha: true, aplicar: (t) => (t || 'Item').split('\n').map((l) => `- ${l.replace(/^[-•]\s*/, '')}`).join('\n') },
-  { nome: 'Lista numerada', rotulo: '1. 2. 3.', linha: true, aplicar: (t) => (t || 'Item').split('\n').map((l, i) => `${i + 1}. ${l.replace(/^\d+[.)]\s*/, '')}`).join('\n') },
+  { nome: 'Lista numerada', rotulo: 'Numerada', linha: true, aplicar: (t) => (t || 'Item').split('\n').map((l, i) => `${i + 1}. ${l.replace(/^\d+[.)]\s*/, '')}`).join('\n') },
 ];
 
 function CampoRico({ campo, id, valor, mudar, travado, invalido }: Props<'rico'>) {
@@ -154,7 +154,7 @@ function CampoMapa({ campo, id, travado, valores, gravar }: Props<'mapa'>) {
 
 function CampoEscolha({ campo, id, valor, mudar, travado }: Props<'escolha'>) {
   if (campo.opcoes.length > 4 && !campo.opcoes[0][2]) {
-    return <select id={id} value={valor ?? ''} disabled={travado} onChange={(e) => mudar(e.target.value)}>{campo.opcoes.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select>;
+    return <select id={id} aria-labelledby={`${id}-rotulo`} value={valor ?? ''} disabled={travado} onChange={(e) => mudar(e.target.value)}>{campo.opcoes.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select>;
   }
   return (
     <div className="opcoes" role="radiogroup" aria-labelledby={`${id}-rotulo`} data-explica={campo.opcoes[0][2] ? '' : undefined}>

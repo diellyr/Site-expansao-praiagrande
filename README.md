@@ -1,1 +1,105 @@
 # Site-expansao-praiagrande
+
+Site e painel do Ministério Expansão Jovem de Praia Grande. O site roda na Cloudflare. O conteúdo, os acessos e os arquivos enviados ficam no Supabase.
+
+- [Usar o painel](#usar-o-painel)
+- [Publicar na Cloudflare](#publicar-na-cloudflare)
+- [Banco de dados no Supabase](#banco-de-dados-no-supabase)
+- [Rodar no computador](#rodar-no-computador)
+- [Onde fica cada coisa](#onde-fica-cada-coisa)
+
+## Usar o painel
+
+O painel fica em `/entrar`. No primeiro acesso, cada pessoa troca a senha provisória pela sua. O que for salvo aparece no site em poucos segundos.
+
+| Papel | O que faz |
+| --- | --- |
+| Administrador | Tudo: textos, fotos, vídeos, menu, usuários, permissões, configurações e histórico |
+| Líder | Eventos, galeria, vídeos, versículos, avisos, escalas, grupos, materiais, testemunhos e ideias. Edita também a página do departamento que lidera |
+| Integrante | Avisos, escalas (confirma a sua), grupos, materiais e banco de ideias |
+
+O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, módulo por módulo.
+
+| Para | Abra |
+| --- | --- |
+| Mudar textos e fotos de uma página | A própria página, já com o acesso aberto, e o botão **Editar esta página**. Ou **Páginas** no painel |
+| Criar uma página nova | **Páginas**, depois **Menu do site** para ela aparecer no menu |
+| Colocar um evento | **Eventos** |
+| Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
+| Colocar um vídeo | **Vídeos**, com o link do YouTube ou um arquivo |
+| Dar acesso a alguém | **Usuários**, botão **Dar acesso a alguém**. O painel cria a senha provisória e a mensagem pronta para enviar |
+| Atender quem esqueceu a senha | **Usuários**, em pedidos. Gere uma nova senha provisória |
+| Recuperar algo apagado | **Histórico**, botão **Desfazer** |
+| Mudar contato, redes sociais, música e aparência no Google | **Configurações** |
+
+O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue **Deixar o Google mostrar o site** em Configurações. A página de integrantes fica sempre de fora, para proteger os menores de idade.
+
+## Publicar na Cloudflare
+
+1. Em **Workers & Pages**, escolha **Create application**, depois **GitHub**, e selecione este repositório.
+2. Mantenha o nome `expansao-praia-grande`. O comando de build é `npm run build` e o de publicação é `npx wrangler deploy`.
+3. Clique em **Save and Deploy**. A cada envio para a branch de produção, a Cloudflare publica de novo.
+4. Para usar o domínio da Expansão, abra **Settings > Domains & Routes > Add > Custom Domain**. O domínio precisa estar na mesma conta da Cloudflare.
+
+Não há variáveis para preencher: o endereço e a chave pública do Supabase já estão em `src/config/supabase.ts`.
+
+Para publicar pelo computador:
+
+```bash
+npx cf login
+```
+
+```bash
+npm run deploy
+```
+
+## Banco de dados no Supabase
+
+O banco é criado pelos arquivos de `supabase/migrations`, em ordem. Quem protege os dados são as regras de acesso (RLS) de cada tabela, não o site.
+
+Depois das migrações, faltam três passos em um projeto novo:
+
+1. Criar o primeiro usuário em **Authentication**, com o e-mail já confirmado, e deixá-lo com `papel = 'admin'` e `status = 'ativo'` na tabela `perfis`. Os outros acessos são criados pelo painel.
+2. Carregar o conteúdo de `seed/`. Pode rodar mais de uma vez, sem duplicar:
+
+   ```bash
+   ADMIN_EMAIL=... ADMIN_SENHA=... node supabase/semear.mjs
+   ```
+
+3. Publicar a função `supabase/functions/usuarios`, que cria acessos e senhas, com a verificação de JWT desligada. Ela confere sozinha se quem chamou é administrador.
+
+Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
+
+## Rodar no computador
+
+Precisa do Node 22.23.4 ou mais novo.
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+O site abre em `http://localhost:4321`, ligado ao banco publicado. Para usar outro banco, crie um arquivo `.env` com `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_CHAVE`.
+
+Para conferir as regras de acesso em uma cópia local do banco (`npx supabase start`):
+
+```bash
+SUPABASE_URL=... SUPABASE_CHAVE=... SERVICO=... node supabase/testar-regras.mjs
+```
+
+O teste cria e apaga usuários e registros, por isso só aceita a cópia local.
+
+## Onde fica cada coisa
+
+| Pasta | O que tem |
+| --- | --- |
+| `src/pages` | As páginas do site, a entrada e o painel |
+| `src/componentes`, `src/estilos` | As peças visuais e o estilo |
+| `src/painel` | O painel. `catalogo.ts` é a lista única de módulos: monta o menu, protege as telas e alimenta as permissões |
+| `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
+| `src/dominio` | Regras de datas, eventos, links e textos |
+| `seed` | O conteúdo inicial do site |
+| `supabase` | Banco, regras de acesso, função de usuários e testes |

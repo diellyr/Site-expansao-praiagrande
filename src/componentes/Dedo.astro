@@ -4,7 +4,7 @@ interface Props { itens: Item[]; rotulo?: string; fichas?: boolean }
 const { itens, rotulo = 'Nesta página', fichas = false } = Astro.props;
 ---
 <nav class:list={['dedo', { fichas }]} aria-label={rotulo} data-dedo>
-  <ul>{itens.map((i) => <li><a href={`#${i.id}`} aria-label={i.nome}><span class="curto">{i.curto}</span><span class="nome">{i.nome}</span></a></li>)}</ul>
+  <ul>{itens.map((i) => <li><a href={`#${i.id}`}><span class="curto" aria-hidden="true">{i.curto}</span><span class="nome">{i.nome}</span></a></li>)}</ul>
 </nav>
 
 <style is:global>
@@ -13,9 +13,10 @@ const { itens, rotulo = 'Nesta página', fichas = false } = Astro.props;
   .dedo ul { display: grid; gap: 0.35rem; }
   .dedo li { display: flex; justify-content: flex-end; }
   .dedo a { pointer-events: auto; display: flex; align-items: center; justify-content: center; min-width: 2.9rem; height: 1.95rem; padding: 0 0.55rem 0 0.8rem; background: var(--preto); color: var(--ouro); border-radius: 1rem 0 0 1rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22); font-size: 0.8125rem; font-weight: 700; line-height: 1; transition: padding 0.35s var(--suave), background-color 0.2s, color 0.2s; }
-  .dedo .nome { display: none; }
+  /* O nome inteiro existe sempre para leitores de tela e aparece ao passar o cursor */
+  .dedo .nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .dedo:not(.fichas) a:is(:hover, :focus-visible) { padding-right: 1.1rem; }
-  .dedo:not(.fichas) a:is(:hover, :focus-visible) .nome { display: inline; }
+  .dedo:not(.fichas) a:is(:hover, :focus-visible) .nome { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .dedo:not(.fichas) a:is(:hover, :focus-visible) .curto { display: none; }
   .dedo a[aria-current] { background: var(--ouro); color: var(--preto); padding-right: 1.25rem; box-shadow: 0 0 0 1px rgb(9 9 9 / 0.35); }
   .dedo a:focus-visible { outline-offset: 2px; outline-color: #fff; background: var(--ouro); color: var(--preto); }

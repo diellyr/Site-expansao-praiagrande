@@ -72,6 +72,7 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
   </section>
 
   <section class="faixa preto">
+    <h2 class="so-leitor">Eventos de {MESES[mes - 1]}</h2>
     <div class="agenda-lista">{doMes.map((e) => <LinhaEvento evento={e} site={site} nivel="h3" />)}</div>
     {!doMes.length && <p class="vazio">Nenhum evento em {MESES[mes - 1]} de {ano}.</p>}
     <div class="acoes pe"><Siga href="/eventos">Todos os próximos eventos</Siga><Siga href="/eventos/realizados">Eventos realizados</Siga></div>
