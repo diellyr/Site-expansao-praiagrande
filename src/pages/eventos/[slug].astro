@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mapa from '../../componentes/Mapa.astro';
+import Foto from '../../componentes/Foto.astro';
+import LinhaEvento from '../../componentes/LinhaEvento.astro';
+import Siga from '../../componentes/Siga.astro';
+import Enviar from '../../componentes/Enviar.astro';
+import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
+import { TIPOS_EVENTO } from '../../dominio/eventos';
+import { contagem, diaDaSemana, faixaDeHorario, local, MESES } from '../../dominio/datas';
+import { convite, linkGoogleAgenda, linkMapa, linkWaze, linkWhatsApp } from '../../dominio/links';
+import { formatarTexto, formatarVersiculo, textoPuro } from '../../dominio/texto';
+import { urlMidia } from '../../dominio/midia';
+
+const site = await Astro.locals.site();
+const e = site.evento(Astro.params.slug!);
+if (!e) Astro.response.status = 404;
+const d = e && local(e.inicio);
+const lugar = e && site.lugar(e);
+const tipo = e && TIPOS_EVENTO[e.tipo];
+const url = `${Astro.url.origin}/eventos/${e?.slug}`;
+const passou = e ? site.fimDe(e) < Date.now() : false;
+const capa = e && site.midia(e.capa_id);
+const outros = e ? site.proximos().filter((x) => x.id !== e.id).slice(0, 4) : [];
+const enderecoMapa = lugar ? [lugar.endereco, lugar.congregacao && !e!.endereco ? lugar.congregacao.bairro : '', lugar.cidade, 'SP'].filter(Boolean).join(', ') : '';
+const quando = d && `${diaDaSemana(e!.inicio)}, ${d.dia} de ${MESES[d.mes - 1]} de ${d.ano}`;
+const dadosEstruturados = e && {
+  '@context': 'https://schema.org', '@type': 'Event', name: e.titulo, startDate: e.inicio, endDate: new Date(site.fimDe(e)).toISOString(),
+  eventStatus: `https://schema.org/${e.cancelado ? 'EventCancelled' : 'EventScheduled'}`,
+  eventAttendanceMode: `https://schema.org/${e.online ? 'Online' : 'Offline'}EventAttendanceMode`,
+  location: e.online ? { '@type': 'VirtualLocation', url: e.link || url } : { '@type': 'Place', name: lugar!.nome || lugar!.cidade, address: lugar!.completo },
+  description: textoPuro(e.descricao) || tipo!.resumo, organizer: { '@type': 'Organization', name: site.config.nome, url: Astro.url.origin },
+  ...(capa ? { image: new URL(urlMidia(capa, 1200), Astro.url).href } : {}),
+};
+---
+<Base site={site} titulo={e ? e.titulo : 'Evento não encontrado'} descricao={e ? `${quando}, ${faixaDeHorario(e.inicio, e.fim)}. ${site.lugarCurto(e)}.` : ''} imagem={capa} tipo="article" dadosEstruturados={dadosEstruturados} semIndice={!e}>
+  {!e || !d || !lugar || !tipo ? <NaoEncontrada titulo="Evento não encontrado" texto="Ele pode ter mudado de data ou saído da agenda." href="/eventos" botao="Ver a agenda" /> : (
+    <Fragment>
+      <article>
+        <header class:list={['capa ouro', { passou }]}>
+          <time datetime={e.inicio}><b>{d.dia}</b><span>{MESES[d.mes - 1]}<small>{d.ano}</small></span></time>
+          <div class="capa-texto">
+            <h1>{e.titulo}</h1>
+            <p class="quando">{diaDaSemana(e.inicio)}, {faixaDeHorario(e.inicio, e.fim)}</p>
+            <p class="falta">{e.cancelado ? 'Este evento foi cancelado.' : passou ? 'Este encontro já aconteceu.' : `${contagem(e.inicio)[0].toUpperCase()}${contagem(e.inicio).slice(1)}.`}</p>
+          </div>
+        </header>
+
+        <div class="corpo branco">
+          <div class="corpo-texto">
+            {capa && <figure class="cartaz"><Foto midia={capa} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>}
+            {e.descricao ? <div class="texto" set:html={formatarTexto(e.descricao)} /> : <p class="guia">{tipo.resumo}</p>}
+            {e.preletor && <p class="preletor"><span>Preletor</span><strong>{e.preletor}</strong></p>}
+            <figure class="palavra">
+              <blockquote class:list={['escritura', { 'de-jesus': e.tipo === 'vigilia' }]}><p set:html={formatarVersiculo(tipo.versiculo)} /></blockquote>
+              <figcaption class="referencia">{tipo.referencia}</figcaption>
+            </figure>
+            {!passou && !e.cancelado && (
+              <div class="acoes">
+                <a class="botao" href={linkWhatsApp(convite(e, site, url))} target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
+                <a class="siga" href={`/eventos/${e.slug}.ics`} download><span>Salvar no calendário</span></a>
+                <a class="siga" href={linkGoogleAgenda(e, site, url)} target="_blank" rel="noopener"><span>Google Agenda</span></a>
+              </div>
+            )}
+          </div>
+
+          <aside class="onde papel">
+            <h2>{e.online ? 'On-line' : 'Onde vai ser'}</h2>
+            <address>
+              {lugar.nome && <strong>{lugar.nome}</strong>}
+              {lugar.completo && lugar.completo !== lugar.nome && <span>{lugar.completo}</span>}
+            </address>
+            {lugar.congregacao && <Mapa congregacoes={[lugar.congregacao]} destaque={lugar.congregacao.slug} links={false} />}
+            <div class="acoes">
+              {e.online ? (e.link && <Siga href={e.link}>Abrir a transmissão</Siga>) : (
+                <Fragment><Siga href={linkMapa(enderecoMapa)}>Abrir no Google Maps</Siga><Siga href={linkWaze(enderecoMapa)}>Ir com o Waze</Siga></Fragment>
+              )}
+              {lugar.congregacao && <Siga href={`/congregacoes/${lugar.congregacao.slug}`}>Conhecer a congregação</Siga>}
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      {!passou && !e.cancelado && (
+        <section class="faixa ouro presenca" id="presenca">
+          <div>
+            <h2>Você vai?</h2>
+            <p class="guia">Avise que você vem. Isso ajuda a equipe a preparar tudo para receber a mocidade.</p>
+          </div>
+          <form class="formulario" data-envio="presenca">
+            <input type="hidden" name="evento_id" value={e.id} />
+            <div class="campo"><label for="p-nome">Seu nome</label><input id="p-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+            <div class="dupla">
+              <div class="campo"><label for="p-igreja">Sua congregação</label>
+                <select id="p-igreja" name="congregacao_id"><option value="">Sou visitante</option>{site.congregacoes().map((c) => <option value={c.id}>{c.nome}</option>)}</select>
+              </div>
+              <div class="campo"><label for="p-qtd">Quantas pessoas</label><input id="p-qtd" name="pessoas" type="number" min="1" max="50" value="1" inputmode="numeric" /></div>
+            </div>
+            <Enviar botao="Confirmar presença" pronto="Presença confirmada." detalhe="Esperamos você. Que tal convidar mais alguém?" />
+          </form>
+        </section>
+      )}
+
+      {outros.length > 0 && (
+        <section class="faixa preto">
+          <div class="cabeca"><h2>Depois desse, tem mais</h2></div>
+          <div class="agenda-lista">{outros.map((x) => <LinhaEvento evento={x} site={site} comAno={local(x.inicio).ano !== local(new Date()).ano} />)}</div>
+          <div class="acoes pe"><Siga href="/eventos">Agenda completa</Siga></div>
+        </section>
+      )}
+    </Fragment>
+  )}
+</Base>
+
+<style>
+  .capa { display: grid; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 7vw, 6.5rem) var(--margem) clamp(2.5rem, 5vw, 4.5rem); align-items: end; }
+  .capa.passou { background: var(--papel); --texto-2: var(--cinza); }
+  time { display: flex; align-items: flex-end; gap: 1rem; font-weight: 760; font-stretch: 112%; font-size: clamp(1.35rem, 2.1vw, 2rem); line-height: 1.1; letter-spacing: -0.015em; }
+  time b { font-size: clamp(7.5rem, 21vw, 20rem); font-weight: 840; font-stretch: 122%; letter-spacing: -0.07em; line-height: 0.74; margin-left: -0.05em; }
+  time small { display: block; font-size: 0.75em; font-weight: 480; font-stretch: 100%; }
+  .capa-texto { display: grid; gap: 0.75rem; }
+  h1 { font-size: clamp(2.35rem, 4.9vw, 4.75rem); }
+  .quando { font-size: clamp(1.2rem, 1.9vw, 1.65rem); font-weight: 560; }
+  .falta { color: var(--texto-2); font-size: 1.125rem; }
+  @media (min-width: 900px) { .capa { grid-template-columns: auto minmax(0, 1fr); } }
+
+  .corpo { display: grid; }
+  .corpo-texto { padding: clamp(3rem, 6vw, 5.5rem) var(--margem); display: grid; gap: 2.25rem; align-content: start; justify-items: start; }
+  .cartaz { max-width: 34rem; }
+  .cartaz :global(img) { height: auto; }
+  .preletor { display: grid; }
+  .preletor span { color: var(--texto-2); }
+  .preletor strong { font-size: 1.5rem; font-weight: 720; font-stretch: 108%; }
+  .palavra { max-width: 34rem; }
+  .palavra figcaption { margin-top: 0.6rem; }
+  .onde { padding: clamp(3rem, 6vw, 5.5rem) var(--margem); display: grid; gap: 1.75rem; align-content: start; }
+  .onde h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+  address { display: grid; font-size: 1.125rem; line-height: 1.5; color: var(--texto-2); }
+  address strong { color: var(--preto); font-weight: 700; font-size: 1.25rem; }
+  .onde .acoes { gap: 0.35rem 1.75rem; }
+  @media (min-width: 900px) { .corpo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  .presenca { display: grid; gap: 2.5rem 5rem; }
+  .presenca > div { display: grid; gap: 1.25rem; align-content: start; }
+  .dupla { display: grid; gap: 1.35rem; }
+  @media (min-width: 560px) { .dupla { grid-template-columns: 2fr 1fr; } }
+  @media (min-width: 900px) { .presenca { grid-template-columns: 5fr 6fr; } }
+  .pe { margin-top: 2.5rem; }
+</style>

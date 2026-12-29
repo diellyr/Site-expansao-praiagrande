@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seta from '../../componentes/Seta.astro';
+import LinhaEvento from '../../componentes/LinhaEvento.astro';
+import Siga from '../../componentes/Siga.astro';
+import { hora, local, MESES, MESES_CURTOS } from '../../dominio/datas';
+import type { Evento } from '../../dominio/tipos';
+
+const site = await Astro.locals.site();
+const todos = [...site.dados.eventos].sort((a, b) => a.inicio.localeCompare(b.inicio));
+const hoje = local(new Date());
+const chave = (a: number, m: number) => `${a}-${String(m).padStart(2, '0')}`;
+const pedido = Astro.url.searchParams.get('mes') ?? '';
+const valido = /^20\d\d-(0[1-9]|1[0-2])$/.test(pedido);
+const [proximo] = site.proximos();
+const base = valido ? pedido : proximo ? chave(local(proximo.inicio).ano, local(proximo.inicio).mes) : chave(hoje.ano, hoje.mes);
+const [ano, mes] = base.split('-').map(Number);
+const outro = (n: number) => { const d = new Date(Date.UTC(ano, mes - 1 + n, 1)); return { ano: d.getUTCFullYear(), mes: d.getUTCMonth() + 1 }; };
+const antes = outro(-1);
+const depois = outro(1);
+
+const doMes = todos.filter((e) => { const d = local(e.inicio); return d.ano === ano && d.mes === mes; });
+const porDia = new Map<number, Evento[]>();
+for (const e of doMes) { const d = local(e.inicio).dia; porDia.set(d, [...(porDia.get(d) ?? []), e]); }
+const primeiro = new Date(Date.UTC(ano, mes - 1, 1)).getUTCDay();
+const dias = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+const celulas = [...Array(primeiro).fill(0), ...Array.from({ length: dias }, (_, i) => i + 1)];
+while (celulas.length % 7) celulas.push(0);
+const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+const contagem = new Map<string, number>();
+for (const e of todos) { const d = local(e.inicio); const k = chave(d.ano, d.mes); contagem.set(k, (contagem.get(k) ?? 0) + 1); }
+const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), nome: MESES_CURTOS[i], n: contagem.get(chave(ano, i + 1)) ?? 0 }));
+---
+<Base site={site} titulo={`Calendário de ${MESES[mes - 1]} de ${ano}`} descricao="O calendário de eventos da Expansão Praia Grande, mês a mês.">
+  <section class="faixa papel calendario">
+    <div class="cal-topo">
+      <a class="cal-anda volta" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Seta /></a>
+      <h1>{MESES[mes - 1]}<small>{ano}</small></h1>
+      <a class="cal-anda" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Seta /></a>
+    </div>
+
+    <table class="cal">
+      <caption class="so-leitor">Eventos de {MESES[mes - 1]} de {ano}</caption>
+      <thead><tr>{SEMANA.map((s) => <th scope="col"><abbr title={s}>{s.slice(0, 3)}</abbr></th>)}</tr></thead>
+      <tbody>
+        {Array.from({ length: celulas.length / 7 }, (_, l) => (
+          <tr>
+            {celulas.slice(l * 7, l * 7 + 7).map((d) => {
+              const evs = porDia.get(d) ?? [];
+              const ehHoje = d === hoje.dia && mes === hoje.mes && ano === hoje.ano;
+              return (
+                <td class:list={{ fora: !d, cheio: evs.length, hoje: ehHoje }} aria-current={ehHoje ? 'date' : undefined}>
+                  {d > 0 && <span class="cal-dia">{d}</span>}
+                  {evs.map((e) => <a class:list={['cal-evento', { cancelado: e.cancelado }]} href={`/eventos/${e.slug}`}><span>{e.titulo}</span><small>{hora(e.inicio)}</small></a>)}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <nav class="cal-ano" aria-label={`Meses de ${ano}`}>
+      <a href={`/eventos/calendario?mes=${chave(ano - 1, mes)}`}>{ano - 1}</a>
+      <ul>{anoTodo.map((m) => <li><a href={`/eventos/calendario?mes=${m.k}`} aria-current={m.k === base ? 'true' : undefined} class:list={{ tem: m.n }}>{m.nome}{m.n > 0 && <small>{m.n}</small>}</a></li>)}</ul>
+      <a href={`/eventos/calendario?mes=${chave(ano + 1, mes)}`}>{ano + 1}</a>
+    </nav>
+  </section>
+
+  <section class="faixa preto">
+    <div class="agenda-lista">{doMes.map((e) => <LinhaEvento evento={e} site={site} nivel="h3" />)}</div>
+    {!doMes.length && <p class="vazio">Nenhum evento em {MESES[mes - 1]} de {ano}.</p>}
+    <div class="acoes pe"><Siga href="/eventos">Todos os próximos eventos</Siga><Siga href="/eventos/realizados">Eventos realizados</Siga></div>
+  </section>
+</Base>
+
+<style>
+  .calendario { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .cal-topo { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  h1 { flex: 1; font-size: min(14.5vw, clamp(2.75rem, 8.6vw, 8.5rem)); font-weight: 820; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.04em; }
+  h1 small { font-size: 0.24em; font-weight: 520; font-stretch: 100%; letter-spacing: 0; color: var(--texto-2); margin-left: 0.8em; }
+  .cal-anda { flex: none; display: grid; place-items: center; width: clamp(2.75rem, 5vw, 4rem); aspect-ratio: 1; }
+  .cal-anda :global(.seta) { width: 55%; transition: transform 0.4s var(--suave); }
+  .cal-anda.volta { order: 1; }
+  .cal-anda:last-child { order: 2; }
+  .cal-anda.volta :global(.seta) { rotate: 180deg; }
+  .cal-anda:hover :global(.seta) { transform: translateX(0.35rem); }
+
+  .cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  th { text-align: left; font-weight: 620; font-size: 0.9375rem; padding: 0.6rem 0.75rem; color: var(--texto-2); }
+  th abbr { text-decoration: none; }
+  td { height: 7.75rem; vertical-align: top; border: 1px solid var(--linha); padding: 0; background: var(--branco); }
+  td.fora { background: none; }
+  .cal-dia { display: block; padding: 0.55rem 0.75rem 0.2rem; font-size: 1.375rem; font-weight: 640; font-stretch: 110%; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  td.cheio { background: var(--ouro); }
+  td.hoje .cal-dia { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 5px; }
+  .cal-evento { display: block; padding: 0.3rem 0.75rem 0.55rem; font-weight: 640; font-size: 0.9688rem; line-height: 1.22; }
+  .cal-evento small { display: block; font-weight: 450; margin-top: 0.15rem; }
+  .cal-evento:hover { background: var(--preto); color: #fff; }
+  .cal-evento.cancelado span { text-decoration: line-through; }
+
+  .cal-ano { display: flex; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+  .cal-ano ul { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; justify-content: center; }
+  .cal-ano a { display: inline-block; padding: 0.6rem 0.85rem; font-weight: 520; color: var(--texto-2); }
+  .cal-ano a.tem { font-weight: 700; color: var(--preto); }
+  .cal-ano small { font-size: 0.8125rem; font-weight: 450; vertical-align: super; line-height: 0; margin-left: 0.2em; }
+  .cal-ano a[aria-current] { background: var(--ouro); }
+  .cal-ano a:hover:not([aria-current]) { background: rgb(9 9 9 / 0.07); }
+  .pe { margin-top: 2.5rem; }
+
+  @media (max-width: 760px) {
+    td { height: 3.6rem; }
+    th { padding: 0.4rem 0; text-align: center; font-size: 0.8125rem; }
+    .cal-dia { text-align: center; padding: 0.7rem 0; font-size: 1.125rem; }
+    .cal-evento { position: relative; padding: 0; height: 0; }
+    .cal-evento span, .cal-evento small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    td { position: relative; }
+    .cal-evento::after { content: ''; position: absolute; inset: -3rem 0 0; }
+    h1 small { display: block; margin: 0.5rem 0 0; }
+    .cal-topo { align-items: flex-start; }
+    .cal-ano ul { order: 3; flex: 1 0 100%; justify-content: flex-start; }
+    .cal-ano { justify-content: space-between; }
+  }
+</style>

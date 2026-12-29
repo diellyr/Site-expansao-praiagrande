@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import NaoEncontrada from '../componentes/NaoEncontrada.astro';
+const site = await Astro.locals.site();
+---
+<Base site={site} titulo="Página não encontrada" semIndice><NaoEncontrada /></Base>

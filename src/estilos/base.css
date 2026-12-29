@@ -197,3 +197,13 @@ h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
   .topo, .rodape, .tocador, .dedo { display: none !important; }
   body { background: #fff; }
 }
+
+/* Filtros: a opção ligada ganha a forma da seta */
+.filtro { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtro button { --bico: 0; min-height: 2.85rem; padding: 0 1.1rem; font-weight: 620; box-shadow: inset 0 0 0 1.5px var(--linha); transition: background-color 0.2s, padding 0.35s var(--suave); }
+.filtro button:hover { background: rgb(127 127 120 / 0.18); }
+.filtro button small { font-size: 0.875em; font-weight: 450; opacity: 0.75; margin-left: 0.3em; }
+.filtro button[aria-pressed='true'] { --bico: 1.425rem; background: var(--ouro); color: var(--preto); padding-right: 2.4rem; box-shadow: none; clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); }
+.ouro .filtro button[aria-pressed='true'] { background: var(--preto); color: var(--branco); }
+
+.vazio { padding: 2.5rem 0; font-size: 1.125rem; color: var(--texto-2); max-width: 34em; }

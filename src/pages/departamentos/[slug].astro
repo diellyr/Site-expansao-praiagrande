@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import LogoDepartamento from '../../componentes/LogoDepartamento.astro';
+import Retrato from '../../componentes/Retrato.astro';
+import Repertorio from '../../componentes/Repertorio.astro';
+import Siga from '../../componentes/Siga.astro';
+import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
+import { formatarTexto, formatarVersiculo } from '../../dominio/texto';
+
+const site = await Astro.locals.site();
+const todos = site.departamentos();
+const d = todos.find((x) => x.slug === Astro.params.slug);
+if (!d) Astro.response.status = 404;
+const pai = d && todos.find((x) => x.id === d.pai_id);
+const filhos = d ? todos.filter((x) => x.pai_id === d.id) : [];
+const equipe = d ? site.equipe(d.id) : [];
+const lideres = equipe.filter((x) => x.lider);
+const demais = equipe.filter((x) => !x.lider);
+const repertorio = d ? site.videos('repertorio', d.id) : [];
+const outros = todos.filter((x) => !x.pai_id && x.id !== d?.id && x.id !== pai?.id);
+const conselho = d?.slug === 'conselheiros';
+const papel = (f: string) => (f === 'Equipe' ? '' : f);
+---
+<Base site={site} titulo={d ? d.nome : 'Departamento não encontrado'} descricao={d ? `${d.lema}. ${d.descricao}` : ''} imagem={d && site.midia(d.capa_id)} semIndice={!d}>
+  {!d ? <NaoEncontrada titulo="Departamento não encontrado" href="/departamentos" botao="Ver os departamentos" /> : (
+    <Fragment>
+      <header class="cabecalho ouro">
+        <h1><LogoDepartamento departamento={d} site={site} />{pai && <span class="sub-nome">{d.nome.replace(pai.nome, '').trim() || d.nome}</span>}</h1>
+        <div>
+          <p class="lema">{d.lema}</p>
+          <div class="guia" set:html={formatarTexto(d.descricao)} />
+          {conselho && <div class="acoes"><a class="botao" href="/contato?assunto=conselheiros">Quero conversar</a></div>}
+          {pai && <Siga href={`/departamentos/${pai.slug}`}>Voltar para o {pai.nome}</Siga>}
+        </div>
+      </header>
+
+      {d.versiculo_texto && (
+        <section class="faixa preto">
+          <figure class="palavra">
+            <blockquote class:list={['escritura', { 'de-jesus': d.palavras_de_jesus }]}><p set:html={formatarVersiculo(d.versiculo_texto)} /></blockquote>
+            <figcaption class="referencia">{d.versiculo_ref}</figcaption>
+          </figure>
+        </section>
+      )}
+
+      <section class="faixa branco">
+        <div class="cabeca"><h2>{conselho ? 'Quem ouve você' : 'Quem serve aqui'}</h2></div>
+        {equipe.length === 0 && filhos.length === 0 && <p class="vazio">A equipe está sendo formada. Quer servir com a gente? Fale com a liderança.</p>}
+        {equipe.length > 0 && (
+          <ul class:list={['equipe', { casais: conselho }]}>
+            {[...lideres, ...demais].map((m) => <li class:list={{ lider: m.lider }}><Retrato nome={m.nome} detalhe={conselho && !m.nome ? 'Casal conselheiro' : papel(m.funcao)} foto={m.foto} tamanhos={conselho ? '(max-width: 700px) 100vw, 40vw' : '(max-width: 600px) 45vw, 300px'} largura={conselho ? 960 : 480} /></li>)}
+          </ul>
+        )}
+        {filhos.map((f) => {
+          const time = site.equipe(f.id);
+          return (
+            <section class="filho" id={f.slug}>
+              <div><h3>{f.nome}</h3><p>{f.descricao}</p><Siga href={`/departamentos/${f.slug}`}>Conhecer</Siga></div>
+              <ul class="equipe">{time.map((m) => <li><Retrato nome={m.nome} detalhe={papel(m.funcao)} foto={m.foto} nivel="h3" /></li>)}</ul>
+            </section>
+          );
+        })}
+      </section>
+
+      {repertorio.length > 0 && (
+        <section class="faixa papel" id="repertorio">
+          <div class="cabeca lado"><h2>Repertório</h2><p class="guia">Os louvores de cada encontro, para ouvir, ensaiar e adorar em casa.</p></div>
+          <Repertorio videos={repertorio} />
+        </section>
+      )}
+
+      <nav class="faixa preto outros" aria-label="Outros departamentos">
+        <h2>Outros departamentos</h2>
+        <ul>{outros.map((o) => <li><a href={`/departamentos/${o.slug}`}><LogoDepartamento departamento={o} site={site} /></a></li>)}</ul>
+      </nav>
+    </Fragment>
+  )}
+</Base>
+
+<style>
+  .cabecalho { display: grid; gap: 2.5rem 4rem; padding: clamp(3.5rem, 8vw, 7.5rem) var(--margem) clamp(3rem, 5vw, 4.5rem); align-items: end; }
+  .cabecalho > div { display: grid; gap: 1.25rem; justify-items: start; }
+  h1 { line-height: 1; }
+  h1 :global(:is(svg, img)) { width: 100%; max-width: 50rem; height: auto; max-height: 24rem; animation: logo-entra 0.8s var(--suave) backwards; }
+  @keyframes logo-entra { from { transform: translateX(-2.5rem); opacity: 0; } }
+  .sub-nome { display: block; font-size: clamp(3rem, 8vw, 7rem); font-stretch: 125%; font-weight: 820; line-height: 0.95; letter-spacing: -0.04em; }
+  .lema { font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 720; font-stretch: 110%; line-height: 1.12; letter-spacing: -0.02em; }
+  .cabecalho .acoes { margin-top: 0.75rem; }
+  @media (min-width: 900px) { .cabecalho { grid-template-columns: 7fr 5fr; } }
+  .palavra { max-width: 52rem; }
+  .palavra .escritura { font-size: clamp(1.75rem, 3.7vw, 3.25rem); line-height: 1.22; }
+  .palavra figcaption { margin-top: 1rem; font-size: 1.125rem; }
+  .equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 14rem), 1fr)); gap: 2.25rem 1.5rem; }
+  .equipe.casais { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); max-width: 70rem; }
+  .equipe.casais :global(.retrato-foto) { aspect-ratio: 1; }
+  .filho { display: grid; gap: 2rem 4rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--linha); }
+  .filho > div { display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
+  .filho > div h3 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-stretch: 116%; }
+  .filho p { color: var(--texto-2); }
+  @media (min-width: 900px) { .filho { grid-template-columns: 4fr 8fr; } }
+  .outros h2 { font-size: 1.25rem; font-stretch: 104%; letter-spacing: -0.01em; color: var(--texto-2); font-weight: 560; }
+  .outros ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem clamp(2rem, 4vw, 4rem); margin-top: 1.75rem; }
+  .outros a { display: block; padding: 0.4rem 0; }
+  .outros :global(:is(svg, img)) { height: 2.4rem; width: auto; transition: color 0.2s; }
+  .outros :global(svg[aria-label='Criative']) { height: 3.5rem; }
+  .outros :global(:is(svg[aria-label='Simplifique'], svg[aria-label='Conselheiros'])) { height: 1.85rem; }
+  .outros a:hover :global(svg) { color: var(--ouro); }
+</style>

@@ -1,0 +1,22 @@
+---
+import type { Midia } from '../dominio/tipos';
+import Foto from './Foto.astro';
+interface Props { nome: string; detalhe?: string; foto?: Midia; tamanhos?: string; largura?: number; nivel?: 'h2' | 'h3' }
+const { nome, detalhe, foto, tamanhos = '(max-width: 600px) 45vw, 220px', largura = 480, nivel: Titulo = 'h3' } = Astro.props;
+---
+<figure class="retrato">
+  <div class="retrato-foto">
+    {foto ? <Foto midia={foto} tamanhos={tamanhos} largura={largura} alt={nome ? `Foto de ${nome}` : foto.alt} /> : <span aria-hidden="true">{nome.charAt(0)}</span>}
+  </div>
+  <figcaption>{nome && <Titulo>{nome}</Titulo>}{detalhe && <p>{detalhe}</p>}</figcaption>
+</figure>
+
+<style is:global>
+  .retrato-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--ouro); display: grid; place-items: center; }
+  .retrato-foto img { filter: grayscale(1) contrast(1.06); transition: filter 0.45s, transform 0.7s var(--suave); }
+  .retrato:hover .retrato-foto img { filter: none; transform: scale(1.03); }
+  .retrato-foto > span { font-size: 7rem; font-weight: 820; font-stretch: 125%; line-height: 1; color: var(--preto); }
+  .retrato figcaption { padding-top: 0.75rem; line-height: 1.3; }
+  .retrato :is(h2, h3) { font-size: 1.1875rem; font-weight: 700; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1.15; }
+  .retrato p { color: var(--texto-2); font-size: 0.9688rem; margin-top: 0.15rem; }
+</style>

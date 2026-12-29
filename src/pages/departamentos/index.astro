@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entrada from '../../componentes/Entrada.astro';
+import LogoDepartamento from '../../componentes/LogoDepartamento.astro';
+import Foto from '../../componentes/Foto.astro';
+import Seta from '../../componentes/Seta.astro';
+
+const site = await Astro.locals.site();
+const p = site.pagina('departamentos')!;
+const todos = site.departamentos();
+const principais = todos.filter((d) => !d.pai_id);
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="preto" />
+  <ul class="ouro deps">
+    {principais.map((d) => {
+      const filhos = todos.filter((x) => x.pai_id === d.id);
+      const rostos = [d, ...filhos].flatMap((x) => site.equipe(x.id)).filter((x, i, l) => x.foto && l.findIndex((y) => y.foto?.id === x.foto!.id) === i).slice(0, 5);
+      return (
+        <li>
+          <a href={`/departamentos/${d.slug}`}>
+            <h2><LogoDepartamento departamento={d} site={site} /></h2>
+            <div class="sobre"><strong>{d.lema}</strong><p>{d.descricao}</p></div>
+            <Seta />
+          </a>
+          <div class="rostos" aria-hidden="true">{rostos.map((r) => <Foto midia={r.foto} tamanhos="120px" largura={320} alt="" />)}</div>
+        </li>
+      );
+    })}
+  </ul>
+</Base>
+
+<style>
+  .deps { padding: 0 var(--margem) var(--secao); overflow: hidden; }
+  .deps li { position: relative; border-bottom: 1px solid var(--linha); }
+  .deps a { display: grid; gap: 1.25rem clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 5vw, 4.25rem) 0; align-items: center; }
+  h2 :global(:is(svg, img)) { height: clamp(3.4rem, 6.6vw, 6.2rem); width: auto; max-width: 100%; transition: transform 0.5s var(--suave); }
+  li:nth-child(2) h2 :global(svg) { height: clamp(5rem, 9.4vw, 9rem); margin: -1rem 0; }
+  li:is(:nth-child(4), :nth-child(6)) h2 :global(svg) { height: clamp(2.3rem, 4.6vw, 4.4rem); }
+  .deps a:hover h2 :global(svg) { transform: translateX(0.75rem); }
+  .sobre { display: grid; gap: 0.35rem; max-width: 34rem; }
+  .sobre strong { font-size: 1.25rem; font-weight: 700; font-stretch: 106%; }
+  .sobre p { color: var(--texto-2); }
+  .deps a > :global(.seta) { display: none; }
+  .rostos { display: flex; margin: 0 0 2.5rem; }
+  .rostos :global(img) { width: 5.5rem; height: 6.875rem; flex: none; filter: grayscale(1) contrast(1.2) brightness(1.12); mix-blend-mode: multiply; background: none; }
+  @media (min-width: 1000px) {
+    .deps a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 1.5rem; }
+    .deps a > :global(.seta) { display: block; width: 1.35rem; transition: transform 0.45s var(--suave); }
+    .deps a:hover > :global(.seta) { transform: translateX(0.5rem); }
+    .rostos { margin: -1.5rem 0 3rem calc(5 / 11 * (100% - 1.5rem - 2 * clamp(2rem, 5vw, 5rem)) + clamp(2rem, 5vw, 5rem)); }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import Foto from '../componentes/Foto.astro';
+import Siga from '../componentes/Siga.astro';
+import { formatarTexto, formatarVersiculo, textoPuro } from '../dominio/texto';
+
+const site = await Astro.locals.site();
+const p = site.pagina('quem-somos')!;
+const c = p.conteudo;
+const versiculos = site.versiculos();
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+  <Entrada titulo={p.titulo} cor="ouro" />
+
+  <section class="inicio preto">
+    <div class="inicio-foto"><Foto midia={site.midia(c.midia_1)} tamanhos="(max-width: 900px) 100vw, 50vw" largura={1600} prioridade /></div>
+    <div class="inicio-texto">
+      <h2>{c.chamada}</h2>
+      <div class="texto capitular" set:html={formatarTexto(c.texto, 'h3')} />
+    </div>
+  </section>
+
+  <section class="faixa ouro destaque"><p>{c.destaque}</p></section>
+
+  <section class="faixa branco pares">
+    <div class="par">
+      <div><h2>{c.fazemos_titulo}</h2><div class="texto" set:html={formatarTexto(c.fazemos_texto, 'h3')} /></div>
+      <figure><Foto midia={site.midia(c.midia_2)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
+    </div>
+    <div class="par inverso">
+      <div>
+        <h2>{c.encontra_titulo}</h2>
+        <div class="texto" set:html={formatarTexto(c.encontra_texto, 'h3')} />
+        <div class="acoes"><Siga href="/departamentos">Departamentos</Siga><Siga href="/eventos">Eventos</Siga><Siga href="/aprendizado">Estudos</Siga></div>
+      </div>
+      <figure><Foto midia={site.midia(c.midia_3)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
+    </div>
+  </section>
+
+  {versiculos.length > 0 && (
+    <section class="faixa papel biblia" id="palavra">
+      <h2>{c.versiculos_titulo}</h2>
+      <p class="miudo">Toque em um versículo para compartilhar com um amigo.</p>
+      <div class="biblia-pagina">
+        {versiculos.map((v) => (
+          <button type="button" class="versiculo" data-compartilhar={`“${textoPuro(v.texto)}” ${v.referencia}`}>
+            <b>{v.referencia}</b>{' '}<span class:list={{ 'de-jesus': v.palavras_de_jesus }} set:html={formatarVersiculo(v.texto)} />
+          </button>
+        ))}
+      </div>
+      <p class="so-leitor" role="status" aria-live="polite" data-aviso></p>
+    </section>
+  )}
+</Base>
+
+<style>
+  .inicio { display: grid; }
+  .inicio-foto { height: 62vw; }
+  .inicio-texto { padding: var(--secao) var(--margem); display: grid; gap: 2rem; align-content: center; }
+  .inicio h2 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.04; }
+  /* Capitular, como na abertura dos livros da Bíblia */
+  .capitular :global(p:first-child)::first-letter { font-family: var(--biblia); font-size: 4.6em; line-height: 0.74; float: left; padding: 0.09em 0.1em 0 0; color: var(--ouro); font-weight: 400; }
+  @media (min-width: 900px) {
+    .inicio { grid-template-columns: 1fr 1fr; }
+    .inicio-foto { position: absolute; inset: 0 48% 0 0; height: auto; --b: 5rem; clip-path: polygon(0 0, calc(100% - var(--b)) 0, calc(100% - var(--b)) calc(50% - var(--b)), 100% 50%, calc(100% - var(--b)) calc(50% + var(--b)), calc(100% - var(--b)) 100%, 0 100%); }
+    .inicio-texto { grid-column: 2; padding-left: 5rem; }
+  }
+
+  .destaque p { font-size: clamp(2.1rem, 5.6vw, 5.4rem); font-weight: 780; font-stretch: 116%; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; max-width: 17em; }
+
+  .pares { display: grid; gap: clamp(3.5rem, 8vw, 8rem); }
+  .par { display: grid; gap: 2.5rem; align-items: center; }
+  .par > div { display: grid; gap: 1.5rem; }
+  .par h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
+  .par figure { aspect-ratio: 4 / 3; }
+  @media (min-width: 900px) {
+    .par { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .par figure { margin-right: calc(-1 * var(--margem)); aspect-ratio: 5 / 4; }
+    .par.inverso > div { order: 2; }
+    .par.inverso figure { margin: 0 0 0 calc(-1 * var(--margem)); }
+  }
+
+  /* Uma página aberta da Bíblia: duas colunas, fio no meio e as palavras de Jesus em vermelho */
+  .biblia h2 { text-align: center; }
+  .biblia > .miudo { text-align: center; margin: 1rem 0 clamp(2.5rem, 5vw, 4rem); }
+  .biblia-pagina { max-width: 68rem; margin: 0 auto; columns: 2; column-gap: clamp(2rem, 5vw, 4.5rem); column-rule: 1px solid var(--linha); }
+  .versiculo { display: block; width: 100%; text-align: left; break-inside: avoid; font-family: var(--biblia); font-size: clamp(1.1875rem, 1.55vw, 1.375rem); line-height: 1.5; padding: 0.55rem 0.7rem; margin: 0 -0.7rem; transition: background-color 0.2s; }
+  .versiculo:hover { background: rgb(254 199 45 / 0.42); }
+  .versiculo b { font-family: var(--sans); font-size: 0.74em; font-weight: 680; color: var(--marca); margin-right: 0.35em; white-space: nowrap; }
+  .versiculo[data-feito] { background: var(--ouro); }
+  @media (max-width: 700px) { .biblia-pagina { columns: 1; } .biblia h2, .biblia > .miudo { text-align: left; } }
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-compartilhar]');
+    if (!b) return;
+    const texto = b.dataset.compartilhar!;
+    const aviso = document.querySelector('[data-aviso]');
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ text: texto, url: location.origin }).catch(() => {});
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${texto}\n${location.origin}`);
+      b.dataset.feito = '';
+      const ref = b.querySelector('b')!;
+      const antes = ref.textContent;
+      ref.textContent = 'Copiado';
+      if (aviso) aviso.textContent = 'Versículo copiado';
+      setTimeout(() => { delete b.dataset.feito; ref.textContent = antes; }, 1600);
+    } catch { /* sem permissão para copiar */ }
+  });
+</script>

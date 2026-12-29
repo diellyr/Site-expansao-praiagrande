@@ -1,0 +1,42 @@
+---
+import type { Video } from '../dominio/tipos';
+interface Props { videos: Video[] }
+const { videos } = Astro.props;
+const grupos = new Map<string, Video[]>();
+for (const v of videos) grupos.set(v.grupo, [...(grupos.get(v.grupo) ?? []), v]);
+---
+<div class="repertorio">
+  {[...grupos].map(([grupo, lista]) => (
+    <section>
+      {grupo && <h3>{grupo}</h3>}
+      <ul>
+        {lista.map((v) => (
+          <li>
+            <button type="button" data-video={v.youtube_id} data-titulo={`${v.titulo}, ${v.canal}`} data-em-pe={v.vertical ? '' : undefined}>
+              <img src={`https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />
+              <span><strong>{v.titulo}</strong><small>{v.canal}</small></span>
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 2h4l8 8-8 8H4z" /></svg>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .repertorio { display: grid; gap: 2.5rem; }
+  section { display: grid; gap: 1rem 3rem; align-items: start; }
+  h3 { padding-top: 1rem; }
+  li { border-top: 1px solid var(--linha); }
+  li:last-child { border-bottom: 1px solid var(--linha); }
+  button { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; width: 100%; padding: 0.8rem 0; text-align: left; }
+  img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; background: #222; }
+  span { display: grid; line-height: 1.3; }
+  strong { font-weight: 680; font-size: 1.1875rem; font-stretch: 104%; }
+  small { font-size: 1rem; color: var(--texto-2); }
+  svg { color: var(--marca); margin-right: 0.35rem; transition: transform 0.35s var(--suave); }
+  button:hover svg { transform: translateX(0.3rem) scale(1.2); }
+  @media (min-width: 900px) { section { grid-template-columns: 4fr 8fr; } }
+  @media (max-width: 480px) { button { grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 0.9rem; } strong { font-size: 1.0625rem; } }
+</style>

@@ -1,0 +1,31 @@
+---
+import { formatarTexto } from '../dominio/texto';
+import Seta from './Seta.astro';
+
+/** Abertura das páginas internas: um campo de cor inteiro e o título que se expande. */
+interface Props { titulo: string; texto?: string; cor?: 'preto' | 'ouro' | 'papel' | 'branco'; class?: string }
+const { titulo, texto, cor = 'ouro', class: classe } = Astro.props;
+const maior = Math.max(7, ...titulo.split(/\s+/).map((p) => p.length));
+---
+<header class:list={['entrada', cor, classe]} style={`--letras:${maior}`}>
+  <Seta class="entrada-seta" />
+  <h1>{titulo}</h1>
+  {(texto || Astro.slots.has('default')) && (
+    <div class="entrada-lado">
+      {texto && <div class="guia" set:html={formatarTexto(texto)} />}
+      <slot />
+    </div>
+  )}
+</header>
+
+<style is:global>
+  .entrada { padding: clamp(3.75rem, 9vw, 8.5rem) var(--margem) clamp(2.75rem, 4.5vw, 4rem); overflow: hidden; }
+  .entrada > * { position: relative; }
+  .entrada h1 { font-size: min(calc(124vw / var(--letras)), clamp(3rem, 9.6vw, 9.75rem)); font-weight: 820; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; animation: titulo-expande 0.9s var(--suave) backwards; }
+  @keyframes titulo-expande { from { font-stretch: 70%; } }
+  .entrada .entrada-seta { position: absolute; right: -4rem; top: 50%; height: 165%; width: auto; max-width: none; transform: translateY(-50%); color: rgb(9 9 9 / 0.055); }
+  .entrada.preto .entrada-seta { color: rgb(255 255 255 / 0.055); }
+  .entrada-lado { display: grid; gap: 1.75rem; justify-items: start; margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+  .entrada .guia { max-width: 33em; }
+  @media (min-width: 900px) { .entrada-lado { margin-left: 50%; } }
+</style>

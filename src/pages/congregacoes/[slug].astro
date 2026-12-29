@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mapa from '../../componentes/Mapa.astro';
+import Foto from '../../componentes/Foto.astro';
+import Siga from '../../componentes/Siga.astro';
+import Seta from '../../componentes/Seta.astro';
+import LinhaEvento from '../../componentes/LinhaEvento.astro';
+import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
+import { linkMapa, linkWaze } from '../../dominio/links';
+import { formatarTexto } from '../../dominio/texto';
+import { local } from '../../dominio/datas';
+
+const site = await Astro.locals.site();
+const igrejas = site.congregacoes();
+const n = igrejas.findIndex((x) => x.slug === Astro.params.slug);
+const c = igrejas[n];
+if (!c) Astro.response.status = 404;
+const anterior = c && igrejas[(n - 1 + igrejas.length) % igrejas.length];
+const seguinte = c && igrejas[(n + 1) % igrejas.length];
+const eventos = c ? site.proximos().filter((e) => e.congregacao_id === c.id) : [];
+const endereco = c ? [c.endereco, c.bairro, c.cidade, c.uf, c.cep].filter(Boolean).join(', ') : '';
+const maior = c ? Math.max(6, ...c.nome.split(' ').map((x) => x.length)) : 8;
+const anoAtual = local(new Date()).ano;
+---
+<Base site={site} titulo={c ? `Congregação ${c.nome}` : 'Congregação não encontrada'} descricao={c ? `${endereco}. ${c.dia_mocidade ? `Culto de mocidade: ${c.dia_mocidade.toLowerCase()}.` : c.horarios}` : ''} imagem={c && site.midia(c.capa_id)} semIndice={!c}>
+  {!c ? <NaoEncontrada titulo="Congregação não encontrada" href="/congregacoes" botao="Ver todas" /> : (
+    <Fragment>
+      <header class="cabecalho ouro" style={`--letras:${maior}`}>
+        <h1>{c.nome}</h1>
+        <address>{c.endereco}<br />{c.bairro}, {c.cidade}{c.uf && `, ${c.uf}`}{c.cep && <span class="cep">CEP {c.cep}</span>}</address>
+        <div class="acoes">
+          <a class="botao" href={linkMapa(`Igreja Pentecostal Deus é Amor, ${endereco}`)} target="_blank" rel="noopener">Como chegar</a>
+          <Siga href={linkWaze(endereco)}>Ir com o Waze</Siga>
+        </div>
+      </header>
+
+      <section class="corpo branco">
+        <div class="coluna">
+          {c.capa_id && <figure><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>}
+          <dl>
+            {c.horarios && <div><dt>Cultos</dt><dd>{c.horarios.replace(/^Cultos\s+/i, '').replace(/^./, (l) => l.toUpperCase())}</dd></div>}
+            <div><dt>Culto de mocidade</dt><dd>{c.dia_mocidade || 'Consulte a liderança da congregação'}</dd></div>
+          </dl>
+          {c.descricao && <div class="texto" set:html={formatarTexto(c.descricao)} />}
+        </div>
+        <div class="coluna-mapa papel"><Mapa congregacoes={igrejas} destaque={c.slug} /></div>
+      </section>
+
+      <section class="faixa preto">
+        <div class="cabeca"><h2>Expansão aqui</h2></div>
+        {eventos.length > 0
+          ? <div class="agenda-lista">{eventos.map((e) => <LinhaEvento evento={e} site={site} comAno={local(e.inicio).ano !== anoAtual} />)}</div>
+          : <p class="vazio">Nenhum evento da Expansão marcado nesta congregação por enquanto.</p>}
+        <div class="acoes pe"><Siga href="/eventos">Agenda completa</Siga></div>
+      </section>
+
+      <nav class="vizinhas papel" aria-label="Outras congregações">
+        <a class="volta" href={`/congregacoes/${anterior.slug}`}><Seta />{anterior.nome}</a>
+        <a href="/congregacoes">Todas as congregações</a>
+        <a href={`/congregacoes/${seguinte.slug}`}>{seguinte.nome}<Seta /></a>
+      </nav>
+    </Fragment>
+  )}
+</Base>
+
+<style>
+  .cabecalho { padding: clamp(3.5rem, 8vw, 7.5rem) var(--margem) clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+  h1 { font-size: min(calc(124vw / var(--letras)), clamp(3rem, 9.6vw, 9.75rem)); font-weight: 820; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
+  address { font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.4; }
+  .cep { display: inline-block; margin-left: 0.75em; color: var(--texto-2); font-size: 0.8em; }
+  .corpo { display: grid; }
+  .coluna { padding: clamp(2.5rem, 6vw, 5rem) var(--margem); display: grid; gap: 2.25rem; align-content: start; }
+  figure { max-width: 44rem; }
+  figure :global(img) { height: auto; }
+  dl { display: grid; gap: 1.25rem; }
+  dt { color: var(--texto-2); }
+  dd { font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 680; font-stretch: 106%; line-height: 1.25; }
+  .coluna-mapa { padding: clamp(2.5rem, 6vw, 5rem) var(--margem); display: grid; align-items: center; }
+  @media (min-width: 900px) { .corpo { grid-template-columns: 1fr 1fr; } }
+  .pe { margin-top: 2.5rem; }
+  .vizinhas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem var(--margem); font-weight: 640; }
+  .vizinhas a { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; }
+  .vizinhas :global(.seta) { width: 0.85rem; color: var(--marca); transition: transform 0.35s var(--suave); }
+  .volta :global(.seta) { rotate: 180deg; }
+  .vizinhas a:hover :global(.seta) { transform: translateX(0.35rem); }
+  .vizinhas > :nth-child(2) { font-weight: 480; color: var(--texto-2); }
+  .vizinhas > :nth-child(2):hover { color: var(--preto); }
+  @media (max-width: 600px) { .vizinhas > :nth-child(2) { order: 3; flex: 1 0 100%; justify-content: center; } }
+</style>

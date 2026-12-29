@@ -1,0 +1,20 @@
+---
+interface Props { titulo?: string; texto?: string; href?: string; botao?: string }
+const { titulo = 'Página não encontrada', texto = 'O endereço mudou ou não existe mais.', href = '/', botao = 'Ir para o início' } = Astro.props;
+---
+<section class="faixa preto perdido">
+  <h1>{titulo}</h1>
+  <p class="guia">{texto}</p>
+  <figure>
+    <blockquote class="escritura de-jesus"><p>Eu sou o caminho, e a verdade, e a vida.</p></blockquote>
+    <figcaption class="referencia">João 14:6</figcaption>
+  </figure>
+  <div class="acoes"><a class="botao" href={href}>{botao}</a></div>
+</section>
+
+<style>
+  .perdido { display: grid; gap: 1.75rem; align-content: center; justify-items: start; min-height: 78vh; }
+  h1 { max-width: 9em; }
+  figure { margin: 1rem 0; }
+  figcaption { margin-top: 0.6rem; }
+</style>

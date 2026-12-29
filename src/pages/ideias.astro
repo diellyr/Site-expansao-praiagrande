@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import Enviar from '../componentes/Enviar.astro';
+import { formatarTexto } from '../dominio/texto';
+import { dataPorExtenso } from '../dominio/datas';
+
+const site = await Astro.locals.site();
+const p = site.pagina('ideias')!;
+const c = p.conteudo;
+const ideias = [...site.dados.ideias].sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em análise', aprovada: 'Aprovada', realizada: 'Realizada' };
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+  <Entrada titulo={p.titulo} texto={c.texto} cor="ouro" />
+  <section class="enviar preto">
+    <h2>{c.chamada}</h2>
+    <form class="formulario" data-envio="ideia">
+      <div class="dupla">
+        <div class="campo"><label for="i-nome">Nome</label><input id="i-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+        <div class="campo"><label for="i-contato">E-mail ou telefone (opcional)</label><input id="i-contato" name="contato" maxlength="120" /></div>
+      </div>
+      <div class="campo"><label for="i-titulo">A ideia em uma frase</label><input id="i-titulo" name="titulo" required maxlength="140" /></div>
+      <div class="campo"><label for="i-texto">Conte mais</label><textarea id="i-texto" name="texto" maxlength="4000" rows="6"></textarea></div>
+      <Enviar botao="Enviar ideia" pronto="Ideia recebida." detalhe="Obrigado por contribuir. A liderança vai ler com atenção." />
+    </form>
+  </section>
+  <section class="faixa branco">
+    <div class="cabeca"><h2>Ideias em andamento</h2></div>
+    {ideias.length ? (
+      <ul class="lista">
+        {ideias.map((i) => (
+          <li>
+            <div><h3>{i.titulo}</h3><p class="miudo">{i.nome}, {dataPorExtenso(i.criado_em)}</p></div>
+            <div>{i.texto && <div class="texto" set:html={formatarTexto(i.texto, 'h4')} />}{i.resposta && <p class="resposta"><strong>Resposta da liderança:</strong> {i.resposta}</p>}</div>
+            <strong class="situacao">{SITUACAO[i.situacao] ?? 'Recebida'}</strong>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="guia">{c.vazio}</p>}
+  </section>
+</Base>
+
+<style>
+  .enviar { display: grid; gap: 2.5rem 5rem; padding: var(--secao) var(--margem); }
+  .enviar form { color: #fff; }
+  .dupla { display: grid; gap: 1.35rem; }
+  @media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .enviar { grid-template-columns: 5fr 7fr; } }
+  .lista li { display: grid; gap: 1rem 3rem; padding: 1.75rem 0; border-top: 1px solid var(--linha); }
+  .lista li:last-child { border-bottom: 1px solid var(--linha); }
+  .resposta { margin-top: 1rem; }
+  .situacao { justify-self: start; background: var(--ouro); padding: 0.3rem 0.8rem; font-size: 0.9375rem; height: fit-content; }
+  @media (min-width: 900px) { .lista li { grid-template-columns: 4fr 6fr auto; } }
+</style>

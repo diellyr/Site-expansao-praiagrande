@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import Dedo from '../componentes/Dedo.astro';
+import Retrato from '../componentes/Retrato.astro';
+import type { Integrante } from '../dominio/tipos';
+
+const site = await Astro.locals.site();
+const p = site.pagina('integrantes')!;
+const pessoas = site.integrantes();
+const letra = (n: string) => n.normalize('NFD').charAt(0).toUpperCase();
+const grupos = new Map<string, Integrante[]>();
+for (const i of pessoas) grupos.set(letra(i.nome), [...(grupos.get(letra(i.nome)) ?? []), i]);
+const letras = [...grupos.keys()].sort();
+const departamentos = site.departamentos().map((d) => ({ d, ids: new Set(site.dados.equipe.filter((m) => m.departamento_id === d.id && m.integrante_id).map((m) => m.integrante_id!)) })).filter((x) => x.ids.size);
+const lideres = new Set(site.dados.equipe.filter((m) => m.lider && m.integrante_id).map((m) => m.integrante_id!));
+
+function detalhe(i: Integrante): string {
+  const deps = site.departamentosDe(i.id).map((d) => d.nome);
+  if (i.funcao && i.funcao !== 'Integrante') return i.funcao;
+  if (deps.length) return `${lideres.has(i.id) ? 'Líder' : 'Equipe'} ${deps.join(' e ')}`;
+  return site.congregacao(i.congregacao_id)?.nome ?? '';
+}
+const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamentos.filter((x) => x.ids.has(i.id)).map((x) => x.d.slug)].filter(Boolean).join(' ');
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao} semIndice>
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
+  <section class="faixa branco pessoas">
+    <div class="filtro" role="group" aria-label="Filtrar por departamento" data-filtro-pessoas>
+      <button type="button" aria-pressed="true" data-dep="">Todos<small>{pessoas.length}</small></button>
+      {lideres.size > 0 && <button type="button" aria-pressed="false" data-dep="lideres">Líderes<small>{lideres.size}</small></button>}
+      {departamentos.map(({ d, ids }) => <button type="button" aria-pressed="false" data-dep={d.slug}>{d.nome}<small>{ids.size}</small></button>)}
+    </div>
+    <Dedo fichas rotulo="Ir para a letra" itens={letras.map((l) => ({ id: `letra-${l}`, curto: l, nome: `Letra ${l}` }))} />
+    <ul class="mosaico" data-mosaico>
+      {letras.map((l) => (
+        <Fragment>
+          <li class="letra" id={`letra-${l}`} data-letra={l}><h2 aria-label={`Letra ${l}`}>{l}</h2></li>
+          {grupos.get(l)!.map((i) => <li data-deps={marcas(i)} data-da-letra={l}><Retrato nome={i.nome} detalhe={detalhe(i)} foto={site.midia(i.foto_id)} /></li>)}
+        </Fragment>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .pessoas { padding-top: clamp(2.5rem, 5vw, 4rem); --fundo-fichas: var(--branco); }
+  .filtro { margin-bottom: 2rem; }
+  /* Como uma concordância: cada letra abre o próprio grupo dentro do mesmo mosaico */
+  .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12.5rem), 1fr)); gap: 1.75rem 0.75rem; }
+  .letra { scroll-margin-top: 4.5rem; container-type: inline-size; }
+  .letra h2 { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 0 0 6cqw 7cqw; background: var(--ouro); font-size: 72cqw; font-weight: 840; font-stretch: 125%; line-height: 0.74; letter-spacing: -0.04em; }
+  @media (min-width: 900px) { .pessoas { padding-right: calc(var(--margem) + 3.5rem); } }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const filtro = document.querySelector('[data-filtro-pessoas]');
+    if (!filtro) return;
+    const botoes = [...filtro.querySelectorAll<HTMLButtonElement>('[data-dep]')];
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      const dep = b.dataset.dep!;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-mosaico] [data-deps]').forEach((li) => { li.hidden = Boolean(dep) && !li.dataset.deps!.split(' ').includes(dep); });
+      document.querySelectorAll<HTMLElement>('[data-mosaico] [data-letra]').forEach((l) => {
+        l.hidden = !document.querySelector(`[data-da-letra="${l.dataset.letra}"]:not([hidden])`);
+        const link = document.querySelector(`[data-dedo] a[href="#${l.id}"]`)?.parentElement;
+        if (link) link.hidden = l.hidden;
+      });
+    }));
+  });
+</script>

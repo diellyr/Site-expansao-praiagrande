@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entrada from '../../componentes/Entrada.astro';
+import ListaPorMes from '../../componentes/ListaPorMes.astro';
+import ProximoEvento from '../../componentes/ProximoEvento.astro';
+import Siga from '../../componentes/Siga.astro';
+import { ORDEM_TIPOS, TIPOS_EVENTO } from '../../dominio/eventos';
+import { formatarVersiculo } from '../../dominio/texto';
+
+const site = await Astro.locals.site();
+const p = site.pagina('eventos')!;
+const c = p.conteudo;
+const proximos = site.proximos();
+const proximo = proximos.find((e) => !e.cancelado);
+const quantos = (t: string) => proximos.filter((e) => e.tipo === t).length;
+const tipos = ORDEM_TIPOS.filter((t) => quantos(t) > 0);
+const explicados = ORDEM_TIPOS.filter((t) => t !== 'especial');
+const webcal = `webcal://${Astro.url.host}/agenda.ics`;
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+  <Entrada titulo={p.titulo} texto={c.texto} cor="preto">
+    <div class="acoes">
+      <Siga href="/eventos/calendario">Ver no calendário</Siga>
+      <Siga href="/eventos/realizados">Eventos realizados</Siga>
+    </div>
+  </Entrada>
+  {proximo && <ProximoEvento evento={proximo} site={site} />}
+
+  <section class="faixa preto agenda">
+    {proximos.length > 0 ? (
+      <Fragment>
+        {tipos.length > 1 && (
+          <div class="filtro" role="group" aria-label="Filtrar por tipo de encontro" data-filtro>
+            <button type="button" aria-pressed="true" data-tipo-filtro="">Todos<small>{proximos.length}</small></button>
+            {tipos.map((t) => <button type="button" aria-pressed="false" data-tipo-filtro={t}>{TIPOS_EVENTO[t].plural}<small>{quantos(t)}</small></button>)}
+          </div>
+        )}
+        <ListaPorMes grupos={site.porMes(proximos)} site={site} />
+      </Fragment>
+    ) : <p class="vazio">{c.vazio}</p>}
+  </section>
+
+  <section class="faixa ouro assinar">
+    <h2>Leve a agenda no seu celular</h2>
+    <div>
+      <p class="guia">Assine uma vez e cada evento novo aparece sozinho no seu calendário.</p>
+      <div class="acoes">
+        <a class="botao" href={webcal}>Assinar no celular</a>
+        {site.config.agenda_google && <Siga href={site.config.agenda_google}>Abrir no Google Agenda</Siga>}
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa papel">
+    <div class="cabeca"><h2>Os nossos encontros</h2></div>
+    <dl class="tipos">
+      {explicados.map((t) => {
+        const i = TIPOS_EVENTO[t];
+        return (
+          <div>
+            <dt>{i.nome}</dt>
+            <dd><p>{i.resumo}</p></dd>
+            <dd class="tipo-palavra"><p class:list={{ 'de-jesus': t === 'vigilia' }} set:html={formatarVersiculo(i.versiculo)} /><span class="referencia">{i.referencia}</span></dd>
+          </div>
+        );
+      })}
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .agenda { padding-top: clamp(3rem, 6vw, 5rem); }
+  .agenda .filtro { margin-bottom: 2.5rem; }
+  .assinar { display: grid; gap: 2rem 4rem; align-items: end; }
+  .assinar .acoes { margin-top: 1.75rem; }
+  @media (min-width: 900px) { .assinar { grid-template-columns: 7fr 5fr; } }
+  .tipos > div { display: grid; gap: 0.75rem 3rem; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
+  .tipos > div:last-child { border-bottom: 1px solid var(--linha); }
+  dt { font-size: clamp(1.6rem, 2.9vw, 2.6rem); font-weight: 760; font-stretch: 116%; letter-spacing: -0.025em; line-height: 1.05; }
+  .tipo-palavra p { font-family: var(--biblia); font-size: 1.25rem; line-height: 1.4; }
+  .tipo-palavra .referencia { font-size: 0.9375rem; }
+  @media (min-width: 900px) { .tipos > div { grid-template-columns: 4fr 4fr 4fr; } }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const filtro = document.querySelector('[data-filtro]');
+    if (!filtro) return;
+    const botoes = [...filtro.querySelectorAll<HTMLButtonElement>('[data-tipo-filtro]')];
+    const aplicar = (tipo: string) => {
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipoFiltro === tipo)));
+      document.querySelectorAll<HTMLElement>('[data-mes]').forEach((mes) => {
+        let algum = false;
+        mes.querySelectorAll<HTMLElement>('.agenda-linha').forEach((l) => { l.hidden = Boolean(tipo) && l.dataset.tipo !== tipo; algum ||= !l.hidden; });
+        mes.hidden = !algum;
+      });
+      history.replaceState(history.state, '', tipo ? `#${tipo}` : location.pathname);
+    };
+    botoes.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.tipoFiltro!)));
+    const inicial = location.hash.slice(1);
+    if (botoes.some((b) => b.dataset.tipoFiltro === inicial && inicial)) aplicar(inicial);
+  });
+</script>

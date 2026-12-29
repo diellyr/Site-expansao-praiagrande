@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entrada from '../../componentes/Entrada.astro';
+import Mapa from '../../componentes/Mapa.astro';
+import Foto from '../../componentes/Foto.astro';
+import Siga from '../../componentes/Siga.astro';
+import { formatarTexto } from '../../dominio/texto';
+
+const site = await Astro.locals.site();
+const p = site.pagina('congregacoes')!;
+const igrejas = site.congregacoes();
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
+
+  <section class="papel mapa-area"><Mapa congregacoes={igrejas} /></section>
+
+  <section class="faixa branco">
+    <ul class="lista">
+      {igrejas.map((c) => (
+        <li>
+          <a href={`/congregacoes/${c.slug}`} data-lugar={c.slug}>
+            <span class="fachada"><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 700px) 110px, 200px" largura={480} alt="" /></span>
+            <span class="dados">
+              <h2>{c.nome}</h2>
+              <span>{c.endereco}</span>
+              <span>{[c.bairro !== c.nome && c.bairro, c.cidade !== 'Praia Grande' && c.cidade].filter(Boolean).join(', ')}</span>
+              {c.dia_mocidade && <strong>Mocidade: {c.dia_mocidade.toLowerCase()}</strong>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {p.conteudo.nota && <div class="nota guia" set:html={formatarTexto(p.conteudo.nota)} />}
+    <Siga href="/eventos">Ver os eventos da Expansão</Siga>
+  </section>
+</Base>
+
+<style>
+  .mapa-area { padding: clamp(2.5rem, 6vw, 5rem) var(--margem) clamp(1.5rem, 4vw, 3rem); }
+  .mapa-area :global(.mapa) { display: block; max-width: 62rem; margin: 0 auto; }
+  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 0 4rem; }
+  .lista li { border-top: 1px solid var(--linha); }
+  .lista a { display: grid; grid-template-columns: clamp(6.5rem, 14vw, 12rem) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 2rem); padding: 1.35rem 0; align-items: center; height: 100%; }
+  .fachada { aspect-ratio: 4 / 3; overflow: hidden; }
+  .fachada :global(img) { transition: transform 0.6s var(--suave); }
+  .lista a:hover .fachada :global(img) { transform: scale(1.05); }
+  .dados { display: grid; line-height: 1.45; color: var(--texto-2); }
+  .dados h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-stretch: 112%; color: var(--preto); margin-bottom: 0.35rem; line-height: 1.05; }
+  .dados strong { color: var(--preto); font-weight: 640; margin-top: 0.35rem; }
+  .lista a:is(:hover, .ligado) h2 { text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 0.18em; text-underline-offset: 0.12em; }
+  .nota { margin: 3rem 0 1rem; }
+</style>

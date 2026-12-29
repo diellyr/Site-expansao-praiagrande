@@ -1,0 +1,25 @@
+---
+/** Parte final de todo formulário público: armadilha para robôs, aviso de retorno e mensagem de sucesso. */
+interface Props { botao: string; pronto: string; detalhe?: string }
+const { botao, pronto, detalhe } = Astro.props;
+---
+<div class="pote" aria-hidden="true"><label>Não preencha este campo<input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+<div class="acoes">
+  <button class="botao" type="submit">{botao}</button>
+  <p class="retorno" role="status" aria-live="polite"></p>
+</div>
+<div class="pronto" data-pronto tabindex="-1" hidden>
+  <h3>{pronto}</h3>
+  {detalhe && <p>{detalhe}</p>}
+</div>
+
+<script>
+  import { ligarFormularios } from '../scripts/formulario';
+  ligarFormularios();
+</script>
+
+<style is:global>
+  .pronto { padding: 2rem 0; display: grid; gap: 0.75rem; }
+  .pronto h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-stretch: 118%; }
+  .pronto:focus { outline: none; }
+</style>

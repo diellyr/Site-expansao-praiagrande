@@ -46,7 +46,7 @@ const { itens, rotulo = 'Nesta página', fichas = false } = Astro.props;
       if (i === atual) return;
       atual = i;
       links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      if (i >= 0 && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: links[i].offsetLeft - nav.clientWidth / 3, behavior: 'smooth' });
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: i < 0 ? 0 : links[i].offsetLeft - nav.clientWidth / 3, behavior: 'smooth' });
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(marcar); };
     addEventListener('scroll', pedir, { passive: true });

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import { formatarTexto } from '../dominio/texto';
+const site = await Astro.locals.site();
+const p = site.pagina('privacidade')!;
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+  <Entrada titulo={p.titulo} cor="papel" />
+  <section class="faixa branco"><div class="texto" set:html={formatarTexto(p.conteudo.texto)} /></section>
+</Base>
+<style>
+  .faixa { padding-top: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 900px) { .texto { margin-left: 50%; } }
+</style>

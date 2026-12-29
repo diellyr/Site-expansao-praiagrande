@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import Enviar from '../componentes/Enviar.astro';
+import Siga from '../componentes/Siga.astro';
+import { formatarTexto } from '../dominio/texto';
+
+const site = await Astro.locals.site();
+const p = site.pagina('contato')!;
+const c = p.conteudo;
+const { config } = site;
+const ASSUNTOS = [['geral', 'Quero falar com a Expansão'], ['oracao', 'Pedido de oração'], ['conselheiros', 'Quero conversar com um conselheiro'], ['participar', 'Quero participar ou servir'], ['eventos', 'Dúvida sobre eventos'], ['site', 'Assunto do site']];
+const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+  <Entrada titulo={p.titulo} texto={c.texto} cor="preto" />
+  <section class="contato">
+    <div class="ouro lado">
+      <h2>{c.chamada}</h2>
+      <div class="guia" set:html={formatarTexto(c.nota)} />
+      <ul>
+        {config.instagram && <li><Siga href={`https://www.instagram.com/${config.instagram}`}>Instagram @{config.instagram}</Siga></li>}
+        {config.whatsapp && <li><Siga href={`https://wa.me/${config.whatsapp.replace(/\D/g, '')}`}>WhatsApp</Siga></li>}
+        <li><Siga href={`mailto:${config.email}`}>{config.email}</Siga></li>
+        <li><Siga href="/congregacoes">Encontrar uma congregação</Siga></li>
+      </ul>
+    </div>
+    <form class="formulario branco" data-envio="mensagem">
+      <div class="campo"><label for="c-nome">Nome</label><input id="c-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+      <div class="dupla">
+        <div class="campo"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
+        <div class="campo"><label for="c-tel">Telefone ou WhatsApp (opcional)</label><input id="c-tel" name="telefone" type="tel" maxlength="30" autocomplete="tel" /></div>
+      </div>
+      <div class="campo"><label for="c-assunto">Assunto</label>
+        <select id="c-assunto" name="assunto">{ASSUNTOS.map(([v, r]) => <option value={v} selected={v === pedido}>{r}</option>)}</select>
+      </div>
+      <div class="campo"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="mensagem" required minlength="5" maxlength="4000" rows="6"></textarea></div>
+      <p class="miudo">Só a liderança lê a sua mensagem. Veja como <a href="/privacidade">cuidamos dos seus dados</a>.</p>
+      <Enviar botao="Enviar mensagem" pronto="Mensagem recebida." detalhe="Obrigado por escrever. A liderança vai ler e responder pelo contato que você deixou." />
+    </form>
+  </section>
+</Base>
+
+<style>
+  .contato { display: grid; }
+  .lado { padding: clamp(3rem, 7vw, 6rem) var(--margem); display: grid; gap: 1.5rem; align-content: start; }
+  .lado ul { display: grid; gap: 0.5rem; margin-top: 1rem; justify-items: start; }
+  form { padding: clamp(3rem, 7vw, 6rem) var(--margem); align-content: start; }
+  .miudo a { text-decoration: underline; text-underline-offset: 3px; }
+  .dupla { display: grid; gap: 1.35rem; }
+  @media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .contato { grid-template-columns: 5fr 7fr; } .lado h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); } form { padding-left: 5rem; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { Site, GrupoDeMes } from '../servicos/site';
+import LinhaEvento from './LinhaEvento.astro';
+
+interface Props { grupos: GrupoDeMes[]; site: Site; comAno?: boolean }
+const { grupos, site, comAno = true } = Astro.props;
+---
+<div class="meses" data-meses>
+  {grupos.map((g) => (
+    <section class="mes" id={`m-${g.chave}`} data-mes>
+      <h2>{g.nome}{comAno && <small>{g.ano}</small>}</h2>
+      <div class="agenda-lista">{g.eventos.map((e) => <LinhaEvento evento={e} site={site} />)}</div>
+    </section>
+  ))}
+</div>
+
+<style is:global>
+  .mes { display: grid; gap: 0.5rem; }
+  .mes + .mes { margin-top: 2.5rem; }
+  .mes h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-stretch: 112%; line-height: 1.1; padding: 1.25rem 0 0.5rem; }
+  .mes h2 small { font-size: 0.6em; font-weight: 450; font-stretch: 100%; letter-spacing: 0; color: var(--texto-2); margin-left: 0.5em; }
+  @media (min-width: 1000px) {
+    .mes { grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; }
+    .mes h2 { position: sticky; top: calc(var(--topo) + 0.5rem); align-self: start; padding: 1.9rem 0 1rem; }
+    .mes h2 small { display: block; margin: 0.35rem 0 0; }
+    .mes .agenda-linha { grid-template-columns: 6.5rem minmax(0, 1.5fr) minmax(0, 1fr) 1.5rem; }
+    .mes .agenda-data span { display: none; }
+  }
+  @media (max-width: 999px) { .mes + .mes { margin-top: 1.5rem; } }
+</style>

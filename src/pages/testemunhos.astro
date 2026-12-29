@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../componentes/Entrada.astro';
+import Enviar from '../componentes/Enviar.astro';
+import Foto from '../componentes/Foto.astro';
+import { formatarTexto, formatarVersiculo } from '../dominio/texto';
+
+const site = await Astro.locals.site();
+const p = site.pagina('testemunhos')!;
+const c = p.conteudo;
+const lista = site.testemunhos();
+const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: string; nota: string }[];
+---
+<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+  <Entrada titulo={p.titulo} cor="preto">
+    <figure class="abre">
+      <blockquote class="escritura"><p set:html={formatarVersiculo(c.versiculo_texto)} /></blockquote>
+      <figcaption class="referencia">{c.versiculo_ref}</figcaption>
+    </figure>
+  </Entrada>
+
+  {lista.length > 0 && (
+    <section class="faixa branco lista">
+      {lista.map((t) => (
+        <article id={t.id}>
+          {t.foto_id && <div class="foto-area"><Foto midia={site.midia(t.foto_id)} tamanhos="200px" largura={480} /></div>}
+          <div>
+            {t.titulo && <h2>{t.titulo}</h2>}
+            <div class="texto" set:html={formatarTexto(t.texto, 'h3')} />
+            <p class="quem"><strong>{t.nome}</strong>{site.congregacao(t.congregacao_id) && `, congregação ${site.congregacao(t.congregacao_id)!.nome}`}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <section class="contar ouro" id="contar">
+    <div>
+      <h2>{c.chamada}</h2>
+      <div class="guia" set:html={formatarTexto(c.texto)} />
+      {!lista.length && <p class="guia"><strong>{c.vazio}</strong></p>}
+    </div>
+    <form class="formulario" data-envio="testemunho">
+      <div class="campo"><label for="t-nome">Como você quer ser chamado</label><input id="t-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+      <div class="dupla">
+        <div class="campo"><label for="t-igreja">Congregação</label><select id="t-igreja" name="congregacao_id"><option value="">Prefiro não dizer</option>{site.congregacoes().map((i) => <option value={i.id}>{i.nome}</option>)}</select></div>
+        <div class="campo"><label for="t-contato">Seu contato (não aparece no site)</label><input id="t-contato" name="contato" maxlength="120" /></div>
+      </div>
+      <div class="campo"><label for="t-titulo">Título (opcional)</label><input id="t-titulo" name="titulo" maxlength="120" /></div>
+      <div class="campo"><label for="t-texto">Seu testemunho</label><textarea id="t-texto" name="texto" required minlength="20" maxlength="8000" rows="8"></textarea></div>
+      <label class="marcar"><input type="checkbox" name="autorizo" required /><span>Autorizo a Expansão a publicar este testemunho no site.</span></label>
+      <Enviar botao="Enviar meu testemunho" pronto="Glória a Deus pela sua vida." detalhe="A liderança vai ler o seu testemunho antes de publicar." />
+    </form>
+  </section>
+
+  {exemplos.length > 0 && (
+    <section class="faixa papel">
+      <div class="cabeca"><h2>{c.exemplos_titulo}</h2></div>
+      <ul class="exemplos">
+        {exemplos.map((e) => (
+          <li>
+            <h3>{e.nome}</h3>
+            <p class="nota">{e.nota}</p>
+            <blockquote><p set:html={formatarVersiculo(e.texto)} /><cite class="referencia">{e.ref}</cite></blockquote>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .abre { max-width: 40rem; }
+  .abre figcaption { margin-top: 0.75rem; }
+  .lista { display: grid; gap: 4rem; }
+  article { display: grid; gap: 1.5rem 3rem; }
+  article h2 { font-size: clamp(1.75rem, 3.2vw, 3rem); margin-bottom: 1.25rem; }
+  .foto-area { width: 9rem; aspect-ratio: 4 / 5; }
+  .quem { margin-top: 1.25rem; color: var(--texto-2); }
+  .quem strong { color: var(--preto); }
+  @media (min-width: 800px) { article:has(.foto-area) { grid-template-columns: 12rem minmax(0, 1fr); } .foto-area { width: 100%; } }
+  .contar { display: grid; gap: 2.5rem 5rem; padding: var(--secao) var(--margem); }
+  .contar > div { display: grid; gap: 1.25rem; align-content: start; }
+  .dupla { display: grid; gap: 1.35rem; }
+  @media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; align-items: end; } }
+  @media (min-width: 900px) { .contar { grid-template-columns: 5fr 6fr; } .contar > div { position: sticky; top: calc(var(--topo) + 2rem); align-self: start; } }
+  .exemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 4rem; }
+  .exemplos li { padding: 1.75rem 0 2.25rem; border-top: 1px solid var(--linha); }
+  .exemplos h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); font-stretch: 122%; font-weight: 780; line-height: 1; letter-spacing: -0.03em; }
+  .nota { margin: 0.6rem 0 1.1rem; color: var(--texto-2); }
+  .exemplos blockquote p { font-family: var(--biblia); font-size: 1.375rem; line-height: 1.4; }
+  .exemplos cite { display: block; margin-top: 0.4rem; }
+</style>
