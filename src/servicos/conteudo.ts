@@ -5,7 +5,7 @@ import { Site } from './site';
 /** Por este tempo a cópia em memória serve sem perguntar nada ao banco. */
 const FRESCO = 3_000;
 /** Quanto uma visita espera pela conferência antes de receber a cópia que já existe. */
-const PACIENCIA = 700;
+const PACIENCIA = 1_500;
 /** Depois de uma falha, as próximas visitas não ficam esperando pelo banco. */
 const TREGUA = 15_000;
 

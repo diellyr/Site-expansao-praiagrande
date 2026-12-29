@@ -72,6 +72,8 @@ Depois das migrações, faltam três passos em um projeto novo:
 
 3. Publicar a função `supabase/functions/usuarios`, que cria acessos e senhas, com a verificação de JWT desligada. Ela confere sozinha se quem chamou é administrador.
 
+Recomendado: em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**. Quem se cadastrasse por fora já nasceria sem nenhum acesso, mas assim nem a conta é criada. O painel continua criando acessos normalmente.
+
 Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
 
 ## Rodar no computador
