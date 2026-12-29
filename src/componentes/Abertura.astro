@@ -22,7 +22,7 @@ const encaixa = larguras[0] / maior < 0.46;
 ---
 <section class:list={['abertura preto', { encaixa }]} style={`--palavra:${maior.toFixed(2)}`}>
   <div class="fundo">
-    <div class="foto-area"><Foto midia={foto} tamanhos="(max-width: 800px) 100vw, 66vw" largura={1600} prioridade /></div>
+    <div class="foto-area"><Foto midia={foto} tamanhos="(max-width: 800px) 118vw, (max-aspect-ratio: 1/1) 118vw, 90vw" largura={1400} prioridade /></div>
     <div class="banda" aria-hidden="true"></div>
     <div class="painel" aria-hidden="true"></div>
   </div>
@@ -41,6 +41,8 @@ const encaixa = larguras[0] / maior < 0.46;
   /* O fundo acompanha a altura do texto; por isso o bico da seta fica sempre em 45 graus */
   .fundo { position: absolute; inset: 0; container-type: size; }
   .foto-area { position: absolute; inset: 0 0 0 34%; }
+  /* Sombra no pé da seta: apaga o que sobra no canto da foto e mantém as pessoas em destaque */
+  .foto-area::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, rgb(9 9 9 / 0.97) 14%, rgb(9 9 9 / 0.86) 26%, rgb(9 9 9 / 0.3) 36%, transparent 44%); }
   .painel, .banda { --bico: 50cqh; position: absolute; inset: 0 auto 0 0; clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); }
   .painel { width: 62%; background: var(--preto); animation: entrar 0.95s var(--varre) backwards; }
   .banda { width: calc(62% + clamp(2.5rem, 7cqw, 7rem)); background: var(--ouro); animation: entrar 1.15s var(--varre) backwards; }
@@ -54,19 +56,30 @@ const encaixa = larguras[0] / maior < 0.46;
   .segundo { font-weight: 640; padding: 0.75rem 0; text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .segundo:hover { color: var(--ouro); }
 
-  /* No celular a seta aponta para baixo: a foto vem primeiro e o texto segue a ponta */
-  @media (max-width: 800px) {
+  /* Quanto mais larga a tela, mais aparece do canto da foto: aproxima um pouco */
+  @media (min-width: 1500px) { .foto-area :global(.foto) { transform: scale(1.1); transform-origin: 100% 0; } }
+  @media (min-width: 1800px) { .foto-area :global(.foto) { transform: scale(1.16); } }
+  /* Em telas médias a seta recua cedo: título menor e botões um embaixo do outro, para nada encostar nela */
+  @media (min-width: 801px) and (max-width: 1180px) and (min-aspect-ratio: 1001/1000) {
+    h1 { font-size: min(calc(43vw / var(--palavra)), 15svh); }
+    .acoes { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  }
+
+  /* No celular e no tablet em pé a seta aponta para baixo: a foto vem primeiro e o texto segue a ponta */
+  @media (max-width: 800px), (max-aspect-ratio: 1/1) {
     .abertura { display: block; min-height: 0; padding-bottom: 2.25rem; }
-    .fundo { position: relative; inset: auto; container-type: inline-size; height: 83vw; }
+    .fundo { position: relative; inset: auto; container-type: inline-size; height: min(83vw, 54svh); min-height: 60vw; }
     .painel { display: none; }
     .foto-area, .banda { inset: 0; width: 100%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25cqw), 50% 100%, 0 calc(100% - 25cqw)); }
     .foto-area { z-index: 1; }
+    .foto-area :global(.foto) { transform: scale(1.16); transform-origin: 100% 0; }
+    .foto-area::after { background: linear-gradient(to top, rgb(9 9 9 / 0.75), transparent 34%); }
     .banda { top: 1.85rem; bottom: -1.85rem; animation-name: descer; }
     @keyframes descer { from { transform: translateY(-100%); } }
     .conteudo { width: auto; padding: 0 var(--margem); margin-top: 2.6rem; gap: 1.15rem; z-index: 1; }
     .encaixa .conteudo { margin-top: 0.7rem; }
-    h1 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), 5rem); }
-    p { font-size: 1.0625rem; }
+    h1 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), max(5rem, 11.5vw)); }
+    p { font-size: clamp(1.0625rem, 0.6rem + 1.3vw, 1.4rem); }
     .acoes { gap: 0.25rem 1.5rem; }
   }
 </style>

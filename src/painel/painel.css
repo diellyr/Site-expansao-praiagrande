@@ -392,6 +392,7 @@ button.linha[disabled] { cursor: default; }
   .saudacao { margin-top: -2.75rem; }
   .saudacao, .atencao a { padding-inline: clamp(2rem, 4vw, 4.5rem); }
   .inicio-colunas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 3.5rem; }
+  .inicio-colunas .linha-marcas small { white-space: nowrap; }
 }
 .minha-escala { display: flex; gap: 1.25rem; padding: 1.25rem; background: var(--branco); }
 .minha-escala + .minha-escala { margin-top: 2px; }

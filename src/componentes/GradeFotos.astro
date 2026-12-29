@@ -1,31 +1,39 @@
 ---
 import type { Midia } from '../dominio/tipos';
+import { repartirEmLinhas } from '../dominio/linhas';
 import { urlMidia } from '../dominio/midia';
 import Foto from './Foto.astro';
 
-/** Linhas justificadas: cada foto cresce conforme a própria proporção, sem cortes. */
+/** Linhas justificadas: cada foto aparece inteira, e toda linha fecha a largura da página. */
 interface Props { fotos: { midia: Midia; legenda?: string }[] }
 const { fotos } = Astro.props;
-const proporcao = (m: Midia) => (m.w && m.h ? m.w / m.h : 1.5);
-/** Duas ou três fotos que cabem numa linha só ocupam a largura toda. */
-const umaLinha = fotos.length > 1 && fotos.reduce((n, f) => n + proporcao(f.midia), 0) < 3.9;
+const proporcoes = fotos.map(({ midia: m }) => (m.w && m.h ? m.w / m.h : 1.5));
+/** Soma das proporções por linha em cada tamanho de tela: celular, tablet, computador e tela larga. */
+const telas = [1.7, 3, 3.9, 5].map((alvo) => repartirEmLinhas(proporcoes, alvo));
+const estilo = (i: number) => `--r:${proporcoes[i].toFixed(4)};${telas.map((t, k) => `--p${k + 1}:${t[i].parte.toFixed(5)};--v${k + 1}:${t[i].vaos}`).join(';')}`;
+const tamanhos = (i: number) => {
+  const [a, b, c, d] = telas.map((t) => `${Math.ceil(t[i].parte * 100)}vw`);
+  return `(max-width: 699px) ${a}, (max-width: 1099px) ${b}, (max-width: 1699px) ${c}, ${d}`;
+};
 ---
-<div class="fotos" data-album data-uma-linha={umaLinha || undefined}>
-  {fotos.map(({ midia: m, legenda }) => {
-    const r = proporcao(m);
+<div class="fotos" data-album>
+  {fotos.map(({ midia: m, legenda }, i) => {
     const texto = legenda || m.alt;
     return (
-      <button type="button" style={`--r:${r.toFixed(3)}`} data-foto={urlMidia(m, 1600)} data-legenda={texto} aria-label={texto ? `Ampliar: ${texto}` : 'Ampliar a foto'}>
-        <Foto midia={m} tamanhos={r < 1 ? '(max-width: 700px) 50vw, 25vw' : '(max-width: 700px) 100vw, 45vw'} largura={960} />
+      <button type="button" style={estilo(i)} data-foto={urlMidia(m, 1600)} data-legenda={texto} aria-label={texto ? `Ampliar: ${texto}` : 'Ampliar a foto'}>
+        <Foto midia={m} tamanhos={tamanhos(i)} largura={960} />
       </button>
     );
   })}
 </div>
 
 <style is:global>
-  .fotos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 calc(-0.5 * var(--margem)); }
-  .fotos button { flex: calc(var(--r) * 10) 1 calc(var(--r) * clamp(11rem, 23vw, 24rem)); aspect-ratio: var(--r); overflow: hidden; }
-  @media (min-width: 700px) { .fotos:not([data-uma-linha])::after { content: ''; flex: 12 1 0; } }
+  .fotos { --vao: 0.5rem; display: flex; flex-wrap: wrap; gap: var(--vao); margin: 0 calc(-0.5 * var(--margem)); }
+  /* O desconto mínimo evita que um arredondamento jogue a última foto para a linha de baixo */
+  .fotos button { --parte: var(--p1); --vaos: var(--v1); flex: none; width: calc((100% - var(--vaos) * var(--vao)) * var(--parte) - 0.05px); aspect-ratio: var(--r); overflow: hidden; }
+  @media (min-width: 700px) { .fotos button { --parte: var(--p2); --vaos: var(--v2); } }
+  @media (min-width: 1100px) { .fotos button { --parte: var(--p3); --vaos: var(--v3); } }
+  @media (min-width: 1700px) { .fotos button { --parte: var(--p4); --vaos: var(--v4); } }
   .fotos img { transition: transform 0.8s var(--suave); }
   .fotos button:hover img { transform: scale(1.025); }
 </style>

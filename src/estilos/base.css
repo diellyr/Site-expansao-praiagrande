@@ -154,6 +154,9 @@ h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
 /* Formulários */
 .formulario { display: grid; gap: 1.35rem; }
 .campo { display: grid; gap: 0.4rem; }
+/* Dois campos lado a lado; as caixas se alinham mesmo quando um rótulo ocupa duas linhas */
+.dupla { display: grid; gap: 1.35rem; align-items: end; }
+@media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; } }
 .campo label, .campo legend { font-weight: 620; font-size: 1rem; }
 .campo input:not([type='checkbox']), .campo textarea, .campo select {
   width: 100%;

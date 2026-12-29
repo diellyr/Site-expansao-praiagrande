@@ -49,7 +49,5 @@ const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
   .lado ul { display: grid; gap: 0.5rem; margin-top: 1rem; justify-items: start; }
   form { padding: clamp(3rem, 7vw, 6rem) var(--margem); align-content: start; }
   .miudo a { text-decoration: underline; text-underline-offset: 3px; }
-  .dupla { display: grid; gap: 1.35rem; }
-  @media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) { .contato { grid-template-columns: 5fr 7fr; } .lado h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); } form { padding-left: 5rem; } }
 </style>
