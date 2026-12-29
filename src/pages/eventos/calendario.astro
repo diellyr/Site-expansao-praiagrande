@@ -10,8 +10,11 @@ const site = await Astro.locals.site();
 const todos = [...site.dados.eventos].sort((a, b) => a.inicio.localeCompare(b.inicio));
 const hoje = local(new Date());
 const chave = (a: number, m: number) => `${a}-${String(m).padStart(2, '0')}`;
+// O calendário vai do ano do primeiro evento ao do último (ou ao ano atual). Fora disso não há o que mostrar.
+const anos = [hoje.ano, ...todos.map((e) => local(e.inicio).ano)];
+const [primeiroAno, ultimoAno] = [Math.min(...anos), Math.max(...anos)];
 const pedido = Astro.url.searchParams.get('mes') ?? '';
-const valido = /^20\d\d-(0[1-9]|1[0-2])$/.test(pedido);
+const valido = /^20\d\d-(0[1-9]|1[0-2])$/.test(pedido) && Number(pedido.slice(0, 4)) >= primeiroAno && Number(pedido.slice(0, 4)) <= ultimoAno;
 const [proximo] = site.proximos();
 const base = valido ? pedido : proximo ? chave(local(proximo.inicio).ano, local(proximo.inicio).mes) : chave(hoje.ano, hoje.mes);
 const [ano, mes] = base.split('-').map(Number);
@@ -35,9 +38,9 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
 <Base site={site} titulo={`Calendário de ${MESES[mes - 1]} de ${ano}`} descricao="O calendário de eventos da Expansão Praia Grande, mês a mês." editar="/painel/eventos">
   <section class="faixa papel calendario">
     <div class="cal-topo">
-      <a class="cal-anda volta" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Seta /></a>
+      {antes.ano >= primeiroAno ? <a class="cal-anda volta" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Seta /></a> : <span class="cal-anda volta" aria-hidden="true"><Seta /></span>}
       <h1>{MESES[mes - 1]}<small>{ano}</small></h1>
-      <a class="cal-anda" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Seta /></a>
+      {depois.ano <= ultimoAno ? <a class="cal-anda" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Seta /></a> : <span class="cal-anda" aria-hidden="true"><Seta /></span>}
     </div>
 
     <table class="cal">
@@ -62,9 +65,9 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
     </table>
 
     <nav class="cal-ano" aria-label={`Meses de ${ano}`}>
-      <a href={`/eventos/calendario?mes=${chave(ano - 1, mes)}`}>{ano - 1}</a>
+      {ano > primeiroAno ? <a href={`/eventos/calendario?mes=${chave(ano - 1, mes)}`}>{ano - 1}</a> : <span></span>}
       <ul>{anoTodo.map((m) => <li><a href={`/eventos/calendario?mes=${m.k}`} aria-current={m.k === base ? 'true' : undefined} class:list={{ tem: m.n }}>{m.nome}{m.n > 0 && <small>{m.n}</small>}</a></li>)}</ul>
-      <a href={`/eventos/calendario?mes=${chave(ano + 1, mes)}`}>{ano + 1}</a>
+      {ano < ultimoAno ? <a href={`/eventos/calendario?mes=${chave(ano + 1, mes)}`}>{ano + 1}</a> : <span></span>}
     </nav>
   </section>
 
@@ -77,15 +80,17 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
 
 <style>
   .calendario { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
-  .cal-topo { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  h1 { flex: 1; font-size: min(14.5vw, clamp(2.75rem, 8.6vw, 8.5rem)); font-weight: 820; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.04em; }
-  h1 small { font-size: 0.24em; font-weight: 520; font-stretch: 100%; letter-spacing: 0; color: var(--texto-2); margin-left: 0.8em; }
+  .cal-topo { display: flex; align-items: center; gap: clamp(0.25rem, 3vw, 2.5rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  /* 5.95 é a largura de "novembro", o maior nome de mês; 7.5rem é o espaço das duas setas */
+  h1 { flex: 1; min-width: 0; overflow-wrap: normal; font-size: min(calc((100vw - 2 * var(--margem) - 7.5rem) / 5.95), clamp(2.75rem, 8.6vw, 8.5rem)); font-weight: 820; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.04em; }
+  h1 small { font-size: max(0.24em, 1.0625rem); font-weight: 520; font-stretch: 100%; letter-spacing: 0; color: var(--texto-2); margin-left: 0.8em; }
   .cal-anda { flex: none; display: grid; place-items: center; width: clamp(2.75rem, 5vw, 4rem); aspect-ratio: 1; }
   .cal-anda :global(.seta) { width: 55%; transition: transform 0.4s var(--suave); }
   .cal-anda.volta { order: 1; }
   .cal-anda:last-child { order: 2; }
   .cal-anda.volta :global(.seta) { rotate: 180deg; }
-  .cal-anda:hover :global(.seta) { transform: translateX(0.35rem); }
+  a.cal-anda:hover :global(.seta) { transform: translateX(0.35rem); }
+  span.cal-anda { opacity: 0.18; }
 
   .cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
   th { text-align: left; font-weight: 620; font-size: 0.9375rem; padding: 0.6rem 0.75rem; color: var(--texto-2); }

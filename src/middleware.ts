@@ -4,7 +4,7 @@ import { destinoAntigo } from './dados/enderecos-antigos';
 import type { Site } from './servicos/site';
 
 export const onRequest = defineMiddleware(async (contexto, seguir) => {
-  const { url, cookies, locals, request } = contexto;
+  const { url, cookies, locals } = contexto;
   const interno = /^\/(painel|entrar)(\/|$)/.test(url.pathname);
 
   locals.editando = cookies.get('expansao-editando')?.value === '1';
@@ -19,7 +19,7 @@ export const onRequest = defineMiddleware(async (contexto, seguir) => {
   if (antigo && !(await locals.site()).pagina(url.pathname.slice(1))) return contexto.redirect(antigo, 301);
 
   const resposta = await seguir();
-  if (request.method === 'GET' && resposta.headers.get('content-type')?.includes('text/html')) {
+  if (resposta.headers.get('content-type')?.includes('text/html')) {
     resposta.headers.set('X-Content-Type-Options', 'nosniff');
     resposta.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     resposta.headers.set('X-Frame-Options', 'SAMEORIGIN');

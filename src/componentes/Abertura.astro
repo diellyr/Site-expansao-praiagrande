@@ -1,5 +1,6 @@
 ---
 import type { Midia } from '../dominio/tipos';
+import { larguraDoTitulo } from '../dominio/titulo';
 import Foto from './Foto.astro';
 
 interface Props { titulo: string; texto: string; foto?: Midia; botao?: string; botaoUrl?: string; botao2?: string; botao2Url?: string }
@@ -14,9 +15,9 @@ const linhas = titulo.includes('\n')
       else l.push(p);
       return l;
     }, []);
-const maior = Math.max(...linhas.map((l) => l.trim().length));
+const maior = Math.max(...linhas.map((l) => larguraDoTitulo(l.trim()))).toFixed(2);
 ---
-<section class="abertura preto" style={`--letras:${maior}`}>
+<section class="abertura preto" style={`--palavra:${maior}`}>
   <div class="fundo">
     <div class="foto-area"><Foto midia={foto} tamanhos="(max-width: 800px) 100vw, 66vw" largura={1600} prioridade /></div>
     <div class="banda" aria-hidden="true"></div>
@@ -43,7 +44,7 @@ const maior = Math.max(...linhas.map((l) => l.trim().length));
   @keyframes entrar { from { transform: translateX(-100%); } }
 
   .conteudo { position: relative; width: 54%; padding: 3rem 0 3rem var(--margem); display: grid; gap: 1.6rem; }
-  h1 { font-size: min(calc(68vw / var(--letras)), 15svh, 8.25rem); font-weight: 820; font-variation-settings: 'wdth' 125; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
+  h1 { font-size: min(calc(48vw / var(--palavra)), 15svh, 8.25rem); font-weight: 820; font-variation-settings: 'wdth' 125; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
   h1 span { display: block; white-space: nowrap; animation: expandir 1.1s var(--suave) backwards; animation-delay: calc(0.25s + var(--i) * 0.09s); }
   @keyframes expandir { from { font-variation-settings: 'wdth' 62; } }
   p { max-width: 26em; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.5; color: #dededa; }
@@ -60,7 +61,7 @@ const maior = Math.max(...linhas.map((l) => l.trim().length));
     .banda { top: 1.85rem; bottom: -1.85rem; animation-name: descer; }
     @keyframes descer { from { transform: translateY(-100%); } }
     .conteudo { width: auto; padding: 0 var(--margem); margin-top: -0.75rem; gap: 1.15rem; z-index: 1; }
-    h1 { font-size: min(calc(127vw / var(--letras)), 5rem); }
+    h1 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), 5rem); }
     p { font-size: 1.0625rem; }
     .acoes { gap: 0.25rem 1.5rem; }
   }

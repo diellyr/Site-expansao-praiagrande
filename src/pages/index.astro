@@ -167,11 +167,11 @@ const { config } = site;
 <style>
   .depois { margin-top: 2.75rem; }
 
-  .quem { display: grid; container-type: inline-size; }
+  .quem { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
   .quem-texto { padding: var(--secao) var(--margem); display: grid; gap: 1.75rem; align-content: center; justify-items: start; }
   .quem-foto { min-height: 22rem; height: 100%; }
   @media (min-width: 900px) {
-    .quem { grid-template-columns: 1fr 1fr; min-height: 44rem; }
+    .quem { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 44rem; }
     .quem-foto { position: absolute; inset: 0 47% 0 0; clip-path: polygon(0 0, calc(100% - 22rem) 0, 100% 50%, calc(100% - 22rem) 100%, 0 100%); }
     .quem-texto { grid-column: 2; padding-left: 5rem; }
   }

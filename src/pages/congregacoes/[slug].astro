@@ -9,6 +9,7 @@ import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
 import { linkMapa, linkWaze } from '../../dominio/links';
 import { formatarTexto } from '../../dominio/texto';
 import { local } from '../../dominio/datas';
+import { maiorPalavra } from '../../dominio/titulo';
 
 const site = await Astro.locals.site();
 const igrejas = site.congregacoes();
@@ -19,13 +20,12 @@ const anterior = c && igrejas[(n - 1 + igrejas.length) % igrejas.length];
 const seguinte = c && igrejas[(n + 1) % igrejas.length];
 const eventos = c ? site.proximos().filter((e) => e.congregacao_id === c.id) : [];
 const endereco = c ? [c.endereco, c.bairro, c.cidade, c.uf, c.cep].filter(Boolean).join(', ') : '';
-const maior = c ? Math.max(6, ...c.nome.split(' ').map((x) => x.length)) : 8;
 const anoAtual = local(new Date()).ano;
 ---
 <Base site={site} titulo={c ? `Congregação ${c.nome}` : 'Congregação não encontrada'} descricao={c ? `${endereco}. ${c.dia_mocidade ? `Culto de mocidade: ${c.dia_mocidade.toLowerCase()}.` : c.horarios}` : ''} imagem={c && site.midia(c.capa_id)} semIndice={!c} editar={c && `/painel/congregacoes/${c.id}`}>
   {!c ? <NaoEncontrada titulo="Congregação não encontrada" href="/congregacoes" botao="Ver todas" /> : (
     <Fragment>
-      <header class="cabecalho ouro" style={`--letras:${maior}`}>
+      <header class="cabecalho ouro" style={`--palavra:${maiorPalavra(c.nome)}`}>
         <h1>{c.nome}</h1>
         <address>{c.endereco}<br />{c.bairro}, {c.cidade}{c.uf && `, ${c.uf}`}{c.cep && <span class="cep">CEP {c.cep}</span>}</address>
         <div class="acoes">
@@ -64,8 +64,8 @@ const anoAtual = local(new Date()).ano;
 </Base>
 
 <style>
-  .cabecalho { padding: clamp(3.5rem, 8vw, 7.5rem) var(--margem) clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
-  h1 { font-size: min(calc(124vw / var(--letras)), clamp(3rem, 9.6vw, 9.75rem)); font-weight: 820; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
+  .cabecalho { padding: clamp(3.5rem, 8vw, 7.5rem) var(--margem) clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  h1 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(3rem, 9.6vw, 9.75rem)); font-weight: 820; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
   address { font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.4; }
   .cep { display: inline-block; margin-left: 0.75em; color: var(--texto-2); font-size: 0.8em; }
   .corpo { display: grid; }

@@ -17,6 +17,9 @@ export function conversaWhatsApp(telefone: string, texto = ''): string | null {
   return completo.length < 12 ? null : `https://wa.me/${completo}${texto && `?text=${enc(texto)}`}`;
 }
 
+/** Nome e endereço numa linha só, sem repetir a cidade quando é só isso que se sabe. */
+const ondeFica = (l: ReturnType<Site['lugar']>) => [...new Set([l.nome, l.completo])].filter(Boolean).join(', ');
+
 export function linkGoogleAgenda(e: Evento, site: Site, url: string): string {
   const l = site.lugar(e);
   const p = new URLSearchParams({
@@ -24,7 +27,7 @@ export function linkGoogleAgenda(e: Evento, site: Site, url: string): string {
     text: e.titulo,
     dates: `${utc(e.inicio)}/${utc(site.fimDe(e))}`,
     details: [textoPuro(e.descricao), url].filter(Boolean).join('\n\n'),
-    location: [l.nome, l.completo].filter(Boolean).join(', '),
+    location: ondeFica(l),
   });
   return `https://calendar.google.com/calendar/render?${p}`;
 }
@@ -62,7 +65,7 @@ export function gerarICS(eventos: Evento[], site: Site, origem: string, nome = `
     const url = `${origem}/eventos/${e.slug}`;
     linhas.push(
       'BEGIN:VEVENT', `UID:${e.id}@expansaopraiagrande`, `DTSTAMP:${agora}`, `DTSTART:${utc(e.inicio)}`, `DTEND:${utc(site.fimDe(e))}`,
-      `SUMMARY:${escaparICS(e.titulo)}`, `LOCATION:${escaparICS([l.nome, l.completo].filter(Boolean).join(', '))}`,
+      `SUMMARY:${escaparICS(e.titulo)}`, `LOCATION:${escaparICS(ondeFica(l))}`,
       `DESCRIPTION:${escaparICS([textoPuro(e.descricao), url].filter(Boolean).join('\n\n'))}`, `URL:${url}`,
       `STATUS:${e.cancelado ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT',
     );

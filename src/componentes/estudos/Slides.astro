@@ -1,6 +1,7 @@
 ---
 import Seta from '../Seta.astro';
 import { formatarLinha, formatarVersiculo } from '../../dominio/texto';
+import { maiorPalavra } from '../../dominio/titulo';
 
 /** Apresentação em tela cheia. Funciona no celular (arrastando) e no projetor (com as setas do teclado). */
 interface Coluna { titulo: string; subtitulo?: string; texto?: string; itens?: string[]; destaque?: boolean }
@@ -23,11 +24,10 @@ const { slides, estudo } = Astro.props;
 const COR: Record<Slide['tipo'], string> = {
   capa: 'preto', frase: 'ouro', rotulos: 'preto', colunas: 'papel', versiculo: 'branco', assinatura: 'preto', desafio: 'ouro', final: 'preto',
 };
-const maiorPalavra = (t: string) => Math.max(6, ...t.split(/\s+/).map((p) => p.length));
 ---
 <section class="deck preto" data-deck aria-roledescription="apresentação" aria-label={slides[0]?.titulo}>
   {slides.map((s, i) => (
-    <article class:list={['slide', `tipo-${s.tipo}`, COR[s.tipo]]} data-slide aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} data-ativo={i === 0 ? '' : undefined} style={`--letras:${maiorPalavra(s.titulo)}`}>
+    <article class:list={['slide', `tipo-${s.tipo}`, COR[s.tipo]]} data-slide aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} data-ativo={i === 0 ? '' : undefined} style={`--palavra:${maiorPalavra(s.titulo)}`}>
       <div class="slide-dentro">
         {s.tipo === 'capa' && (
           <div class="sinal" aria-hidden="true"><Seta /><Seta /><Seta /><i></i></div>
@@ -108,7 +108,7 @@ const maiorPalavra = (t: string) => Math.max(6, ...t.split(/\s+/).map((p) => p.l
     to { clip-path: polygon(-100% 0, calc(100% + 45vh) 0, 100% 50%, calc(100% + 45vh) 100%, -100% 100%); }
   }
   .slide-dentro { padding: clamp(1.75rem, 5svh, 4rem) var(--margem) 6rem; display: grid; align-content: center; justify-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); min-height: 100%; }
-  .slide h1, .slide h2 { font-size: min(calc(118vw / var(--letras)), clamp(2.4rem, 6.6vw, 7rem), 15svh); font-weight: 820; font-stretch: 122%; line-height: 0.94; letter-spacing: -0.035em; max-width: 13em; }
+  .slide h1, .slide h2 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(2.4rem, 6.6vw, 7rem), 15svh); font-weight: 820; font-stretch: 122%; line-height: 0.94; letter-spacing: -0.035em; max-width: 13em; }
   .slide .sobre { font-size: clamp(1.25rem, 2.3vw, 2.2rem); font-weight: 620; line-height: 1.2; color: var(--marca); }
   .slide .fala { font-size: clamp(1.15rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 32em; color: var(--texto-2); }
   .slide .fala strong { color: var(--branco); font-weight: 700; }
@@ -164,7 +164,7 @@ const maiorPalavra = (t: string) => Math.max(6, ...t.split(/\s+/).map((p) => p.l
 
   .slide .pergunta { width: min(100%, 40rem); gap: 1rem; }
   .slide .pergunta textarea { min-height: 6rem; }
-  .slide.tipo-final h2 { font-size: min(calc(118vw / var(--letras)), clamp(2.2rem, 5.4vw, 5.5rem), 11svh); }
+  .slide.tipo-final h2 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(2.2rem, 5.4vw, 5.5rem), 11svh); }
 
   .deck-pe { position: absolute; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: 1.5rem; padding: 0.9rem var(--margem); mix-blend-mode: normal; pointer-events: none; color: #fff; }
   .deck[data-tom='claro'] .deck-pe { color: var(--preto); }

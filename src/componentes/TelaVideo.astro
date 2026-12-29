@@ -30,7 +30,6 @@
       quadro.src = `https://www.youtube-nocookie.com/embed/${botao.dataset.video}?autoplay=1&rel=0&playsinline=1`;
       quadro.title = botao.dataset.titulo ?? 'Vídeo';
       quadro.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      quadro.allowFullscreen = true;
       t.querySelector('[data-nome]')!.textContent = botao.dataset.titulo ?? '';
       t.querySelector('.tela-quadro')!.replaceChildren(quadro);
       t.classList.toggle('em-pe', botao.dataset.emPe !== undefined);

@@ -78,9 +78,10 @@ address { font-style: normal; }
 .branco { background: var(--branco); color: var(--preto); --texto-2: var(--cinza); --linha: rgb(9 9 9 / 0.17); --marca: var(--bronze); --foco: var(--bronze); }
 
 /* Letras */
-.gigante, h1, h2, h3, h4 { font-family: var(--sans); text-wrap: balance; }
-.gigante { font-size: clamp(3rem, 8.6vw, 8.5rem); font-weight: 800; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.035em; }
-h1, h2 { font-size: clamp(2.35rem, 5.4vw, 5rem); font-weight: 780; font-stretch: 118%; line-height: 0.98; letter-spacing: -0.03em; }
+h1, h2, h3, h4 { font-family: var(--sans); text-wrap: balance; }
+/* Título sempre cabe na tela: --palavra é a largura da maior palavra dele (dominio/titulo.ts) */
+h1, h2 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra, 8.9)), clamp(2.35rem, 5.4vw, 5rem)); font-weight: 780; font-stretch: 118%; line-height: 0.98; letter-spacing: -0.03em; }
+@media (max-width: 30rem) { h1, h2 { overflow-wrap: anywhere; } }
 h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 700; font-stretch: 110%; line-height: 1.12; letter-spacing: -0.015em; }
 h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
 .guia { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.5; color: var(--texto-2); max-width: 36em; text-wrap: pretty; }
@@ -142,8 +143,8 @@ h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
 .botao[disabled] { opacity: 0.55; cursor: progress; }
 
 .siga { display: inline-flex; align-items: center; gap: 0.7em; font-weight: 650; font-stretch: 104%; padding: 0.4rem 0; }
-.siga .seta { width: 0.72em; transition: transform 0.35s var(--suave); color: var(--marca); }
-.siga > span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; }
+.siga .seta { flex: none; width: 0.72em; transition: transform 0.35s var(--suave); color: var(--marca); }
+.siga > span { overflow-wrap: anywhere; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; }
 .siga:hover .seta { transform: translateX(0.45em); }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 
