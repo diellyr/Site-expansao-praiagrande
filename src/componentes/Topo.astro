@@ -1,0 +1,159 @@
+---
+import type { Site } from '../servicos/site';
+import Logo from './Logo.astro';
+import Seta from './Seta.astro';
+
+interface Props { site: Site; caminho: string }
+const { site, caminho } = Astro.props;
+const menu = site.menu();
+
+const ativo = (url: string) => (url === '/' ? caminho === '/' : caminho === url || caminho.startsWith(`${url}/`));
+
+// Como no índice da Bíblia, cada linha leva um número: aqui, quantos itens existem de verdade.
+const contagens: Record<string, number> = {
+  '/eventos': site.proximos().length,
+  '/congregacoes': site.congregacoes().length,
+  '/integrantes': site.integrantes().length,
+  '/departamentos': site.departamentos().length,
+  '/galeria': site.albuns().reduce((n, a) => n + a.fotos.length, 0),
+  '/videos': site.videos('mensagem').length,
+  '/aprendizado': site.dados.estudos.length,
+};
+---
+<header class="topo preto" transition:persist="topo" transition:animate="none">
+  <a class="topo-marca" href="/" aria-label={`${site.config.nome}, página inicial`}><Logo /></a>
+
+  <nav class="topo-menu" aria-label="Principal">
+    <ul>
+      {menu.filter((i) => i.url !== '/').map((item) => (
+        <li class:list={{ tem: item.filhos.length }}>
+          <a href={item.url} data-rota={item.url} aria-current={ativo(item.url) ? 'page' : undefined} target={item.nova_aba ? '_blank' : undefined}>{item.rotulo}</a>
+          {item.filhos.length > 0 && (
+            <ul class="sub">
+              {item.filhos.map((f) => <li><a href={f.url} target={f.nova_aba ? '_blank' : undefined}>{f.rotulo}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <a class="topo-entrar" href="/entrar" data-astro-reload>Entrar</a>
+  <button class="topo-abrir" type="button" aria-haspopup="dialog" data-abrir-indice>
+    <span>Menu</span>
+    <svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><path d="M0 1.25h22M0 8h15M0 14.75h22" stroke="currentColor" stroke-width="2.5" /></svg>
+  </button>
+
+  <dialog class="indice preto" aria-label="Índice do site" data-indice>
+    <div class="indice-topo">
+      <a href="/" aria-label="Página inicial"><Logo /></a>
+      <button type="button" data-fechar-indice aria-label="Fechar o índice">Fechar</button>
+    </div>
+    <nav aria-label="Índice">
+      <ul class="indice-lista">
+        {menu.map((item) => (
+          <li>
+            <a class="indice-item" href={item.url} data-rota={item.url} aria-current={ativo(item.url) ? 'page' : undefined}>
+              <span>{item.rotulo}</span>
+              <i aria-hidden="true"></i>
+              {contagens[item.url] ? <b>{contagens[item.url]}</b> : <Seta />}
+            </a>
+            {item.filhos.filter((f) => f.url !== item.url).length > 0 && (
+              <ul class="indice-sub">
+                {item.filhos.filter((f) => f.url !== item.url).map((f) => <li><a href={f.url}>{f.rotulo}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="indice-pe">
+      <a class="botao" href="/entrar" data-astro-reload>Entrar na área interna</a>
+      {site.config.instagram && <a class="indice-insta" href={`https://www.instagram.com/${site.config.instagram}`} rel="noopener" target="_blank">@{site.config.instagram}</a>}
+    </div>
+  </dialog>
+</header>
+
+<style is:global>
+  .topo { position: sticky; top: 0; z-index: 50; height: var(--topo); padding: 0 var(--margem); display: flex; align-items: center; gap: 1.5rem; view-transition-name: topo; }
+  .topo-marca { font-size: 0.95rem; flex: none; padding: 0.5rem 0; }
+  .topo-menu { margin-left: auto; height: 100%; }
+  .topo-menu > ul { display: flex; height: 100%; }
+  .topo-menu > ul > li { position: relative; height: 100%; }
+  .topo-menu > ul > li > a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 clamp(0.5rem, 0.78vw, 0.95rem); font-size: 0.9375rem; font-weight: 520; color: #dcdcd7; transition: color 0.2s; }
+  .topo-menu > ul > li > a:hover, .topo-menu a[aria-current] { color: #fff; }
+  /* Fitilho: marca a página aberta, como na Bíblia */
+  .topo-menu > ul > li > a::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.7rem; height: 1.15rem; margin-left: -0.35rem; background: var(--ouro); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); transform: translateY(-101%); transition: transform 0.45s var(--suave); }
+  .topo-menu > ul > li > a:hover::before { transform: translateY(-45%); }
+  .topo-menu > ul > li > a[aria-current]::before { transform: none; }
+
+  .topo .sub { position: absolute; top: 100%; left: 0; min-width: 15.5rem; padding: 0.6rem 0; background: var(--grafite); visibility: hidden; opacity: 0; transform: translateY(-0.4rem); transition: opacity 0.18s, transform 0.25s var(--suave), visibility 0.18s; }
+  .topo li:nth-last-child(-n + 2) .sub { left: auto; right: 0; }
+  .topo li.tem:hover .sub, .topo li.tem:focus-within .sub { visibility: visible; opacity: 1; transform: none; }
+  .topo .sub a { display: block; padding: 0.6rem 1.25rem; font-size: 0.9688rem; color: #e6e6e1; }
+  .topo .sub a:hover, .topo .sub a:focus-visible { background: var(--ouro); color: var(--preto); outline: none; }
+
+  .topo-entrar { font-size: 0.9375rem; font-weight: 680; padding: 0.55rem 1.7rem 0.55rem 1.05rem; background: var(--ouro); color: var(--preto); --bico: 1.12rem; clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); flex: none; transition: padding 0.35s var(--suave); }
+  .topo-entrar:hover { padding-right: 2.2rem; }
+  .topo-entrar:focus-visible { background: #fff; }
+  .topo-abrir { display: none; align-items: center; gap: 0.75rem; font-weight: 640; min-height: 2.75rem; padding: 0 0.25rem; }
+
+  .indice { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--margem) 2.5rem; border: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .indice[open] { animation: abrir-indice 0.5s var(--varre); }
+  .indice::backdrop { background: transparent; }
+  @keyframes abrir-indice {
+    from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 50%); }
+    to { clip-path: polygon(-50vh 0, 100% 0, 100% 100%, -50vh 100%, 0 50%); }
+  }
+  .indice-topo { display: flex; align-items: center; justify-content: space-between; height: var(--topo); position: sticky; top: 0; background: var(--preto); z-index: 1; }
+  .indice-topo button { font-weight: 640; min-height: 2.75rem; padding: 0 0.25rem; }
+  .indice-lista { padding: 1rem 0 2rem; max-width: 60rem; margin: 0 auto; }
+  .indice-item { display: flex; align-items: baseline; gap: 0.85rem; padding: 0.5rem 0; font-size: clamp(1.65rem, 6.6vw, 2.6rem); font-weight: 760; font-stretch: 116%; letter-spacing: -0.025em; line-height: 1.1; }
+  .indice-item[aria-current] { color: var(--ouro); }
+  .indice-item i { flex: 1; min-width: 1.5rem; height: 0.28em; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 100% / 0.42rem 0.42rem repeat-x; opacity: 0.45; }
+  .indice-item b { font-family: var(--biblia); font-weight: 400; font-size: 0.78em; letter-spacing: 0; color: var(--ouro); }
+  .indice-item .seta { width: 0.42em; color: var(--ouro); }
+  .indice-sub { display: flex; flex-wrap: wrap; gap: 0 1.35rem; padding: 0 0 0.75rem; }
+  .indice-sub a { display: inline-block; padding: 0.42rem 0; color: var(--prata); font-size: 1.0313rem; }
+  .indice-sub a:hover { color: #fff; }
+  .indice-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; max-width: 60rem; margin: 0 auto; }
+  .indice-insta { color: var(--prata); padding: 0.5rem 0; }
+
+  @media (max-width: 1199px) {
+    .topo-menu { display: none; }
+    .topo-entrar { margin-left: auto; }
+    .topo-abrir { display: inline-flex; }
+  }
+  @media (max-width: 480px) {
+    .topo-entrar { display: none; }
+    .topo-abrir { margin-left: auto; }
+  }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const topo = document.querySelector<HTMLElement>('.topo');
+    const indice = document.querySelector<HTMLDialogElement>('[data-indice]');
+    if (!topo || !indice) return;
+
+    const aqui = decodeURI(location.pathname).replace(/\/$/, '') || '/';
+    topo.querySelectorAll<HTMLAnchorElement>('[data-rota]').forEach((a) => {
+      const rota = a.dataset.rota!;
+      const atual = rota === '/' ? aqui === '/' : aqui === rota || aqui.startsWith(`${rota}/`);
+      if (atual) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (indice.open) indice.close();
+    (document.activeElement as HTMLElement | null)?.closest('.sub')?.querySelector<HTMLElement>(':focus')?.blur();
+  });
+
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as Element;
+    const indice = document.querySelector<HTMLDialogElement>('[data-indice]');
+    if (alvo.closest('[data-abrir-indice]')) indice?.showModal();
+    else if (alvo.closest('[data-fechar-indice]')) indice?.close();
+    else if (indice?.open && alvo.closest<HTMLAnchorElement>('.indice a')?.pathname === location.pathname) indice.close();
+  });
+</script>

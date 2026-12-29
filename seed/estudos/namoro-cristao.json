@@ -1,0 +1,643 @@
+{
+ "id": "9226ebbe-262f-519b-a921-4553aab36198",
+ "slug": "namoro-cristao",
+ "titulo": "Tabela do namoro que glorifica a Deus",
+ "resumo": "Uma avaliação séria e pastoral para você refletir se está preparado para iniciar um namoro com propósito.",
+ "tipo": "avaliacao",
+ "versiculo_texto": "Portanto, quer comais, quer bebais ou façais outra qualquer coisa, fazei tudo para a glória de Deus.",
+ "versiculo_ref": "1 Coríntios 10:31",
+ "capa_id": null,
+ "ordem": 4,
+ "publicado": true,
+ "conteudo": {
+  "capa": {
+   "titulo": "Tabela do namoro que glorifica a Deus",
+   "texto": "Uma avaliação séria e pastoral para você refletir se está preparado para iniciar um namoro com propósito. Antes do sentimento, o caráter; antes da pessoa, a preparação.",
+   "frase": "Antes de procurar a pessoa certa, torne-se a pessoa certa."
+  },
+  "perfil": [
+   {
+    "id": "medio",
+    "rotulo": "Você cursou o ensino médio?",
+    "opcoes": [
+     "Concluí",
+     "Estou cursando",
+     "Não conclui"
+    ]
+   },
+   {
+    "id": "faculdade",
+    "rotulo": "E faculdade?",
+    "opcoes": [
+     "Concluí",
+     "Estou cursando",
+     "Pretendo cursar",
+     "Não pretendo"
+    ]
+   },
+   {
+    "id": "trabalha",
+    "rotulo": "Você trabalha atualmente?",
+    "opcoes": [
+     "Sim",
+     "Não, mas estou buscando",
+     "Não"
+    ]
+   },
+   {
+    "id": "indep",
+    "rotulo": "Você tem independência financeira?",
+    "opcoes": [
+     "Sim",
+     "Parcial",
+     "Não"
+    ]
+   },
+   {
+    "id": "matEmo",
+    "rotulo": "Como você avalia sua maturidade emocional?",
+    "escala": true
+   },
+   {
+    "id": "matEsp",
+    "rotulo": "Como você avalia sua maturidade espiritual?",
+    "escala": true
+   }
+  ],
+  "secoes": [
+   {
+    "numeral": "I",
+    "titulo": "Propósito do namoro",
+    "subtitulo": "Por que você quer namorar?",
+    "versiculo": "Confia ao Senhor as tuas obras, e os teus desígnios serão estabelecidos.",
+    "referencia": "Provérbios 16:3",
+    "frase": "Carência não é direção de Deus.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "p1",
+      "tipo": "sim_nao",
+      "peso": 4,
+      "texto": "Você entende que o namoro cristão deve apontar para o casamento?"
+     },
+     {
+      "id": "p2",
+      "tipo": "escala",
+      "peso": 4,
+      "inverso": true,
+      "texto": "De 0 a 5, quanto a carência ou a solidão pesam no seu desejo de namorar hoje?",
+      "pontas": [
+       "Nada",
+       "Muito"
+      ]
+     },
+     {
+      "id": "p3",
+      "tipo": "sim_nao",
+      "peso": 4,
+      "texto": "Você pensa em construir uma família no futuro?"
+     }
+    ]
+   },
+   {
+    "numeral": "II",
+    "titulo": "Maturidade pessoal",
+    "subtitulo": "Quem você é quando ninguém está olhando.",
+    "versiculo": "Ninguém despreze a tua mocidade; mas sê o exemplo dos fiéis, na palavra, no trato, no amor, no espírito, na fé, na pureza.",
+    "referencia": "1 Timóteo 4:12",
+    "frase": "Maturidade pesa mais do que idade.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "m1",
+      "tipo": "escala",
+      "peso": 2,
+      "texto": "Como está sua vida com Deus hoje?",
+      "pontas": [
+       "Distante",
+       "Firme"
+      ]
+     },
+     {
+      "id": "m2",
+      "tipo": "escala",
+      "peso": 2,
+      "texto": "Com que frequência você ora e lê a Bíblia?",
+      "pontas": [
+       "Nunca",
+       "Diariamente"
+      ]
+     },
+     {
+      "id": "m3",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você aceita correção sem se ofender?"
+     },
+     {
+      "id": "m4",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você sabe ouvir um “não” sem insistir ou se revoltar?"
+     },
+     {
+      "id": "m5",
+      "tipo": "escala",
+      "peso": 2,
+      "texto": "Quanto você controla sua raiva e seus impulsos?",
+      "pontas": [
+       "Pouco",
+       "Muito"
+      ]
+     },
+     {
+      "id": "m6",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você cumpre os compromissos que assume?"
+     },
+     {
+      "id": "m7",
+      "tipo": "escala",
+      "peso": 2,
+      "texto": "Qual seu nível de responsabilidade com horários, promessas e palavras?",
+      "pontas": [
+       "Baixo",
+       "Alto"
+      ]
+     },
+     {
+      "id": "m8",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você está ativamente construindo o seu futuro (estudos, trabalho, caráter)?"
+     }
+    ]
+   },
+   {
+    "numeral": "III",
+    "titulo": "Maturidade financeira",
+    "subtitulo": "Namoro sério exige responsabilidade.",
+    "versiculo": "Qual de vós, querendo edificar uma torre, não se assenta primeiro a fazer as contas dos gastos, para ver se tem com que a acabar?",
+    "referencia": "Lucas 14:28",
+    "frase": "Quem não governa o pouco não está pronto para governar uma casa.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "f1",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você trabalha ou está se preparando profissionalmente de forma concreta?"
+     },
+     {
+      "id": "f2",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você sabe economizar o que recebe?"
+     },
+     {
+      "id": "f3",
+      "tipo": "escala",
+      "peso": 2,
+      "texto": "Você tem planejamento financeiro (metas, controle de gastos)?",
+      "pontas": [
+       "Nenhum",
+       "Sólido"
+      ]
+     },
+     {
+      "id": "f4",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você entende que um namoro sério gera responsabilidades também financeiras?"
+     }
+    ]
+   },
+   {
+    "numeral": "IV",
+    "titulo": "A escolha da pessoa certa",
+    "subtitulo": "O que os seus olhos procuram primeiro?",
+    "versiculo": "Enganosa é a graça e vã a formosura, mas a mulher que teme ao Senhor, essa será louvada.",
+    "referencia": "Provérbios 31:30",
+    "frase": "Beleza atrai por dias; caráter sustenta por décadas.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "e1",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você valoriza caráter acima de aparência?"
+     },
+     {
+      "id": "e2",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você observa os frutos espirituais da pessoa antes de se envolver?"
+     },
+     {
+      "id": "e3",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Amar a Deus de verdade é critério inegociável para você?"
+     },
+     {
+      "id": "e4",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você avalia se os propósitos de vida de vocês combinam?"
+     }
+    ]
+   },
+   {
+    "numeral": "V",
+    "titulo": "Observação de caráter",
+    "subtitulo": "Atitudes repetidas dizem mais que palavras bonitas.",
+    "versiculo": "Pelos seus frutos os conhecereis.",
+    "referencia": "Mateus 7:16",
+    "frase": "Observe como a pessoa trata quem não pode lhe oferecer nada.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "c1",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você observa como a pessoa trata pais, irmãos, crianças, idosos e funcionários?"
+     },
+     {
+      "id": "c2",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você presta atenção nas atitudes repetidas, e não apenas nas palavras?"
+     },
+     {
+      "id": "c3",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você percebe se há respeito tanto em público quanto em particular?"
+     }
+    ]
+   },
+   {
+    "numeral": "VI",
+    "titulo": "Red Flags",
+    "subtitulo": "Sinais de alerta que nunca devem ser relevados.",
+    "versiculo": "O amor é paciente, é benigno; o amor não arde em ciúmes, não se ufana, não se ensoberbece, não se conduz inconvenientemente, não procura os seus interesses.",
+    "referencia": "1 Coríntios 13:4-5",
+    "frase": "O amor verdadeiro não controla.",
+    "intro": "Como você reage a cada comportamento abaixo em um relacionamento?",
+    "alertas": true,
+    "perguntas": [
+     {
+      "id": "r1",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Controlar as roupas que você usa"
+     },
+     {
+      "id": "r2",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Exigir as senhas do seu celular e redes sociais"
+     },
+     {
+      "id": "r3",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Manipulação emocional (culpa, ameaças, drama para conseguir o que quer)"
+     },
+     {
+      "id": "r4",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Mentiras, mesmo as “pequenas”"
+     },
+     {
+      "id": "r5",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Consumo de pornografia"
+     },
+     {
+      "id": "r6",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Afastar você de Deus e da igreja"
+     },
+     {
+      "id": "r7",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Afastar você da sua família"
+     },
+     {
+      "id": "r8",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Chantagem espiritual: usar “Deus me revelou” para pressionar"
+     },
+     {
+      "id": "r9",
+      "tipo": "alerta",
+      "peso": 1,
+      "texto": "Exigir sua localização o tempo todo"
+     }
+    ]
+   },
+   {
+    "numeral": "VII",
+    "titulo": "Green Flags",
+    "subtitulo": "O fruto do Espírito é visível.",
+    "versiculo": "Mas o fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.",
+    "referencia": "Gálatas 5:22-23",
+    "frase": "Procure em alguém o que você também está cultivando.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "g1",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Humildade: você reconhece quando está errado?",
+      "pontas": [
+       "Raramente",
+       "Sempre"
+      ]
+     },
+     {
+      "id": "g2",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Perdão: você consegue perdoar de verdade?",
+      "pontas": [
+       "Difícil",
+       "Consigo"
+      ]
+     },
+     {
+      "id": "g3",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Respeito: você trata bem as pessoas mesmo em desacordo?",
+      "pontas": [
+       "Pouco",
+       "Muito"
+      ]
+     },
+     {
+      "id": "g4",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Bondade: você pratica o bem sem esperar retorno?",
+      "pontas": [
+       "Pouco",
+       "Muito"
+      ]
+     },
+     {
+      "id": "g5",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Paciência: você sabe esperar sem pressionar?",
+      "pontas": [
+       "Pouca",
+       "Muita"
+      ]
+     },
+     {
+      "id": "g6",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Domínio próprio: você governa suas vontades?",
+      "pontas": [
+       "Pouco",
+       "Muito"
+      ]
+     },
+     {
+      "id": "g7",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Honestidade: você fala a verdade mesmo quando custa caro?",
+      "pontas": [
+       "Nem sempre",
+       "Sempre"
+      ]
+     },
+     {
+      "id": "g8",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Comunicação: você conversa em vez de acumular mágoa?",
+      "pontas": [
+       "Acumulo",
+       "Converso"
+      ]
+     },
+     {
+      "id": "g9",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Correção: você recebe conselho de gente madura?",
+      "pontas": [
+       "Rejeito",
+       "Recebo"
+      ]
+     },
+     {
+      "id": "g10",
+      "tipo": "escala",
+      "peso": 1,
+      "texto": "Erros: você reconhece e pede perdão quando falha?",
+      "pontas": [
+       "Raramente",
+       "Sempre"
+      ]
+     }
+    ]
+   },
+   {
+    "numeral": "VIII",
+    "titulo": "Santidade no namoro",
+    "subtitulo": "O corpo pertence ao Senhor.",
+    "versiculo": "Ou não sabeis que o vosso corpo é o templo do Espírito Santo, que habita em vós? Porque fostes comprados por bom preço; glorificai, pois, a Deus no vosso corpo.",
+    "referencia": "1 Coríntios 6:19-20",
+    "frase": "Santidade não é prisão: é proteção.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "s1",
+      "tipo": "sim_nao",
+      "peso": 3,
+      "texto": "Você entende que o seu corpo pertence ao Senhor?"
+     },
+     {
+      "id": "s2",
+      "tipo": "sim_nao",
+      "peso": 3,
+      "texto": "Você está disposto a estabelecer limites físicos claros desde o início?"
+     },
+     {
+      "id": "s3",
+      "tipo": "sim_nao",
+      "peso": 3,
+      "texto": "Você evita situações que facilitam a queda (lugares isolados, horários, ambientes)?"
+     },
+     {
+      "id": "s4",
+      "tipo": "sim_nao",
+      "peso": 3,
+      "texto": "Você entende que a santidade protege o relacionamento, e não o atrapalha?"
+     },
+     {
+      "id": "s5",
+      "tipo": "sim_nao",
+      "peso": 3,
+      "texto": "Você está disposto a prestar contas a alguém maduro (líder, mentor, pais)?"
+     }
+    ]
+   },
+   {
+    "numeral": "IX",
+    "titulo": "Conversas obrigatórias",
+    "subtitulo": "Antes de avançar, é preciso alinhar a vida.",
+    "versiculo": "Andarão dois juntos, se não estiverem de acordo?",
+    "referencia": "Amós 3:3",
+    "frase": "Conversas difíceis antes evitam conflitos difíceis depois.",
+    "intro": "Você está disposto a conversar aberta e honestamente sobre cada um destes temas antes de o relacionamento avançar?",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "t1",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Dinheiro"
+     },
+     {
+      "id": "t2",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Profissão"
+     },
+     {
+      "id": "t3",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Faculdade e estudos"
+     },
+     {
+      "id": "t4",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Filhos"
+     },
+     {
+      "id": "t5",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Cidade onde pretende morar"
+     },
+     {
+      "id": "t6",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Família (a sua e a da outra pessoa)"
+     },
+     {
+      "id": "t7",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Ministério e chamado"
+     },
+     {
+      "id": "t8",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Vida espiritual do casal"
+     },
+     {
+      "id": "t9",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Objetivos de curto, médio e longo prazo"
+     }
+    ]
+   },
+   {
+    "numeral": "X",
+    "titulo": "A vontade de Deus",
+    "subtitulo": "Sentimentos podem enganar. A Palavra, não.",
+    "versiculo": "E não vos conformeis com este mundo, mas transformai-vos pela renovação do vosso entendimento, para que experimenteis qual seja a boa, agradável e perfeita vontade de Deus.",
+    "referencia": "Romanos 12:2",
+    "frase": "A vontade de Deus nunca contradiz a Palavra de Deus.",
+    "intro": "",
+    "alertas": false,
+    "perguntas": [
+     {
+      "id": "v1",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você busca direção primeiramente pela Palavra de Deus?"
+     },
+     {
+      "id": "v2",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Você ora antes de tomar decisões importantes?"
+     },
+     {
+      "id": "v3",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Você ouve seus pais, líderes e pastores?"
+     },
+     {
+      "id": "v4",
+      "tipo": "sim_nao",
+      "peso": 2,
+      "texto": "Você se compromete a nunca usar “Deus revelou” para pressionar alguém?"
+     },
+     {
+      "id": "v5",
+      "tipo": "sim_nao",
+      "peso": 1,
+      "texto": "Você entende que sentimentos podem enganar?"
+     }
+    ]
+   }
+  ],
+  "penalidade_aceitar": 6,
+  "penalidade_relevar": 2,
+  "resultados": [
+   {
+    "chave": "verde",
+    "minimo": 80,
+    "rotulo": "Aprovado",
+    "diagnostico": "{nome}, suas respostas indicam maturidade, propósito e temor a Deus. Você demonstra entender que namoro não é passatempo, mas um caminho em direção ao casamento, com caráter, santidade e responsabilidade. Isso não significa que você deve correr para namorar: significa que, quando Deus abrir essa porta, você tende a honrá-Lo nela. Continue prestando contas a pessoas maduras e não abandone os fundamentos que te trouxeram até aqui.",
+    "conselho": "Aprovação não é pressa. Siga em oração, mantenha os limites de santidade desde o primeiro dia e envolva pessoas maduras em cada passo. O melhor relacionamento é aquele que aproxima você de Cristo: que essa seja a régua permanente do seu namoro. (Sl 37:5; Pv 3:5-6)"
+   },
+   {
+    "chave": "laranja",
+    "minimo": 55,
+    "rotulo": "Está no caminho",
+    "diagnostico": "{nome}, você está no caminho, e isso é motivo de esperança, não de vergonha. Há fundamentos reais na sua vida, mas também áreas que precisam amadurecer antes de assumir um relacionamento sério. Um namoro iniciado agora carregaria fragilidades que, com tempo e intencionalidade, podem ser fortalecidas. Use esta fase para crescer nas áreas indicadas abaixo, buscar mentoria e se tornar a pessoa certa antes de procurar a pessoa certa.",
+    "conselho": "Escolha uma ou duas áreas para desenvolver nos próximos meses e trate isso como projeto espiritual: com meta, oração e prestação de contas. Deus não tem pressa, e o tempo de preparação nunca é tempo perdido: José foi preparado antes de ser levantado. (Gn 41; Tg 1:4)"
+   },
+   {
+    "chave": "vermelho",
+    "minimo": 0,
+    "rotulo": "Ainda não é o momento",
+    "diagnostico": "{nome}, com todo o respeito e carinho pastoral: as suas respostas indicam que este não é o momento de iniciar um namoro. Isso não diminui o seu valor diante de Deus, diz apenas sobre a estação em que você está. Começar um relacionamento sem fundamento gera feridas que levam anos para sarar. A melhor decisão de amor que você pode tomar agora é por você mesmo: cuidar da sua vida com Deus, do seu caráter e da sua estrutura emocional e financeira. Procure um líder ou pastor de confiança para caminhar com você nesse processo.",
+    "conselho": "Não encare este resultado como rejeição, mas como direção. Reprovar hoje é ser poupado de dores amanhã. Invista nesta ordem: sua comunhão com Deus, seu caráter, sua estrutura de vida. Quando esses alicerces estiverem firmes, refaça esta avaliação, e converse com seu líder sobre o resultado. (Mt 7:24-25; Sl 127:1)"
+   }
+  ],
+  "nota_idade": "Pela sua idade, este é sobretudo um tempo de preparação. Nenhuma pontuação substitui a estação certa: aproveite esta fase para crescer em Deus, nos estudos e no caráter, sem pressa.",
+  "nota_financeira": "Atenção: mesmo com boa pontuação, sua independência financeira ainda está em construção. Um namoro com propósito caminha junto com um plano concreto de estrutura de vida."
+ },
+ "perguntas": []
+}

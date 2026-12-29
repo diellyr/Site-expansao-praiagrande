@@ -1,0 +1,6 @@
+---
+import Seta from './Seta.astro';
+interface Props { href: string; class?: string; externo?: boolean }
+const { href, class: classe, externo = /^https?:/.test(href) } = Astro.props;
+---
+<a class:list={['siga', classe]} href={href} target={externo ? '_blank' : undefined} rel={externo ? 'noopener' : undefined}><span><slot /></span><Seta /></a>

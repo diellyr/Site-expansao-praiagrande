@@ -1,0 +1,30 @@
+---
+import type { Midia } from '../dominio/tipos';
+import { focoMidia, srcsetMidia, urlMidia } from '../dominio/midia';
+
+interface Props {
+  midia?: Midia;
+  /** Largura ocupada na tela, no formato do atributo sizes. */
+  tamanhos?: string;
+  alt?: string;
+  class?: string;
+  prioridade?: boolean;
+  largura?: number;
+}
+const { midia: m, tamanhos = '100vw', alt, class: classe, prioridade = false, largura = 960 } = Astro.props;
+---
+{m && (
+  <img
+    class:list={['foto', classe]}
+    src={urlMidia(m, largura)}
+    srcset={srcsetMidia(m)}
+    sizes={srcsetMidia(m) ? tamanhos : undefined}
+    width={m.w || undefined}
+    height={m.h || undefined}
+    alt={alt ?? m.alt}
+    loading={prioridade ? 'eager' : 'lazy'}
+    fetchpriority={prioridade ? 'high' : undefined}
+    decoding="async"
+    style={`--cor:${m.cor};object-position:${focoMidia(m)}`}
+  />
+)}

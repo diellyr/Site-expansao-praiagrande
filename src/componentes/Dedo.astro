@@ -1,0 +1,56 @@
+---
+interface Item { id: string; curto: string; nome: string }
+interface Props { itens: Item[]; rotulo?: string; fichas?: boolean }
+const { itens, rotulo = 'Nesta página', fichas = false } = Astro.props;
+---
+<nav class:list={['dedo', { fichas }]} aria-label={rotulo} data-dedo>
+  <ul>{itens.map((i) => <li><a href={`#${i.id}`} aria-label={i.nome}><span class="curto">{i.curto}</span><span class="nome">{i.nome}</span></a></li>)}</ul>
+</nav>
+
+<style is:global>
+  /* Índice de dedo: os recortes da lateral das Bíblias, aqui como navegação da página */
+  .dedo { position: fixed; right: 0; top: calc(var(--topo) + 1rem); bottom: 1rem; z-index: 30; display: flex; align-items: center; pointer-events: none; }
+  .dedo ul { display: grid; gap: 0.35rem; }
+  .dedo li { display: flex; justify-content: flex-end; }
+  .dedo a { pointer-events: auto; display: flex; align-items: center; justify-content: center; min-width: 2.9rem; height: 1.95rem; padding: 0 0.55rem 0 0.8rem; background: var(--preto); color: var(--ouro); border-radius: 1rem 0 0 1rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22); font-size: 0.8125rem; font-weight: 700; line-height: 1; transition: padding 0.35s var(--suave), background-color 0.2s, color 0.2s; }
+  .dedo .nome { display: none; }
+  .dedo:not(.fichas) a:is(:hover, :focus-visible) { padding-right: 1.1rem; }
+  .dedo:not(.fichas) a:is(:hover, :focus-visible) .nome { display: inline; }
+  .dedo:not(.fichas) a:is(:hover, :focus-visible) .curto { display: none; }
+  .dedo a[aria-current] { background: var(--ouro); color: var(--preto); padding-right: 1.25rem; box-shadow: 0 0 0 1px rgb(9 9 9 / 0.35); }
+  .dedo a:focus-visible { outline-offset: 2px; outline-color: #fff; background: var(--ouro); color: var(--preto); }
+  @media (max-width: 1099px), (max-height: 560px) {
+    .dedo:not(.fichas) { display: none; }
+    .dedo.fichas { position: sticky; top: var(--topo); bottom: auto; display: block; pointer-events: auto; background: var(--fundo-fichas, var(--papel)); border-bottom: 1px solid rgb(9 9 9 / 0.17); margin: 0 calc(-1 * var(--margem)); overflow-x: auto; scrollbar-width: none; }
+    .dedo.fichas ul { display: flex; gap: 0.35rem; padding: 0.6rem var(--margem); width: max-content; }
+    .dedo.fichas a { border-radius: 0; height: 2.5rem; min-width: 2.9rem; padding: 0 0.85rem; background: transparent; color: var(--preto); box-shadow: inset 0 0 0 1px rgb(9 9 9 / 0.25); font-size: 0.9375rem; font-weight: 620; }
+    .dedo.fichas a[aria-current] { background: var(--ouro); padding: 0 0.85rem; box-shadow: none; }
+  }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const nav = document.querySelector<HTMLElement>('[data-dedo]');
+    if (!nav) return;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const alvos = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let quadro = 0;
+    let atual = -1;
+    const marcar = () => {
+      quadro = 0;
+      const linha = innerHeight * 0.4;
+      let i = -1;
+      alvos.forEach((el, n) => { if (el && !el.hidden && el.offsetParent !== null && el.getBoundingClientRect().top <= linha) i = n; });
+      if (i === atual) return;
+      atual = i;
+      links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (i >= 0 && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: links[i].offsetLeft - nav.clientWidth / 3, behavior: 'smooth' });
+    };
+    const pedir = () => { if (!quadro) quadro = requestAnimationFrame(marcar); };
+    addEventListener('scroll', pedir, { passive: true });
+    marcar();
+    return () => removeEventListener('scroll', pedir);
+  });
+</script>

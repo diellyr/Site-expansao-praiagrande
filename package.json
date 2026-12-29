@@ -1,0 +1,29 @@
+{
+  "name": "site-expansao-praia-grande",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site e painel (CMS) do Ministério Expansão Jovem de Praia Grande",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "npm run build && cf deploy --prebuilt"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/react": "^7.1.11",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,34 @@
+---
+import type { Evento } from '../dominio/tipos';
+import type { Site } from '../servicos/site';
+import { contagem, diaDaSemana, hora, local, MESES } from '../dominio/datas';
+import Seta from './Seta.astro';
+
+interface Props { evento: Evento; site: Site }
+const { evento: e, site } = Astro.props;
+const d = local(e.inicio);
+---
+<a class="proximo ouro" href={`/eventos/${e.slug}`}>
+  <time datetime={e.inicio}><b>{d.dia}</b><span>{MESES[d.mes - 1]}</span></time>
+  <Seta />
+  <span class="proximo-nome"><strong>{e.titulo}</strong><span>{diaDaSemana(e.inicio)}, {hora(e.inicio)}, em {site.lugarCurto(e)}</span></span>
+  <span class="proximo-falta" data-contagem={e.inicio}>{contagem(e.inicio)}</span>
+</a>
+
+<style>
+  .proximo { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.5rem); min-height: 6.5rem; padding: 0.9rem var(--margem); }
+  time { display: flex; align-items: baseline; gap: 0.6rem; font-weight: 700; font-stretch: 108%; font-size: 1.25rem; flex: none; }
+  time b { font-size: clamp(3rem, 5vw, 4.4rem); font-weight: 820; font-stretch: 118%; letter-spacing: -0.05em; line-height: 0.85; }
+  .proximo :global(.seta) { width: 1.15rem; flex: none; transition: transform 0.45s var(--suave); }
+  .proximo:hover :global(.seta) { transform: translateX(0.5rem); }
+  .proximo-nome { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+  strong { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 720; font-stretch: 108%; letter-spacing: -0.015em; }
+  .proximo-nome span { color: var(--texto-2); }
+  .proximo-falta { font-weight: 720; font-stretch: 112%; font-size: clamp(1.05rem, 1.5vw, 1.35rem); white-space: nowrap; }
+  @media (max-width: 700px) {
+    .proximo { flex-wrap: wrap; gap: 0.35rem 0.9rem; padding-block: 1.15rem; }
+    .proximo-nome { flex: 1 0 100%; order: 3; }
+    .proximo-falta { margin-left: auto; }
+    time { font-size: 1.1rem; }
+  }
+</style>

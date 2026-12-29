@@ -1,0 +1,1431 @@
+{
+ "id": "500747dd-91c7-5dd2-8690-ce964c1a36d3",
+ "slug": "enquete-daniel",
+ "titulo": "Enquete bíblica: Daniel",
+ "resumo": "100 perguntas sobre o livro de Daniel, para jogar sozinho ou em até 7 times.",
+ "tipo": "quiz",
+ "versiculo_texto": "E Daniel assentou no seu coração não se contaminar.",
+ "versiculo_ref": "Daniel 1:8",
+ "capa_id": "d5161d54-1961-5dc5-be08-b41405dedfc9",
+ "ordem": 1,
+ "publicado": true,
+ "conteudo": {
+  "jogo": "Show da Bíblia",
+  "intro": "O livro de Daniel narra a história de um jovem hebreu levado cativo para Babilônia, que se destaca por sua sabedoria e fidelidade a Deus em meio a cortes pagãs, sonhos enigmáticos e visões profundas sobre o futuro dos impérios. Ao longo de doze capítulos, o leitor acompanha episódios marcantes como a fornalha ardente, a escrita na parede e a cova dos leões, além de visões complexas sobre reinos, tempos proféticos e o fim dos dias.",
+  "tempo": 30,
+  "pontos_facil": 10,
+  "pontos_dificil": 20,
+  "times": [
+   "Time 1",
+   "Time 2",
+   "Time 3",
+   "Time 4",
+   "Time 5",
+   "Time 6",
+   "Time 7"
+  ],
+  "som": true
+ },
+ "perguntas": [
+  {
+   "id": "44528e64-a10f-57f0-8e62-037eaeac289d",
+   "numero": 1,
+   "nivel": "dificil",
+   "contexto": "Nos primeiros versículos do livro, é registrado o momento em que o rei de Babilônia decide avançar contra o reino de Judá, ainda durante o reinado de um rei israelita específico.",
+   "pergunta": "Em que ano do reinado de Joaquim, rei de Judá, Nabucodonosor veio sitiar Jerusalém?",
+   "opcoes": [
+    "No primeiro ano de seu reinado",
+    "No terceiro ano de seu reinado",
+    "No nono ano de seu reinado"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:1"
+  },
+  {
+   "id": "b2c84339-1c31-5faa-abfb-9a580b6afb76",
+   "numero": 2,
+   "nivel": "facil",
+   "contexto": "Entre os jovens levados cativos para a corte babilônica estavam Daniel e três companheiros, colocados sob a responsabilidade de um oficial específico do palácio.",
+   "pergunta": "Quem era o chefe dos eunucos a quem Daniel e seus amigos foram entregues?",
+   "opcoes": [
+    "Aspenaz",
+    "Asnapar",
+    "Arioque, capitão da guarda"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 1:3"
+  },
+  {
+   "id": "ac2e893f-390f-5451-8f13-e6a88aec33db",
+   "numero": 3,
+   "nivel": "facil",
+   "contexto": "Como parte do processo de assimilação à cultura babilônica, o chefe dos eunucos deu novos nomes pagãos aos quatro jovens hebreus.",
+   "pergunta": "Qual nome babilônico foi dado especificamente a Daniel?",
+   "opcoes": [
+    "Sadraque",
+    "Beltessazar",
+    "Abede-Nego"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:7"
+  },
+  {
+   "id": "ab25e232-d4fc-5433-94cf-3d2fd8344131",
+   "numero": 4,
+   "nivel": "facil",
+   "contexto": "Apesar de estar sob ordens reais de se alimentar dos manjares e do vinho da mesa do rei, Daniel tomou uma decisão pessoal a respeito disso.",
+   "pergunta": "Por que Daniel resolveu não comer a comida nem beber o vinho oferecidos pela mesa real?",
+   "opcoes": [
+    "Porque tinha problemas de saúde recorrentes",
+    "Para não se contaminar, permanecendo fiel às convicções de sua fé",
+    "Porque os outros cativos haviam decidido fazer uma greve de fome"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:8"
+  },
+  {
+   "id": "dee4ef24-2d87-50c2-b834-5b9a7d38464b",
+   "numero": 5,
+   "nivel": "dificil",
+   "contexto": "Diante da recusa de Daniel, o supervisor responsável temeu punição e propôs, a pedido de Daniel, um período experimental antes de decidir definitivamente sobre a alimentação.",
+   "pergunta": "Quantos dias durou exatamente o período de teste com a alimentação simples proposta por Daniel?",
+   "opcoes": [
+    "Sete dias",
+    "Dez dias",
+    "Quarenta dias"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:12-14"
+  },
+  {
+   "id": "c50c8460-b011-5372-81ef-e2def7cd9b63",
+   "numero": 6,
+   "nivel": "dificil",
+   "contexto": "Após serem selecionados para o serviço palaciano, Daniel e seus três companheiros passaram por um processo formal de preparo intelectual e cultural antes de serem apresentados diante do próprio rei.",
+   "pergunta": "Quanto tempo, segundo a determinação do rei, durou a educação de Daniel e seus amigos antes de serem apresentados a Nabucodonosor?",
+   "opcoes": [
+    "Um ano",
+    "Três anos",
+    "Sete anos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:5"
+  },
+  {
+   "id": "b70ff260-3801-56b0-8c33-779953dfa9c8",
+   "numero": 7,
+   "nivel": "dificil",
+   "contexto": "Ao final do período de formação, o rei conversou pessoalmente com os quatro jovens e fez uma comparação entre eles e o restante do corpo de sábios já estabelecido na corte.",
+   "pergunta": "Em quantas vezes Nabucodonosor considerou Daniel e seus companheiros superiores, em sabedoria, a todos os magos e encantadores do reino?",
+   "opcoes": [
+    "Em duas vezes",
+    "Em cinco vezes",
+    "Em dez vezes"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 1:20"
+  },
+  {
+   "id": "150f1e38-677c-5433-b336-33274a6d9794",
+   "numero": 8,
+   "nivel": "dificil",
+   "contexto": "O capítulo inicial do livro se encerra com uma observação cronológica sobre até quando durou a atuação de Daniel no serviço da corte babilônica, atravessando diferentes reinados.",
+   "pergunta": "Segundo o encerramento do capítulo 1, até qual marco temporal Daniel permaneceu no serviço público?",
+   "opcoes": [
+    "Até a queda definitiva de Babilônia",
+    "Até o primeiro ano do rei Ciro",
+    "Até a morte de Belsazar"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 1:21"
+  },
+  {
+   "id": "78a02371-1764-5ba0-acea-75b1350f765e",
+   "numero": 9,
+   "nivel": "facil",
+   "contexto": "Já em seu segundo ano como rei, Nabucodonosor teve uma experiência noturna que o deixou tomado de inquietação, a ponto de perder completamente o sono.",
+   "pergunta": "O que perturbou tanto Nabucodonosor no segundo ano de seu reinado?",
+   "opcoes": [
+    "Uma doença súbita e grave",
+    "Um sonho",
+    "O anúncio de uma invasão estrangeira"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:1"
+  },
+  {
+   "id": "19b51875-aad3-5d42-bcd2-1fd987a611d0",
+   "numero": 10,
+   "nivel": "dificil",
+   "contexto": "Ao reunir os sábios da corte para tratar do assunto, o rei impôs uma condição inusitada antes mesmo de pedir a interpretação do que havia sonhado.",
+   "pergunta": "Que exigência adicional, além da interpretação, Nabucodonosor fez aos sábios da Babilônia?",
+   "opcoes": [
+    "Que jejuassem por sete dias antes de falar",
+    "Que primeiro lhe dissessem qual fora exatamente o conteúdo do sonho",
+    "Que consultassem os sacerdotes egípcios"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:5-6"
+  },
+  {
+   "id": "5927bd16-239c-5426-b2ea-1932ef7ef356",
+   "numero": 11,
+   "nivel": "facil",
+   "contexto": "Frustrados por não conseguirem atender à exigência do rei, os sábios caldeus receberam uma sentença severa como consequência de seu fracasso.",
+   "pergunta": "Qual seria a punição decretada para os sábios que não revelassem o conteúdo exato do sonho do rei?",
+   "opcoes": [
+    "Exílio permanente para fora da Babilônia",
+    "Confisco total de seus bens",
+    "Seriam despedaçados, ou seja, mortos"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 2:5"
+  },
+  {
+   "id": "6ef4921c-fa68-5992-bdd2-dabb285b95f5",
+   "numero": 12,
+   "nivel": "facil",
+   "contexto": "Ao saber que a sentença de morte recairia também sobre ele e seus companheiros, Daniel não entrou em desespero, mas tomou uma atitude diplomática diante do rei.",
+   "pergunta": "O que Daniel solicitou ao rei imediatamente após saber da sentença de morte sobre os sábios?",
+   "opcoes": [
+    "Um exército para defendê-lo",
+    "Um prazo para apresentar a interpretação",
+    "Uma audiência com os deuses babilônicos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:16"
+  },
+  {
+   "id": "3b34c168-398a-5e77-a828-a0e7802792b9",
+   "numero": 13,
+   "nivel": "dificil",
+   "contexto": "Antes de receber a revelação divina sobre o sonho de Nabucodonosor, Daniel buscou apoio espiritual junto a seus três companheiros mais próximos, evitando agir sozinho.",
+   "pergunta": "O que Daniel fez com Hananias, Misael e Azarias antes de obter a revelação do sonho?",
+   "opcoes": [
+    "Reuniu-se com eles para consultar os astrólogos da corte",
+    "Pediu que jejuassem e orassem juntos, suplicando misericórdia de Deus",
+    "Ordenou que fugissem da Babilônia enquanto havia tempo"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:17-18"
+  },
+  {
+   "id": "e56ad513-bd23-5f65-b889-2828d46e3ab2",
+   "numero": 14,
+   "nivel": "dificil",
+   "contexto": "Na interpretação revelada a Daniel, a estátua vista em sonho era composta por diferentes metais, cada um representando um império distinto, começando pela parte superior da figura.",
+   "pergunta": "De que material era especificamente a cabeça da estátua vista no sonho de Nabucodonosor?",
+   "opcoes": [
+    "Bronze polido",
+    "Ouro",
+    "Prata refinada"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:32"
+  },
+  {
+   "id": "aaf2e63f-abf1-5676-a7cb-767e941f4112",
+   "numero": 15,
+   "nivel": "dificil",
+   "contexto": "Descendo pela estrutura da estátua, a segunda seção representava um império que sucederia o de Nabucodonosor na sequência histórica revelada.",
+   "pergunta": "Qual império foi representado pelo peito e pelos braços de prata da estátua?",
+   "opcoes": [
+    "O império egípcio",
+    "O império greco-macedônico",
+    "O império medo-persa"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 2:32,39"
+  },
+  {
+   "id": "50178217-b28b-5b4d-8d2b-3f5adadd4b9e",
+   "numero": 16,
+   "nivel": "dificil",
+   "contexto": "No clímax da visão, um objeto não feito por mãos humanas atinge justamente a parte mais frágil da estátua, provocando sua destruição completa e imediata.",
+   "pergunta": "O que aconteceu exatamente à estátua quando a pedra atingiu seus pés de ferro misturado com barro?",
+   "opcoes": [
+    "Ela foi reduzida a pó e levada pelo vento, sem deixar vestígios",
+    "Ela rachou, mas permaneceu de pé parcialmente",
+    "Ela se transformou completamente em ouro"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 2:34-35"
+  },
+  {
+   "id": "dfa9c065-896d-5aa8-8f17-e787f676dc4a",
+   "numero": 17,
+   "nivel": "dificil",
+   "contexto": "Após destruir a estátua, esse mesmo objeto cresceu de forma extraordinária, tomando uma proporção que ocupou toda a terra, segundo a interpretação dada por Daniel.",
+   "pergunta": "O que a pedra que destruiu a estátua representava, segundo a interpretação de Daniel?",
+   "opcoes": [
+    "Um quinto império humano ainda mais poderoso",
+    "O reino eterno estabelecido pelo próprio Deus",
+    "A restauração do antigo império babilônico"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:44-45"
+  },
+  {
+   "id": "61a77c00-b49d-5b80-8140-8f97ff8d6d1a",
+   "numero": 18,
+   "nivel": "dificil",
+   "contexto": "Profundamente impressionado com a precisão da revelação, Nabucodonosor reagiu prostrando-se diante de Daniel e concedendo-lhe uma posição de destaque incomum para um cativo estrangeiro.",
+   "pergunta": "Qual cargo específico Daniel recebeu de Nabucodonosor logo após interpretar corretamente o sonho?",
+   "opcoes": [
+    "Comandante supremo do exército babilônico",
+    "Governador de toda a província de Babilônia e chefe dos sábios",
+    "Sumo sacerdote responsável pelos templos pagãos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 2:48"
+  },
+  {
+   "id": "f6bfb34e-5c91-5b18-9b85-f7522184a1ab",
+   "numero": 19,
+   "nivel": "dificil",
+   "contexto": "Talvez movido por orgulho após o episódio da estátua em sonho, Nabucodonosor decide mandar erguer sua própria estátua, desta vez de proporções monumentais e feita de um único material precioso.",
+   "pergunta": "Qual era a altura exata da estátua de ouro erguida por ordem de Nabucodonosor na planície de Dura?",
+   "opcoes": [
+    "Trinta cúbitos",
+    "Sessenta cúbitos",
+    "Cem cúbitos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 3:1"
+  },
+  {
+   "id": "fa633a3a-7b9e-5a15-8038-acee8f224c96",
+   "numero": 20,
+   "nivel": "facil",
+   "contexto": "Ao som de uma orquestra de instrumentos específicos, todos os povos, nações e línguas presentes na cerimônia de inauguração da estátua foram convocados a realizar um ato de adoração obrigatório.",
+   "pergunta": "O que aconteceria a quem se recusasse a se prostrar diante da estátua quando os instrumentos tocassem?",
+   "opcoes": [
+    "Pagaria uma multa pesada em prata",
+    "Seria lançado imediatamente na fornalha ardente",
+    "Seria expulso da província de Babilônia"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 3:6"
+  },
+  {
+   "id": "965d6035-b662-59b2-b039-2e16445c8440",
+   "numero": 21,
+   "nivel": "dificil",
+   "contexto": "Apesar de o decreto valer para todos, foi um grupo específico de funcionários da corte, conhecido por sua proximidade com práticas de astrologia e adivinhação, que se apressou em denunciar os três jovens hebreus ao rei.",
+   "pergunta": "Quem denunciou especificamente Sadraque, Mesaque e Abede-Nego por se recusarem a obedecer ao decreto?",
+   "opcoes": [
+    "Os sacerdotes do templo de Jerusalém exilados",
+    "Alguns caldeus da corte",
+    "Os próprios irmãos de Daniel"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 3:8"
+  },
+  {
+   "id": "4f2ed78a-4971-5ba4-8843-ffbe8d7dc2e6",
+   "numero": 22,
+   "nivel": "dificil",
+   "contexto": "Enfurecido com a desobediência declarada dos três jovens, Nabucodonosor ordenou uma medida extrema para intensificar o castigo antes mesmo de lançá-los às chamas.",
+   "pergunta": "Em quantas vezes a fornalha foi aquecida além do normal, por ordem do Nabucodonosor enfurecido?",
+   "opcoes": [
+    "Três vezes mais",
+    "Cinco vezes mais",
+    "Sete vezes mais"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 3:19"
+  },
+  {
+   "id": "e4eed734-7088-5c5a-bfeb-9abd55b55364",
+   "numero": 23,
+   "nivel": "dificil",
+   "contexto": "Tal foi a intensidade do calor da fornalha que ela acabou cobrando uma vítima inesperada, antes mesmo de Sadraque, Mesaque e Abede-Nego serem de fato lançados às chamas.",
+   "pergunta": "O que aconteceu com os homens fortes encarregados de lançar os três jovens dentro da fornalha?",
+   "opcoes": [
+    "Foram promovidos por sua bravura",
+    "Morreram devido ao calor extremo das chamas",
+    "Recusaram-se a cumprir a ordem e fugiram"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 3:22"
+  },
+  {
+   "id": "c4aafd43-628d-5851-91b8-9c5573817473",
+   "numero": 24,
+   "nivel": "dificil",
+   "contexto": "Olhando para dentro da fornalha em chamas, Nabucodonosor percebeu algo surpreendente que o levou a se levantar apressadamente do trono e se aproximar da boca do forno.",
+   "pergunta": "Quantas figuras, no total, Nabucodonosor viu caminhando livremente dentro do fogo da fornalha?",
+   "opcoes": [
+    "Duas figuras",
+    "Três figuras",
+    "Quatro figuras"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 3:25"
+  },
+  {
+   "id": "ad4778d2-eb47-5cea-aea8-42cdbb7e17de",
+   "numero": 25,
+   "nivel": "dificil",
+   "contexto": "Depois de serem chamados para saírem da fornalha, os três jovens foram cuidadosamente examinados pelos nobres e sátrapas presentes, que constataram um detalhe surpreendente sobre o estado de seus corpos e roupas.",
+   "pergunta": "O que especificamente NÃO foi encontrado nos corpos e nas vestes dos três jovens ao saírem da fornalha?",
+   "opcoes": [
+    "Nenhum cheiro de fogo sobre eles",
+    "Marcas de fumaça nas vestes apenas",
+    "Cabelos completamente intactos, mas roupas chamuscadas"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 3:27"
+  },
+  {
+   "id": "08ea4d47-ca51-5bcc-998a-d5e3e04fa595",
+   "numero": 26,
+   "nivel": "facil",
+   "contexto": "Profundamente impactado pelo milagre que testemunhara com os próprios olhos, Nabucodonosor emitiu uma nova ordem pública envolvendo o Deus dos três jovens hebreus.",
+   "pergunta": "O que Nabucodonosor decretou publicamente após testemunhar o milagre da fornalha?",
+   "opcoes": [
+    "Que todos os babilônicos se convertessem imediatamente à fé hebraica",
+    "Que ninguém falasse mal do Deus de Sadraque, Mesaque e Abede-Nego, sob pena de morte",
+    "Que a fornalha fosse destruída e nunca mais reconstruída"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 3:29"
+  },
+  {
+   "id": "6cdacea4-836e-54ad-85ac-2c3b31969a9d",
+   "numero": 27,
+   "nivel": "facil",
+   "contexto": "Anos depois do episódio da fornalha, Nabucodonosor teve uma nova experiência onírica perturbadora, desta vez envolvendo um elemento da natureza de proporções gigantescas.",
+   "pergunta": "O que Nabucodonosor viu, em sonho, no início do capítulo 4?",
+   "opcoes": [
+    "Um exército de leões devorando a cidade",
+    "Uma grande árvore cujo topo tocava o céu",
+    "Um rio de fogo descendo das montanhas"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:10-12"
+  },
+  {
+   "id": "5fe5bb91-fab5-5287-8abc-8ffcba1c4375",
+   "numero": 28,
+   "nivel": "dificil",
+   "contexto": "Mais uma vez, antes de recorrer a Daniel, o rei convocou primeiro o grupo tradicional de conselheiros da corte para tentar decifrar o sentido daquele sonho.",
+   "pergunta": "Por que os sábios da Babilônia não conseguiram, dessa vez, interpretar o sonho da árvore?",
+   "opcoes": [
+    "Recusaram-se a participar por medo do rei",
+    "Simplesmente não conseguiram decifrar seu significado",
+    "Estavam todos ausentes da corte naquele período"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:7"
+  },
+  {
+   "id": "0afdb337-61ef-52fc-9bef-7194ab5d425d",
+   "numero": 29,
+   "nivel": "dificil",
+   "contexto": "Na interpretação revelada por Daniel, a árvore vista em sonho passaria por um processo de destruição parcial, mas não seria completamente eliminada, restando ainda um vestígio dela na terra.",
+   "pergunta": "O que, segundo a interpretação de Daniel, aconteceria à árvore do sonho?",
+   "opcoes": [
+    "Cresceria ainda mais, tornando-se indestrutível",
+    "Seria cortada, mas seu toco permaneceria na terra, presa com cinta de ferro e bronze",
+    "Seria transplantada para outro território"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:14-15"
+  },
+  {
+   "id": "71017d4a-1a48-5d60-a2c5-2cc3f282c56b",
+   "numero": 30,
+   "nivel": "dificil",
+   "contexto": "A parte mais alarmante da interpretação envolvia diretamente o próprio rei, que viveria temporariamente como um animal selvagem, por um período de tempo determinado.",
+   "pergunta": "Por quanto tempo, exatamente, o rei viveria com mente alterada, como um animal, segundo a interpretação de Daniel?",
+   "opcoes": [
+    "Por sete dias",
+    "Por sete meses",
+    "Por sete tempos"
+   ],
+   "correta": 2,
+   "referencia": "Daniel 4:16"
+  },
+  {
+   "id": "fb4c5d57-b3a3-5740-a6dc-50be60c3a198",
+   "numero": 31,
+   "nivel": "facil",
+   "contexto": "Encerrando a interpretação, Daniel não se limitou a anunciar o castigo: ofereceu também um conselho prático ao rei, na esperança de que isso pudesse adiar ou abrandar o cumprimento da sentença.",
+   "pergunta": "Que conselho Daniel deu ao rei, na esperança de prolongar sua tranquilidade?",
+   "opcoes": [
+    "Que abandonasse seus pecados e praticasse justiça e misericórdia para com os pobres",
+    "Que fortalecesse imediatamente seu exército",
+    "Que construísse mais templos para os deuses babilônicos"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 4:27"
+  },
+  {
+   "id": "3b0a7b2e-4074-5303-b6ed-6df26089547d",
+   "numero": 32,
+   "nivel": "dificil",
+   "contexto": "Doze meses após a advertência de Daniel, e sem que o rei tivesse mudado de atitude, a profecia finalmente se cumpriu enquanto Nabucodonosor se encontrava em um momento específico de vaidade pessoal.",
+   "pergunta": "O que Nabucodonosor estava fazendo exatamente quando a palavra do sonho se cumpriu sobre ele?",
+   "opcoes": [
+    "Orando diante dos ídolos do templo principal",
+    "Caminhando sobre o palácio, vangloriando-se de suas próprias obras",
+    "Liderando uma grande batalha contra um reino vizinho"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:29-30"
+  },
+  {
+   "id": "b876ba7b-5fa3-5a3f-88f1-a5dafaf00a7e",
+   "numero": 33,
+   "nivel": "dificil",
+   "contexto": "Durante o período em que viveu privado da razão humana, Nabucodonosor passou a apresentar um comportamento e uma aparência completamente alterados, comparáveis aos de um animal do campo.",
+   "pergunta": "O que especificamente aconteceu a Nabucodonosor enquanto vivia com mente de animal?",
+   "opcoes": [
+    "Foi mantido preso e acorrentado em uma torre do palácio",
+    "Comeu capim como os bois, e seu cabelo cresceu como penas de águia",
+    "Perdeu completamente a capacidade de se locomover"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:33"
+  },
+  {
+   "id": "cb56c250-70d6-5f59-9838-3a26fd0d9730",
+   "numero": 34,
+   "nivel": "dificil",
+   "contexto": "Ao final do período determinado, a razão de Nabucodonosor foi restaurada, e sua primeira reação ao recuperar a consciência envolveu uma atitude de reverência espiritual.",
+   "pergunta": "O que Nabucodonosor fez imediatamente ao recuperar sua razão, segundo o relato do capítulo 4?",
+   "opcoes": [
+    "Aboliu todas as leis estabelecidas anteriormente em seu reino",
+    "Louvou, engrandeceu e glorificou o Rei do céu",
+    "Exilou Daniel da corte por vergonha do episódio"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 4:34"
+  },
+  {
+   "id": "3b385d1e-a18e-5797-a6f9-ab5b6d85a753",
+   "numero": 35,
+   "nivel": "facil",
+   "contexto": "Anos mais tarde, sob um novo governante babilônico, um grande banquete foi organizado, reunindo mil dos seus nobres em uma celebração que se tornaria tragicamente famosa.",
+   "pergunta": "Qual rei organizou o grande banquete relatado no capítulo 5 de Daniel?",
+   "opcoes": [
+    "Nabucodonosor",
+    "Belsazar",
+    "Dario, o medo"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:1"
+  },
+  {
+   "id": "b59cd4ca-bc95-5a17-89b9-2d49e3d97be3",
+   "numero": 36,
+   "nivel": "dificil",
+   "contexto": "Sob efeito do vinho e diante da multidão de convidados, Belsazar ordenou que objetos sagrados de origem específica fossem trazidos ao salão, para serem usados de forma profana durante a celebração.",
+   "pergunta": "O que Belsazar ordenou trazer ao banquete, provocando diretamente a ira divina?",
+   "opcoes": [
+    "Os vasos de ouro e prata retirados do templo de Jerusalém",
+    "Os tesouros capturados do exército egípcio",
+    "As armas sagradas do exército persa"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 5:2-3"
+  },
+  {
+   "id": "8361acdb-726a-548e-b174-fa24873adfe6",
+   "numero": 37,
+   "nivel": "facil",
+   "contexto": "No auge da celebração, algo sobrenatural interrompeu abruptamente a festa, manifestando-se diretamente sobre a superfície de uma parede do salão real.",
+   "pergunta": "O que apareceu subitamente na parede durante o banquete de Belsazar?",
+   "opcoes": [
+    "Uma sombra com forma angelical",
+    "Uma mão escrevendo",
+    "Um relâmpago intenso seguido de trovão"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:5"
+  },
+  {
+   "id": "32c813a3-37ff-51ed-8cef-d1fccc00bfc1",
+   "numero": 38,
+   "nivel": "dificil",
+   "contexto": "Diante do pânico geral do rei e da incapacidade dos sábios da corte de lerem a inscrição, foi uma figura específica da família real, e não um conselheiro comum, quem sugeriu o nome de Daniel para resolver o mistério.",
+   "pergunta": "Quem sugeriu a Belsazar que Daniel fosse chamado para interpretar a escrita misteriosa?",
+   "opcoes": [
+    "O sumo sacerdote do templo babilônico",
+    "A rainha(-mãe)",
+    "Um general estrangeiro de visita à corte"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:10"
+  },
+  {
+   "id": "b34ac2bb-7271-5d62-8248-e2040fe53be5",
+   "numero": 39,
+   "nivel": "dificil",
+   "contexto": "Antes mesmo de saber o conteúdo da mensagem, Belsazar já oferecia uma recompensa generosa e específica a quem conseguisse interpretar corretamente a escrita na parede.",
+   "pergunta": "Qual recompensa exata Belsazar prometeu a quem interpretasse a escrita?",
+   "opcoes": [
+    "Vestes de púrpura, colar de ouro e o terceiro lugar no reino",
+    "A mão da princesa em casamento",
+    "Metade de todo o tesouro real"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 5:7"
+  },
+  {
+   "id": "af387c3f-8c3e-531b-915c-12f84bc376be",
+   "numero": 40,
+   "nivel": "facil",
+   "contexto": "Ao se aproximar da parede, Daniel pôde finalmente ler em voz alta, diante de todos os presentes, as palavras misteriosas que haviam sido escritas pela mão sobrenatural.",
+   "pergunta": "Quais foram exatamente as palavras escritas na parede do palácio de Belsazar?",
+   "opcoes": [
+    "SHALOM, SHALOM, ADONAI",
+    "MENE, MENE, TEQUEL, PARSIN",
+    "KADOSH, KADOSH, ELOHIM"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:25"
+  },
+  {
+   "id": "5e164517-dbf0-57a1-a18d-5a41866939c0",
+   "numero": 41,
+   "nivel": "dificil",
+   "contexto": "Cada uma das palavras escritas carregava um significado específico relacionado ao destino do reino e do próprio rei, e Daniel se encarregou de explicar pessoalmente cada uma delas.",
+   "pergunta": "Segundo a interpretação de Daniel, o que significava especificamente a palavra TEQUEL?",
+   "opcoes": [
+    "Numerado e contado por Deus",
+    "Pesado na balança e achado em falta",
+    "Dividido e repartido entre nações"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:27"
+  },
+  {
+   "id": "869e2eeb-e256-541a-a7e0-e0c31cf5cd4f",
+   "numero": 42,
+   "nivel": "dificil",
+   "contexto": "A última palavra da inscrição, PARSIN, trazia um anúncio direto sobre o futuro político imediato do império babilônico, indicando exatamente quem assumiria o controle.",
+   "pergunta": "Segundo a interpretação de Daniel, o que aconteceria ao reino de Belsazar, de acordo com a palavra PARSIN?",
+   "opcoes": [
+    "Seria fortalecido e expandido",
+    "Seria dividido e entregue aos medos e persas",
+    "Seria devolvido aos descendentes de Nabucodonosor"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:28"
+  },
+  {
+   "id": "d0c16a7c-5e24-5c28-98ba-37c73b8c817c",
+   "numero": 43,
+   "nivel": "dificil",
+   "contexto": "Apesar de ter recompensado Daniel conforme prometido, elevando-o a uma posição de destaque, o desfecho para o próprio Belsazar veio de forma surpreendentemente rápida, ainda na mesma noite do banquete.",
+   "pergunta": "O que aconteceu com Belsazar na mesma noite em que recebeu a interpretação da escrita?",
+   "opcoes": [
+    "Conseguiu fugir da cidade antes do amanhecer",
+    "Foi morto ainda naquela noite",
+    "Converteu-se publicamente ao Deus de Daniel"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 5:30"
+  },
+  {
+   "id": "4fe524be-7ccf-5405-b996-20427307ac86",
+   "numero": 44,
+   "nivel": "dificil",
+   "contexto": "Sob o novo governo medo-persa, Dario reorganizou administrativamente todo o império, distribuindo o poder entre um número específico de governadores regionais, com Daniel ocupando uma posição de supervisão sobre eles.",
+   "pergunta": "Quantos sátrapas, exatamente, o rei Dario estabeleceu sobre todo o seu reino?",
+   "opcoes": [
+    "Setenta",
+    "Cento e vinte",
+    "Duzentos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:1"
+  },
+  {
+   "id": "88a69063-1bf4-58cd-8bb4-f4785a33d042",
+   "numero": 45,
+   "nivel": "dificil",
+   "contexto": "O desempenho excepcional de Daniel no novo governo despertou um sentimento negativo entre os demais administradores, levando-os a buscar, sem sucesso direto, falhas administrativas que pudessem incriminá-lo.",
+   "pergunta": "Qual foi exatamente o motivo do ciúme dos outros administradores em relação a Daniel?",
+   "opcoes": [
+    "Daniel era estrangeiro e isso desagradava à nobreza local",
+    "O espírito excelente de Daniel o destacava, e o rei pensava em pô-lo sobre todo o reino",
+    "Daniel se recusava a pagar os impostos exigidos pela corte"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:3-4"
+  },
+  {
+   "id": "d73380a3-57ec-5a22-a58e-fe4329c3a043",
+   "numero": 46,
+   "nivel": "facil",
+   "contexto": "Incapazes de encontrar qualquer falha administrativa em Daniel, os conspiradores recorreram a uma estratégia indireta, convencendo o próprio rei a assinar um decreto que sabiam que Daniel jamais cumpriria.",
+   "pergunta": "O que o decreto manipulado pelos conspiradores proibia, por um período de trinta dias?",
+   "opcoes": [
+    "O comércio com nações estrangeiras",
+    "Orar a qualquer deus ou pessoa, exceto ao próprio rei",
+    "A realização de reuniões públicas de qualquer tipo"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:7"
+  },
+  {
+   "id": "2dd6e4c2-ae41-59f2-ac70-b0ac938b4a1a",
+   "numero": 47,
+   "nivel": "facil",
+   "contexto": "Apesar de saber do novo decreto, Daniel manteve inalterada sua rotina pessoal de devoção, orando voltado em direção a uma cidade específica, com uma frequência diária bem definida.",
+   "pergunta": "Quantas vezes ao dia Daniel orava, voltado para Jerusalém, mesmo após o decreto de Dario?",
+   "opcoes": [
+    "Uma vez ao dia",
+    "Três vezes ao dia",
+    "Cinco vezes ao dia"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:10"
+  },
+  {
+   "id": "5b3a6211-d810-5b4f-8ff7-128ec489b6c0",
+   "numero": 48,
+   "nivel": "facil",
+   "contexto": "Flagrado em oração pelos próprios conspiradores, que monitoravam seus movimentos justamente para encontrar motivo de acusação, Daniel foi denunciado ao rei conforme a punição prevista no decreto.",
+   "pergunta": "Qual era a punição prevista pelo decreto de Dario para quem desobedecesse à proibição de orar?",
+   "opcoes": [
+    "Exílio permanente para fora do império",
+    "Ser lançado na cova dos leões",
+    "Confisco total dos bens pessoais"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:7"
+  },
+  {
+   "id": "8ab23592-89eb-5675-bf90-59052536861f",
+   "numero": 49,
+   "nivel": "dificil",
+   "contexto": "Ao perceber tarde demais que havia sido manipulado pelos próprios conselheiros, Dario reagiu de forma emocionalmente intensa, buscando ativamente uma forma de evitar a aplicação da pena sobre Daniel.",
+   "pergunta": "Como Dario reagiu, especificamente, ao descobrir que teria de aplicar o decreto contra Daniel?",
+   "opcoes": [
+    "Ficou indiferente, considerando a lei mais importante que a amizade",
+    "Ficou profundamente angustiado e tentou livrá-lo até o pôr do sol",
+    "Comemorou junto aos conspiradores pela vitória política"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:14"
+  },
+  {
+   "id": "256b9f42-1d96-554e-9f76-c3d36db960c0",
+   "numero": 50,
+   "nivel": "dificil",
+   "contexto": "Após Daniel ser lançado na cova, o próprio rei participou pessoalmente do processo de fechamento do local, utilizando objetos específicos para garantir que ninguém pudesse libertar Daniel sem autorização.",
+   "pergunta": "O que foi usado especificamente para selar a pedra na entrada da cova dos leões?",
+   "opcoes": [
+    "Apenas o anel pessoal do rei",
+    "O anel do próprio rei e também o anel de seus nobres",
+    "Correntes pesadas de ferro forjado"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:17"
+  },
+  {
+   "id": "84b5cabb-efe8-5f80-a5f1-6506971fdf06",
+   "numero": 51,
+   "nivel": "dificil",
+   "contexto": "Na manhã seguinte, ansioso e sem ter dormido, Dario correu até a cova e chamou por Daniel em voz angustiada, recebendo uma resposta que explicava exatamente como ele havia sobrevivido à noite inteira entre os leões.",
+   "pergunta": "O que Daniel respondeu ao rei, na manhã seguinte, sobre como sobreviveu na cova dos leões?",
+   "opcoes": [
+    "Que conseguiu escapar sozinho durante a noite, sem ajuda",
+    "Que seu Deus enviou um anjo e fechou a boca dos leões",
+    "Que os leões estavam todos doentes e sem forças"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:22"
+  },
+  {
+   "id": "884e1993-a244-52b4-845c-ad9f26b5f0e3",
+   "numero": 52,
+   "nivel": "dificil",
+   "contexto": "Vingando-se da injustiça sofrida por Daniel, Dario ordenou que o mesmo destino originalmente planejado para o profeta fosse aplicado diretamente aos verdadeiros responsáveis pela trama.",
+   "pergunta": "O que aconteceu, por ordem do rei Dario, com os homens que haviam acusado Daniel?",
+   "opcoes": [
+    "Foram apenas exilados do império",
+    "Foram lançados na cova dos leões em seu lugar",
+    "Foram perdoados após pedirem desculpas públicas"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 6:24"
+  },
+  {
+   "id": "a7d7270f-e75e-5384-8230-e785a89c6b8c",
+   "numero": 53,
+   "nivel": "dificil",
+   "contexto": "Voltando no tempo, ainda durante o reinado de Belsazar, Daniel registra ter recebido, em uma experiência onírica noturna, uma das visões mais simbólicas e complexas de todo o livro.",
+   "pergunta": "Em que contexto cronológico específico Daniel teve a visão dos quatro grandes animais do capítulo 7?",
+   "opcoes": [
+    "Durante uma cerimônia oficial no templo de Jerusalém",
+    "Em um sonho, no primeiro ano do reinado de Belsazar",
+    "Imediatamente após o episódio da escrita na parede"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:1"
+  },
+  {
+   "id": "8ec43366-cbc4-5080-bbaf-fad93ed491f3",
+   "numero": 54,
+   "nivel": "facil",
+   "contexto": "A visão começa com uma imagem caótica do mar, agitado violentamente por forças invisíveis, de onde surgem progressivamente as figuras centrais daquela revelação.",
+   "pergunta": "De onde, exatamente, surgiram os quatro grandes animais vistos por Daniel?",
+   "opcoes": [
+    "De uma caverna nas montanhas",
+    "Do mar, agitado pelos quatro ventos do céu",
+    "De um deserto distante e árido"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:2-3"
+  },
+  {
+   "id": "f07ecd8a-ecf7-53c2-ba07-1da2f9b9259c",
+   "numero": 55,
+   "nivel": "dificil",
+   "contexto": "O primeiro dos quatro animais combinava características de duas criaturas distintas, e em determinado momento da visão perdeu justamente o atributo que lhe permitia se locomover de forma extraordinária.",
+   "pergunta": "Como era descrito o primeiro animal da visão, e o que aconteceu com ele em certo momento?",
+   "opcoes": [
+    "Um leão com asas de águia, que teve as asas arrancadas",
+    "Um urso erguido sobre um dos lados, com três costelas na boca",
+    "Um leopardo com quatro cabeças distintas"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 7:4"
+  },
+  {
+   "id": "c9fee849-fb78-5dfc-a65c-c2f43ce6fdf9",
+   "numero": 56,
+   "nivel": "dificil",
+   "contexto": "O terceiro animal da visão apresentava uma característica anatômica múltipla e bastante peculiar, distinguindo-se claramente dos demais por essa duplicação visível em sua estrutura corporal.",
+   "pergunta": "O que distinguia, de forma específica, o terceiro animal da visão de Daniel?",
+   "opcoes": [
+    "Possuía dez chifres distribuídos pela cabeça",
+    "Possuía quatro cabeças e quatro asas",
+    "Possuía garras feitas de ferro forjado"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:6"
+  },
+  {
+   "id": "c2345de1-61ab-5c27-87c0-a985942b7f97",
+   "numero": 57,
+   "nivel": "dificil",
+   "contexto": "Já o quarto animal, descrito como o mais terrível e poderoso de todos, apresentava originalmente dez chifres, mas um detalhe adicional surgiu entre eles, chamando especialmente a atenção de Daniel.",
+   "pergunta": "O que surgiu, especificamente, entre os dez chifres do quarto e terrível animal?",
+   "opcoes": [
+    "Um cordeiro indefeso e silencioso",
+    "Um pequeno chifre, com olhos e boca que falava coisas arrogantes",
+    "Uma segunda cabeça idêntica à primeira"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:8"
+  },
+  {
+   "id": "e1e75008-0b52-5456-bef0-e2bd92eec02b",
+   "numero": 58,
+   "nivel": "dificil",
+   "contexto": "Ao crescer entre os demais, esse pequeno chifre realizou uma ação agressiva e direta contra parte dos chifres originais, reduzindo assim o número total que restava visível na cabeça do animal.",
+   "pergunta": "O que o pequeno chifre fez, especificamente, a três dos dez chifres originais ao crescer entre eles?",
+   "opcoes": [
+    "Uniu-se pacificamente a eles, formando uma coroa única",
+    "Arrancou-os pela raiz, eliminando-os por completo",
+    "Foi destruído por eles antes de crescer totalmente"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:8"
+  },
+  {
+   "id": "6116a9ff-5d5e-59d4-bd5b-337db2286575",
+   "numero": 59,
+   "nivel": "facil",
+   "contexto": "Em meio à visão dos animais, a cena se transforma abruptamente em uma corte celestial solene, onde uma figura de autoridade suprema toma assento sobre um trono envolto em fogo.",
+   "pergunta": "O que Daniel observou especificamente ao descrever o trono do 'Ancião de Dias'?",
+   "opcoes": [
+    "Vestes de púrpura real e uma coroa de ferro forjado",
+    "Vestes brancas como neve e livros sendo abertos diante dele",
+    "Um exército de anjos armados ao seu redor"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:9"
+  },
+  {
+   "id": "f5ec22e0-f2a7-5769-be10-702472c99ed0",
+   "numero": 60,
+   "nivel": "dificil",
+   "contexto": "Diante daquela mesma corte celestial, uma figura distinta das anteriores é apresentada vindo em meio às nuvens do céu, recebendo de imediato uma autoridade política e espiritual sem precedentes na visão.",
+   "pergunta": "Quem recebeu domínio, glória e um reino eterno na visão de Daniel, ao se aproximar do Ancião de Dias?",
+   "opcoes": [
+    "O próprio Ancião de Dias, reafirmando seu poder",
+    "Alguém semelhante a um filho do homem",
+    "Os quatro animais reunidos em assembleia"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:13-14"
+  },
+  {
+   "id": "123b3ff0-a2b7-51cb-be2e-514489c53282",
+   "numero": 61,
+   "nivel": "dificil",
+   "contexto": "Ao buscar compreender o significado completo da visão, Daniel recebeu uma explicação final sobre quem, em última instância, possuiria de forma permanente e definitiva o reino revelado.",
+   "pergunta": "Segundo a interpretação final dada a Daniel, quem possuiria o reino para sempre?",
+   "opcoes": [
+    "Os reis humanos que se sucederiam na terra",
+    "Os santos do Altíssimo",
+    "Os próprios anjos guerreiros celestiais"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 7:18"
+  },
+  {
+   "id": "9201aa1d-da5b-5309-b1d8-b313754596f8",
+   "numero": 62,
+   "nivel": "dificil",
+   "contexto": "No terceiro ano do reinado de Belsazar, Daniel relata ter tido uma nova visão, desta vez situada geograficamente junto a um rio específico, próximo a uma cidade da província de Elão.",
+   "pergunta": "Onde, exatamente, Daniel estava (em visão) quando viu o carneiro e o bode do capítulo 8?",
+   "opcoes": [
+    "Junto ao rio Tigre, próximo à Babilônia",
+    "Junto ao rio Ulai, na província de Susã",
+    "No templo reconstruído de Jerusalém"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:1-2"
+  },
+  {
+   "id": "48443947-ce00-5806-91f9-c84f4edd5b3c",
+   "numero": 63,
+   "nivel": "facil",
+   "contexto": "O primeiro animal da visão era um carneiro com dois chifres de tamanhos distintos, sendo que o que cresceu por último ultrapassou em altura o que havia surgido primeiro.",
+   "pergunta": "O que representavam, na interpretação final, os dois chifres do carneiro?",
+   "opcoes": [
+    "Os reis da Média e da Pérsia",
+    "Os reinos da Babilônia e do Egito",
+    "Os impérios da Grécia e de Roma"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 8:3-4,20"
+  },
+  {
+   "id": "562a5f97-c037-51e3-9ec7-9350238d1731",
+   "numero": 64,
+   "nivel": "facil",
+   "contexto": "Em seguida, surge um bode vindo do ocidente, avançando com velocidade extraordinária e carregando entre os olhos um único chifre de destaque visível.",
+   "pergunta": "O que representava, na interpretação, o chifre notável entre os olhos do bode?",
+   "opcoes": [
+    "O rei da Babilônia restaurada",
+    "O rei da Grécia",
+    "O rei do antigo Egito"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:5,21"
+  },
+  {
+   "id": "49635a98-9d1d-5b6e-936c-c260051095d9",
+   "numero": 65,
+   "nivel": "dificil",
+   "contexto": "No auge de seu poder, justamente quando esse chifre notável estava mais forte, ele sofreu uma quebra abrupta, dando origem a uma nova configuração de poder representada por múltiplos chifres menores.",
+   "pergunta": "O que aconteceu ao grande chifre do bode quando este estava em pleno vigor?",
+   "opcoes": [
+    "Continuou crescendo indefinidamente sem qualquer ruptura",
+    "Foi quebrado, surgindo quatro chifres notáveis em seu lugar",
+    "Permaneceu absolutamente inalterado até o fim da visão"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:8"
+  },
+  {
+   "id": "4ef55ffa-0537-5daa-8a27-38141ab90518",
+   "numero": 66,
+   "nivel": "dificil",
+   "contexto": "De um desses quatro chifres subsequentes, surgiu ainda um quinto elemento simbólico, que cresceu de forma agressiva tanto em direção ao sul e ao oriente quanto em direção à própria terra santa.",
+   "pergunta": "O que fez especificamente o pequeno chifre que cresceu de um dos quatro chifres do bode?",
+   "opcoes": [
+    "Fez uma aliança duradoura com o povo de Deus",
+    "Cresceu contra o exército celestial e profanou o santuário",
+    "Restaurou voluntariamente o culto no templo"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:9-12"
+  },
+  {
+   "id": "ad5481fe-14c4-5107-b6df-0a92557d418a",
+   "numero": 67,
+   "nivel": "dificil",
+   "contexto": "Como parte da revelação, foi dado a Daniel um número exato de unidades de tempo durante as quais o santuário permaneceria sob completo domínio e profanação contínua.",
+   "pergunta": "Por quanto tempo, exatamente, segundo a visão, o santuário permaneceria sob pisoteio?",
+   "opcoes": [
+    "Mil dias completos",
+    "Duas mil e trezentas tardes e manhãs",
+    "Sete anos exatos de calendário"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:14"
+  },
+  {
+   "id": "c205217d-e998-5947-9eeb-c4f2e2a798d4",
+   "numero": 68,
+   "nivel": "dificil",
+   "contexto": "Incapaz de compreender plenamente o sentido daquela visão complexa, Daniel ouviu uma voz ordenando que um mensageiro celestial específico fosse encarregado de explicar pessoalmente o seu significado.",
+   "pergunta": "Qual anjo foi especificamente enviado para explicar a Daniel o significado da visão do carneiro e do bode?",
+   "opcoes": [
+    "Miguel, o príncipe guerreiro",
+    "Gabriel",
+    "Rafael, o anjo da cura"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 8:16"
+  },
+  {
+   "id": "db7f394d-cd97-5f8c-8634-3fb5273c9770",
+   "numero": 69,
+   "nivel": "facil",
+   "contexto": "O impacto emocional e físico daquela revelação foi tão intenso que Daniel relata uma reação corporal específica nos dias imediatamente seguintes ao recebimento da visão.",
+   "pergunta": "Como Daniel reagiu fisicamente nos dias seguintes a essa visão do carneiro e do bode?",
+   "opcoes": [
+    "Ficou enfermo por alguns dias",
+    "Riu de alívio por compreender tudo",
+    "Não sentiu absolutamente nenhum efeito"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 8:27"
+  },
+  {
+   "id": "ff0ee3da-3708-5da2-96a4-344950253ec7",
+   "numero": 70,
+   "nivel": "facil",
+   "contexto": "Já durante o reinado de Dario, Daniel se dedicou ao estudo dos escritos de outro profeta, percebendo ali uma informação precisa sobre a duração exata do exílio do seu povo.",
+   "pergunta": "O que levou Daniel a buscar a Deus em oração intensa no início do capítulo 9?",
+   "opcoes": [
+    "Uma doença grave que o atingiu repentinamente",
+    "Compreender, pelos escritos de Jeremias, que o exílio duraria setenta anos",
+    "Um pedido direto e explícito feito pelo rei Dario"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:2"
+  },
+  {
+   "id": "7f48a7b9-638a-58df-8470-73811bb95e7c",
+   "numero": 71,
+   "nivel": "facil",
+   "contexto": "Ao se aproximar de Deus para interceder pelo seu povo, Daniel adotou posturas físicas tradicionais de humilhação e arrependimento, comuns entre os profetas hebreus em momentos de súplica intensa.",
+   "pergunta": "Com que disposição física e simbólica Daniel se apresentou diante de Deus ao orar nesse capítulo?",
+   "opcoes": [
+    "Com vestes reais e oferendas valiosas",
+    "Com jejum, vestes de saco e cinzas sobre o corpo",
+    "Em completo silêncio, sem qualquer palavra"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:3"
+  },
+  {
+   "id": "cb8e0651-04b6-5d77-927a-21e98b701ea2",
+   "numero": 72,
+   "nivel": "facil",
+   "contexto": "O conteúdo central da extensa oração registrada nesse capítulo concentra-se em um único tema espiritual, repetido sob diferentes formas ao longo de toda a súplica de Daniel.",
+   "pergunta": "Qual era o teor central da oração de Daniel registrada no capítulo 9?",
+   "opcoes": [
+    "Um pedido de prosperidade material para o povo exilado",
+    "A confissão dos pecados de Israel e de seus líderes",
+    "Um pedido explícito de vitória militar imediata"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:4-19"
+  },
+  {
+   "id": "0c56556a-6433-5733-b3e7-74a51c37ba0c",
+   "numero": 73,
+   "nivel": "dificil",
+   "contexto": "Ainda enquanto Daniel falava em oração, antes mesmo de terminar sua súplica, uma figura celestial específica, já conhecida de uma visão anterior, apareceu novamente diante dele.",
+   "pergunta": "Qual figura celestial apareceu a Daniel imediatamente após (e durante) sua oração de confissão?",
+   "opcoes": [
+    "O arcanjo Miguel",
+    "O anjo Gabriel",
+    "Um homem vestido de linho, não identificado pelo nome"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:21"
+  },
+  {
+   "id": "39159599-052c-5e8c-99fd-137c7428c782",
+   "numero": 74,
+   "nivel": "dificil",
+   "contexto": "A resposta trazida por Gabriel não tratava apenas do fim do exílio babilônico, mas revelava um plano profético de longo prazo, medido em um número específico de períodos simbólicos sobre o povo e a cidade santa.",
+   "pergunta": "Quantas 'semanas' (períodos simbólicos), exatamente, foram decretadas sobre o povo de Daniel e a cidade santa?",
+   "opcoes": [
+    "Cinquenta semanas",
+    "Setenta semanas",
+    "Quatrocentas e noventa semanas (interpretação alternativa)"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:24"
+  },
+  {
+   "id": "efa214f2-a01b-5de2-96a2-2cb496cdcf97",
+   "numero": 75,
+   "nivel": "dificil",
+   "contexto": "Dentro da contagem total revelada, um evento específico e trágico estava previsto para acontecer exatamente após o término de uma fase intermediária de sessenta e duas semanas.",
+   "pergunta": "O que, segundo a profecia, aconteceria ao Messias depois das sessenta e duas semanas?",
+   "opcoes": [
+    "Seria coroado rei sobre toda a terra",
+    "Seria morto (cortado), sem nada para si",
+    "Reconstruiria pessoalmente o templo de Jerusalém"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:26"
+  },
+  {
+   "id": "1f9e3eca-e97b-5786-b9e2-a79a859c5be7",
+   "numero": 76,
+   "nivel": "dificil",
+   "contexto": "Na última semana da contagem profética, um personagem específico, identificado apenas como 'o príncipe que há de vir', tomaria uma atitude decisiva exatamente na metade desse último período.",
+   "pergunta": "O que esse 'príncipe que há de vir' faria exatamente na metade da última semana profética?",
+   "opcoes": [
+    "Reconstruiria completamente a cidade de Jerusalém",
+    "Faria cessar o sacrifício e a oferta no templo",
+    "Libertaria definitivamente o povo do exílio"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:27"
+  },
+  {
+   "id": "f3aca8a2-8de7-5156-b631-725900cb1d38",
+   "numero": 77,
+   "nivel": "dificil",
+   "contexto": "Como consequência direta dessa interrupção do culto no templo, algo profundamente ofensivo à fé judaica seria colocado no próprio lugar santo, conforme revelado a Daniel.",
+   "pergunta": "O que, segundo a profecia, seria posto no santuário, causando uma grande abominação?",
+   "opcoes": [
+    "Uma nova estátua de ouro maciço",
+    "A abominação desoladora",
+    "Um altar dedicado permanentemente a divindades estrangeiras"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:27"
+  },
+  {
+   "id": "83ee9502-c24f-534c-a2b7-2f6922351bbb",
+   "numero": 78,
+   "nivel": "dificil",
+   "contexto": "Toda a contagem das setenta semanas tinha como ponto de partida um evento histórico e político bastante específico, relacionado diretamente à restauração física da cidade de Jerusalém.",
+   "pergunta": "Qual evento específico marcaria o início da contagem das setenta semanas, segundo a profecia?",
+   "opcoes": [
+    "A queda definitiva da Babilônia para os medo-persas",
+    "A ordem oficial para reconstruir Jerusalém",
+    "O nascimento do próprio profeta Daniel"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 9:25"
+  },
+  {
+   "id": "bd581524-5dd8-57f5-9be9-b126c22cae14",
+   "numero": 79,
+   "nivel": "dificil",
+   "contexto": "No terceiro ano de Ciro, Daniel recebeu uma nova revelação enquanto se encontrava fisicamente junto à margem de um rio específico, localizado na região da antiga Mesopotâmia.",
+   "pergunta": "Onde, exatamente, Daniel estava quando teve a visão do homem vestido de linho, no capítulo 10?",
+   "opcoes": [
+    "Junto ao rio Eufrates, próximo à Babilônia",
+    "Junto ao rio Tigre (também chamado Hidekel)",
+    "No palácio real da cidade de Susã"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:4"
+  },
+  {
+   "id": "e3d4748f-2325-529b-ba38-29ebe3e710d6",
+   "numero": 80,
+   "nivel": "facil",
+   "contexto": "Antes mesmo de receber a visão, Daniel já vinha se preparando espiritualmente, adotando voluntariamente restrições específicas em sua alimentação diária por um período determinado de tempo.",
+   "pergunta": "Por quanto tempo, exatamente, Daniel se absteve de carne, vinho e óleo antes dessa visão?",
+   "opcoes": [
+    "Por uma semana completa",
+    "Por três semanas completas",
+    "Por quarenta dias completos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:2-3"
+  },
+  {
+   "id": "44c7e0e9-a761-5981-bdd4-98c5fa2f6522",
+   "numero": 81,
+   "nivel": "dificil",
+   "contexto": "A aparência do ser celestial que finalmente se manifestou a Daniel era composta por uma série de elementos visuais extraordinários, comparados a materiais preciosos e fenômenos naturais intensos.",
+   "pergunta": "Como era descrita, em detalhes, a aparência desse ser celestial que apareceu a Daniel?",
+   "opcoes": [
+    "Corpo como berilo, rosto como relâmpago e olhos como chamas de fogo",
+    "Vestes completamente negras e voz suave e melodiosa",
+    "Aparência semelhante a uma grande ave de rapina"
+   ],
+   "correta": 0,
+   "referencia": "Daniel 10:5-6"
+  },
+  {
+   "id": "2a3cd822-5060-56bd-b8d2-c5dc8efb75df",
+   "numero": 82,
+   "nivel": "dificil",
+   "contexto": "Apesar de estarem fisicamente presentes ao lado de Daniel naquele momento, os demais homens que o acompanhavam tiveram uma reação completamente distinta da dele perante a manifestação celestial.",
+   "pergunta": "O que aconteceu, exatamente, aos homens que estavam com Daniel quando o ser celestial apareceu?",
+   "opcoes": [
+    "Também conseguiram ver claramente a visão completa",
+    "Fugiram tremendo de medo, sem chegar a ver a visão",
+    "Caíram mortos instantaneamente diante do ser"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:7"
+  },
+  {
+   "id": "d6d64fd2-57d9-5968-8219-97bfcf9bc9a6",
+   "numero": 83,
+   "nivel": "dificil",
+   "contexto": "Explicando o motivo da demora em sua chegada, o ser celestial revelou a Daniel ter enfrentado uma resistência espiritual significativa durante exatamente os mesmos vinte e um dias em que Daniel estivera em jejum.",
+   "pergunta": "O que o ser celestial disse ter feito durante os vinte e um dias em que Daniel estava em jejum e oração?",
+   "opcoes": [
+    "Esperou pacientemente junto ao trono celestial",
+    "Lutou contra o chamado 'príncipe da Pérsia' para poder chegar até Daniel",
+    "Reconstruiu pessoalmente partes do templo de Jerusalém"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:13"
+  },
+  {
+   "id": "391dbebc-5b3b-5330-814f-eb2afb74988c",
+   "numero": 84,
+   "nivel": "facil",
+   "contexto": "Durante essa explicação sobre o conflito espiritual enfrentado, o ser celestial menciona o nome de um arcanjo específico que viria em seu auxílio direto durante a disputa.",
+   "pergunta": "Qual arcanjo é mencionado, nesse capítulo, como auxiliar do ser celestial na luta espiritual?",
+   "opcoes": [
+    "Rafael",
+    "Miguel",
+    "Uriel"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:13"
+  },
+  {
+   "id": "60c6202c-6815-5947-956d-2d3c26996e1a",
+   "numero": 85,
+   "nivel": "dificil",
+   "contexto": "O impacto físico e emocional da presença daquele ser celestial sobre Daniel foi descrito de forma bastante intensa, afetando visivelmente sua postura corporal e sua capacidade de permanecer de pé sem ajuda.",
+   "pergunta": "Como Daniel reagiu fisicamente, de forma específica, à presença do ser celestial nesse capítulo?",
+   "opcoes": [
+    "Ficou exultante e começou a dançar de alegria diante dele",
+    "Ficou sem forças, com o rosto em terra, tremendo intensamente",
+    "Ignorou completamente a visão e continuou suas tarefas"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 10:8-9"
+  },
+  {
+   "id": "d251177b-c3aa-5325-85ba-5eba7061bb24",
+   "numero": 86,
+   "nivel": "facil",
+   "contexto": "O longo capítulo 11 abandona a linguagem simbólica dos animais e passa a descrever, em termos bem mais diretos, uma sucessão histórica e política específica entre dois blocos de poder rivais.",
+   "pergunta": "Sobre o que trata, de forma central, a longa profecia detalhada do capítulo 11 de Daniel?",
+   "opcoes": [
+    "A construção do segundo templo em Jerusalém",
+    "As guerras sucessivas entre os reis do norte e os reis do sul",
+    "Os detalhes da vida pessoal de Daniel na corte persa"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:1-45"
+  },
+  {
+   "id": "9899dd98-c446-5d3f-bb5c-135782cf55b8",
+   "numero": 87,
+   "nivel": "dificil",
+   "contexto": "A profecia menciona especificamente um 'poderoso rei' que se levantaria com grande domínio, mas cujo império não permaneceria unificado por muito tempo após sua morte.",
+   "pergunta": "O que aconteceria ao reino desse 'poderoso rei' (geralmente associado a Alexandre) após sua morte?",
+   "opcoes": [
+    "Passaria integralmente a seus próprios filhos diretos",
+    "Seria dividido, e não para seus descendentes",
+    "Permaneceria unido sob um único sucessor por séculos"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:4"
+  },
+  {
+   "id": "265a0f23-faf4-5661-a5cb-07e930037966",
+   "numero": 88,
+   "nivel": "dificil",
+   "contexto": "Diferente de outros conquistadores mencionados na profecia, um 'rei desprezível' específico conseguiria tomar o controle do reino utilizando um método bem distinto da força militar tradicional.",
+   "pergunta": "Como é descrito, especificamente, o método usado pelo 'rei desprezível' para tomar o reino, segundo o capítulo 11?",
+   "opcoes": [
+    "Por meio de força militar avassaladora e direta",
+    "Por meio de intrigas e enganos políticos",
+    "Por meio de um processo formal de eleição popular"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:21"
+  },
+  {
+   "id": "e3405b55-951a-5d12-8017-f34aa46f85e9",
+   "numero": 89,
+   "nivel": "dificil",
+   "contexto": "Uma vez no poder, esse mesmo rei voltaria sua atenção diretamente contra práticas religiosas estabelecidas, interrompendo de forma deliberada algo que era realizado regularmente no templo.",
+   "pergunta": "O que esse rei faria, especificamente, contra a aliança santa e o templo, segundo a profecia?",
+   "opcoes": [
+    "Restauraria voluntariamente o culto antigo no templo",
+    "Profanaria o santuário e faria cessar o sacrifício contínuo",
+    "Doaria grandes riquezas pessoais ao templo"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:31"
+  },
+  {
+   "id": "e4755f69-2c01-597b-930d-710de72bfc21",
+   "numero": 90,
+   "nivel": "dificil",
+   "contexto": "Como ato final dessa profanação, um elemento simbólico específico e profundamente ofensivo seria colocado exatamente no local mais sagrado do templo.",
+   "pergunta": "O que esse rei colocaria especificamente no lugar santo, segundo a profecia do capítulo 11?",
+   "opcoes": [
+    "Uma nova estátua feita de prata maciça",
+    "A abominação desoladora",
+    "Um altar adicional dedicado a sacrifícios próprios"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:31"
+  },
+  {
+   "id": "3ece23c4-17bc-5bd3-b07f-42ae4dce7204",
+   "numero": 91,
+   "nivel": "dificil",
+   "contexto": "Em diversos momentos da narrativa profética, tentativas políticas de aproximação entre os reinos do norte e do sul foram realizadas por meio de um instrumento social específico, que terminava repetidamente em fracasso.",
+   "pergunta": "Como o capítulo 11 descreve, de forma recorrente, as tentativas de aliança entre os reis do norte e do sul?",
+   "opcoes": [
+    "Por meio de tratados comerciais bem-sucedidos e duradouros",
+    "Por meio de casamentos arranjados que terminam em fracasso",
+    "Por meio de trocas pacíficas de territórios fronteiriços"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:6,17"
+  },
+  {
+   "id": "42f57acc-1dde-5d40-b29a-5d89591c2cba",
+   "numero": 92,
+   "nivel": "facil",
+   "contexto": "Apesar de seu poder e de suas conquistas sucessivas, a profecia é categórica ao afirmar que esse mesmo rei chegaria a um fim específico, determinado por um momento exato e inevitável.",
+   "pergunta": "O que aconteceria a esse rei 'no tempo determinado', segundo a profecia do capítulo 11?",
+   "opcoes": [
+    "Reinaria com sucesso para sempre, sem oposição",
+    "Cairia e seria destruído, sem que ninguém o ajudasse",
+    "Se tornaria repentinamente justo e temente a Deus"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:45"
+  },
+  {
+   "id": "a64e51b3-d5b4-5450-90c7-f3ff71223f9e",
+   "numero": 93,
+   "nivel": "dificil",
+   "contexto": "Pouco antes de seu fim, esse rei do norte seria perturbado por notícias vindas de duas direções geográficas específicas, o que o levaria a reagir com fúria e a partir rapidamente em campanha militar.",
+   "pergunta": "Que tipo de notícias, vindas do oriente e do norte, perturbariam esse rei a ponto de fazê-lo agir furiosamente?",
+   "opcoes": [
+    "Notícias de boas colheitas em suas terras",
+    "Notícias de guerra, que o fariam partir furioso",
+    "Notícias de um tratado de paz duradouro"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 11:44"
+  },
+  {
+   "id": "b0c33da3-b104-5a1d-bb02-377b2c098fa9",
+   "numero": 94,
+   "nivel": "facil",
+   "contexto": "O capítulo final do livro retoma diretamente a menção a um arcanjo específico, já apresentado em visões anteriores, que se levantaria para atuar como protetor direto do povo de Daniel em um momento de grande crise.",
+   "pergunta": "Quem se levantará para proteger especificamente o povo de Daniel 'naquele tempo', segundo o capítulo 12?",
+   "opcoes": [
+    "O anjo Gabriel",
+    "Miguel, o príncipe",
+    "Um rei humano aliado, não identificado"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:1"
+  },
+  {
+   "id": "e66b0a01-baf3-5fb8-bb8d-a9e51b15dda2",
+   "numero": 95,
+   "nivel": "dificil",
+   "contexto": "Esse período de proteção viria acompanhado de uma descrição extremamente severa sobre a intensidade da crise que o antecederia, comparada a qualquer outro momento já vivido pela humanidade.",
+   "pergunta": "Como é descrito, especificamente, o tempo de angústia mencionado no início do capítulo 12?",
+   "opcoes": [
+    "Um período breve e relativamente ameno",
+    "O maior tempo de angústia desde que existem nações",
+    "Um tempo de prosperidade disfarçada de crise"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:1"
+  },
+  {
+   "id": "6b1d7101-1b73-5338-8973-494d89637732",
+   "numero": 96,
+   "nivel": "facil",
+   "contexto": "Em meio a essa descrição de crise extrema, o capítulo introduz também uma das promessas mais marcantes do livro, relacionada diretamente ao destino final de pessoas já falecidas.",
+   "pergunta": "O que acontecerá especificamente a 'muitos dos que dormem no pó da terra', segundo o capítulo 12?",
+   "opcoes": [
+    "Permanecerão esquecidos para sempre, sem qualquer destino",
+    "Despertarão, alguns para vida eterna e outros para vergonha eterna",
+    "Serão transformados diretamente em seres angelicais"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:2"
+  },
+  {
+   "id": "6dfff22d-f776-5ee7-a723-721bef903337",
+   "numero": 97,
+   "nivel": "dificil",
+   "contexto": "Ao final da revelação, Daniel recebe uma instrução específica e peculiar sobre o que fazer com o conteúdo de tudo o que havia acabado de registrar, relacionada diretamente a um momento futuro determinado.",
+   "pergunta": "O que Daniel foi instruído a fazer com as palavras da profecia, ao final do livro?",
+   "opcoes": [
+    "Divulgá-las imediatamente a todos os reis estrangeiros",
+    "Selar o livro até o tempo do fim",
+    "Destruir completamente o registro escrito"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:4"
+  },
+  {
+   "id": "a1b73da2-9b8d-53be-8ee8-c0d1cad81f8f",
+   "numero": 98,
+   "nivel": "dificil",
+   "contexto": "Entre as últimas promessas reveladas a Daniel, há uma recompensa específica destinada àqueles que, além de serem sábios, também se dedicam ativamente a conduzir outras pessoas pelo caminho da justiça.",
+   "pergunta": "Como serão recompensados, especificamente, os sábios e os que conduzem muitos à justiça, segundo o capítulo 12?",
+   "opcoes": [
+    "Receberão grandes riquezas materiais ainda em vida",
+    "Brilharão como as estrelas, para sempre",
+    "Governarão como reis sobre nações na terra"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:3"
+  },
+  {
+   "id": "fadf24ab-b3fb-5f7f-837d-58e5b7c5a92c",
+   "numero": 99,
+   "nivel": "dificil",
+   "contexto": "Entre as últimas informações cronológicas reveladas a Daniel, um número específico de dias é apresentado como marco a partir da interrupção do sacrifício contínuo até um determinado evento futuro.",
+   "pergunta": "Qual número exato de dias é mencionado como um marco até 'o fim', em uma das contagens do capítulo 12?",
+   "opcoes": [
+    "Mil dias exatos",
+    "Mil duzentos e noventa dias",
+    "Dois mil e trezentos dias"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:11"
+  },
+  {
+   "id": "d08e58d2-aa6c-5715-bc7f-b79677fbbcb0",
+   "numero": 100,
+   "nivel": "dificil",
+   "contexto": "Por fim, um segundo número de dias, ligeiramente maior que o anterior, é apresentado como marco de uma bênção especial reservada a quem conseguisse alcançá-lo.",
+   "pergunta": "Qual número de dias é citado como bênção para quem o alcançar, sendo maior que o número mencionado anteriormente?",
+   "opcoes": [
+    "Mil e trezentos dias",
+    "Mil trezentos e trinta e cinco dias",
+    "Mil e quatrocentos dias"
+   ],
+   "correta": 1,
+   "referencia": "Daniel 12:12"
+  }
+ ]
+}

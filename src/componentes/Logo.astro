@@ -1,0 +1,13 @@
+---
+import Palavra from '../marca/palavra.svg';
+import Seta from './Seta.astro';
+interface Props { class?: string }
+const { class: classe } = Astro.props;
+---
+<span class:list={['logo', classe]}><Seta /><Palavra class="palavra" aria-hidden="true" /></span>
+
+<style is:global>
+  .logo { display: inline-flex; align-items: center; gap: 0.62em; font-size: 1rem; }
+  .logo .seta { height: 1.72em; width: auto; color: var(--ouro); flex: none; }
+  .logo .palavra { height: 1.72em; width: auto; transform: translateY(0.12em); }
+</style>

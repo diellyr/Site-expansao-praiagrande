@@ -1,0 +1,165 @@
+import type {
+  Album, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
+} from '../dominio/tipos';
+import { local, MESES } from '../dominio/datas';
+
+export interface ItemArvore extends ItemMenu { filhos: ItemMenu[] }
+
+export interface PessoaDaEquipe { id: string; nome: string; funcao: string; lider: boolean; foto?: Midia; slug?: string }
+
+export interface GrupoDeMes { chave: string; ano: number; mes: number; nome: string; eventos: Evento[] }
+
+const porId = <T extends { id: string }>(lista: T[]) => new Map(lista.map((x) => [x.id, x]));
+const DURACAO_PADRAO = 3 * 3_600_000;
+
+/** Regras de leitura do conteúdo: o que é próximo, quem é de qual equipe, qual foto usar. */
+export class Site {
+  private midias: Map<string, Midia>;
+  private igrejas: Map<string, Congregacao>;
+  private pessoas: Map<string, Integrante>;
+
+  constructor(readonly dados: Conteudo) {
+    this.midias = porId(dados.midias);
+    this.igrejas = porId(dados.congregacoes);
+    this.pessoas = porId(dados.integrantes);
+  }
+
+  get config() { return this.dados.config; }
+
+  midia(id: string | null | undefined): Midia | undefined {
+    return id ? this.midias.get(id) : undefined;
+  }
+
+  pagina(slug: string): Pagina | undefined {
+    return this.dados.paginas.find((p) => p.slug === slug);
+  }
+
+  menu(): ItemArvore[] {
+    const visiveis = this.dados.menu.filter((i) => i.visivel).sort((a, b) => a.ordem - b.ordem);
+    return visiveis.filter((i) => !i.pai_id).map((i) => ({ ...i, filhos: visiveis.filter((f) => f.pai_id === i.id) }));
+  }
+
+  // Eventos
+
+  fimDe(e: Evento): number {
+    return e.fim ? Date.parse(e.fim) : Date.parse(e.inicio) + DURACAO_PADRAO;
+  }
+
+  proximos(agora = Date.now()): Evento[] {
+    return this.dados.eventos.filter((e) => this.fimDe(e) >= agora).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  }
+
+  realizados(agora = Date.now()): Evento[] {
+    return this.dados.eventos.filter((e) => this.fimDe(e) < agora && !e.cancelado).sort((a, b) => b.inicio.localeCompare(a.inicio));
+  }
+
+  evento(slug: string): Evento | undefined {
+    return this.dados.eventos.find((e) => e.slug === slug);
+  }
+
+  porMes(eventos: Evento[]): GrupoDeMes[] {
+    const grupos = new Map<string, GrupoDeMes>();
+    for (const e of eventos) {
+      const d = local(e.inicio);
+      const chave = `${d.ano}-${String(d.mes).padStart(2, '0')}`;
+      const g = grupos.get(chave) ?? { chave, ano: d.ano, mes: d.mes, nome: MESES[d.mes - 1], eventos: [] };
+      g.eventos.push(e);
+      grupos.set(chave, g);
+    }
+    return [...grupos.values()];
+  }
+
+  /** Nome curto do lugar, endereço completo e coordenadas, venham do evento ou da congregação. */
+  lugar(e: Evento) {
+    const c = this.congregacao(e.congregacao_id);
+    const nome = e.local_nome || (c ? `Congregação ${c.nome}` : '');
+    const endereco = e.endereco || (c ? c.endereco : '');
+    const cidade = e.cidade || c?.cidade || '';
+    const completo = [endereco, c && !e.endereco ? c.bairro : '', cidade].filter(Boolean).join(', ');
+    return { nome, endereco, cidade, completo, lat: e.lat ?? c?.lat ?? null, lng: e.lng ?? c?.lng ?? null, congregacao: c };
+  }
+
+  /** "Curva do S, Praia Grande" */
+  lugarCurto(e: Evento): string {
+    const l = this.lugar(e);
+    if (e.online) return `On-line, ${l.nome}`;
+    const nome = l.congregacao && !e.local_nome ? l.congregacao.nome : l.nome;
+    return nome === l.cidade || !l.cidade ? nome || l.cidade : `${nome}, ${l.cidade}`;
+  }
+
+  // Pessoas e lugares
+
+  congregacao(id: string | null | undefined): Congregacao | undefined {
+    return id ? this.igrejas.get(id) : undefined;
+  }
+
+  congregacoes(): Congregacao[] {
+    return [...this.dados.congregacoes].sort((a, b) => a.ordem - b.ordem);
+  }
+
+  departamentos(): Departamento[] {
+    return [...this.dados.departamentos].sort((a, b) => a.ordem - b.ordem);
+  }
+
+  equipe(departamentoId: string): PessoaDaEquipe[] {
+    return this.dados.equipe
+      .filter((m) => m.departamento_id === departamentoId)
+      .sort((a, b) => a.ordem - b.ordem)
+      .map((m: MembroEquipe) => {
+        const p = m.integrante_id ? this.pessoas.get(m.integrante_id) : undefined;
+        return {
+          id: m.id,
+          nome: m.nome || p?.nome || '',
+          funcao: m.funcao,
+          lider: m.lider,
+          foto: this.midia(m.foto_id ?? p?.foto_id),
+          slug: p?.slug,
+        };
+      });
+  }
+
+  /** Rostos de quem serve nos departamentos, líderes primeiro e sem repetir ninguém. */
+  retratosDasEquipes(): Midia[] {
+    const fotos = new Map<string, Midia>();
+    const todos = this.departamentos().flatMap((d) => this.equipe(d.id));
+    for (const p of [...todos.filter((x) => x.lider), ...todos]) if (p.foto) fotos.set(p.foto.id, p.foto);
+    return [...fotos.values()];
+  }
+
+  departamentosDe(integranteId: string): Departamento[] {
+    const ids = new Set(this.dados.equipe.filter((m) => m.integrante_id === integranteId).map((m) => m.departamento_id));
+    return this.departamentos().filter((d) => ids.has(d.id));
+  }
+
+  integrantes(): Integrante[] {
+    return [...this.dados.integrantes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR') || a.ordem - b.ordem);
+  }
+
+  // Mídia e Palavra
+
+  albuns(): Album[] {
+    return [...this.dados.albuns].sort((a, b) => a.ordem - b.ordem);
+  }
+
+  videos(categoria: Video['categoria'], departamentoId?: string): Video[] {
+    return this.dados.videos
+      .filter((v) => v.categoria === categoria && (!departamentoId || v.departamento_id === departamentoId))
+      .sort((a, b) => a.ordem - b.ordem);
+  }
+
+  testemunhos(): Testemunho[] {
+    return [...this.dados.testemunhos].sort((a, b) => (b.publicado_em ?? '').localeCompare(a.publicado_em ?? ''));
+  }
+
+  versiculos(): Versiculo[] {
+    return this.dados.versiculos.filter((v) => v.ativo).sort((a, b) => a.ordem - b.ordem);
+  }
+
+  /** O mesmo versículo para todo mundo durante o dia inteiro. */
+  versiculoDoDia(agora = new Date()): Versiculo | undefined {
+    const lista = this.versiculos();
+    if (!lista.length) return undefined;
+    const d = local(agora);
+    return lista[Math.floor(Date.UTC(d.ano, d.mes - 1, d.dia) / 86_400_000) % lista.length];
+  }
+}

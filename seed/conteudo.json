@@ -1,0 +1,4679 @@
+{
+ "versao": "semente",
+ "config": {
+  "nome": "Expansão Praia Grande",
+  "slogan": "Uma geração em movimento",
+  "igreja": "Igreja Pentecostal Deus é Amor",
+  "descricao": "Ministério de jovens da Igreja Pentecostal Deus é Amor em Praia Grande, SP: eventos, congregações, departamentos, estudos e testemunhos da mocidade.",
+  "email": "expansaopraiagrande@gmail.com",
+  "instagram": "expansao.praiagrande",
+  "youtube": "",
+  "whatsapp": "",
+  "agenda_google": "https://calendar.google.com/calendar/u/0?cid=MzgwYWE3MzY0ODdmNjliMmJkYjFiMmNkMzU3MTJkMWNlZTJiMjIzZDdkMTBlNTMxYmRjMTVmMjY2ZTg1ZjcwNEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t",
+  "aparecer_no_google": false,
+  "aviso_topo": "",
+  "aviso_topo_url": "",
+  "musica_titulo": "Tema da Expansão",
+  "musica_url": "/midia/audio/tema-da-expansao.mp3",
+  "filme_url": "/midia/filme/uma-geracao-em-movimento.mp4",
+  "filme_capa": "/midia/filme/uma-geracao-em-movimento-1280.webp",
+  "imagem_compartilhar": "/compartilhar.jpg"
+ },
+ "menu": [
+  {
+   "id": "55a66c13-8248-5a74-ba4d-a9e11330cb16",
+   "rotulo": "Início",
+   "url": "/",
+   "pai_id": null,
+   "ordem": 1,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "8d2fd191-33b1-5ad4-a974-461ef4b26c48",
+   "rotulo": "Quem somos",
+   "url": "/quem-somos",
+   "pai_id": null,
+   "ordem": 2,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "4d44b6dc-535f-53db-9700-25a114964ad3",
+   "rotulo": "Eventos",
+   "url": "/eventos",
+   "pai_id": null,
+   "ordem": 3,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "57db9b3a-c7c2-5c1b-bb22-9298af3dee41",
+   "rotulo": "Próximos eventos",
+   "url": "/eventos",
+   "pai_id": "4d44b6dc-535f-53db-9700-25a114964ad3",
+   "ordem": 1,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "ac600388-fd92-56a4-bf58-a3ade1fea912",
+   "rotulo": "Calendário de eventos",
+   "url": "/eventos/calendario",
+   "pai_id": "4d44b6dc-535f-53db-9700-25a114964ad3",
+   "ordem": 2,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "34bb1c07-fe61-5025-86d1-d10d0077d6f7",
+   "rotulo": "Eventos realizados",
+   "url": "/eventos/realizados",
+   "pai_id": "4d44b6dc-535f-53db-9700-25a114964ad3",
+   "ordem": 3,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "6b9cf499-8db9-573c-a0ef-84a00bf4857b",
+   "rotulo": "Congregações",
+   "url": "/congregacoes",
+   "pai_id": null,
+   "ordem": 4,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "742ffacb-6121-5105-a5f2-d2b9343a7af4",
+   "rotulo": "Integrantes",
+   "url": "/integrantes",
+   "pai_id": null,
+   "ordem": 5,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "rotulo": "Departamentos",
+   "url": "/departamentos",
+   "pai_id": null,
+   "ordem": 6,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "bfb9239b-3b0b-59e9-8047-689119c34ae6",
+   "rotulo": "Adore",
+   "url": "/departamentos/adore",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 1,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "279435e7-2952-5c77-a566-6647d940bd95",
+   "rotulo": "Adore Banda",
+   "url": "/departamentos/adore-banda",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 2,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "f6286084-6833-5dd5-9574-f5ea57ede0a0",
+   "rotulo": "Criative",
+   "url": "/departamentos/criative",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 3,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "3613fbe6-0f54-55fc-a974-8ea19fc57b34",
+   "rotulo": "Reação",
+   "url": "/departamentos/reacao",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 4,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "b04b3c20-a632-542a-bbbe-a7bd2da647b4",
+   "rotulo": "Simplifique",
+   "url": "/departamentos/simplifique",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 5,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "7fa744ab-fdb2-5f6b-815f-4f8a26fb1216",
+   "rotulo": "Discipulus",
+   "url": "/departamentos/discipulus",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 6,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "5789c081-8cbf-508a-a1d1-ceaff2bf42d0",
+   "rotulo": "Conselheiros",
+   "url": "/departamentos/conselheiros",
+   "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
+   "ordem": 7,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "2aac39e6-3689-5981-ab52-77c467b6f8a5",
+   "rotulo": "Galeria",
+   "url": "/galeria",
+   "pai_id": null,
+   "ordem": 7,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "69b25cad-decd-51c7-945e-57167a77090e",
+   "rotulo": "Vídeos",
+   "url": "/videos",
+   "pai_id": null,
+   "ordem": 8,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "782e9101-11ce-5ad7-b413-b24e66bbf1a3",
+   "rotulo": "Aprendizado",
+   "url": "/aprendizado",
+   "pai_id": null,
+   "ordem": 9,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "e217d3ef-39e2-5287-a725-a07017791ee9",
+   "rotulo": "Enquete bíblica: Daniel",
+   "url": "/aprendizado/enquete-daniel",
+   "pai_id": "782e9101-11ce-5ad7-b413-b24e66bbf1a3",
+   "ordem": 1,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "828772a4-56ca-5850-a3db-4335cf485b80",
+   "rotulo": "Quem sou eu?",
+   "url": "/aprendizado/quem-e-voce",
+   "pai_id": "782e9101-11ce-5ad7-b413-b24e66bbf1a3",
+   "ordem": 2,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "e4d877f2-9f00-51a8-a447-85d3b9ab20be",
+   "rotulo": "Quiz: quem sou eu?",
+   "url": "/aprendizado/quiz-quem-sou-eu",
+   "pai_id": "782e9101-11ce-5ad7-b413-b24e66bbf1a3",
+   "ordem": 3,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "19eb0f4b-db44-5998-ad3f-2fdb38b5814a",
+   "rotulo": "Tabela do namoro cristão",
+   "url": "/aprendizado/namoro-cristao",
+   "pai_id": "782e9101-11ce-5ad7-b413-b24e66bbf1a3",
+   "ordem": 4,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "908763ff-b528-5095-ad24-da985a21d920",
+   "rotulo": "Contato",
+   "url": "/contato",
+   "pai_id": null,
+   "ordem": 10,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "5f02f3fa-aa97-5f63-b32c-6ab0a2e4da68",
+   "rotulo": "Fale conosco",
+   "url": "/contato",
+   "pai_id": "908763ff-b528-5095-ad24-da985a21d920",
+   "ordem": 1,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "147a368c-e4f9-5869-a331-bc70a995baf2",
+   "rotulo": "Testemunhos",
+   "url": "/testemunhos",
+   "pai_id": "908763ff-b528-5095-ad24-da985a21d920",
+   "ordem": 2,
+   "visivel": true,
+   "nova_aba": false
+  },
+  {
+   "id": "8b357c27-db17-5e95-8916-b21edc344825",
+   "rotulo": "Banco de ideias",
+   "url": "/ideias",
+   "pai_id": "908763ff-b528-5095-ad24-da985a21d920",
+   "ordem": 3,
+   "visivel": true,
+   "nova_aba": false
+  }
+ ],
+ "paginas": [
+  {
+   "id": "9b115e40-2656-5956-beba-af0713f849e6",
+   "slug": "inicio",
+   "titulo": "Expansão Praia Grande",
+   "descricao": "A mocidade da Igreja Pentecostal Deus é Amor em Praia Grande, unida em torno da Palavra.",
+   "tipo": "sistema",
+   "conteudo": {
+    "hero_titulo": "Uma geração em movimento",
+    "hero_texto": "Somos a mocidade da Igreja Pentecostal Deus é Amor em Praia Grande. Dez congregações, uma só juventude, um só Senhor.",
+    "hero_midia": "22006a7a-fc54-5f0f-8f82-86cda5b04a59",
+    "hero_botao": "Próximos eventos",
+    "hero_botao_url": "/eventos",
+    "hero_botao2": "Conheça a Expansão",
+    "hero_botao2_url": "/quem-somos",
+    "versiculo_texto": "*Amplia* o lugar da tua tenda, e as cortinas das tuas habitações se *estendam*; não o impeças; *alonga* as tuas cordas e _firma bem_ as tuas estacas.",
+    "versiculo_ref": "Isaías 54:2",
+    "quem_titulo": "Quem somos",
+    "quem_texto": "A Expansão Praia Grande é um ministério dedicado à mocidade de todas as congregações da nossa cidade. Nosso objetivo é promover a união, o crescimento espiritual e a troca de experiências entre jovens.",
+    "quem_midia": "2f3b26d3-a3be-57ad-9596-8dd5c278714d",
+    "eventos_titulo": "Nossos eventos",
+    "eventos_texto": "Estamos sempre organizando eventos e atividades para a mocidade. Confira nossa escala de eventos e participe das nossas reuniões!",
+    "congregacoes_titulo": "Nossas congregações",
+    "congregacoes_texto": "Cultos todos os dias, a partir das 19h30. Cada congregação tem seus cultos de mocidade em dias diferentes.",
+    "pessoas_titulo": "Integrantes e departamentos",
+    "pessoas_texto": "Conheça nossos líderes, as equipes que estão à frente dos departamentos de jovens e cada integrante. Juntos, trabalhamos para expandir a mocidade em nossa cidade.",
+    "filme_titulo": "Aumente o som",
+    "filme_texto": "O filme da nossa marca e o tema da Expansão, para ouvir enquanto você navega pelo site.",
+    "videos_titulo": "Vídeos",
+    "videos_texto": "Mensagens curtas para fortalecer a sua semana.",
+    "aprendizado_titulo": "Aprendizado",
+    "aprendizado_texto": "Enquetes, quizzes e estudos para conhecer mais a Palavra, sozinho ou com toda a mocidade.",
+    "testemunhos_titulo": "Testemunhos",
+    "testemunhos_texto": "O que Deus fez na sua vida pode fortalecer outro jovem. Conte para a gente.",
+    "ideias_titulo": "Banco de ideias",
+    "ideias_texto": "Temos um espaço para compartilhar ideias e sugestões. Sua contribuição é importante para o nosso crescimento coletivo!",
+    "contato_titulo": "Queremos ouvir você",
+    "contato_texto": "Vamos expandir juntos. Fale com a gente pelo formulário, pelo e-mail ou pelo Instagram."
+   },
+   "blocos": [],
+   "capa_id": "09704671-f0ef-5ce9-ac9d-6372fe43e8a5",
+   "publicado": true
+  },
+  {
+   "id": "2fd338eb-a9c2-5add-8fdc-772edec96886",
+   "slug": "quem-somos",
+   "titulo": "Quem somos",
+   "descricao": "O que é o Ministério Expansão Jovem de Praia Grande, o que fazemos e em que acreditamos.",
+   "tipo": "sistema",
+   "conteudo": {
+    "chamada": "O que é o Ministério Expansão Jovem de Praia Grande?",
+    "texto": "Somos o ministério de jovens da Igreja Pentecostal Deus é Amor, dedicado a todas as congregações da nossa cidade de Praia Grande. Aqui acreditamos que seguir a Cristo não é apenas uma tradição, é um estilo de vida.\n\nNossa missão é fortalecer jovens com valores e princípios bíblicos que atravessam gerações. Queremos ver uma juventude que conhece a Palavra, vive o Evangelho e impacta o mundo ao seu redor.\n\nO Ministério Expansão existe para despertar propósito, formar caráter e levantar jovens que façam a diferença onde estiverem: na igreja, na escola, no trabalho e na sociedade.",
+    "destaque": "Mais do que encontros, somos uma geração que decidiu viver aquilo que Jesus ensinou.",
+    "fazemos_titulo": "O que nós fazemos",
+    "fazemos_texto": "Nosso foco é promover a união e o desenvolvimento espiritual da juventude. Com departamentos dedicados, trabalhamos para proporcionar um ambiente acolhedor onde os jovens possam se sentir à vontade para expressar suas ideias e testemunhos.\n\nAlém disso, temos uma seção especial com frases bíblicas que inspiram e motivam, ajudando cada um a encontrar seu propósito e conexão com a fé.",
+    "encontra_titulo": "O que você encontra por aqui",
+    "encontra_texto": "Aqui você encontra informações sobre eventos, escalas internas dos jovens e detalhes sobre cada departamento com seus líderes e equipes.\n\nQueremos ser um espaço onde a juventude possa se conectar, crescer e compartilhar experiências, além de promover a troca de ideias e inspiração através de estudos bíblicos e testemunhos.",
+    "midia_1": "df175a9d-3102-58f2-b8e6-fce9b26d270c",
+    "midia_2": "4e5dc7ae-6320-5357-83a9-56a482e1a9f9",
+    "midia_3": "f320b52e-b071-5284-b895-d5882765b95e",
+    "versiculos_titulo": "Palavras que nos movem"
+   },
+   "blocos": [],
+   "capa_id": "df175a9d-3102-58f2-b8e6-fce9b26d270c",
+   "publicado": true
+  },
+  {
+   "id": "40ff7024-45f4-5822-bfaa-4632383115ff",
+   "slug": "eventos",
+   "titulo": "Eventos",
+   "descricao": "Agenda da mocidade: cultos, ignições, imersões e vigílias da Expansão Praia Grande.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Estamos sempre organizando eventos e atividades para a mocidade. Confira nossa escala e participe das nossas reuniões!",
+    "vazio": "Nenhum evento marcado por enquanto. Volte em breve ou acompanhe pelo Instagram."
+   },
+   "blocos": [],
+   "capa_id": "1b97daf9-a37f-5141-aa1d-766ea00feab1",
+   "publicado": true
+  },
+  {
+   "id": "3adb14e0-2ab3-5bbe-9da1-e991c8f0ef81",
+   "slug": "congregacoes",
+   "titulo": "Congregações",
+   "descricao": "Endereços e dias de culto de mocidade das congregações de Praia Grande.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Cultos todos os dias, a partir das 19h30. Cada congregação tem cultos locais de mocidade em dias diferentes, conforme a lista abaixo.",
+    "nota": "Para ver os dias de evento da Expansão, abra a página de *Eventos*."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "fb2467ac-c3f5-5d12-9a0a-abb4b0643f09",
+   "slug": "integrantes",
+   "titulo": "Integrantes",
+   "descricao": "Os jovens que fazem a Expansão acontecer.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Conheça nossos líderes, as equipes que estão à frente dos departamentos de jovens e cada integrante. Juntos, trabalhamos para expandir a mocidade em nossa cidade."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "65909b7c-3f53-53b0-ae93-858143c4ecab",
+   "slug": "departamentos",
+   "titulo": "Departamentos",
+   "descricao": "Os departamentos da mocidade e as equipes que servem em cada um.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Cada departamento é uma forma de servir. Conheça os líderes e as equipes que estão à frente da mocidade."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "ec054ee9-de94-5531-8eac-be44f710f05d",
+   "slug": "galeria",
+   "titulo": "Galeria",
+   "descricao": "Fotos dos cultos, eventos e momentos de oração da mocidade.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Momentos que marcaram a nossa caminhada."
+   },
+   "blocos": [],
+   "capa_id": "cc266878-e305-51db-93db-a393f2f5323a",
+   "publicado": true
+  },
+  {
+   "id": "8da13803-37f2-5234-a2f6-01d6a9a9e06d",
+   "slug": "videos",
+   "titulo": "Vídeos",
+   "descricao": "Mensagens em vídeo da Expansão e o repertório do Adore.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Mensagens curtas para fortalecer a sua semana."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "fb6bcdc4-2c0b-5571-81c8-a3ff4211c0ce",
+   "slug": "contato",
+   "titulo": "Contato",
+   "descricao": "Fale com a Expansão Praia Grande.",
+   "tipo": "sistema",
+   "conteudo": {
+    "chamada": "Entre em contato conosco",
+    "texto": "Queremos ouvir você hoje, vamos expandir juntos.",
+    "nota": "Nosso objetivo é unir as juventudes das congregações em nossa cidade. Sinta-se livre para compartilhar suas ideias e testemunhos. Estamos aqui para ouvir você!"
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "c67ec0a5-12b9-51b6-a8b2-5f8eec20c014",
+   "slug": "aprendizado",
+   "titulo": "Aprendizado",
+   "descricao": "Enquetes, quizzes, estudos e reflexões para a mocidade.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "Enquetes, quizzes e estudos para conhecer mais a Palavra, sozinho ou com toda a mocidade reunida."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "ce6d94eb-2e21-5443-9aed-103eada4d51d",
+   "slug": "testemunhos",
+   "titulo": "Testemunhos",
+   "descricao": "O que Deus tem feito na vida dos jovens da Expansão.",
+   "tipo": "sistema",
+   "conteudo": {
+    "chamada": "O que Deus fez na sua vida?",
+    "texto": "Um testemunho fortalece quem ouve e glorifica a Deus. Escreva o seu: nossa liderança lê com carinho antes de publicar.",
+    "vazio": "Ainda não publicamos testemunhos por aqui. O primeiro pode ser o seu.",
+    "versiculo_texto": "E eles o venceram pelo sangue do Cordeiro e pela palavra do seu testemunho; e não amaram a sua vida até à morte.",
+    "versiculo_ref": "Apocalipse 12:11",
+    "exemplos_titulo": "A Bíblia está cheia de testemunhos de jovens",
+    "exemplos": [
+     {
+      "nome": "José",
+      "texto": "como, pois, faria eu este tamanho mal e pecaria contra Deus?",
+      "ref": "Gênesis 39:9",
+      "nota": "Longe de casa, escolheu não pecar contra Deus."
+     },
+     {
+      "nome": "Samuel",
+      "texto": "Fala, porque o teu servo ouve.",
+      "ref": "1 Samuel 3:10",
+      "nota": "Ainda menino, aprendeu a reconhecer a voz de Deus."
+     },
+     {
+      "nome": "Davi",
+      "texto": "Tu vens a mim com espada, e com lança, e com escudo; porém eu vou a ti em nome do SENHOR dos Exércitos.",
+      "ref": "1 Samuel 17:45",
+      "nota": "O mais novo da casa enfrentou o gigante."
+     },
+     {
+      "nome": "Ester",
+      "texto": "Quem sabe se para tal tempo como este chegaste a este reino?",
+      "ref": "Ester 4:14",
+      "nota": "Arriscou a própria vida pelo seu povo."
+     },
+     {
+      "nome": "Daniel",
+      "texto": "E Daniel assentou no seu coração não se contaminar.",
+      "ref": "Daniel 1:8",
+      "nota": "Fiel a Deus dentro da Babilônia."
+     },
+     {
+      "nome": "Timóteo",
+      "texto": "Desde a tua meninice, sabes as sagradas letras.",
+      "ref": "2 Timóteo 3:15",
+      "nota": "Recebeu a fé em casa e serviu à igreja ainda jovem."
+     }
+    ]
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "863074be-094e-5f3a-b4a9-473dbb961b7f",
+   "slug": "ideias",
+   "titulo": "Banco de ideias",
+   "descricao": "Compartilhe ideias e sugestões com a Expansão.",
+   "tipo": "sistema",
+   "conteudo": {
+    "chamada": "Qual é a sua ideia?",
+    "texto": "Temos um espaço para compartilhar ideias e sugestões. Sua contribuição é importante para o nosso crescimento coletivo!",
+    "vazio": "As ideias aprovadas pela liderança aparecem aqui."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  },
+  {
+   "id": "54d6aa23-ab9b-5544-8315-4ec25138c2e1",
+   "slug": "privacidade",
+   "titulo": "Privacidade",
+   "descricao": "Como cuidamos dos seus dados neste site.",
+   "tipo": "sistema",
+   "conteudo": {
+    "texto": "# O que coletamos\nSó o que você escreve nos formulários: nome, e-mail e a mensagem, o testemunho ou a ideia que você envia. Quem tem acesso à área interna também tem um cadastro com nome, e-mail e função.\n\n# Para que usamos\nPara responder ao seu contato, publicar testemunhos e ideias que você autorizou e organizar as atividades da mocidade. Não vendemos nem compartilhamos dados com terceiros para publicidade.\n\n# Quem vê\nApenas a administração do site e os líderes autorizados. Seu e-mail nunca é publicado.\n\n# Fotos\nAs fotos mostram cultos, eventos e integrantes da mocidade. Se você ou seu filho aparece em alguma imagem e prefere que ela seja retirada, escreva para expansaopraiagrande@gmail.com que nós removemos.\n\n# Seus direitos\nVocê pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, como garante a Lei Geral de Proteção de Dados (Lei 13.709/2018). Basta escrever para expansaopraiagrande@gmail.com."
+   },
+   "blocos": [],
+   "capa_id": null,
+   "publicado": true
+  }
+ ],
+ "versiculos": [
+  {
+   "id": "17edd42a-fe8a-5393-af4e-ba4b1cb0a7c7",
+   "texto": "Ninguém despreze a tua mocidade; mas sê o exemplo dos fiéis, na palavra, no trato, no amor, no espírito, na fé, na pureza.",
+   "referencia": "1 Timóteo 4:12",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "ddf87ecc-b2b4-5d2c-935c-efde5def742d",
+   "texto": "Lembra-te do teu Criador nos dias da tua mocidade.",
+   "referencia": "Eclesiastes 12:1",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "2a3c265e-12c1-5a57-9a70-0503ca8196e3",
+   "texto": "Não me escolhestes vós a mim, mas eu vos escolhi a vós, e vos nomeei, para que vades e deis fruto, e o vosso fruto permaneça.",
+   "referencia": "João 15:16",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "cd012842-1398-531b-96e4-339ebd198b90",
+   "texto": "Como purificará o jovem o seu caminho? Observando-o conforme a tua palavra.",
+   "referencia": "Salmos 119:9",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "6dcb7cb1-57c5-59ab-b509-4d81876cf31e",
+   "texto": "Eu vos escrevi, jovens, porque sois fortes, e a palavra de Deus está em vós, e já vencestes o maligno.",
+   "referencia": "1 João 2:14",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "cc443036-e92a-5d20-bff6-41b98b8c712d",
+   "texto": "Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o SENHOR, teu Deus, é contigo, por onde quer que andares.",
+   "referencia": "Josué 1:9",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "df03d6c2-2c13-56c8-b6c0-baf38389ce0d",
+   "texto": "Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte;",
+   "referencia": "Mateus 5:14",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "b47d845c-19d3-5dd4-b6c9-7ebc7e29c90c",
+   "texto": "E há de ser que, depois, derramarei o meu Espírito sobre toda a carne, e vossos filhos e vossas filhas profetizarão, os vossos velhos terão sonhos, os vossos jovens terão visões.",
+   "referencia": "Joel 2:28",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "e0b0cfc7-f1cf-53dd-836f-2251fd8955d2",
+   "texto": "Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-eis testemunhas tanto em Jerusalém como em toda a Judeia e Samaria e até aos confins da terra.",
+   "referencia": "Atos 1:8",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "19e42505-6bf4-5b9f-8f6a-465f7d78fa14",
+   "texto": "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido, para que anuncieis as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz;",
+   "referencia": "1 Pedro 2:9",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 10,
+   "ativo": true
+  },
+  {
+   "id": "69d2b1dd-3c16-568c-a2d8-7ef00a2cba0c",
+   "texto": "E não vos conformeis com este mundo, mas transformai-vos pela renovação do vosso entendimento, para que experimenteis qual seja a boa, agradável e perfeita vontade de Deus.",
+   "referencia": "Romanos 12:2",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 11,
+   "ativo": true
+  },
+  {
+   "id": "6e9bf200-dbd3-5436-8abf-aabc1fe2334d",
+   "texto": "Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento.",
+   "referencia": "Provérbios 3:5",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 12,
+   "ativo": true
+  },
+  {
+   "id": "a117a572-35cc-5a73-a324-9098de5dae41",
+   "texto": "Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",
+   "referencia": "Mateus 6:33",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 13,
+   "ativo": true
+  },
+  {
+   "id": "dead4db6-ef38-55f7-81f0-37a0a9225d0e",
+   "texto": "Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.",
+   "referencia": "Salmos 119:105",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 14,
+   "ativo": true
+  },
+  {
+   "id": "6647fc10-8b08-5036-8886-ddfd2e1dda10",
+   "texto": "Porque eu bem sei os pensamentos que penso de vós, diz o SENHOR; pensamentos de paz e não de mal, para vos dar o fim que esperais.",
+   "referencia": "Jeremias 29:11",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 15,
+   "ativo": true
+  },
+  {
+   "id": "a1b68a9a-9afa-53b4-9c2c-fdf4c4a039e2",
+   "texto": "Mas os que esperam no SENHOR renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.",
+   "referencia": "Isaías 40:31",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 16,
+   "ativo": true
+  },
+  {
+   "id": "58140515-9cea-52ce-95e3-165a3dab8730",
+   "texto": "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.",
+   "referencia": "João 8:12",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 17,
+   "ativo": true
+  },
+  {
+   "id": "91d9892d-fafa-58ab-a047-b30241a04c6c",
+   "texto": "Foge, também, dos desejos da mocidade; e segue a justiça, a fé, o amor e a paz com os que, com um coração puro, invocam o Senhor.",
+   "referencia": "2 Timóteo 2:22",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 18,
+   "ativo": true
+  },
+  {
+   "id": "3a5d78a8-9737-58f1-a6f2-f2df098cc8cc",
+   "texto": "Posso todas as coisas naquele que me fortalece.",
+   "referencia": "Filipenses 4:13",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 19,
+   "ativo": true
+  },
+  {
+   "id": "1c3083f3-3b1c-5bd4-9bfe-a8408ba5dee3",
+   "texto": "Oh! Quão bom e quão suave é que os irmãos vivam em união!",
+   "referencia": "Salmos 133:1",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 20,
+   "ativo": true
+  },
+  {
+   "id": "93f0a08b-90f3-5865-b6e5-ee16a0bef7db",
+   "texto": "Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.",
+   "referencia": "João 14:6",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 21,
+   "ativo": true
+  },
+  {
+   "id": "27dff0e8-63a9-541e-9476-b3f9b175a436",
+   "texto": "Bom é para o homem suportar o jugo na sua mocidade;",
+   "referencia": "Lamentações 3:27",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 22,
+   "ativo": true
+  },
+  {
+   "id": "fd475d42-9f8e-5bc0-82ac-2cacd6ef4d02",
+   "texto": "Porque somos feitura sua, criados em Cristo Jesus para as boas obras, as quais Deus preparou para que andássemos nelas.",
+   "referencia": "Efésios 2:10",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 23,
+   "ativo": true
+  },
+  {
+   "id": "d5c8ff12-519a-576b-a118-cc98cdcccaa4",
+   "texto": "Ide por todo o mundo, pregai o evangelho a toda criatura.",
+   "referencia": "Marcos 16:15",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 24,
+   "ativo": true
+  },
+  {
+   "id": "7edc320a-df4e-5113-a2c4-b4237a978343",
+   "texto": "Amplia o lugar da tua tenda, e as cortinas das tuas habitações se estendam; não o impeças; alonga as tuas cordas e firma bem as tuas estacas.",
+   "referencia": "Isaías 54:2",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 25,
+   "ativo": true
+  },
+  {
+   "id": "5e855f07-1260-5ced-a5de-0d96066898c4",
+   "texto": "Vigiai e orai, para que não entreis em tentação.",
+   "referencia": "Mateus 26:41",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 26,
+   "ativo": true
+  },
+  {
+   "id": "e1d0d5c6-57e0-5cae-9024-7edb137e9deb",
+   "texto": "Não sejais vagarosos no cuidado; sede fervorosos no espírito, servindo ao Senhor;",
+   "referencia": "Romanos 12:11",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 27,
+   "ativo": true
+  },
+  {
+   "id": "e6b05093-1c71-5b2a-9c36-0204fc3a7402",
+   "texto": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+   "referencia": "João 3:16",
+   "versao": "ARC",
+   "palavras_de_jesus": true,
+   "tema": "geral",
+   "ordem": 28,
+   "ativo": true
+  },
+  {
+   "id": "c4ca45fe-7a30-55e5-8b3e-e9f4f512e1d9",
+   "texto": "Alegrei-me quando me disseram: Vamos à Casa do SENHOR!",
+   "referencia": "Salmos 122:1",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 29,
+   "ativo": true
+  },
+  {
+   "id": "f4ab292b-6240-5dd8-9abf-78eb46306e06",
+   "texto": "Os que semeiam em lágrimas segarão com alegria.",
+   "referencia": "Salmos 126:5",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 30,
+   "ativo": true
+  },
+  {
+   "id": "7df482b0-c923-50bd-a04c-6d5e8a8c54d3",
+   "texto": "Não deixando a nossa congregação, como é costume de alguns; antes, admoestando-nos uns aos outros.",
+   "referencia": "Hebreus 10:25",
+   "versao": "ARC",
+   "palavras_de_jesus": false,
+   "tema": "geral",
+   "ordem": 31,
+   "ativo": true
+  }
+ ],
+ "midias": [
+  {
+   "id": "22006a7a-fc54-5f0f-8f82-86cda5b04a59",
+   "caminho": "temas/abertura-mocidade",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    640,
+    960,
+    1600,
+    2200
+   ],
+   "w": 2200,
+   "h": 947,
+   "alt": "Mocidade da Expansão reunida e sorrindo depois do culto, quase todos com a camiseta dourada",
+   "foco": [
+    94,
+    42
+   ],
+   "cor": "#827568"
+  },
+  {
+   "id": "09704671-f0ef-5ce9-ac9d-6372fe43e8a5",
+   "caminho": "galeria/mocidade-reunida",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "w": 2400,
+   "h": 1351,
+   "alt": "Mocidade da Expansão reunida e sorrindo depois do culto, quase todos com a camiseta dourada",
+   "foco": [
+    50,
+    58
+   ],
+   "cor": "#8b8278"
+  },
+  {
+   "id": "14c16f5e-b559-5f53-8e07-64fa8c7402fe",
+   "caminho": "galeria/igreja-vista-do-pulpito",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 1280,
+   "alt": "Igreja cheia vista do púlpito, com duas jovens conduzindo o louvor",
+   "foco": [
+    50,
+    62
+   ],
+   "cor": "#7b7877"
+  },
+  {
+   "id": "f320b52e-b071-5284-b895-d5882765b95e",
+   "caminho": "galeria/lideres-geracao-eleita",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    900
+   ],
+   "w": 900,
+   "h": 1600,
+   "alt": "Três líderes sorrindo em frente ao painel “Geração Eleita”",
+   "foco": [
+    50,
+    40
+   ],
+   "cor": "#968d80"
+  },
+  {
+   "id": "fd54b1db-8ec8-5376-bb46-50dcedd00771",
+   "caminho": "galeria/jovens-em-oracao",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    739
+   ],
+   "w": 739,
+   "h": 1600,
+   "alt": "Jovens em oração durante o culto",
+   "foco": [
+    55,
+    40
+   ],
+   "cor": "#736a67"
+  },
+  {
+   "id": "b978dc0e-ad79-5d48-8e54-6f307cd6cba7",
+   "caminho": "galeria/jovens-no-louvor",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    739
+   ],
+   "w": 739,
+   "h": 1600,
+   "alt": "Jovens de pé, cantando com a letra no celular",
+   "foco": [
+    50,
+    45
+   ],
+   "cor": "#675856"
+  },
+  {
+   "id": "df175a9d-3102-58f2-b8e6-fce9b26d270c",
+   "caminho": "galeria/circulo-no-altar",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "w": 2400,
+   "h": 1600,
+   "alt": "Culto visto de cima: jovens de camiseta dourada em círculo no altar enquanto a igreja canta",
+   "foco": [
+    45,
+    45
+   ],
+   "cor": "#5e554e"
+  },
+  {
+   "id": "1b97daf9-a37f-5141-aa1d-766ea00feab1",
+   "caminho": "galeria/igreja-cheia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1067,
+   "alt": "Igreja cheia durante o culto da mocidade",
+   "foco": [
+    50,
+    55
+   ],
+   "cor": "#6b6566"
+  },
+  {
+   "id": "5fd0b1d2-c13a-5718-a68b-e06b820fa31c",
+   "caminho": "galeria/louvor-na-bateria",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1066,
+   "alt": "Jovem tocando bateria com a banda do louvor",
+   "foco": [
+    35,
+    50
+   ],
+   "cor": "#544c42"
+  },
+  {
+   "id": "4e5dc7ae-6320-5357-83a9-56a482e1a9f9",
+   "caminho": "galeria/ensaio-geracao-eleita",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1067,
+   "alt": "Grupo cantando em frente ao painel “Geração Eleita”",
+   "foco": [
+    45,
+    45
+   ],
+   "cor": "#564f44"
+  },
+  {
+   "id": "05093e22-dce6-582a-bd42-41f34f27031a",
+   "caminho": "galeria/coral-no-altar",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 739,
+   "alt": "Coral da mocidade cantando no altar, visto do fundo da igreja",
+   "foco": [
+    50,
+    45
+   ],
+   "cor": "#615a50"
+  },
+  {
+   "id": "2f3b26d3-a3be-57ad-9596-8dd5c278714d",
+   "caminho": "galeria/maos-erguidas",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "w": 2400,
+   "h": 1600,
+   "alt": "Jovem de camiseta dourada com a mão erguida em adoração no meio da igreja",
+   "foco": [
+    38,
+    42
+   ],
+   "cor": "#625a51"
+  },
+  {
+   "id": "cc266878-e305-51db-93db-a393f2f5323a",
+   "caminho": "galeria/igreja-de-pe",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1066,
+   "alt": "Igreja de pé, com as mãos erguidas durante o louvor",
+   "foco": [
+    50,
+    45
+   ],
+   "cor": "#49413c"
+  },
+  {
+   "id": "8ea21f11-f85c-5c73-861f-7ec001fa5d9a",
+   "caminho": "galeria/irmaos-orando",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 739,
+   "alt": "Irmãos de terno orando com as mãos levantadas",
+   "foco": [
+    66,
+    38
+   ],
+   "cor": "#847c75"
+  },
+  {
+   "id": "b719dac4-0cee-57b5-8e00-0ed1f5020c87",
+   "caminho": "galeria/oracao-de-terno",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    739
+   ],
+   "w": 739,
+   "h": 1600,
+   "alt": "Jovem de terno orando com as mãos unidas",
+   "foco": [
+    50,
+    35
+   ],
+   "cor": "#827873"
+  },
+  {
+   "id": "fc20df6a-86bb-5db1-a5c1-eeb8a77e640a",
+   "caminho": "galeria/jovem-em-oracao",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    739
+   ],
+   "w": 739,
+   "h": 1600,
+   "alt": "Jovem de terno em oração, apoiado na cadeira da frente",
+   "foco": [
+    55,
+    38
+   ],
+   "cor": "#7e7571"
+  },
+  {
+   "id": "e654081f-7148-55b6-8697-3391db8c8660",
+   "caminho": "congregacoes/guilhermina",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 426,
+   "alt": "Culto na congregação Guilhermina, com o painel “Raízes”",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6a6866"
+  },
+  {
+   "id": "144677b6-8f26-5e63-9762-63143258471b",
+   "caminho": "congregacoes/tude-bastos",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    594
+   ],
+   "w": 594,
+   "h": 391,
+   "alt": "Fachada da congregação Tude Bastos",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#9d9c96"
+  },
+  {
+   "id": "5eed9863-5cb9-5346-80d5-26ace829cea5",
+   "caminho": "congregacoes/vila-sonia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    587
+   ],
+   "w": 587,
+   "h": 703,
+   "alt": "Fachada da congregação Vila Sônia",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#76726c"
+  },
+  {
+   "id": "c224a59c-c423-5668-a251-e44da1dff9cf",
+   "caminho": "congregacoes/caieiras",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    951
+   ],
+   "w": 951,
+   "h": 821,
+   "alt": "Fachada da congregação Caieiras",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#61747e"
+  },
+  {
+   "id": "e8b8a7f7-75b2-5602-84ef-4ff214bf8927",
+   "caminho": "congregacoes/anhanguera",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 394,
+   "alt": "Fachada da congregação Anhanguera",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#847b6a"
+  },
+  {
+   "id": "6d80036a-f921-52ae-9738-777c2e1fd7a3",
+   "caminho": "congregacoes/quietude",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    860
+   ],
+   "w": 860,
+   "h": 723,
+   "alt": "Fachada da congregação Quietude",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#8a8d89"
+  },
+  {
+   "id": "da08d95a-4dd3-593e-ba34-b8c39d5f2358",
+   "caminho": "congregacoes/curva-do-s",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    798
+   ],
+   "w": 798,
+   "h": 651,
+   "alt": "Fachada amarela da congregação Curva do S",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#b1b29d"
+  },
+  {
+   "id": "6a794dbc-eb2e-50a7-bb5a-468a4a0c4860",
+   "caminho": "congregacoes/esmeralda",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    768
+   ],
+   "w": 768,
+   "h": 422,
+   "alt": "Fachada da congregação Esmeralda",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#8a9190"
+  },
+  {
+   "id": "3a03d197-3ab6-54d4-82c3-12401a9cdfc5",
+   "caminho": "congregacoes/samambaia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    478
+   ],
+   "w": 478,
+   "h": 485,
+   "alt": "Fachada da congregação Samambaia",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#989790"
+  },
+  {
+   "id": "400c96e5-dbd0-5753-8fa0-a3ddc489503c",
+   "caminho": "congregacoes/jardim-princesa",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    611
+   ],
+   "w": 611,
+   "h": 500,
+   "alt": "Fachada da congregação Jardim Princesa",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#82827e"
+  },
+  {
+   "id": "5b211b5c-7c36-5dfa-b256-21abe182a07d",
+   "caminho": "eventos/cartaz-voltemos-ao-inicio",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    900
+   ],
+   "w": 900,
+   "h": 1600,
+   "alt": "Cartaz da Imersão Guarujá: “Voltemos ao início”, 4 de abril às 16h",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#405e80"
+  },
+  {
+   "id": "e595d8bf-d4de-502f-9804-37af1856b3ef",
+   "caminho": "eventos/cartaz-das-cinzas-ao-avivamento",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    900
+   ],
+   "w": 900,
+   "h": 1600,
+   "alt": "Cartaz da Imersão Santos: “Das cinzas ao avivamento”, 18 de abril",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#30373f"
+  },
+  {
+   "id": "75c46c54-3075-5f6e-a444-6eb5b634573c",
+   "caminho": "eventos/cartaz-jejum-e-oracao",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    768
+   ],
+   "w": 768,
+   "h": 1376,
+   "alt": "Cartaz da campanha de jejum e oração, das 23h30 à meia-noite",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#645a4d"
+  },
+  {
+   "id": "a8b99081-ae14-56fe-b45d-2e9cd38c54bf",
+   "caminho": "eventos/cartaz-culto-expansao-samambaia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 1358,
+   "alt": "Cartaz do Culto Expansão de 25 de abril, às 19h, na Av. Pau-Brasil, 752",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#d2a598"
+  },
+  {
+   "id": "4d1f6b3b-248a-5f32-ae5d-2af65334ff1f",
+   "caminho": "eventos/cartaz-manha-ignicao-anhanguera",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 1200,
+   "alt": "Cartaz da manhã Ignição de 26 de abril, domingo, às 8h",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#b9babc"
+  },
+  {
+   "id": "d5161d54-1961-5dc5-be08-b41405dedfc9",
+   "caminho": "eventos/cartaz-enquete-daniel",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 536,
+   "alt": "Cartaz da Enquete Bíblica sobre o livro de Daniel, 31 de maio de 2026",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#875d43"
+  },
+  {
+   "id": "ae76eab6-c1c6-57f5-a9aa-01b904d71077",
+   "caminho": "eventos/vigilia-praia-grande",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    512
+   ],
+   "w": 512,
+   "h": 911,
+   "alt": "Jovens louvando de mãos erguidas durante a vigília em Praia Grande",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#696768"
+  },
+  {
+   "id": "bf00563f-225d-5ce7-bf38-9d0e8a844631",
+   "caminho": "eventos/cartaz-manha-ignicao-santos",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    899
+   ],
+   "w": 899,
+   "h": 1599,
+   "alt": "Cartaz da manhã Ignição em Santos, 20 de dezembro às 10h",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6c5328"
+  },
+  {
+   "id": "7d3292d2-eebe-55ff-9c3c-926c3caaeb06",
+   "caminho": "eventos/fachada-vera-cruz",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    475
+   ],
+   "w": 475,
+   "h": 384,
+   "alt": "Fachada da congregação Vera Cruz, em Mongaguá",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#a5978f"
+  },
+  {
+   "id": "605c2acf-36bc-5abd-9b1d-d552189b0aba",
+   "caminho": "eventos/biblia-no-pulpito",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 640,
+   "alt": "Mãos abrindo a Bíblia sobre o púlpito",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#424040"
+  },
+  {
+   "id": "e406e7f6-d0de-5325-8319-6ca66940c84c",
+   "caminho": "eventos/bandeiras-das-nacoes",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 640,
+   "alt": "Bandeiras de várias nações penduradas lado a lado",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#8e644f"
+  },
+  {
+   "id": "ec06bb60-02a5-5420-9f14-7b36f0c1f549",
+   "caminho": "eventos/oracao-em-grupo",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 640,
+   "alt": "Grupo em oração com as mãos abertas",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#4b4438"
+  },
+  {
+   "id": "82807ff3-4399-54fc-b346-86ca01f8b36d",
+   "caminho": "temas/ideias-na-mesa",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1066,
+   "alt": "Mãos desenhando ideias com régua e canetas",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#2a261d"
+  },
+  {
+   "id": "badd8329-769c-576b-8b55-7f64df451981",
+   "caminho": "temas/igreja-em-adoracao",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1066,
+   "alt": "Igreja em adoração, em preto e branco",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#454545"
+  },
+  {
+   "id": "e8bfc21e-b4ed-59bd-aa5c-0d565fded5ef",
+   "caminho": "temas/jovens-em-roda",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960,
+    1600
+   ],
+   "w": 1600,
+   "h": 1063,
+   "alt": "Silhuetas de jovens sentados em roda ao entardecer",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#29404a"
+  },
+  {
+   "id": "c32b619a-460b-5ef4-8aa7-0056462cd9cb",
+   "caminho": "departamentos/conselheiros-casal-1",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    742
+   ],
+   "w": 742,
+   "h": 450,
+   "alt": "Casal de conselheiros da Expansão, sorrindo",
+   "foco": [
+    55,
+    40
+   ],
+   "cor": "#cdbdb4"
+  },
+  {
+   "id": "8c85c5a9-0c39-5506-aa81-ec83f9173db9",
+   "caminho": "departamentos/conselheiros-casal-2",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480
+   ],
+   "w": 480,
+   "h": 377,
+   "alt": "Casal de conselheiros da Expansão no altar",
+   "foco": [
+    50,
+    40
+   ],
+   "cor": "#9b9492"
+  },
+  {
+   "id": "8515d9c2-58cf-59e9-9084-bf577da5298b",
+   "caminho": "videos/deus-te-chamou",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 600,
+   "alt": "Jovem falando para a câmera em uma avenida à noite",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#654f3d"
+  },
+  {
+   "id": "eec6be8b-badd-53d1-ab98-1b0d30a29588",
+   "caminho": "videos/nao-deixe-de-sonhar",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 600,
+   "alt": "Jovem falando para a câmera em uma escadaria",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#927f6d"
+  },
+  {
+   "id": "d3ee7043-d359-5939-aa64-45f9f019482c",
+   "caminho": "videos/voce-tem-um-proposito",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    480,
+    960
+   ],
+   "w": 960,
+   "h": 600,
+   "alt": "Jovem de blazer falando para a câmera",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#5c4c3e"
+  },
+  {
+   "id": "56b3fa27-5166-5429-b03a-6d94e9f8af94",
+   "caminho": "pessoas/daniel",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 801,
+   "alt": "Foto de Daniel",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#8e8a83"
+  },
+  {
+   "id": "5a04e816-5a03-5a29-af6b-38510c567c34",
+   "caminho": "pessoas/victorya",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Victorya",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#80746f"
+  },
+  {
+   "id": "bbc3e979-e5f5-5659-a672-5461eeed874c",
+   "caminho": "pessoas/josue",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    323
+   ],
+   "w": 323,
+   "h": 404,
+   "alt": "Foto de Josué",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#9b8779"
+  },
+  {
+   "id": "f1843f56-514d-532c-9fe1-a57bfadaf915",
+   "caminho": "pessoas/alice",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    168
+   ],
+   "w": 168,
+   "h": 211,
+   "alt": "Foto de Alice",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#442924"
+  },
+  {
+   "id": "7d27db7a-fcfc-57cc-89ca-79712c1a2ca8",
+   "caminho": "pessoas/paulo",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    348
+   ],
+   "w": 348,
+   "h": 435,
+   "alt": "Foto de Paulo",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#878294"
+  },
+  {
+   "id": "83bd2a84-bbd9-5b38-95ec-ab5771089ec3",
+   "caminho": "pessoas/samuel",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    310
+   ],
+   "w": 310,
+   "h": 388,
+   "alt": "Foto de Samuel",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#937d6c"
+  },
+  {
+   "id": "6e6fc61e-f5f9-5576-9f21-c4fd368ae190",
+   "caminho": "pessoas/joao-vitor",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    616
+   ],
+   "w": 616,
+   "h": 770,
+   "alt": "Foto de João Vitor",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#413b36"
+  },
+  {
+   "id": "891e2eac-a4d7-538e-9d11-5eabafeab9ad",
+   "caminho": "pessoas/larissa",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    543
+   ],
+   "w": 543,
+   "h": 678,
+   "alt": "Foto de Larissa",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#755d59"
+  },
+  {
+   "id": "ab9377a8-df8f-5e69-8faf-03082b5069e0",
+   "caminho": "pessoas/quezia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Quezia",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#837e7c"
+  },
+  {
+   "id": "13f695a8-dbe0-5258-960f-82fd593c937f",
+   "caminho": "pessoas/joao",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 799,
+   "alt": "Foto de João",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#897671"
+  },
+  {
+   "id": "d37672aa-9c24-51e5-bb7b-efd6bb1731c3",
+   "caminho": "pessoas/bruno",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    278
+   ],
+   "w": 278,
+   "h": 348,
+   "alt": "Foto de Bruno",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#746b67"
+  },
+  {
+   "id": "972ce61f-0b3f-5dcf-8f0c-f30ce003a235",
+   "caminho": "pessoas/bernardo",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    173
+   ],
+   "w": 173,
+   "h": 216,
+   "alt": "Foto de Bernardo",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6d5767"
+  },
+  {
+   "id": "9cc7548e-699f-559d-a800-765d4a98a2cb",
+   "caminho": "pessoas/nayara",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    560
+   ],
+   "w": 560,
+   "h": 700,
+   "alt": "Foto de Nayara",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#645a5c"
+  },
+  {
+   "id": "d8d30288-b10d-5761-acf7-446b925aef01",
+   "caminho": "pessoas/joao-2",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    297
+   ],
+   "w": 297,
+   "h": 371,
+   "alt": "Foto de João",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#685951"
+  },
+  {
+   "id": "b975e736-2aba-5480-8624-fefb899375b7",
+   "caminho": "pessoas/alexandre",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    306
+   ],
+   "w": 306,
+   "h": 382,
+   "alt": "Foto de Alexandre",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#9496a0"
+  },
+  {
+   "id": "5167ecd6-0158-5c6a-a7d3-499b49a2ebab",
+   "caminho": "pessoas/josiele",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    453
+   ],
+   "w": 453,
+   "h": 567,
+   "alt": "Foto de Josiele",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#544d50"
+  },
+  {
+   "id": "447f3ce4-2b5b-5d43-9fde-46fadd2df886",
+   "caminho": "pessoas/ana-beatriz",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    421
+   ],
+   "w": 421,
+   "h": 527,
+   "alt": "Foto de Ana Beatriz",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#796c62"
+  },
+  {
+   "id": "fa98498b-935e-5fc0-94fe-b109984c8266",
+   "caminho": "pessoas/giovana",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    348
+   ],
+   "w": 348,
+   "h": 436,
+   "alt": "Foto de Giovana",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#574843"
+  },
+  {
+   "id": "3308bab9-9273-5872-a286-d33b45aa4d98",
+   "caminho": "pessoas/tabita",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Tabita",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#887a75"
+  },
+  {
+   "id": "eb530732-49ad-59b7-8bdc-3793c5401958",
+   "caminho": "pessoas/yasmin",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    340
+   ],
+   "w": 340,
+   "h": 425,
+   "alt": "Foto de Yasmin",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#827c7a"
+  },
+  {
+   "id": "d2e28f3f-23e7-50f5-b5db-bfacc4e154ef",
+   "caminho": "pessoas/yara",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    473
+   ],
+   "w": 473,
+   "h": 592,
+   "alt": "Foto de Yara",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#5b4924"
+  },
+  {
+   "id": "b0099925-64dd-5774-97ff-e6f302155696",
+   "caminho": "pessoas/lara",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Lara",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#64604f"
+  },
+  {
+   "id": "d05ffa6f-536d-59b3-bda7-c2984d70e338",
+   "caminho": "pessoas/david",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de David",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#b9b7ba"
+  },
+  {
+   "id": "0a26b7f8-500c-58eb-b51b-5f911bea7026",
+   "caminho": "pessoas/silas",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Silas",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#675f5b"
+  },
+  {
+   "id": "11c39b40-d3ab-5fda-8c05-78e8ce6a878b",
+   "caminho": "pessoas/sophia",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Sophia",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#9c7a79"
+  },
+  {
+   "id": "1ff4debc-948d-595f-9142-f5438af45a59",
+   "caminho": "pessoas/miguel",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 801,
+   "alt": "Foto de Miguel",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6f6056"
+  },
+  {
+   "id": "60cf68e7-de36-5f0b-aa15-196f3aa70f9a",
+   "caminho": "pessoas/manuela",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    509
+   ],
+   "w": 509,
+   "h": 636,
+   "alt": "Foto de Manuela",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#4d4549"
+  },
+  {
+   "id": "b3a34762-e962-5d73-bbe1-091d237a4816",
+   "caminho": "pessoas/ana",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Ana",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#5d514c"
+  },
+  {
+   "id": "6308f214-87f4-5f64-b19e-edb66a3a8188",
+   "caminho": "pessoas/paulo-2",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Paulo",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#716d71"
+  },
+  {
+   "id": "dcc093d7-5fef-5e95-9a2a-662608101370",
+   "caminho": "pessoas/elizete",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Elizete",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6f5a55"
+  },
+  {
+   "id": "7bfebd9c-cce7-587c-90e1-6711e599e199",
+   "caminho": "pessoas/filipe",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    462
+   ],
+   "w": 462,
+   "h": 577,
+   "alt": "Foto de Filipe",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#b27e72"
+  },
+  {
+   "id": "8d91613a-89c6-56fe-b80c-c4736a0af072",
+   "caminho": "pessoas/giovana-2",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    566
+   ],
+   "w": 566,
+   "h": 707,
+   "alt": "Foto de Giovana",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#4a3a2b"
+  },
+  {
+   "id": "17f4b8f5-8f6e-5f56-a47c-1e3bf5c07542",
+   "caminho": "pessoas/kelven",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Kelven",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#757a7a"
+  },
+  {
+   "id": "ed488892-2807-511d-92f6-24fec2324e3c",
+   "caminho": "pessoas/matusalem",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    439
+   ],
+   "w": 439,
+   "h": 549,
+   "alt": "Foto de Matusalem",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#786f6a"
+  },
+  {
+   "id": "3f312f4f-5155-5f54-a635-18497978bfa4",
+   "caminho": "pessoas/micaias",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Foto de Micaias",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#a19f9f"
+  },
+  {
+   "id": "057108af-640d-562c-94d6-ed9a0abbba4d",
+   "caminho": "pessoas/ailton",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    498
+   ],
+   "w": 498,
+   "h": 622,
+   "alt": "Foto de Ailton",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#958f8a"
+  },
+  {
+   "id": "302a8613-6bc8-5131-b645-d8064415571f",
+   "caminho": "pessoas/elionay",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 801,
+   "alt": "Foto de Elionay",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#816972"
+  },
+  {
+   "id": "e655a1f6-2640-5826-9233-a49075bd2aa7",
+   "caminho": "pessoas/simplifique",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Líder do departamento Simplifique",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#a3a3a3"
+  },
+  {
+   "id": "20bf8990-7277-5425-9e9a-80decfb50b06",
+   "caminho": "pessoas/discipulus",
+   "origem": "site",
+   "tipo": "imagem",
+   "ext": "webp",
+   "larguras": [
+    160,
+    320,
+    640
+   ],
+   "w": 640,
+   "h": 800,
+   "alt": "Líder do departamento Discipulus",
+   "foco": [
+    50,
+    50
+   ],
+   "cor": "#6b6164"
+  }
+ ],
+ "congregacoes": [
+  {
+   "id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "slug": "guilhermina",
+   "nome": "Guilhermina",
+   "endereco": "R. José Martins de Souza, 49",
+   "bairro": "Sítio do Campo",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11725-210",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0027027,
+   "lng": -46.4249057,
+   "capa_id": "e654081f-7148-55b6-8697-3391db8c8660",
+   "ordem": 1,
+   "publicado": true
+  },
+  {
+   "id": "cbce6651-1a86-5a8b-b2da-9665a66ab60e",
+   "slug": "tude-bastos",
+   "nome": "Tude Bastos",
+   "endereco": "R. Paschoal Fernandes, 425",
+   "bairro": "Sítio do Campo",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11725-340",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -23.9947999,
+   "lng": -46.4204227,
+   "capa_id": "144677b6-8f26-5e63-9762-63143258471b",
+   "ordem": 2,
+   "publicado": true
+  },
+  {
+   "id": "08c15ec0-69a3-54ec-9e84-6c4bc5731a98",
+   "slug": "vila-sonia",
+   "nome": "Vila Sônia",
+   "endereco": "Av. João Roberto Correia, 729",
+   "bairro": "Vila Sônia",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "",
+   "dia_mocidade": "1º e 3º domingo do mês",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -23.9984625,
+   "lng": -46.4539272,
+   "capa_id": "5eed9863-5cb9-5346-80d5-26ace829cea5",
+   "ordem": 3,
+   "publicado": true
+  },
+  {
+   "id": "bc6af8ca-3a00-58bd-867a-e6997de8d6c3",
+   "slug": "caieiras",
+   "nome": "Caieiras",
+   "endereco": "Av. São Francisco de Assis, 60",
+   "bairro": "Ilha das Caieiras",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11724-475",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0104701,
+   "lng": -46.4712702,
+   "capa_id": "c224a59c-c423-5668-a251-e44da1dff9cf",
+   "ordem": 4,
+   "publicado": true
+  },
+  {
+   "id": "fbf175df-f0d3-5da7-9b4a-fb1e2a2ed336",
+   "slug": "anhanguera",
+   "nome": "Anhanguera",
+   "endereco": "R. Cipriano Luís dos Santos, 245",
+   "bairro": "Anhanguera",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11718-080",
+   "dia_mocidade": "1º e 3º domingo do mês",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.020321,
+   "lng": -46.4852526,
+   "capa_id": "e8b8a7f7-75b2-5602-84ef-4ff214bf8927",
+   "ordem": 5,
+   "publicado": true
+  },
+  {
+   "id": "dd7add70-d1cb-51eb-b5f8-e19d57e9fcd2",
+   "slug": "quietude",
+   "nome": "Quietude",
+   "endereco": "R. Ruy Manoel Sampaio Seabra Pereira, 12",
+   "bairro": "Quietude",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11718-330",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0151713,
+   "lng": -46.4782824,
+   "capa_id": "6d80036a-f921-52ae-9738-777c2e1fd7a3",
+   "ordem": 6,
+   "publicado": true
+  },
+  {
+   "id": "5db8de9e-7354-5114-869b-1fd559c58ff8",
+   "slug": "curva-do-s",
+   "nome": "Curva do S",
+   "endereco": "Av. Clodoardo Amaral, 389",
+   "bairro": "Balneário Japurá",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11714-040",
+   "dia_mocidade": "1º e 3º domingo do mês",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0285383,
+   "lng": -46.5113362,
+   "capa_id": "da08d95a-4dd3-593e-ba34-b8c39d5f2358",
+   "ordem": 7,
+   "publicado": true
+  },
+  {
+   "id": "cbfe015b-1820-5198-913e-bb286097600e",
+   "slug": "esmeralda",
+   "nome": "Esmeralda",
+   "endereco": "R. Rachel de Queiroz",
+   "bairro": "Balneário Esmeralda",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11713-520",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0336505,
+   "lng": -46.5139358,
+   "capa_id": "6a794dbc-eb2e-50a7-bb5a-468a4a0c4860",
+   "ordem": 8,
+   "publicado": true
+  },
+  {
+   "id": "2ef7c819-9fd2-5b9c-a0c4-ef4394eff221",
+   "slug": "samambaia",
+   "nome": "Samambaia",
+   "endereco": "Av. Pau-Brasil, 752",
+   "bairro": "Parque das Américas",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11712-580",
+   "dia_mocidade": "Todos os sábados",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0333496,
+   "lng": -46.5243412,
+   "capa_id": "3a03d197-3ab6-54d4-82c3-12401a9cdfc5",
+   "ordem": 9,
+   "publicado": true
+  },
+  {
+   "id": "d614f699-49d2-538a-9db0-b68fc6e6e22e",
+   "slug": "jardim-princesa",
+   "nome": "Jardim Princesa",
+   "endereco": "Av. Min. Marcos Freire, 1032",
+   "bairro": "Balneário Pires",
+   "cidade": "Praia Grande",
+   "uf": "SP",
+   "cep": "11717-260",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h30",
+   "descricao": "",
+   "lat": -24.0575,
+   "lng": -46.56,
+   "capa_id": "400c96e5-dbd0-5753-8fa0-a3ddc489503c",
+   "ordem": 10,
+   "publicado": true
+  }
+ ],
+ "integrantes": [
+  {
+   "id": "60121de2-6e25-50e4-a943-00eb71bb79a5",
+   "slug": "daniel",
+   "nome": "Daniel",
+   "funcao": "Integrante",
+   "foto_id": "56b3fa27-5166-5429-b03a-6d94e9f8af94",
+   "congregacao_id": null,
+   "ordem": 1,
+   "publicado": true
+  },
+  {
+   "id": "d80c75dc-8345-521f-80d7-0a96066e738b",
+   "slug": "victorya",
+   "nome": "Victorya",
+   "funcao": "Integrante",
+   "foto_id": "5a04e816-5a03-5a29-af6b-38510c567c34",
+   "congregacao_id": null,
+   "ordem": 2,
+   "publicado": true
+  },
+  {
+   "id": "bf715d5d-51a1-562a-8f21-8cfafa31391a",
+   "slug": "josue",
+   "nome": "Josué",
+   "funcao": "Integrante",
+   "foto_id": "bbc3e979-e5f5-5659-a672-5461eeed874c",
+   "congregacao_id": null,
+   "ordem": 3,
+   "publicado": true
+  },
+  {
+   "id": "a419f6a5-7718-5470-9bd4-672b3aef1ba3",
+   "slug": "alice",
+   "nome": "Alice",
+   "funcao": "Integrante",
+   "foto_id": "f1843f56-514d-532c-9fe1-a57bfadaf915",
+   "congregacao_id": null,
+   "ordem": 4,
+   "publicado": true
+  },
+  {
+   "id": "3cdd670a-2c9a-5caf-bb03-5d9b9a7e95ec",
+   "slug": "paulo",
+   "nome": "Paulo",
+   "funcao": "Integrante",
+   "foto_id": "7d27db7a-fcfc-57cc-89ca-79712c1a2ca8",
+   "congregacao_id": null,
+   "ordem": 5,
+   "publicado": true
+  },
+  {
+   "id": "23c5b605-9f48-5942-8c11-62f3a56173af",
+   "slug": "samuel",
+   "nome": "Samuel",
+   "funcao": "Integrante",
+   "foto_id": "83bd2a84-bbd9-5b38-95ec-ab5771089ec3",
+   "congregacao_id": null,
+   "ordem": 6,
+   "publicado": true
+  },
+  {
+   "id": "d5b4eadb-7efd-5d86-86fb-7ae74773f5c8",
+   "slug": "joao-vitor",
+   "nome": "João Vitor",
+   "funcao": "Integrante",
+   "foto_id": "6e6fc61e-f5f9-5576-9f21-c4fd368ae190",
+   "congregacao_id": null,
+   "ordem": 7,
+   "publicado": true
+  },
+  {
+   "id": "d46a4e34-9e94-5b65-aa19-c97eddddc859",
+   "slug": "larissa",
+   "nome": "Larissa",
+   "funcao": "Integrante",
+   "foto_id": "891e2eac-a4d7-538e-9d11-5eabafeab9ad",
+   "congregacao_id": null,
+   "ordem": 8,
+   "publicado": true
+  },
+  {
+   "id": "c9e2acaa-324f-558a-b5dc-7573e361a1fd",
+   "slug": "quezia",
+   "nome": "Quezia",
+   "funcao": "Integrante",
+   "foto_id": "ab9377a8-df8f-5e69-8faf-03082b5069e0",
+   "congregacao_id": null,
+   "ordem": 9,
+   "publicado": true
+  },
+  {
+   "id": "3d29deee-5ca3-5365-8eb5-f610790a3091",
+   "slug": "joao",
+   "nome": "João",
+   "funcao": "Integrante",
+   "foto_id": "13f695a8-dbe0-5258-960f-82fd593c937f",
+   "congregacao_id": null,
+   "ordem": 10,
+   "publicado": true
+  },
+  {
+   "id": "d7c908fa-4732-5e51-bc2e-cda64737ebfc",
+   "slug": "bruno",
+   "nome": "Bruno",
+   "funcao": "Integrante",
+   "foto_id": "d37672aa-9c24-51e5-bb7b-efd6bb1731c3",
+   "congregacao_id": null,
+   "ordem": 11,
+   "publicado": true
+  },
+  {
+   "id": "4510a746-c3bc-5142-9dc0-b54a77c032e3",
+   "slug": "bernardo",
+   "nome": "Bernardo",
+   "funcao": "Integrante",
+   "foto_id": "972ce61f-0b3f-5dcf-8f0c-f30ce003a235",
+   "congregacao_id": null,
+   "ordem": 12,
+   "publicado": true
+  },
+  {
+   "id": "c9a14870-5d2e-56d2-9c34-5c742e8c7f09",
+   "slug": "nayara",
+   "nome": "Nayara",
+   "funcao": "Integrante",
+   "foto_id": "9cc7548e-699f-559d-a800-765d4a98a2cb",
+   "congregacao_id": null,
+   "ordem": 13,
+   "publicado": true
+  },
+  {
+   "id": "83ee57d8-2d91-51fc-9a76-d083cd1b1fee",
+   "slug": "joao-2",
+   "nome": "João",
+   "funcao": "Integrante",
+   "foto_id": "d8d30288-b10d-5761-acf7-446b925aef01",
+   "congregacao_id": null,
+   "ordem": 14,
+   "publicado": true
+  },
+  {
+   "id": "d9e7bbb2-357b-5c86-86f1-9146678b54e3",
+   "slug": "alexandre",
+   "nome": "Alexandre",
+   "funcao": "Equipe Reação",
+   "foto_id": "b975e736-2aba-5480-8624-fefb899375b7",
+   "congregacao_id": null,
+   "ordem": 15,
+   "publicado": true
+  },
+  {
+   "id": "771c381e-6fbd-5c98-8665-6899c871214a",
+   "slug": "josiele",
+   "nome": "Josiele",
+   "funcao": "Integrante",
+   "foto_id": "5167ecd6-0158-5c6a-a7d3-499b49a2ebab",
+   "congregacao_id": null,
+   "ordem": 16,
+   "publicado": true
+  },
+  {
+   "id": "cf0bd56c-aa62-5e49-b216-5c127217bb3f",
+   "slug": "ana-beatriz",
+   "nome": "Ana Beatriz",
+   "funcao": "Equipe Criative",
+   "foto_id": "447f3ce4-2b5b-5d43-9fde-46fadd2df886",
+   "congregacao_id": null,
+   "ordem": 17,
+   "publicado": true
+  },
+  {
+   "id": "538143a4-88e1-5383-b5fb-373652237820",
+   "slug": "giovana",
+   "nome": "Giovana",
+   "funcao": "Equipe Criative",
+   "foto_id": "fa98498b-935e-5fc0-94fe-b109984c8266",
+   "congregacao_id": null,
+   "ordem": 18,
+   "publicado": true
+  },
+  {
+   "id": "576fee50-fe41-5221-8e4a-4be140a1fe3b",
+   "slug": "tabita",
+   "nome": "Tabita",
+   "funcao": "Equipe Criative",
+   "foto_id": "3308bab9-9273-5872-a286-d33b45aa4d98",
+   "congregacao_id": null,
+   "ordem": 19,
+   "publicado": true
+  },
+  {
+   "id": "6eb090a5-cf5b-5c67-a9ee-94aa5a8d6b6a",
+   "slug": "yasmin",
+   "nome": "Yasmin",
+   "funcao": "Líder Reação",
+   "foto_id": "eb530732-49ad-59b7-8bdc-3793c5401958",
+   "congregacao_id": null,
+   "ordem": 20,
+   "publicado": true
+  },
+  {
+   "id": "99735ea7-efce-52a9-963f-22ad616801a5",
+   "slug": "yara",
+   "nome": "Yara",
+   "funcao": "Líder Criative",
+   "foto_id": "d2e28f3f-23e7-50f5-b5db-bfacc4e154ef",
+   "congregacao_id": null,
+   "ordem": 21,
+   "publicado": true
+  },
+  {
+   "id": "e5e4f132-7c7d-57e7-8e2f-cb44d35b7ae6",
+   "slug": "lara",
+   "nome": "Lara",
+   "funcao": "Integrante",
+   "foto_id": "b0099925-64dd-5774-97ff-e6f302155696",
+   "congregacao_id": null,
+   "ordem": 22,
+   "publicado": true
+  },
+  {
+   "id": "377be813-ed77-5d4b-89a3-255ceca50e99",
+   "slug": "david",
+   "nome": "David",
+   "funcao": "Integrante",
+   "foto_id": "d05ffa6f-536d-59b3-bda7-c2984d70e338",
+   "congregacao_id": null,
+   "ordem": 23,
+   "publicado": true
+  },
+  {
+   "id": "8b402f1e-1854-5b40-9835-50876cc40aca",
+   "slug": "silas",
+   "nome": "Silas",
+   "funcao": "Líder Adore",
+   "foto_id": "0a26b7f8-500c-58eb-b51b-5f911bea7026",
+   "congregacao_id": null,
+   "ordem": 24,
+   "publicado": true
+  },
+  {
+   "id": "fcff37c2-849a-52cb-93c2-dc0368ab6ad9",
+   "slug": "sophia",
+   "nome": "Sophia",
+   "funcao": "Integrante",
+   "foto_id": "11c39b40-d3ab-5fda-8c05-78e8ce6a878b",
+   "congregacao_id": null,
+   "ordem": 25,
+   "publicado": true
+  },
+  {
+   "id": "912deed2-26a3-5355-9fbb-6c1a04af78f8",
+   "slug": "miguel",
+   "nome": "Miguel",
+   "funcao": "Integrante",
+   "foto_id": "1ff4debc-948d-595f-9142-f5438af45a59",
+   "congregacao_id": null,
+   "ordem": 26,
+   "publicado": true
+  },
+  {
+   "id": "b0e851f3-9273-5b4e-b029-8e770022f9b8",
+   "slug": "manuela",
+   "nome": "Manuela",
+   "funcao": "Integrante",
+   "foto_id": "60cf68e7-de36-5f0b-aa15-196f3aa70f9a",
+   "congregacao_id": null,
+   "ordem": 27,
+   "publicado": true
+  },
+  {
+   "id": "0b18e403-06e0-5737-af64-473a9058a3c5",
+   "slug": "ana",
+   "nome": "Ana",
+   "funcao": "Integrante",
+   "foto_id": "b3a34762-e962-5d73-bbe1-091d237a4816",
+   "congregacao_id": null,
+   "ordem": 28,
+   "publicado": true
+  },
+  {
+   "id": "42ff5001-d64a-5bfc-9fe0-3a094a295d6e",
+   "slug": "paulo-2",
+   "nome": "Paulo",
+   "funcao": "Integrante",
+   "foto_id": "6308f214-87f4-5f64-b19e-edb66a3a8188",
+   "congregacao_id": null,
+   "ordem": 29,
+   "publicado": true
+  },
+  {
+   "id": "f167a972-e643-5c96-b73d-f3f5cf5b6b9e",
+   "slug": "elizete",
+   "nome": "Elizete",
+   "funcao": "Equipe Reação",
+   "foto_id": "dcc093d7-5fef-5e95-9a2a-662608101370",
+   "congregacao_id": null,
+   "ordem": 30,
+   "publicado": true
+  },
+  {
+   "id": "97e78f4e-e614-52ee-a2b3-622064386710",
+   "slug": "filipe",
+   "nome": "Filipe",
+   "funcao": "Integrante",
+   "foto_id": "7bfebd9c-cce7-587c-90e1-6711e599e199",
+   "congregacao_id": null,
+   "ordem": 31,
+   "publicado": true
+  },
+  {
+   "id": "20caf7bc-0ddd-5a1e-8b69-fd83fea2d194",
+   "slug": "giovana-2",
+   "nome": "Giovana",
+   "funcao": "Integrante",
+   "foto_id": "8d91613a-89c6-56fe-b80c-c4736a0af072",
+   "congregacao_id": null,
+   "ordem": 32,
+   "publicado": true
+  },
+  {
+   "id": "5cb529df-bafb-542c-a014-91322713d3e3",
+   "slug": "kelven",
+   "nome": "Kelven",
+   "funcao": "Integrante",
+   "foto_id": "17f4b8f5-8f6e-5f56-a47c-1e3bf5c07542",
+   "congregacao_id": null,
+   "ordem": 33,
+   "publicado": true
+  },
+  {
+   "id": "f88b2da9-5980-59d3-b49c-31270ada1ede",
+   "slug": "matusalem",
+   "nome": "Matusalem",
+   "funcao": "Integrante",
+   "foto_id": "ed488892-2807-511d-92f6-24fec2324e3c",
+   "congregacao_id": null,
+   "ordem": 34,
+   "publicado": true
+  },
+  {
+   "id": "504954bc-8b4e-5634-a05a-680625f83098",
+   "slug": "micaias",
+   "nome": "Micaias",
+   "funcao": "Adore Banda",
+   "foto_id": "3f312f4f-5155-5f54-a635-18497978bfa4",
+   "congregacao_id": null,
+   "ordem": 35,
+   "publicado": true
+  },
+  {
+   "id": "67663a94-8a45-5e73-bbf0-91ed95207def",
+   "slug": "elionay",
+   "nome": "Elionay",
+   "funcao": "Equipe Adore",
+   "foto_id": "302a8613-6bc8-5131-b645-d8064415571f",
+   "congregacao_id": null,
+   "ordem": 36,
+   "publicado": true
+  },
+  {
+   "id": "4af068b9-8484-5cf1-b2c9-66530a88dcfb",
+   "slug": "ailton",
+   "nome": "Ailton",
+   "funcao": "Adore Banda",
+   "foto_id": "057108af-640d-562c-94d6-ed9a0abbba4d",
+   "congregacao_id": null,
+   "ordem": 37,
+   "publicado": true
+  }
+ ],
+ "departamentos": [
+  {
+   "id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "slug": "adore",
+   "nome": "Adore",
+   "pai_id": null,
+   "lema": "O louvor da mocidade",
+   "descricao": "O Adore conduz a mocidade em adoração. Aqui ficam a equipe e o repertório de cada encontro, para você ensaiar em casa e chegar cantando.",
+   "versiculo_ref": "João 4:23",
+   "versiculo_texto": "Os verdadeiros adoradores adorarão o Pai em espírito e em verdade, porque o Pai procura a tais que assim o adorem.",
+   "palavras_de_jesus": true,
+   "logo": "adore",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 1,
+   "publicado": true
+  },
+  {
+   "id": "abf0adca-9c22-5440-b0d2-97bd5fd5c779",
+   "slug": "adore-banda",
+   "nome": "Adore Banda",
+   "pai_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "lema": "Quem toca para o Rei",
+   "descricao": "Os músicos que acompanham o Adore nos cultos, nas ignições e nas imersões.",
+   "versiculo_ref": "Salmos 33:3",
+   "versiculo_texto": "Cantai-lhe um cântico novo; tocai bem e com júbilo.",
+   "palavras_de_jesus": false,
+   "logo": "adore",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 2,
+   "publicado": true
+  },
+  {
+   "id": "9f5e40d5-8fb3-5872-9a8e-a249b0a0cac4",
+   "slug": "criative",
+   "nome": "Criative",
+   "pai_id": null,
+   "lema": "Criatividade a serviço do Reino",
+   "descricao": "A equipe criativa da Expansão: dons e talentos colocados nas mãos de Deus para comunicar a Palavra.",
+   "versiculo_ref": "Êxodo 35:31",
+   "versiculo_texto": "E o Espírito de Deus o encheu de sabedoria, entendimento e ciência em todo artifício.",
+   "palavras_de_jesus": false,
+   "logo": "criative",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 3,
+   "publicado": true
+  },
+  {
+   "id": "0f42d41b-29df-528b-861b-65a72c76189a",
+   "slug": "reacao",
+   "nome": "Reação",
+   "pai_id": null,
+   "lema": "Fé que vira atitude",
+   "descricao": "Um departamento para quem não quer só ouvir a Palavra, mas responder a ela com a vida.",
+   "versiculo_ref": "Tiago 1:22",
+   "versiculo_texto": "Sede cumpridores da palavra e não somente ouvintes.",
+   "palavras_de_jesus": false,
+   "logo": "reacao",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 4,
+   "publicado": true
+  },
+  {
+   "id": "ea595a95-1831-5348-8fda-cd29da9aaff0",
+   "slug": "simplifique",
+   "nome": "Simplifique",
+   "pai_id": null,
+   "lema": "A Palavra ao alcance de todos",
+   "descricao": "Viver e compartilhar o evangelho com simplicidade, para que todo jovem entenda e pratique.",
+   "versiculo_ref": "Salmos 119:130",
+   "versiculo_texto": "A exposição das tuas palavras dá luz e dá entendimento aos símplices.",
+   "palavras_de_jesus": false,
+   "logo": "simplifique",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 5,
+   "publicado": true
+  },
+  {
+   "id": "2aebfc91-18f4-5dec-ad87-e22f24b32577",
+   "slug": "discipulus",
+   "nome": "Discipulus",
+   "pai_id": null,
+   "lema": "Caminhar junto, aprender de Jesus",
+   "descricao": "Discipulado: seguir a Cristo de perto e ajudar quem está chegando a dar os próximos passos.",
+   "versiculo_ref": "Mateus 28:19",
+   "versiculo_texto": "Ide, ensinai todas as nações, batizando-as em nome do Pai, e do Filho, e do Espírito Santo.",
+   "palavras_de_jesus": true,
+   "logo": "discipulus",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 6,
+   "publicado": true
+  },
+  {
+   "id": "f3b40db4-87c0-5260-94e4-6d2f17b35205",
+   "slug": "conselheiros",
+   "nome": "Conselheiros",
+   "pai_id": null,
+   "lema": "Alguém para ouvir você",
+   "descricao": "Casais que acompanham a mocidade com conselho, oração e presença. Se você precisa conversar, procure um deles.",
+   "versiculo_ref": "Provérbios 11:14",
+   "versiculo_texto": "Não havendo sábia direção, o povo cai, mas, na multidão de conselheiros, há segurança.",
+   "palavras_de_jesus": false,
+   "logo": "conselheiros",
+   "logo_id": null,
+   "capa_id": null,
+   "ordem": 7,
+   "publicado": true
+  }
+ ],
+ "equipe": [
+  {
+   "id": "b14ce9d3-d9f4-5032-b563-f2b7668e41b2",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "integrante_id": "8b402f1e-1854-5b40-9835-50876cc40aca",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "0a6a28e4-742d-5278-bd06-c3276b767856",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "integrante_id": "67663a94-8a45-5e73-bbf0-91ed95207def",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 2
+  },
+  {
+   "id": "6b6d335b-9ded-53ce-8ce0-d8f8e5b19364",
+   "departamento_id": "abf0adca-9c22-5440-b0d2-97bd5fd5c779",
+   "integrante_id": "8b402f1e-1854-5b40-9835-50876cc40aca",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "492cca9f-75c0-5261-a3d5-0adec3ddbf37",
+   "departamento_id": "abf0adca-9c22-5440-b0d2-97bd5fd5c779",
+   "integrante_id": "4af068b9-8484-5cf1-b2c9-66530a88dcfb",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Banda",
+   "lider": false,
+   "ordem": 2
+  },
+  {
+   "id": "0dd676b5-64f5-5b45-b74b-33a267a4599e",
+   "departamento_id": "abf0adca-9c22-5440-b0d2-97bd5fd5c779",
+   "integrante_id": "504954bc-8b4e-5634-a05a-680625f83098",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Banda",
+   "lider": false,
+   "ordem": 3
+  },
+  {
+   "id": "2ceb2383-3e1f-542d-8bc4-1260ac30d415",
+   "departamento_id": "9f5e40d5-8fb3-5872-9a8e-a249b0a0cac4",
+   "integrante_id": "99735ea7-efce-52a9-963f-22ad616801a5",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "d4e37532-eef8-5207-b5c7-25c30ee0ad98",
+   "departamento_id": "9f5e40d5-8fb3-5872-9a8e-a249b0a0cac4",
+   "integrante_id": "cf0bd56c-aa62-5e49-b216-5c127217bb3f",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 2
+  },
+  {
+   "id": "eb12568c-63ea-59fe-b15a-5d1dbb179267",
+   "departamento_id": "9f5e40d5-8fb3-5872-9a8e-a249b0a0cac4",
+   "integrante_id": "538143a4-88e1-5383-b5fb-373652237820",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 3
+  },
+  {
+   "id": "a97b9063-e35a-5617-8ff6-b19780b2cec8",
+   "departamento_id": "9f5e40d5-8fb3-5872-9a8e-a249b0a0cac4",
+   "integrante_id": "576fee50-fe41-5221-8e4a-4be140a1fe3b",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 4
+  },
+  {
+   "id": "f47ee0a7-f50f-55e2-b111-773009f91434",
+   "departamento_id": "0f42d41b-29df-528b-861b-65a72c76189a",
+   "integrante_id": "6eb090a5-cf5b-5c67-a9ee-94aa5a8d6b6a",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "78bc6ccc-651b-5c1b-aca8-fcfc3800efda",
+   "departamento_id": "0f42d41b-29df-528b-861b-65a72c76189a",
+   "integrante_id": "d9e7bbb2-357b-5c86-86f1-9146678b54e3",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 2
+  },
+  {
+   "id": "aefb9752-661a-5796-b973-eca72d735a36",
+   "departamento_id": "0f42d41b-29df-528b-861b-65a72c76189a",
+   "integrante_id": "f167a972-e643-5c96-b73d-f3f5cf5b6b9e",
+   "nome": null,
+   "foto_id": null,
+   "funcao": "Equipe",
+   "lider": false,
+   "ordem": 3
+  },
+  {
+   "id": "8dc13700-c508-5261-89e1-2446c292447b",
+   "departamento_id": "ea595a95-1831-5348-8fda-cd29da9aaff0",
+   "integrante_id": null,
+   "nome": null,
+   "foto_id": "e655a1f6-2640-5826-9233-a49075bd2aa7",
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "a807f85f-a1e2-5ab9-9824-b37013a795d1",
+   "departamento_id": "2aebfc91-18f4-5dec-ad87-e22f24b32577",
+   "integrante_id": null,
+   "nome": null,
+   "foto_id": "20bf8990-7277-5425-9e9a-80decfb50b06",
+   "funcao": "Líder",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "9f151e30-c800-59ae-a2ba-569d0f616a8c",
+   "departamento_id": "f3b40db4-87c0-5260-94e4-6d2f17b35205",
+   "integrante_id": null,
+   "nome": null,
+   "foto_id": "c32b619a-460b-5ef4-8aa7-0056462cd9cb",
+   "funcao": "Casal conselheiro",
+   "lider": true,
+   "ordem": 1
+  },
+  {
+   "id": "25085c16-6f1f-54f3-ac73-f0e74fd3f12b",
+   "departamento_id": "f3b40db4-87c0-5260-94e4-6d2f17b35205",
+   "integrante_id": null,
+   "nome": null,
+   "foto_id": "8c85c5a9-0c39-5506-aa81-ec83f9173db9",
+   "funcao": "Casal conselheiro",
+   "lider": true,
+   "ordem": 2
+  }
+ ],
+ "eventos": [
+  {
+   "id": "1c3fa727-aea9-535e-96dd-a4b17f36c509",
+   "slug": "flow-bertioga",
+   "titulo": "Flow Bertioga",
+   "tipo": "flow",
+   "descricao": "“Regozijai-vos.” Sofonias 3:14",
+   "preletor": "",
+   "inicio": "2026-03-14T20:00:00Z",
+   "fim": "2026-03-14T23:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "IPDA Bertioga",
+   "endereco": "R. Eng. José Sanches Ferrari, 1147, Jardim Vicente de Carvalho",
+   "cidade": "Bertioga",
+   "lat": -23.8292382,
+   "lng": -46.1489156,
+   "online": false,
+   "link": "",
+   "capa_id": "605c2acf-36bc-5abd-9b1d-d552189b0aba",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "30c56c42-8991-5bd2-8ff1-3e71b837d155",
+   "slug": "vigilia-expansao-santos",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-03-22T02:30:00Z",
+   "fim": "2026-03-22T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "87cdad73-73ca-50c3-8549-cf3237456a98",
+   "slug": "culto-de-missao-curva-do-s",
+   "titulo": "Culto de Missão Curva do S",
+   "tipo": "especial",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-03-28T22:30:00Z",
+   "fim": "2026-03-29T01:00:00Z",
+   "congregacao_id": "5db8de9e-7354-5114-869b-1fd559c58ff8",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": "e406e7f6-d0de-5325-8319-6ca66940c84c",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "14a7b3db-e027-57e2-bfda-806da412c7ba",
+   "slug": "imersao-guaruja",
+   "titulo": "Imersão Guarujá",
+   "tipo": "imersao",
+   "descricao": "*Voltemos ao início*\n\n“Lembra-te, pois, de onde caíste, e arrepende-te, e pratica as primeiras obras.” Apocalipse 2:5",
+   "preletor": "Gabriel Lucas (preletor) e Robson (palestrante)",
+   "inicio": "2026-04-04T19:00:00Z",
+   "fim": "2026-04-05T00:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "IPDA Vicente de Carvalho",
+   "endereco": "R. Cristóvão Gil Lopes, 524, Jardim Monteiro da Cruz",
+   "cidade": "Guarujá",
+   "lat": -23.9535854,
+   "lng": -46.2900463,
+   "online": false,
+   "link": "",
+   "capa_id": "5b211b5c-7c36-5dfa-b256-21abe182a07d",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "21116dfe-c2dc-5b17-821d-59e219046e78",
+   "slug": "confraternizacao-mocidade-curva-do-s",
+   "titulo": "Confraternização da mocidade Curva do S",
+   "tipo": "especial",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-04-12T21:00:00Z",
+   "fim": "2026-04-13T00:30:00Z",
+   "congregacao_id": "5db8de9e-7354-5114-869b-1fd559c58ff8",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "c37f1b9b-1902-50ce-86e3-7767c1ec0328",
+   "slug": "imersao-expansao-santos",
+   "titulo": "Imersão Expansão Santos",
+   "tipo": "imersao",
+   "descricao": "*Das cinzas ao avivamento*",
+   "preletor": "",
+   "inicio": "2026-04-18T21:00:00Z",
+   "fim": "2026-04-19T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": "e595d8bf-d4de-502f-9804-37af1856b3ef",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "1abc3fd9-0948-5573-b18a-25862f950ffc",
+   "slug": "vigilia-expansao-santos-1",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-04-19T02:30:00Z",
+   "fim": "2026-04-19T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "fa38c7f5-9316-5850-a20a-6b93ba5fd51d",
+   "slug": "campanha-de-oracao-e-jejum",
+   "titulo": "Campanha de Oração e Jejum",
+   "tipo": "especial",
+   "descricao": "Oração pelo Google Meet, das 23h30 à meia-noite.",
+   "preletor": "",
+   "inicio": "2026-04-20T02:30:00Z",
+   "fim": "2026-04-20T03:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Google Meet",
+   "endereco": "",
+   "cidade": "",
+   "lat": null,
+   "lng": null,
+   "online": true,
+   "link": "",
+   "capa_id": "75c46c54-3075-5f6e-a444-6eb5b634573c",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "a2f3da45-12d7-583f-9482-a45c6629bc8c",
+   "slug": "culto-expansao-jardim-samambaia",
+   "titulo": "Culto Expansão Jardim Samambaia",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "Kátia, de Guarujá",
+   "inicio": "2026-04-25T22:00:00Z",
+   "fim": "2026-04-26T00:30:00Z",
+   "congregacao_id": "2ef7c819-9fd2-5b9c-a0c4-ef4394eff221",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": "a8b99081-ae14-56fe-b45d-2e9cd38c54bf",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "6abf6669-76d9-5765-946b-1124f356b6be",
+   "slug": "ignicao-anhanguera",
+   "titulo": "Ignição Anhanguera",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "Dielly",
+   "inicio": "2026-04-26T11:30:00Z",
+   "fim": "2026-04-26T14:00:00Z",
+   "congregacao_id": "fbf175df-f0d3-5da7-9b4a-fb1e2a2ed336",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": "4d1f6b3b-248a-5f32-ae5d-2af65334ff1f",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "2de13625-081f-54af-8b86-9dd30a576f3c",
+   "slug": "ignicao-tude-bastos",
+   "titulo": "Ignição Tude Bastos",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-05-10T11:30:00Z",
+   "fim": "2026-05-10T14:00:00Z",
+   "congregacao_id": "cbce6651-1a86-5a8b-b2da-9665a66ab60e",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "12246fce-1eef-5a30-b616-a490dc0612eb",
+   "slug": "vigilia-expansao-santos-2",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-05-17T02:30:00Z",
+   "fim": "2026-05-17T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "75829c9a-d091-5125-addb-c7b8ea161e9e",
+   "slug": "enquete-biblica",
+   "titulo": "Enquete Bíblica: livro de Daniel",
+   "tipo": "especial",
+   "descricao": "Enquete sobre o livro de Daniel, com premiação para as três primeiras equipes.",
+   "preletor": "",
+   "inicio": "2026-05-31T17:30:00Z",
+   "fim": "2026-05-31T21:00:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": "d5161d54-1961-5dc5-be08-b41405dedfc9",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "694be065-eaa1-5e0d-8eda-bb61352cd23d",
+   "slug": "imersao-peruibe",
+   "titulo": "Imersão Peruíbe",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-06-06T20:00:00Z",
+   "fim": "2026-06-07T00:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Peruíbe",
+   "endereco": "",
+   "cidade": "Peruíbe",
+   "lat": -24.3182917,
+   "lng": -46.99406,
+   "online": false,
+   "link": "",
+   "capa_id": "ec06bb60-02a5-5420-9f14-7b36f0c1f549",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "1110273e-e66d-5fb7-ac13-38d5efd02f5b",
+   "slug": "vigilia-expansao-santos-3",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-06-21T02:30:00Z",
+   "fim": "2026-06-21T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "960d5823-e4fe-5168-a619-1a0054ea12de",
+   "slug": "imersao-praia-grande",
+   "titulo": "Imersão Praia Grande",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-07-04T20:30:00Z",
+   "fim": "2026-07-05T00:30:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "24178aa3-83ff-56ff-b77c-a94f53c4b614",
+   "slug": "vigilia-expansao-santos-4",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-07-19T02:30:00Z",
+   "fim": "2026-07-19T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "d37c5740-27d4-5eda-af7d-fea408611e7f",
+   "slug": "vigilia-expansao-praia-grande",
+   "titulo": "Vigília Expansão Praia Grande",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "Kelvin",
+   "inicio": "2026-07-26T02:30:00Z",
+   "fim": "2026-07-26T08:30:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": "ae76eab6-c1c6-57f5-a9aa-01b904d71077",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "4f752edc-9d57-54a0-a98f-336d3d614010",
+   "slug": "vigilia-expansao-santos-5",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-08-16T02:30:00Z",
+   "fim": "2026-08-16T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "0bee764f-87a3-5510-a817-d23134c2f320",
+   "slug": "culto-expansao-jd-esmeralda",
+   "titulo": "Culto Expansão Jardim Esmeralda",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-08-22T22:00:00Z",
+   "fim": "2026-08-23T00:30:00Z",
+   "congregacao_id": "cbfe015b-1820-5198-913e-bb286097600e",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "8bf7a11f-b96e-5b94-9284-578cc7a1fd31",
+   "slug": "conex-mundial",
+   "titulo": "Conex Mundial",
+   "tipo": "especial",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-09-05T22:00:00Z",
+   "fim": "2026-09-06T02:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Mundial, IPDA São Paulo",
+   "endereco": "Av. do Estado, 4568, Cambuci",
+   "cidade": "São Paulo",
+   "lat": -23.5549711,
+   "lng": -46.6255907,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "effb07fd-3162-5f13-8cbb-298e7de3fe1c",
+   "slug": "culto-expansao-vera-cruz-mongagua",
+   "titulo": "Culto Expansão Vera Cruz, Mongaguá",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-09-26T22:00:00Z",
+   "fim": "2026-09-27T00:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Congregação Vera Cruz",
+   "endereco": "Rua dos Funcionários Públicos, 70, Vila Vera Cruz",
+   "cidade": "Mongaguá",
+   "lat": -24.1018511,
+   "lng": -46.6406546,
+   "online": false,
+   "link": "",
+   "capa_id": "7d3292d2-eebe-55ff-9c3c-926c3caaeb06",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "47db5445-96af-5493-9771-4bdb5f08ee1f",
+   "slug": "flow-itanhaem",
+   "titulo": "Flow Itanhaém",
+   "tipo": "flow",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-10-03T20:00:00Z",
+   "fim": "2026-10-04T00:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "IPDA Itanhaém",
+   "endereco": "Av. Professor Vicente Caetano de Lima, 130, Sabaúna",
+   "cidade": "Itanhaém",
+   "lat": -24.1840832,
+   "lng": -46.8194569,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "7ac64c27-90ee-516d-8bfa-33bbddde9886",
+   "slug": "vigilia-expansao-santos-6",
+   "titulo": "Vigília Expansão Santos",
+   "tipo": "vigilia",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-10-18T02:30:00Z",
+   "fim": "2026-10-18T08:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "c698a92a-bf14-58e4-9d66-35c5e9f68e79",
+   "slug": "culto-expansao-anhanguera",
+   "titulo": "Culto Expansão Anhanguera",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-10-24T22:00:00Z",
+   "fim": "2026-10-25T00:30:00Z",
+   "congregacao_id": "fbf175df-f0d3-5da7-9b4a-fb1e2a2ed336",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "ad356455-9986-59a5-a6b9-276ba0d594f0",
+   "slug": "flow-santos",
+   "titulo": "Flow Santos",
+   "tipo": "flow",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-11-21T20:00:00Z",
+   "fim": "2026-11-22T00:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "a531ac6e-f1f6-5f50-a7c2-76677f80b269",
+   "slug": "projeto-jose-expansao",
+   "titulo": "Projeto José",
+   "tipo": "especial",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-11-28T17:00:00Z",
+   "fim": "2026-11-28T22:00:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "251b8228-0e25-5fc5-9de8-7ac1678c33a4",
+   "slug": "ignicao-expansao-santos",
+   "titulo": "Ignição Expansão Santos",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2026-12-20T13:00:00Z",
+   "fim": "2026-12-20T15:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, 9, Centro",
+   "cidade": "Santos",
+   "lat": -23.9334945,
+   "lng": -46.3319482,
+   "online": false,
+   "link": "",
+   "capa_id": "bf00563f-225d-5ce7-bf38-9d0e8a844631",
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "9a298837-ad41-5958-b3a9-51a0bfe3b767",
+   "slug": "culto-expansao-curva-do-s-1",
+   "titulo": "Culto Expansão Curva do S",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-01-16T22:00:00Z",
+   "fim": "2027-01-17T00:30:00Z",
+   "congregacao_id": "5db8de9e-7354-5114-869b-1fd559c58ff8",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "dd74b962-9e1e-5671-9a46-099cad13e209",
+   "slug": "ignicao-guilhermina",
+   "titulo": "Ignição Guilhermina",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-02-21T11:30:00Z",
+   "fim": "2027-02-21T14:00:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "13a0c45e-7e0e-5272-86b1-625399250e8d",
+   "slug": "culto-expansao-vila-sonia",
+   "titulo": "Culto Expansão Vila Sônia",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-03-20T22:00:00Z",
+   "fim": "2027-03-21T00:30:00Z",
+   "congregacao_id": "08c15ec0-69a3-54ec-9e84-6c4bc5731a98",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "a8259515-de10-51de-989a-40700363fdde",
+   "slug": "imersao-cubatao-1",
+   "titulo": "Imersão Cubatão",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-03-27T21:00:00Z",
+   "fim": "2027-03-28T00:30:00Z",
+   "congregacao_id": null,
+   "local_nome": "Jardim Nova República",
+   "endereco": "",
+   "cidade": "Cubatão",
+   "lat": -23.9208799,
+   "lng": -46.4272917,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "f32b5421-4712-56ab-840d-0609fb5bd366",
+   "slug": "ignicao-expansao-esmeralda",
+   "titulo": "Ignição Expansão Esmeralda",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-04-18T22:00:00Z",
+   "fim": "2027-04-19T00:30:00Z",
+   "congregacao_id": "cbfe015b-1820-5198-913e-bb286097600e",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "cc850c81-cbde-52ab-8dcf-8532ea0d6049",
+   "slug": "imersao-bertioga",
+   "titulo": "Imersão Bertioga",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-04-24T21:00:00Z",
+   "fim": "2027-04-25T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Jardim Albatroz",
+   "endereco": "",
+   "cidade": "Bertioga",
+   "lat": -23.8351042,
+   "lng": -46.1328246,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "3c51dcbb-2ec7-5a8e-bbcc-42d9c5d0afbc",
+   "slug": "culto-expansao-jardim-princesa",
+   "titulo": "Culto Expansão Jardim Princesa",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-05-15T22:00:00Z",
+   "fim": "2027-05-16T00:30:00Z",
+   "congregacao_id": "d614f699-49d2-538a-9db0-b68fc6e6e22e",
+   "local_nome": "Jardim Princesa",
+   "endereco": "Av. Diamantino Cruz Ferreira Mourão, 1032",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "c4c0d4f1-9272-5fd3-a758-f35c5b125491",
+   "slug": "imersao-sao-vicente",
+   "titulo": "Imersão São Vicente",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-05-29T21:00:00Z",
+   "fim": "2027-05-30T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Vila Margarida",
+   "endereco": "",
+   "cidade": "São Vicente",
+   "lat": -23.969173599999998,
+   "lng": -46.4088517,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "5a0d0812-8bd4-5fb0-b23f-ec64a8b961aa",
+   "slug": "ignicao-samambaia",
+   "titulo": "Ignição Samambaia",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-06-20T11:30:00Z",
+   "fim": "2027-06-20T14:30:00Z",
+   "congregacao_id": "2ef7c819-9fd2-5b9c-a0c4-ef4394eff221",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "5d71db2d-4788-537c-b18b-d97ce253f918",
+   "slug": "imersao-guaruja-1",
+   "titulo": "Imersão Guarujá",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-06-26T21:00:00Z",
+   "fim": "2027-06-27T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sítio Paecara, Vicente de Carvalho",
+   "endereco": "",
+   "cidade": "Guarujá",
+   "lat": -23.948935799999997,
+   "lng": -46.2922407,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "98c3f81e-5eee-59f3-832f-bd276ab28fba",
+   "slug": "culto-expansao-quietude",
+   "titulo": "Culto Expansão Quietude",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-07-17T22:00:00Z",
+   "fim": "2027-07-18T02:00:00Z",
+   "congregacao_id": "dd7add70-d1cb-51eb-b5f8-e19d57e9fcd2",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "9f121986-0f71-58ce-b2df-3e14775f694e",
+   "slug": "imersao-peruibe-1",
+   "titulo": "Imersão Peruíbe",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-07-31T21:00:00Z",
+   "fim": "2027-08-01T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Jardim Brasil",
+   "endereco": "",
+   "cidade": "Peruíbe",
+   "lat": -24.316504800000004,
+   "lng": -47.005415,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "9e419e2b-7653-5d8a-b9f1-82c70cabd01d",
+   "slug": "ignicao-expansao-anhanguera",
+   "titulo": "Ignição Expansão Anhanguera",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-08-15T22:00:00Z",
+   "fim": "2027-08-16T00:30:00Z",
+   "congregacao_id": "fbf175df-f0d3-5da7-9b4a-fb1e2a2ed336",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "7108d244-6959-5dd4-bcd7-451e927d1b16",
+   "slug": "culto-expansao-caieiras-1",
+   "titulo": "Culto Expansão Caieiras",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-09-18T22:00:00Z",
+   "fim": "2027-09-19T00:30:00Z",
+   "congregacao_id": "bc6af8ca-3a00-58bd-867a-e6997de8d6c3",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "cfcc7c07-c995-5203-aaad-b6f798b37c67",
+   "slug": "ignicao-expansao-curva-do-s",
+   "titulo": "Ignição Expansão Curva do S",
+   "tipo": "ignicao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-10-17T22:00:00Z",
+   "fim": "2027-10-18T00:30:00Z",
+   "congregacao_id": "5db8de9e-7354-5114-869b-1fd559c58ff8",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "c1fc2342-dca1-5528-b443-d23aadcbf140",
+   "slug": "imersao-itanhaem",
+   "titulo": "Imersão Itanhaém",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-10-30T21:00:00Z",
+   "fim": "2027-10-31T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Itanhaém",
+   "endereco": "",
+   "cidade": "Itanhaém",
+   "lat": -24.1841275,
+   "lng": -46.789767499999996,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "4a63a867-8b12-5817-8e53-cf714fda48c5",
+   "slug": "culto-expansao-tude-bastos",
+   "titulo": "Culto Expansão Tude Bastos",
+   "tipo": "culto",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-11-20T22:00:00Z",
+   "fim": "2027-11-21T02:00:00Z",
+   "congregacao_id": "cbce6651-1a86-5a8b-b2da-9665a66ab60e",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "4239cba2-bde4-5805-b4ae-4add0875cbb4",
+   "slug": "imersao-santos",
+   "titulo": "Imersão Santos",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-11-27T21:00:00Z",
+   "fim": "2027-11-28T01:00:00Z",
+   "congregacao_id": null,
+   "local_nome": "Sede Estadual, IPDA Santos",
+   "endereco": "Praça dos Andradas, Centro",
+   "cidade": "Santos",
+   "lat": -23.935023,
+   "lng": -46.3319471,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  },
+  {
+   "id": "3234065e-0eb7-5d46-8348-df40ed978524",
+   "slug": "imersao-praia-grande-1",
+   "titulo": "Imersão Praia Grande",
+   "tipo": "imersao",
+   "descricao": "",
+   "preletor": "",
+   "inicio": "2027-12-04T21:00:00Z",
+   "fim": "2027-12-05T00:30:00Z",
+   "congregacao_id": "66c27e33-b6a2-5b4a-b448-b66285b3e006",
+   "local_nome": "",
+   "endereco": "",
+   "cidade": "Praia Grande",
+   "lat": null,
+   "lng": null,
+   "online": false,
+   "link": "",
+   "capa_id": null,
+   "destaque": false,
+   "cancelado": false,
+   "publicado": true
+  }
+ ],
+ "albuns": [
+  {
+   "id": "c9fad517-6290-5114-a288-7af9aedcf8e9",
+   "slug": "geracao-eleita",
+   "titulo": "Geração Eleita",
+   "descricao": "Culto da mocidade com a igreja cheia, coral no altar e todo mundo de camiseta dourada.",
+   "data": "2025-10-04",
+   "capa_id": "09704671-f0ef-5ce9-ac9d-6372fe43e8a5",
+   "ordem": 1,
+   "publicado": true,
+   "fotos": [
+    {
+     "id": "356d7aff-4dbb-5f78-8f6d-1cdad9badb15",
+     "midia_id": "09704671-f0ef-5ce9-ac9d-6372fe43e8a5",
+     "legenda": "",
+     "ordem": 1
+    },
+    {
+     "id": "89423074-6dca-5cbe-9074-84e8bf2be0cf",
+     "midia_id": "df175a9d-3102-58f2-b8e6-fce9b26d270c",
+     "legenda": "",
+     "ordem": 2
+    },
+    {
+     "id": "55adb2dc-b6c4-51c4-96ab-cf0f8e264dd6",
+     "midia_id": "4e5dc7ae-6320-5357-83a9-56a482e1a9f9",
+     "legenda": "",
+     "ordem": 3
+    },
+    {
+     "id": "3a40c135-9355-531c-b3d8-7d54d0b423d7",
+     "midia_id": "2f3b26d3-a3be-57ad-9596-8dd5c278714d",
+     "legenda": "",
+     "ordem": 4
+    },
+    {
+     "id": "c86ba5e9-4b3d-57b3-aae1-fd83e79efff3",
+     "midia_id": "14c16f5e-b559-5f53-8e07-64fa8c7402fe",
+     "legenda": "",
+     "ordem": 5
+    },
+    {
+     "id": "349b61e8-4fcd-5c1d-b1d4-71a5f98b5d94",
+     "midia_id": "cc266878-e305-51db-93db-a393f2f5323a",
+     "legenda": "",
+     "ordem": 6
+    },
+    {
+     "id": "25eda2aa-ee0d-5c29-b77e-97b0a4c9a854",
+     "midia_id": "f320b52e-b071-5284-b895-d5882765b95e",
+     "legenda": "",
+     "ordem": 7
+    },
+    {
+     "id": "2b6944c7-5d01-53f0-9191-5b42f4b7d27e",
+     "midia_id": "05093e22-dce6-582a-bd42-41f34f27031a",
+     "legenda": "",
+     "ordem": 8
+    },
+    {
+     "id": "7a17f059-90b1-5e26-baf0-29050a88802b",
+     "midia_id": "5fd0b1d2-c13a-5718-a68b-e06b820fa31c",
+     "legenda": "",
+     "ordem": 9
+    },
+    {
+     "id": "1e18e168-6739-5135-9578-c29da39b6710",
+     "midia_id": "1b97daf9-a37f-5141-aa1d-766ea00feab1",
+     "legenda": "",
+     "ordem": 10
+    }
+   ]
+  },
+  {
+   "id": "de25f365-eba3-5f30-a698-c921adf31eb7",
+   "slug": "momentos-de-oracao",
+   "titulo": "Momentos de oração",
+   "descricao": "Joelhos no chão, mãos levantadas e o coração diante de Deus.",
+   "data": "2024-07-07",
+   "capa_id": "8ea21f11-f85c-5c73-861f-7ec001fa5d9a",
+   "ordem": 2,
+   "publicado": true,
+   "fotos": [
+    {
+     "id": "d2772c52-c508-5490-b6b3-4450f4143cfc",
+     "midia_id": "8ea21f11-f85c-5c73-861f-7ec001fa5d9a",
+     "legenda": "",
+     "ordem": 1
+    },
+    {
+     "id": "5417dd6f-c398-543b-aafb-e8edde80baf8",
+     "midia_id": "fd54b1db-8ec8-5376-bb46-50dcedd00771",
+     "legenda": "",
+     "ordem": 2
+    },
+    {
+     "id": "8bf40236-82f0-5e58-bfeb-c09302e243a7",
+     "midia_id": "b719dac4-0cee-57b5-8e00-0ed1f5020c87",
+     "legenda": "",
+     "ordem": 3
+    },
+    {
+     "id": "d0b46077-dc65-5c36-bc18-77a69d76af08",
+     "midia_id": "b978dc0e-ad79-5d48-8e54-6f307cd6cba7",
+     "legenda": "",
+     "ordem": 4
+    },
+    {
+     "id": "3ef9edd3-13f7-53f0-a0af-a0f3a53ca5c6",
+     "midia_id": "fc20df6a-86bb-5db1-a5c1-eeb8a77e640a",
+     "legenda": "",
+     "ordem": 5
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "vertical": true,
+   "id": "bbb3ca96-6803-55c7-8689-517bca37919b",
+   "youtube_id": "SgTxN9quwFs",
+   "titulo": "Deus te chamou para uma vida de transformação",
+   "canal": "Expansão PG",
+   "descricao": "",
+   "categoria": "mensagem",
+   "grupo": "",
+   "departamento_id": null,
+   "capa_id": "8515d9c2-58cf-59e9-9084-bf577da5298b",
+   "ordem": 1,
+   "publicado": true
+  },
+  {
+   "vertical": true,
+   "id": "c1e131a8-e37d-5d52-a34b-8699fdc9f3e8",
+   "youtube_id": "xY_KamQtMcA",
+   "titulo": "Não deixe de sonhar!",
+   "canal": "Expansão PG",
+   "descricao": "",
+   "categoria": "mensagem",
+   "grupo": "",
+   "departamento_id": null,
+   "capa_id": "eec6be8b-badd-53d1-ab98-1b0d30a29588",
+   "ordem": 2,
+   "publicado": true
+  },
+  {
+   "vertical": true,
+   "id": "d7c388a9-aeb9-5302-92c4-acde0d6b27bc",
+   "youtube_id": "JiWr3A-FSRw",
+   "titulo": "Você tem um propósito!",
+   "canal": "Expansão PG",
+   "descricao": "",
+   "categoria": "mensagem",
+   "grupo": "",
+   "departamento_id": null,
+   "capa_id": "d3ee7043-d359-5939-aa64-45f9f019482c",
+   "ordem": 3,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "2f90d653-f80b-53a0-a8e6-c0fc258fa343",
+   "youtube_id": "N1mWdYErJhQ",
+   "titulo": "Abraço do Noivo",
+   "canal": "Cassiane",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Imersão Praia Grande, 4 de julho",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 10,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "39f6e976-a33a-5358-ae3b-953344283f82",
+   "youtube_id": "86cC5jqPPBI",
+   "titulo": "Acende Outra Vez",
+   "canal": "Jefferson e Suellen",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Imersão Praia Grande, 4 de julho",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 11,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "e769224c-10a0-5b2e-8989-8a6325d37007",
+   "youtube_id": "kXKwkQk528A",
+   "titulo": "Que Se Abram os Céus",
+   "canal": "Nívea Soares",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Imersão Praia Grande, 4 de julho",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 12,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "88137c7e-5198-5c7c-8695-05adcb4b9a94",
+   "youtube_id": "fmZsBU1pC6M",
+   "titulo": "Mostra-me Tua Glória",
+   "canal": "Alisson e Neide",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Imersão Praia Grande, 4 de julho",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 13,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "2a1429f3-cdfe-519e-b91b-e13921ebdfa0",
+   "youtube_id": "fyblc48YVh8",
+   "titulo": "Rei e Santo",
+   "canal": "Voz, Canção e Louvor",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Vigília Imersão Santos, abril",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 14,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "52fe6baf-0a31-5be1-825a-0e610fded7a5",
+   "youtube_id": "lMY2vDEARio",
+   "titulo": "O Leão e o Cordeiro",
+   "canal": "Cassiane",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Culto Expansão Samambaia, abril",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 15,
+   "publicado": true
+  },
+  {
+   "vertical": false,
+   "id": "5d92bfe5-42b4-5c86-add5-5ebb8244577b",
+   "youtube_id": "UeabIg9_Tjc",
+   "titulo": "Nasci Pra Te Adorar (Jesus, Poderoso El Shaday)",
+   "canal": "Noemi Nonato",
+   "descricao": "",
+   "categoria": "repertorio",
+   "grupo": "Ignição Anhanguera, abril",
+   "departamento_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
+   "capa_id": null,
+   "ordem": 16,
+   "publicado": true
+  }
+ ],
+ "testemunhos": [],
+ "ideias": [],
+ "avisos": [],
+ "estudos": [
+  {
+   "id": "500747dd-91c7-5dd2-8690-ce964c1a36d3",
+   "slug": "enquete-daniel",
+   "titulo": "Enquete bíblica: Daniel",
+   "resumo": "100 perguntas sobre o livro de Daniel, para jogar sozinho ou em até 7 times.",
+   "tipo": "quiz",
+   "versiculo_texto": "E Daniel assentou no seu coração não se contaminar.",
+   "versiculo_ref": "Daniel 1:8",
+   "capa_id": "d5161d54-1961-5dc5-be08-b41405dedfc9",
+   "ordem": 1,
+   "publicado": true
+  },
+  {
+   "id": "89faf342-cda6-5e27-bfbb-4e070b25fa94",
+   "slug": "quem-e-voce",
+   "titulo": "Quem é você quando o Wi-Fi cai?",
+   "resumo": "Um estudo sobre identidade: quem você é quando a tela apaga e ninguém está olhando.",
+   "tipo": "slides",
+   "versiculo_texto": "Porque somos feitura sua, criados em Cristo Jesus para as boas obras, as quais Deus preparou para que andássemos nelas.",
+   "versiculo_ref": "Efésios 2:10",
+   "capa_id": null,
+   "ordem": 2,
+   "publicado": true
+  },
+  {
+   "id": "1edd09ff-ff19-5346-a6f8-87364cbe837d",
+   "slug": "quiz-quem-sou-eu",
+   "titulo": "Quiz: quem sou eu?",
+   "resumo": "100 perguntas para fixar o estudo “Quem é você quando o Wi-Fi cai?”.",
+   "tipo": "quiz",
+   "versiculo_texto": "O homem vê o que está diante dos olhos, porém o SENHOR olha para o coração.",
+   "versiculo_ref": "1 Samuel 16:7",
+   "capa_id": null,
+   "ordem": 3,
+   "publicado": true
+  },
+  {
+   "id": "9226ebbe-262f-519b-a921-4553aab36198",
+   "slug": "namoro-cristao",
+   "titulo": "Tabela do namoro que glorifica a Deus",
+   "resumo": "Uma avaliação séria e pastoral para você refletir se está preparado para iniciar um namoro com propósito.",
+   "tipo": "avaliacao",
+   "versiculo_texto": "Portanto, quer comais, quer bebais ou façais outra qualquer coisa, fazei tudo para a glória de Deus.",
+   "versiculo_ref": "1 Coríntios 10:31",
+   "capa_id": null,
+   "ordem": 4,
+   "publicado": true
+  }
+ ]
+}

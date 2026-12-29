@@ -1,0 +1,75 @@
+---
+import '../estilos/base.css';
+import { ClientRouter } from 'astro:transitions';
+import type { Site } from '../servicos/site';
+import type { Midia } from '../dominio/tipos';
+import { urlMidia } from '../dominio/midia';
+import Topo from '../componentes/Topo.astro';
+import Rodape from '../componentes/Rodape.astro';
+import Tocador from '../componentes/Tocador.astro';
+import TelaVideo from '../componentes/TelaVideo.astro';
+
+interface Props {
+  site: Site;
+  titulo?: string;
+  descricao?: string;
+  imagem?: Midia;
+  semIndice?: boolean;
+  tipo?: 'website' | 'article';
+  dadosEstruturados?: Record<string, unknown>;
+}
+const { site, titulo, descricao, imagem, semIndice = false, tipo = 'website', dadosEstruturados } = Astro.props;
+const { config } = site;
+const caminho = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/';
+const nomeCompleto = !titulo || titulo === config.nome ? `${config.nome}: ${config.slogan}` : `${titulo} | ${config.nome}`;
+const resumo = descricao || config.descricao;
+const capa = new URL(imagem ? urlMidia(imagem, 1200) : config.imagem_compartilhar, Astro.url).href;
+const canonica = new URL(Astro.url.pathname, Astro.url).href;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{nomeCompleto}</title>
+    <meta name="description" content={resumo} />
+    {(semIndice || !config.aparecer_no_google) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#090909" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content={config.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo ?? config.nome} />
+    <meta property="og:description" content={resumo} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={capa} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="manifest" href="/manifesto.webmanifest" />
+    <link rel="alternate" type="text/calendar" title="Agenda da Expansão" href="/agenda.ics" />
+    <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter fallback="none" />
+    {dadosEstruturados && <script is:inline type="application/ld+json" set:html={JSON.stringify(dadosEstruturados).replace(/</g, '\\u003c')} />}
+    <slot name="cabeca" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    {config.aviso_topo && (
+      <div class="aviso-topo ouro">
+        {config.aviso_topo_url ? <a href={config.aviso_topo_url}>{config.aviso_topo}</a> : <p>{config.aviso_topo}</p>}
+      </div>
+    )}
+    <Topo site={site} caminho={caminho} />
+    <main id="conteudo"><slot /></main>
+    <Rodape site={site} />
+    <Tocador config={config} />
+    <TelaVideo />
+  </body>
+</html>
+
+<style is:global>
+  .aviso-topo { padding: 0.65rem var(--margem); font-weight: 640; font-size: 0.9688rem; text-align: center; line-height: 1.35; }
+  .aviso-topo a { text-decoration: underline; text-underline-offset: 3px; }
+</style>

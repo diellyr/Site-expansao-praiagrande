@@ -1,0 +1,77 @@
+---
+import type { Site } from '../servicos/site';
+import { formatarVersiculo } from '../dominio/texto';
+import Palavra from '../marca/palavra.svg';
+import Slogan from '../marca/slogan.svg';
+import Seta from './Seta.astro';
+
+interface Props { site: Site }
+const { site } = Astro.props;
+const { config } = site;
+const menu = site.menu();
+const v = site.versiculoDoDia();
+const ano = new Date().getFullYear();
+const simples = menu.filter((i) => !i.filhos.length);
+const comFilhos = menu.filter((i) => i.filhos.length);
+---
+<footer class="rodape preto">
+  {v && (
+    <figure class="rodape-palavra">
+      <blockquote class:list={['escritura', { 'de-jesus': v.palavras_de_jesus }]}><p set:html={formatarVersiculo(v.texto)} /></blockquote>
+      <figcaption class="referencia">{v.referencia}</figcaption>
+    </figure>
+  )}
+
+  <nav class="rodape-menu" aria-label="Rodapé">
+    <ul>
+      {simples.map((i) => <li><a class="rodape-forte" href={i.url}>{i.rotulo}</a></li>)}
+    </ul>
+    {comFilhos.map((i) => (
+      <div>
+        <a class="rodape-forte" href={i.url}>{i.rotulo}</a>
+        <ul>{i.filhos.filter((f) => f.url !== i.url).map((f) => <li><a href={f.url}>{f.rotulo}</a></li>)}</ul>
+      </div>
+    ))}
+    <div>
+      <span class="rodape-forte">Fale com a gente</span>
+      <ul>
+        <li><a href={`mailto:${config.email}`}>{config.email.split('@')[0]}<wbr />@{config.email.split('@')[1]}</a></li>
+        {config.instagram && <li><a href={`https://www.instagram.com/${config.instagram}`} target="_blank" rel="noopener">Instagram @{config.instagram}</a></li>}
+        {config.youtube && <li><a href={config.youtube} target="_blank" rel="noopener">YouTube</a></li>}
+        {config.whatsapp && <li><a href={`https://wa.me/${config.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+        {config.agenda_google && <li><a href={config.agenda_google} target="_blank" rel="noopener">Agenda no Google</a></li>}
+        <li><button type="button" data-tocar>Ouvir o tema da Expansão</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <a class="rodape-marca" href="/" aria-label={`${config.nome}, página inicial`}>
+    <Seta /><Palavra aria-hidden="true" />
+  </a>
+  <div class="rodape-fim">
+    <Slogan class="rodape-slogan" role="img" aria-label={config.slogan} />
+    <p>© {ano} {config.nome}, {config.igreja} (IPDA)</p>
+    <ul><li><a href="/privacidade">Privacidade</a></li><li><a href="/entrar" data-astro-reload>Área interna</a></li></ul>
+  </div>
+</footer>
+
+<style is:global>
+  .rodape { padding: clamp(4rem, 8vw, 7rem) var(--margem) 2rem; overflow: hidden; }
+  .rodape-palavra { max-width: 48rem; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .rodape-palavra figcaption { margin-top: 1rem; }
+  .rodape-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 2.5rem 2rem; font-size: 1rem; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .rodape-menu > div { min-width: 0; }
+  .rodape-menu ul a, .rodape-menu button { display: inline-block; padding: 0.32rem 0; color: var(--prata); overflow-wrap: anywhere; text-align: left; }
+  .rodape-menu a:hover, .rodape-menu button:hover { color: var(--ouro); }
+  .rodape-menu .rodape-forte { display: inline-block; padding: 0.32rem 0; color: #fff; font-weight: 660; }
+  .rodape-marca { display: flex; align-items: center; gap: 2.4%; width: 100%; }
+  .rodape-marca .seta { width: 10.2%; color: var(--ouro); transition: transform 0.6s var(--suave); }
+  .rodape-marca:hover .seta { transform: translateX(6%); }
+  .rodape-marca svg:last-child { width: 87.4%; height: auto; transform: translateY(8%); }
+  .rodape-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); font-size: 0.9375rem; color: var(--prata); }
+  .rodape-slogan { height: 1.05rem; width: auto; color: #fff; }
+  .rodape-fim ul { display: flex; gap: 1.5rem; margin-left: auto; }
+  .rodape-fim a { padding: 0.4rem 0; display: inline-block; }
+  .rodape-fim a:hover { color: var(--ouro); }
+  @media (max-width: 700px) { .rodape-fim ul { margin-left: 0; } .rodape-menu { grid-template-columns: 1fr 1fr; } .rodape-menu > div:last-child { grid-column: 1 / -1; } }
+</style>

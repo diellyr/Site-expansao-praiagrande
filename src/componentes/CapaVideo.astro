@@ -1,0 +1,23 @@
+---
+import type { Video } from '../dominio/tipos';
+import type { Site } from '../servicos/site';
+import Foto from './Foto.astro';
+import Seta from './Seta.astro';
+interface Props { video: Video; site: Site; tamanhos?: string }
+const { video: v, site, tamanhos = '(max-width: 760px) 80vw, 33vw' } = Astro.props;
+const capa = site.midia(v.capa_id);
+---
+<button class:list={['video', { propria: capa }]} type="button" data-video={v.youtube_id} data-titulo={v.titulo} data-em-pe={v.vertical ? '' : undefined} aria-label={`Assistir: ${v.titulo}`}>
+  {capa ? <Foto midia={capa} tamanhos={tamanhos} alt="" /> : <img src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />}
+  <Seta />
+</button>
+
+<style is:global>
+  .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--ouro); overflow: hidden; }
+  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--suave), filter 0.4s; }
+  .video.propria img { filter: grayscale(1) contrast(1.25) brightness(1.1); mix-blend-mode: multiply; background: none; }
+  .video:not(.propria) { aspect-ratio: 16 / 9; background: #000; }
+  .video .seta { position: absolute; left: 1.25rem; bottom: 1.25rem; width: 2.75rem; color: var(--ouro); transition: transform 0.45s var(--suave); filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.55)); }
+  .video:hover .seta { transform: translateX(0.6rem); }
+  .video:hover img { transform: scale(1.03); }
+</style>

@@ -1,0 +1,1431 @@
+{
+ "id": "1edd09ff-ff19-5346-a6f8-87364cbe837d",
+ "slug": "quiz-quem-sou-eu",
+ "titulo": "Quiz: quem sou eu?",
+ "resumo": "100 perguntas para fixar o estudo “Quem é você quando o Wi-Fi cai?”.",
+ "tipo": "quiz",
+ "versiculo_texto": "O homem vê o que está diante dos olhos, porém o SENHOR olha para o coração.",
+ "versiculo_ref": "1 Samuel 16:7",
+ "capa_id": null,
+ "ordem": 3,
+ "publicado": true,
+ "conteudo": {
+  "jogo": "Quem sou eu?",
+  "intro": "Perguntas sobre identidade, erro, restauração e propósito, tiradas do estudo “Quem é você quando o Wi-Fi cai?”. Faça o estudo primeiro e depois teste o que ficou.",
+  "tempo": 30,
+  "pontos_facil": 10,
+  "pontos_dificil": 20,
+  "times": [
+   "Time 1",
+   "Time 2",
+   "Time 3",
+   "Time 4",
+   "Time 5",
+   "Time 6",
+   "Time 7"
+  ],
+  "som": true
+ },
+ "perguntas": [
+  {
+   "id": "818a9531-ad66-53af-95e4-7c382f6121dc",
+   "numero": 1,
+   "nivel": "facil",
+   "contexto": "Tema: personagens bíblicos usados na apresentação.",
+   "pergunta": "Quem negou Jesus três vezes?",
+   "opcoes": [
+    "João",
+    "Pedro",
+    "André"
+   ],
+   "correta": 1,
+   "referencia": "Pedro: Slide sobre erro e restauração"
+  },
+  {
+   "id": "aabc62db-e048-5b57-bea1-20ee6b0bc9ff",
+   "numero": 2,
+   "nivel": "facil",
+   "contexto": "Tema: palavra-chave de Efésios 2:10.",
+   "pergunta": "Qual palavra grega apresentada significa \"obra-prima\" ou \"poesia\"?",
+   "opcoes": [
+    "Logos",
+    "Ágape",
+    "Poiema"
+   ],
+   "correta": 2,
+   "referencia": "Poiema: Efésios 2:10"
+  },
+  {
+   "id": "64c7333d-016f-554d-ba3a-321af13871c9",
+   "numero": 3,
+   "nivel": "facil",
+   "contexto": "Tema: frase central da apresentação.",
+   "pergunta": "Complete a frase: \"O erro é um ________, não a sua identidade.\"",
+   "opcoes": [
+    "Processo",
+    "Destino",
+    "Evento"
+   ],
+   "correta": 2,
+   "referencia": "O erro é um evento"
+  },
+  {
+   "id": "dbcab96e-0cb4-5112-9df0-ef0b68d78e4e",
+   "numero": 4,
+   "nivel": "facil",
+   "contexto": "Tema: identidade cristã.",
+   "pergunta": "Segundo a apresentação, quem realmente define sua identidade?",
+   "opcoes": [
+    "A sociedade",
+    "Você mesmo",
+    "Deus"
+   ],
+   "correta": 2,
+   "referencia": "Identidade definida por Deus"
+  },
+  {
+   "id": "c736d87c-9e48-5906-b4f4-fe6e1eea902d",
+   "numero": 5,
+   "nivel": "facil",
+   "contexto": "Tema: perdão e condenação.",
+   "pergunta": "Qual versículo dizia: \"Agora nenhuma condenação há...\"?",
+   "opcoes": [
+    "João 3:16",
+    "Romanos 8:1",
+    "Salmos 23:1"
+   ],
+   "correta": 1,
+   "referencia": "Romanos 8:1"
+  },
+  {
+   "id": "87110342-8cf3-56f6-ac9b-cac6c6c74d7c",
+   "numero": 6,
+   "nivel": "facil",
+   "contexto": "Tema: passado e chamado de Deus.",
+   "pergunta": "Quem matou um egípcio antes de ser chamado por Deus?",
+   "opcoes": [
+    "Davi",
+    "Paulo",
+    "Moisés"
+   ],
+   "correta": 2,
+   "referencia": "Moisés: Êxodo 2"
+  },
+  {
+   "id": "1724f363-a556-56ab-ac8a-bc6436785e85",
+   "numero": 7,
+   "nivel": "facil",
+   "contexto": "Tema: arrependimento verdadeiro.",
+   "pergunta": "Quem escreveu o Salmo 51 pedindo um coração puro?",
+   "opcoes": [
+    "Salomão",
+    "Davi",
+    "Asafe"
+   ],
+   "correta": 1,
+   "referencia": "Davi: Salmo 51"
+  },
+  {
+   "id": "a3a22597-af12-56ec-834c-b7da59e141d0",
+   "numero": 8,
+   "nivel": "facil",
+   "contexto": "Tema: força que vem de Cristo.",
+   "pergunta": "Complete o versículo: \"Posso todas as coisas naquele que me...\"",
+   "opcoes": [
+    "Ama",
+    "Salva",
+    "Fortalece"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 4:13"
+  },
+  {
+   "id": "e3ad297a-d0f5-582b-9b7b-6300e97b3f68",
+   "numero": 9,
+   "nivel": "facil",
+   "contexto": "Tema: propósito em meio ao processo.",
+   "pergunta": "Quem foi vendido pelos próprios irmãos?",
+   "opcoes": [
+    "Daniel",
+    "José",
+    "Samuel"
+   ],
+   "correta": 1,
+   "referencia": "José"
+  },
+  {
+   "id": "7139d2a6-d7d0-5b24-bda2-01391c0075c6",
+   "numero": 10,
+   "nivel": "facil",
+   "contexto": "Tema: mensagem geral da palestra.",
+   "pergunta": "Qual era o tema principal de toda a apresentação?",
+   "opcoes": [
+    "Milagres",
+    "Fé",
+    "Identidade"
+   ],
+   "correta": 2,
+   "referencia": "Tema geral: Quem sou eu?"
+  },
+  {
+   "id": "5f89e0a8-a8ae-5142-b48e-93e04ca3b24e",
+   "numero": 11,
+   "nivel": "dificil",
+   "contexto": "Tema: tentação de Jesus no deserto.",
+   "pergunta": "Qual foi o verdadeiro alvo da primeira tentação de Satanás contra Jesus?",
+   "opcoes": [
+    "Seus milagres",
+    "Sua fome",
+    "Sua identidade como Filho de Deus"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 4"
+  },
+  {
+   "id": "5dee4e9a-8b56-5864-a66b-ba2870ee4b18",
+   "numero": 12,
+   "nivel": "dificil",
+   "contexto": "Tema: opinião humana versus Deus.",
+   "pergunta": "Complete a frase mostrada no slide: \"As pessoas mudam de opinião. Deus...\"",
+   "opcoes": [
+    "Também muda",
+    "Se adapta",
+    "Não muda"
+   ],
+   "correta": 2,
+   "referencia": "Slide: Quem definiu sua identidade?"
+  },
+  {
+   "id": "ca2877f5-10b5-51bb-9f0c-30c5080b4c00",
+   "numero": 13,
+   "nivel": "dificil",
+   "contexto": "Tema: aprovação digital.",
+   "pergunta": "Segundo a apresentação, uma curtida pode aumentar o quê?",
+   "opcoes": [
+    "Seu valor",
+    "Sua identidade",
+    "Sua visibilidade"
+   ],
+   "correta": 2,
+   "referencia": "Slide: Aprovação digital"
+  },
+  {
+   "id": "dc204cb3-148a-593d-a7ba-000c5e2cb1fe",
+   "numero": 14,
+   "nivel": "dificil",
+   "contexto": "Tema: diferença entre aparência e essência.",
+   "pergunta": "Na apresentação, qual era a diferença entre imagem e identidade?",
+   "opcoes": [
+    "Não existe diferença",
+    "Imagem é espiritual",
+    "Imagem é como as pessoas veem você; identidade é quem você realmente é"
+   ],
+   "correta": 2,
+   "referencia": "Slide: Se o algoritmo sumisse"
+  },
+  {
+   "id": "03f2f965-31a0-5196-9f79-7a4e6902ce9d",
+   "numero": 15,
+   "nivel": "dificil",
+   "contexto": "Tema: restauração após a queda.",
+   "pergunta": "Qual personagem foi usado para mostrar que Deus restaura quem caiu?",
+   "opcoes": [
+    "Saul",
+    "Pedro",
+    "Esaú"
+   ],
+   "correta": 1,
+   "referencia": "Pedro"
+  },
+  {
+   "id": "2695e123-108d-55f6-8797-1ca106e7fafb",
+   "numero": 16,
+   "nivel": "dificil",
+   "contexto": "Tema: estratégia do inimigo.",
+   "pergunta": "Qual frase Satanás repetiu para Jesus no deserto?",
+   "opcoes": [
+    "Transforma pedras em ouro",
+    "Mostra teu poder",
+    "Se tu és o Filho de Deus..."
+   ],
+   "correta": 2,
+   "referencia": "Mateus 4"
+  },
+  {
+   "id": "41453679-8aad-5306-a87c-87eb944e607d",
+   "numero": 17,
+   "nivel": "dificil",
+   "contexto": "Tema: vaso e oleiro.",
+   "pergunta": "Na ilustração do oleiro, por que o vaso não foi descartado?",
+   "opcoes": [
+    "Porque era bonito",
+    "Porque era caro",
+    "Porque ainda estava nas mãos do oleiro"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18"
+  },
+  {
+   "id": "d4483290-0e10-5407-9b6c-92053901e7f5",
+   "numero": 18,
+   "nivel": "dificil",
+   "contexto": "Tema: erro e identidade.",
+   "pergunta": "Segundo a apresentação, o erro é...",
+   "opcoes": [
+    "Sua identidade",
+    "Seu destino",
+    "Um capítulo da história"
+   ],
+   "correta": 2,
+   "referencia": "O erro não define"
+  },
+  {
+   "id": "91bbee62-b45e-53b6-820c-e38892525eac",
+   "numero": 19,
+   "nivel": "dificil",
+   "contexto": "Tema: valor da obra.",
+   "pergunta": "Onde está o verdadeiro valor da obra?",
+   "opcoes": [
+    "Na aparência",
+    "No preço",
+    "Na assinatura do autor"
+   ],
+   "correta": 2,
+   "referencia": "O valor está na assinatura"
+  },
+  {
+   "id": "f1c70794-36b4-51d0-8148-34d44c23b599",
+   "numero": 20,
+   "nivel": "dificil",
+   "contexto": "Tema: assinatura espiritual.",
+   "pergunta": "O que representa essa assinatura na nossa vida?",
+   "opcoes": [
+    "Nosso talento",
+    "Nossa igreja",
+    "O Criador"
+   ],
+   "correta": 2,
+   "referencia": "Assinatura do Criador"
+  },
+  {
+   "id": "baead8de-a429-5cdb-86a3-d28177cfa0f5",
+   "numero": 21,
+   "nivel": "dificil",
+   "contexto": "Tema: Efésios 2:10.",
+   "pergunta": "Segundo Efésios 2:10, somos...",
+   "opcoes": [
+    "Apenas servos",
+    "Pessoas comuns",
+    "Feitura (Poiema) de Deus"
+   ],
+   "correta": 2,
+   "referencia": "Efésios 2:10"
+  },
+  {
+   "id": "3a67290b-b30d-5cfa-a4ff-5c9360f82678",
+   "numero": 22,
+   "nivel": "dificil",
+   "contexto": "Tema: projeto em construção.",
+   "pergunta": "Na comparação da construção, Deus prometeu fazer o quê?",
+   "opcoes": [
+    "Reiniciar",
+    "Esquecer",
+    "Completar a obra"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 1:6"
+  },
+  {
+   "id": "2fcd7a38-9cf4-5883-9b72-b8cd5a04b8aa",
+   "numero": 23,
+   "nivel": "dificil",
+   "contexto": "Tema: arrependimento versus acusação.",
+   "pergunta": "Qual é a diferença entre convicção e condenação?",
+   "opcoes": [
+    "Nenhuma",
+    "Ambas afastam de Deus",
+    "A convicção leva ao arrependimento; a condenação prende ao passado"
+   ],
+   "correta": 2,
+   "referencia": "Romanos 8:1"
+  },
+  {
+   "id": "d528fab1-dd3c-5a71-a826-11e7604ec95f",
+   "numero": 24,
+   "nivel": "dificil",
+   "contexto": "Tema: identidade antes da missão.",
+   "pergunta": "Antes de Jesus fazer milagres, o Pai declarou que Ele era...",
+   "opcoes": [
+    "Um profeta",
+    "Um mestre",
+    "Seu Filho amado"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3:17"
+  },
+  {
+   "id": "f0b72a40-a082-5237-9569-9bbe22604221",
+   "numero": 25,
+   "nivel": "dificil",
+   "contexto": "Tema: capacidade e dependência.",
+   "pergunta": "Segundo a apresentação, o inimigo ataca nossa capacidade. Deus lembra nossa...",
+   "opcoes": [
+    "Inteligência",
+    "Experiência",
+    "Fonte"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 4:13"
+  },
+  {
+   "id": "250a5883-2d29-595b-9457-534daf710b8f",
+   "numero": 26,
+   "nivel": "dificil",
+   "contexto": "Tema: valor humano.",
+   "pergunta": "Complete a frase: \"O Criador nunca produz algo sem...\"",
+   "opcoes": [
+    "Fama",
+    "Defeito",
+    "Valor"
+   ],
+   "correta": 2,
+   "referencia": "Valor no Criador"
+  },
+  {
+   "id": "cdaaa937-32b7-5a7b-9868-8cbeaf8431af",
+   "numero": 27,
+   "nivel": "dificil",
+   "contexto": "Tema: restauração.",
+   "pergunta": "Segundo a palestra, qual é a diferença entre quebrado e descartado?",
+   "opcoes": [
+    "Não existe diferença",
+    "Quebrado não pode mudar",
+    "Quebrado pode ser restaurado; descartado não"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18"
+  },
+  {
+   "id": "90458bb0-85fd-5f2a-94c0-27c62b9a8344",
+   "numero": 28,
+   "nivel": "dificil",
+   "contexto": "Tema: igreja e transformação.",
+   "pergunta": "Na ilustração do hospital, o que representava a igreja?",
+   "opcoes": [
+    "Um lugar para perfeitos",
+    "Um lugar de cobrança",
+    "O lugar onde Deus trata e transforma pessoas"
+   ],
+   "correta": 2,
+   "referencia": "Igreja como lugar de tratamento"
+  },
+  {
+   "id": "76c97519-5f95-5ffc-b62c-016283b6327a",
+   "numero": 29,
+   "nivel": "dificil",
+   "contexto": "Tema: vocação cristã.",
+   "pergunta": "Segundo a apresentação, qual é a diferença entre propósito e profissão?",
+   "opcoes": [
+    "Não existe diferença",
+    "Propósito é só trabalho",
+    "O propósito começa conhecendo Deus, não escolhendo uma carreira"
+   ],
+   "correta": 2,
+   "referencia": "Criado com propósito"
+  },
+  {
+   "id": "49294c17-cec4-59c5-a6c0-28fae8ded18e",
+   "numero": 30,
+   "nivel": "dificil",
+   "contexto": "Tema: obra em processo.",
+   "pergunta": "Qual frase apareceu no card \"Projeto em Construção\"?",
+   "opcoes": [
+    "Deus muda de planos",
+    "Você já deveria estar pronto",
+    "Deus não abandona o que começou"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 1:6"
+  },
+  {
+   "id": "5adb443f-a94d-593e-966a-1ae35adf4cce",
+   "numero": 31,
+   "nivel": "dificil",
+   "contexto": "Tema: redes sociais.",
+   "pergunta": "Segundo a palestra, qual foi a principal mentira sobre as redes sociais?",
+   "opcoes": [
+    "Que elas são sempre pecado",
+    "Que todos devem sair delas",
+    "Que curtidas definem nosso valor"
+   ],
+   "correta": 2,
+   "referencia": "Aprovação digital"
+  },
+  {
+   "id": "20d7e6d3-3dea-520b-b013-64bb832e278a",
+   "numero": 32,
+   "nivel": "dificil",
+   "contexto": "Tema: Moisés e identidade.",
+   "pergunta": "O que Deus viu em Moisés que Moisés não conseguia ver?",
+   "opcoes": [
+    "Um sacerdote",
+    "Um rei",
+    "Um libertador"
+   ],
+   "correta": 2,
+   "referencia": "Moisés"
+  },
+  {
+   "id": "2799181d-976a-541e-9f9b-a1e18f55123c",
+   "numero": 33,
+   "nivel": "dificil",
+   "contexto": "Tema: Jesus e identidade.",
+   "pergunta": "Segundo a apresentação, antes dos milagres Jesus já era...",
+   "opcoes": [
+    "Famoso",
+    "Reconhecido pela multidão",
+    "Filho"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3:17"
+  },
+  {
+   "id": "f838e8ea-263f-5c97-92a8-dc57755113fc",
+   "numero": 34,
+   "nivel": "dificil",
+   "contexto": "Tema: marcas e história.",
+   "pergunta": "Qual frase apareceu no card sobre cicatrizes?",
+   "opcoes": [
+    "As marcas definem seu futuro",
+    "As marcas impedem seu chamado",
+    "As marcas contam sua história, não definem sua identidade"
+   ],
+   "correta": 2,
+   "referencia": "Card: Cicatrizes"
+  },
+  {
+   "id": "152fa696-6fe9-557d-8f42-2184373cdd32",
+   "numero": 35,
+   "nivel": "dificil",
+   "contexto": "Tema: síntese da mensagem.",
+   "pergunta": "Durante toda a apresentação, qual foi a principal mensagem que uniu praticamente todos os slides?",
+   "opcoes": [
+    "Deus usa apenas pessoas fortes",
+    "O passado determina o futuro",
+    "Nossa identidade é definida por Deus, e não pelas pessoas, pelos erros ou pelas circunstâncias"
+   ],
+   "correta": 2,
+   "referencia": "Mensagem central"
+  },
+  {
+   "id": "87e9ec2a-e59a-50a1-9b75-f9ab765b4df0",
+   "numero": 36,
+   "nivel": "facil",
+   "contexto": "Tema: restauração.",
+   "pergunta": "Qual personagem foi usado como exemplo de alguém restaurado após negar Jesus?",
+   "opcoes": [
+    "João",
+    "Pedro",
+    "Tiago"
+   ],
+   "correta": 1,
+   "referencia": "Pedro"
+  },
+  {
+   "id": "b0350009-133e-5919-818d-94969fd73154",
+   "numero": 37,
+   "nivel": "facil",
+   "contexto": "Tema: identidade em Deus.",
+   "pergunta": "Segundo a apresentação, Deus nos chama de quê?",
+   "opcoes": [
+    "Soldados",
+    "Servos",
+    "Filhos"
+   ],
+   "correta": 2,
+   "referencia": "Filho de Deus"
+  },
+  {
+   "id": "9058bf70-8eb3-5541-8e7f-984dc87bca44",
+   "numero": 38,
+   "nivel": "facil",
+   "contexto": "Tema: restauração visual.",
+   "pergunta": "Qual objeto foi usado para ilustrar Deus restaurando vidas?",
+   "opcoes": [
+    "Espada",
+    "Coroa",
+    "Vaso nas mãos do oleiro"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18"
+  },
+  {
+   "id": "8202636c-1467-5e6b-a628-95bc97bb5346",
+   "numero": 39,
+   "nivel": "facil",
+   "contexto": "Tema: palavra central.",
+   "pergunta": "Qual palavra apareceu diversas vezes durante a apresentação?",
+   "opcoes": [
+    "Prosperidade",
+    "Sucesso",
+    "Identidade"
+   ],
+   "correta": 2,
+   "referencia": "Tema geral"
+  },
+  {
+   "id": "15146125-e6b3-52a3-b6fd-bc442f3cb671",
+   "numero": 40,
+   "nivel": "facil",
+   "contexto": "Tema: Salmo 139.",
+   "pergunta": "Segundo a apresentação, quem escreveu o Salmo 139?",
+   "opcoes": [
+    "Salomão",
+    "Davi",
+    "Isaías"
+   ],
+   "correta": 1,
+   "referencia": "Salmo 139"
+  },
+  {
+   "id": "a52c5852-cdd3-5c00-9529-cb616f2feb1c",
+   "numero": 41,
+   "nivel": "facil",
+   "contexto": "Tema: José.",
+   "pergunta": "Quem foi vendido pelos irmãos e depois se tornou governador do Egito?",
+   "opcoes": [
+    "Moisés",
+    "Samuel",
+    "José"
+   ],
+   "correta": 2,
+   "referencia": "José"
+  },
+  {
+   "id": "457836d1-69b3-5a16-b2db-fcdda4b77623",
+   "numero": 42,
+   "nivel": "dificil",
+   "contexto": "Tema: batismo e tentação de Jesus.",
+   "pergunta": "Segundo a apresentação, por que Jesus foi tentado logo após o batismo?",
+   "opcoes": [
+    "Porque Satanás queria provar que Jesus tinha poder",
+    "Porque Deus queria mostrar Seus milagres",
+    "Porque Satanás atacou exatamente aquilo que o Pai havia acabado de declarar: Sua identidade"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3–4"
+  },
+  {
+   "id": "30a2c9c8-81e3-5ea7-b634-df973fa3c86d",
+   "numero": 43,
+   "nivel": "dificil",
+   "contexto": "Tema: igreja como hospital espiritual.",
+   "pergunta": "Na ilustração do hospital, o que representava o tratamento?",
+   "opcoes": [
+    "O esforço humano",
+    "A disciplina da igreja",
+    "O processo de transformação que Deus realiza na vida de quem caminha com Ele"
+   ],
+   "correta": 2,
+   "referencia": "Projeto em construção"
+  },
+  {
+   "id": "f874077a-51b7-548d-a932-28146cda3bc2",
+   "numero": 44,
+   "nivel": "dificil",
+   "contexto": "Tema: amor de Deus.",
+   "pergunta": "Segundo a palestra, qual destas frases é verdadeira?",
+   "opcoes": [
+    "Deus ama mais quem erra menos",
+    "Deus ama mais quem trabalha mais",
+    "O amor de Deus foi demonstrado antes que pudéssemos merecê-lo"
+   ],
+   "correta": 2,
+   "referencia": "Romanos 5:8"
+  },
+  {
+   "id": "842a4df3-9df5-58c1-89d5-b1a26fa5ab1e",
+   "numero": 45,
+   "nivel": "dificil",
+   "contexto": "Tema: museu e obra de arte.",
+   "pergunta": "Na ilustração do museu, por que a obra tinha valor?",
+   "opcoes": [
+    "Porque era bonita",
+    "Porque era famosa",
+    "Porque possuía a assinatura do artista"
+   ],
+   "correta": 2,
+   "referencia": "Valor na assinatura"
+  },
+  {
+   "id": "f8177f7c-294f-5074-a1b9-d0e78d93c31f",
+   "numero": 46,
+   "nivel": "dificil",
+   "contexto": "Tema: identidade verdadeira.",
+   "pergunta": "Segundo a apresentação, qual destas coisas NÃO define sua identidade?",
+   "opcoes": [
+    "O Criador",
+    "A Palavra de Deus",
+    "Os seus erros"
+   ],
+   "correta": 2,
+   "referencia": "O erro não define"
+  },
+  {
+   "id": "1b633ec2-1fed-5c0a-a1cd-eb671d7e1c88",
+   "numero": 47,
+   "nivel": "dificil",
+   "contexto": "Tema: comparação.",
+   "pergunta": "O que a comparação rouba, segundo a frase apresentada?",
+   "opcoes": [
+    "A felicidade",
+    "O sucesso",
+    "A identidade"
+   ],
+   "correta": 2,
+   "referencia": "Comparação é o ladrão da identidade"
+  },
+  {
+   "id": "63f04643-f5c2-500d-b82b-db694ad2debb",
+   "numero": 48,
+   "nivel": "dificil",
+   "contexto": "Tema: imagem e identidade.",
+   "pergunta": "Qual foi a principal diferença entre imagem e identidade apresentada?",
+   "opcoes": [
+    "Imagem muda conforme a moda",
+    "Identidade depende da personalidade",
+    "Imagem é o que os outros enxergam; identidade é quem Deus diz que você é"
+   ],
+   "correta": 2,
+   "referencia": "Slide 2"
+  },
+  {
+   "id": "7570c5e2-f657-51c3-9cd9-14d1562145b9",
+   "numero": 49,
+   "nivel": "dificil",
+   "contexto": "Tema: Poiema.",
+   "pergunta": "Segundo a apresentação, por que Deus escolheu a palavra grega \"Poiema\"?",
+   "opcoes": [
+    "Porque significa força",
+    "Porque significa salvação",
+    "Porque transmite a ideia de uma obra artística criada com propósito"
+   ],
+   "correta": 2,
+   "referencia": "Efésios 2:10"
+  },
+  {
+   "id": "38d985d7-e61b-5756-b19d-a199bfda18ec",
+   "numero": 50,
+   "nivel": "dificil",
+   "contexto": "Tema: Jeremias 18.",
+   "pergunta": "Segundo a apresentação, qual destas frases resume Jeremias 18?",
+   "opcoes": [
+    "Deus usa apenas vasos perfeitos",
+    "O barro era descartado quando falhava",
+    "Enquanto o barro está nas mãos do Oleiro, existe esperança de restauração"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18:4"
+  },
+  {
+   "id": "e21009cb-812d-5108-affc-0ab026da95a4",
+   "numero": 51,
+   "nivel": "dificil",
+   "contexto": "Tema: filhos de Deus.",
+   "pergunta": "Qual era a diferença entre um funcionário e um filho, segundo a apresentação?",
+   "opcoes": [
+    "Nenhuma",
+    "O funcionário ama mais",
+    "O filho pertence à família antes mesmo de exercer qualquer função"
+   ],
+   "correta": 2,
+   "referencia": "1 João 3:1"
+  },
+  {
+   "id": "d0525a32-2631-5b6b-9881-a19d03d686cb",
+   "numero": 52,
+   "nivel": "dificil",
+   "contexto": "Tema: propósito.",
+   "pergunta": "Segundo a palestra, o propósito começa quando...",
+   "opcoes": [
+    "Encontramos nossa profissão",
+    "Descobrimos nosso talento",
+    "Conhecemos o Criador"
+   ],
+   "correta": 2,
+   "referencia": "Criado com propósito"
+  },
+  {
+   "id": "1b20e75e-c66d-5521-803b-214aaeaad04d",
+   "numero": 53,
+   "nivel": "dificil",
+   "contexto": "Tema: construção espiritual.",
+   "pergunta": "Na comparação da construção, qual era o erro das pessoas?",
+   "opcoes": [
+    "Criticar o engenheiro",
+    "Olhar apenas para a planta",
+    "Julgar uma obra antes de ela estar pronta"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 1:6"
+  },
+  {
+   "id": "cbd4150a-bb78-50d1-bf16-c0040e1e9ad3",
+   "numero": 54,
+   "nivel": "dificil",
+   "contexto": "Tema: ataque à capacidade.",
+   "pergunta": "Segundo a apresentação, o inimigo quer que você olhe para...",
+   "opcoes": [
+    "O céu",
+    "O futuro",
+    "Sua fraqueza"
+   ],
+   "correta": 2,
+   "referencia": "Card: Você é mesmo capaz?"
+  },
+  {
+   "id": "3cb3f476-9714-5ae7-a9d8-3d4a31c806ca",
+   "numero": 55,
+   "nivel": "dificil",
+   "contexto": "Tema: dependência de Deus.",
+   "pergunta": "Deus convida você a olhar para...",
+   "opcoes": [
+    "Seus resultados",
+    "Seu passado",
+    "A grandeza dEle e Sua presença"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 4:13"
+  },
+  {
+   "id": "25ba1503-287d-588e-96b2-7b9367368e91",
+   "numero": 56,
+   "nivel": "dificil",
+   "contexto": "Tema: evento versus identidade.",
+   "pergunta": "Segundo a apresentação, qual destas opções representa melhor a diferença entre um erro e uma identidade?",
+   "opcoes": [
+    "O erro define quem você será",
+    "O erro muda a forma como Deus vê você",
+    "O erro acontece, mas não recebe autoridade para definir quem você é"
+   ],
+   "correta": 2,
+   "referencia": "Erro não é identidade"
+  },
+  {
+   "id": "aac80252-eb16-5ba2-b744-37493dd305cd",
+   "numero": 57,
+   "nivel": "dificil",
+   "contexto": "Tema: dúvida de identidade.",
+   "pergunta": "Por que Satanás atacou a identidade de Jesus antes do início do Seu ministério?",
+   "opcoes": [
+    "Porque Jesus ainda não conhecia as Escrituras",
+    "Porque Jesus ainda não havia feito milagres",
+    "Porque quem duvida da própria identidade vive tentando provar quem é"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 4"
+  },
+  {
+   "id": "7f543b0a-b09f-5abf-a54e-d1fb82d27f3c",
+   "numero": 58,
+   "nivel": "dificil",
+   "contexto": "Tema: vaso e restauração.",
+   "pergunta": "Qual foi a principal lição da história do oleiro?",
+   "opcoes": [
+    "Vasos quebrados devem ser descartados",
+    "O barro perde valor quando apresenta defeitos",
+    "Enquanto estiver nas mãos do Oleiro, Deus pode restaurar e moldar novamente"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18"
+  },
+  {
+   "id": "e4fa40d3-2a23-5af3-a621-ad1e69d88f6e",
+   "numero": 59,
+   "nivel": "dificil",
+   "contexto": "Tema: cicatrizes.",
+   "pergunta": "Segundo a apresentação, qual destas frases é verdadeira sobre as cicatrizes?",
+   "opcoes": [
+    "Elas definem quem somos",
+    "Elas impedem Deus de nos usar",
+    "Elas contam nossa história, mas não definem nossa identidade"
+   ],
+   "correta": 2,
+   "referencia": "Isaías 43:1"
+  },
+  {
+   "id": "7e4c0c42-b2e9-5c09-a003-18890b53cdb3",
+   "numero": 60,
+   "nivel": "dificil",
+   "contexto": "Tema: tratamento espiritual.",
+   "pergunta": "Qual foi a principal mensagem da comparação entre um hospital e a igreja?",
+   "opcoes": [
+    "A igreja é um lugar para pessoas perfeitas",
+    "Apenas quem já mudou pode entrar",
+    "A igreja é um lugar onde Deus trata pessoas que ainda estão em processo de transformação"
+   ],
+   "correta": 2,
+   "referencia": "Igreja como hospital"
+  },
+  {
+   "id": "7630cd5c-9389-5633-a198-5cd38fe0eeb9",
+   "numero": 61,
+   "nivel": "dificil",
+   "contexto": "Tema: José e propósito.",
+   "pergunta": "Na apresentação, por que José foi usado como exemplo de propósito?",
+   "opcoes": [
+    "Porque nunca sofreu",
+    "Porque sempre entendeu o plano de Deus",
+    "Porque mesmo sem entender o propósito, Deus conduzia cada etapa da sua vida"
+   ],
+   "correta": 2,
+   "referencia": "José"
+  },
+  {
+   "id": "55f558d9-ddfd-5a7e-aa31-c008f0495bbd",
+   "numero": 62,
+   "nivel": "dificil",
+   "contexto": "Tema: restauração de Pedro.",
+   "pergunta": "Segundo a apresentação, qual foi a maior diferença entre Pedro e Judas?",
+   "opcoes": [
+    "Pedro errou menos",
+    "Judas conhecia menos Jesus",
+    "Pedro se arrependeu e permitiu que Jesus o restaurasse"
+   ],
+   "correta": 2,
+   "referencia": "Pedro restaurado"
+  },
+  {
+   "id": "17008e66-a8dd-54d3-9389-2dff4c56f9f0",
+   "numero": 63,
+   "nivel": "dificil",
+   "contexto": "Tema: assinatura na obra.",
+   "pergunta": "O que significava a assinatura na ilustração da obra de arte?",
+   "opcoes": [
+    "O sucesso da pessoa",
+    "A opinião das pessoas",
+    "A marca do Criador sobre a vida de cada um"
+   ],
+   "correta": 2,
+   "referencia": "Valor na assinatura"
+  },
+  {
+   "id": "5417fb96-7cf2-50d4-b5bf-35524991e460",
+   "numero": 64,
+   "nivel": "dificil",
+   "contexto": "Tema: batismo de Jesus.",
+   "pergunta": "Segundo a apresentação, quando Deus declarou que Jesus era Seu Filho amado?",
+   "opcoes": [
+    "Depois da ressurreição",
+    "Depois de alimentar cinco mil pessoas",
+    "Antes de qualquer milagre ou sermão público"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3:17"
+  },
+  {
+   "id": "7dea557a-0112-5d96-93f4-39f6dd629f86",
+   "numero": 65,
+   "nivel": "dificil",
+   "contexto": "Tema: valor humano.",
+   "pergunta": "Qual destas frases resume melhor a mensagem sobre o valor humano?",
+   "opcoes": [
+    "O valor aumenta conforme as conquistas",
+    "O valor depende da opinião das pessoas",
+    "O valor está em quem criou você, não no estado em que você se encontra"
+   ],
+   "correta": 2,
+   "referencia": "Valor no Criador"
+  },
+  {
+   "id": "d328db32-f59e-57be-b1b9-5881d10b096b",
+   "numero": 66,
+   "nivel": "dificil",
+   "contexto": "Tema: construção inacabada.",
+   "pergunta": "Na ilustração da construção, o que simbolizava a poeira, o cimento e a bagunça?",
+   "opcoes": [
+    "A falta de planejamento de Deus",
+    "O abandono da obra",
+    "O processo de transformação que ainda não terminou"
+   ],
+   "correta": 2,
+   "referencia": "Projeto em construção"
+  },
+  {
+   "id": "2da16ac3-6a39-5a03-a009-7cad47648167",
+   "numero": 67,
+   "nivel": "dificil",
+   "contexto": "Tema: redes sociais.",
+   "pergunta": "Segundo a apresentação, qual foi a maior mentira sobre as redes sociais?",
+   "opcoes": [
+    "Que elas são pecado",
+    "Que elas devem ser proibidas",
+    "Que elas podem definir o valor de uma pessoa através da aprovação digital"
+   ],
+   "correta": 2,
+   "referencia": "Aprovação digital"
+  },
+  {
+   "id": "5a5d0154-8bd2-5c8f-80c5-f1e7d8eecd63",
+   "numero": 68,
+   "nivel": "dificil",
+   "contexto": "Tema: passado e chamado.",
+   "pergunta": "Qual personagem foi usado para mostrar que Deus vê um libertador onde a pessoa vê apenas um passado de culpa?",
+   "opcoes": [
+    "José",
+    "Pedro",
+    "Moisés"
+   ],
+   "correta": 2,
+   "referencia": "Moisés"
+  },
+  {
+   "id": "66c3c171-7e35-5924-aaf8-4074c6cdf408",
+   "numero": 69,
+   "nivel": "dificil",
+   "contexto": "Tema: criação intencional.",
+   "pergunta": "Qual destas frases resume melhor o conceito de \"Poiema\"?",
+   "opcoes": [
+    "Deus cria pessoas iguais",
+    "Deus cria pessoas aleatoriamente",
+    "Cada pessoa é uma obra planejada intencionalmente por Deus"
+   ],
+   "correta": 2,
+   "referencia": "Poiema"
+  },
+  {
+   "id": "4dc782c4-ff33-5846-81b7-7d8d38e0af7e",
+   "numero": 70,
+   "nivel": "dificil",
+   "contexto": "Tema: comparação.",
+   "pergunta": "Segundo a apresentação, qual era o verdadeiro problema da comparação?",
+   "opcoes": [
+    "Ela diminui o sucesso",
+    "Ela faz perder oportunidades",
+    "Ela faz a pessoa esquecer quem Deus a criou para ser"
+   ],
+   "correta": 2,
+   "referencia": "Comparação"
+  },
+  {
+   "id": "65756009-1a80-5eb0-8576-c2e1ddaf032d",
+   "numero": 71,
+   "nivel": "dificil",
+   "contexto": "Tema: identidade de filho.",
+   "pergunta": "Por que a frase \"Você é Filho de Deus?\" foi considerada a pergunta mais importante do slide?",
+   "opcoes": [
+    "Porque era a única pergunta bíblica",
+    "Porque falava sobre milagres",
+    "Porque a identidade de filho é o principal alvo do inimigo"
+   ],
+   "correta": 2,
+   "referencia": "O alvo do inimigo"
+  },
+  {
+   "id": "b707514e-e61e-51cc-a480-0cb3ca5180bd",
+   "numero": 72,
+   "nivel": "dificil",
+   "contexto": "Tema: missão e identidade.",
+   "pergunta": "Segundo a apresentação, qual destas frases está correta?",
+   "opcoes": [
+    "Deus ama mais quem produz mais",
+    "Deus ama mais quem nunca caiu",
+    "A identidade vem antes da missão e do serviço"
+   ],
+   "correta": 2,
+   "referencia": "Filho antes das obras"
+  },
+  {
+   "id": "c31b44ff-ed3d-5719-97f9-0486d797146d",
+   "numero": 73,
+   "nivel": "dificil",
+   "contexto": "Tema: narrativa da vida.",
+   "pergunta": "Qual era a principal diferença entre um capítulo e um livro inteiro, segundo a ilustração?",
+   "opcoes": [
+    "O capítulo explica tudo",
+    "O livro elimina os capítulos difíceis",
+    "Não podemos definir toda a história por apenas um capítulo da vida"
+   ],
+   "correta": 2,
+   "referencia": "Poesia de Deus"
+  },
+  {
+   "id": "295f5e51-b65e-50dd-9e08-9facd6ffb3ce",
+   "numero": 74,
+   "nivel": "dificil",
+   "contexto": "Tema: batalha espiritual.",
+   "pergunta": "Segundo toda a palestra, qual foi a maior arma usada pelo inimigo?",
+   "opcoes": [
+    "A força física",
+    "A perseguição",
+    "A mentira sobre a identidade da pessoa"
+   ],
+   "correta": 2,
+   "referencia": "O alvo do inimigo"
+  },
+  {
+   "id": "ae8e610f-7885-5271-8388-f886a8740236",
+   "numero": 75,
+   "nivel": "dificil",
+   "contexto": "Tema: síntese dos slides.",
+   "pergunta": "Qual destas frases resume praticamente TODOS os slides apresentados?",
+   "opcoes": [
+    "Deus usa apenas pessoas fortes",
+    "O passado determina o futuro",
+    "Quem você é não é definido pelos seus erros, pelas pessoas ou pelas circunstâncias, mas pelo que Deus declara sobre você em Cristo"
+   ],
+   "correta": 2,
+   "referencia": "Síntese geral"
+  },
+  {
+   "id": "e691a395-1b55-51ab-97fc-af70fa7c1aea",
+   "numero": 76,
+   "nivel": "facil",
+   "contexto": "Tema: erro e restauração.",
+   "pergunta": "Um jovem diz: \"Eu errei, então Deus nunca mais poderá me usar.\" Qual personagem da apresentação contradiz diretamente essa ideia?",
+   "opcoes": [
+    "Jonas",
+    "Pedro",
+    "Noé"
+   ],
+   "correta": 1,
+   "referencia": "Pedro"
+  },
+  {
+   "id": "c49ac854-5493-52ab-8593-c73c7ade4750",
+   "numero": 77,
+   "nivel": "facil",
+   "contexto": "Tema: vida sem conserto.",
+   "pergunta": "Uma pessoa diz: \"Minha vida não tem mais conserto.\" Qual ilustração da palestra responde melhor essa afirmação?",
+   "opcoes": [
+    "O Mar Vermelho",
+    "A Arca de Noé",
+    "O vaso nas mãos do Oleiro"
+   ],
+   "correta": 2,
+   "referencia": "Jeremias 18"
+  },
+  {
+   "id": "9f2ca45a-e873-5dc2-927c-d099c4c2505d",
+   "numero": 78,
+   "nivel": "facil",
+   "contexto": "Tema: curtidas e valor.",
+   "pergunta": "Segundo a apresentação, quando alguém mede seu valor pelo número de curtidas, está permitindo que sua identidade seja definida por...",
+   "opcoes": [
+    "Deus",
+    "A Bíblia",
+    "A aprovação das pessoas"
+   ],
+   "correta": 2,
+   "referencia": "Aprovação digital"
+  },
+  {
+   "id": "2146ac2d-237e-54fb-ac03-20195084578c",
+   "numero": 79,
+   "nivel": "dificil",
+   "contexto": "Tema: culpa e condenação.",
+   "pergunta": "Qual frase melhor resume a diferença entre culpa e condenação apresentada na palestra?",
+   "opcoes": [
+    "Culpa e condenação são a mesma coisa",
+    "Deus condena para ensinar",
+    "O Espírito Santo convence para transformar; a condenação prende ao passado"
+   ],
+   "correta": 2,
+   "referencia": "Romanos 8:1"
+  },
+  {
+   "id": "44704fe8-69b5-5f79-bf1d-7177f0768c4a",
+   "numero": 80,
+   "nivel": "facil",
+   "contexto": "Tema: sucesso e valor.",
+   "pergunta": "Se uma pessoa pensa: \"Só serei importante quando tiver sucesso\", qual verdade da apresentação responde isso?",
+   "opcoes": [
+    "Deus ama apenas vencedores",
+    "O sucesso traz identidade",
+    "O valor vem do Criador, não das conquistas"
+   ],
+   "correta": 2,
+   "referencia": "Valor na assinatura"
+  },
+  {
+   "id": "a2a736ba-8ab8-5bbc-bbe5-73ac8fab7cb3",
+   "numero": 81,
+   "nivel": "facil",
+   "contexto": "Tema: Davi e arrependimento.",
+   "pergunta": "Qual foi a principal lição da história de Davi?",
+   "opcoes": [
+    "O pecado não traz consequências",
+    "Deus ignora os erros",
+    "O arrependimento sincero abre caminho para a restauração"
+   ],
+   "correta": 2,
+   "referencia": "Salmo 51"
+  },
+  {
+   "id": "8d867253-b0b9-5491-9241-5effc8bdfd08",
+   "numero": 82,
+   "nivel": "dificil",
+   "contexto": "Tema: José na prisão.",
+   "pergunta": "Na apresentação, por que José foi preso injustamente?",
+   "opcoes": [
+    "Porque Deus o abandonou",
+    "Porque perdeu sua fé",
+    "Porque fazia parte de um processo que ele ainda não compreendia"
+   ],
+   "correta": 2,
+   "referencia": "José"
+  },
+  {
+   "id": "7cb48d45-777c-5439-a166-9180cd3f970b",
+   "numero": 83,
+   "nivel": "facil",
+   "contexto": "Tema: obra em construção.",
+   "pergunta": "Complete corretamente a ideia apresentada: \"Uma obra inacabada não é uma obra...\"",
+   "opcoes": [
+    "Esquecida",
+    "Fraca",
+    "Abandonada"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 1:6"
+  },
+  {
+   "id": "7b0876cf-cc3c-5fb7-bc8b-a3e3bdd7dcfa",
+   "numero": 84,
+   "nivel": "dificil",
+   "contexto": "Tema: olhar de Deus.",
+   "pergunta": "Segundo a apresentação, o que Deus vê quando olha para uma pessoa em Cristo?",
+   "opcoes": [
+    "Apenas seus erros",
+    "Apenas seu passado",
+    "A obra que ainda está realizando nela"
+   ],
+   "correta": 2,
+   "referencia": "Projeto em construção"
+  },
+  {
+   "id": "09eac1b0-6120-566a-9fdf-6e08675413f6",
+   "numero": 85,
+   "nivel": "facil",
+   "contexto": "Tema: assinatura.",
+   "pergunta": "O que representava a assinatura na obra de arte?",
+   "opcoes": [
+    "A fama da pessoa",
+    "O dinheiro investido",
+    "A identidade dada pelo Criador"
+   ],
+   "correta": 2,
+   "referencia": "O valor está na assinatura"
+  },
+  {
+   "id": "cadeded2-1657-5b56-b659-c744933263fe",
+   "numero": 86,
+   "nivel": "dificil",
+   "contexto": "Tema: quem define identidade.",
+   "pergunta": "Qual era a principal mentira combatida no slide \"Quem definiu sua identidade?\"",
+   "opcoes": [
+    "Que Deus existe",
+    "Que todos são iguais",
+    "Que outras pessoas têm autoridade para definir quem você é"
+   ],
+   "correta": 2,
+   "referencia": "Slide 2"
+  },
+  {
+   "id": "fa8f4543-434a-50f0-a751-0a0774843d77",
+   "numero": 87,
+   "nivel": "dificil",
+   "contexto": "Tema: Jesus no deserto.",
+   "pergunta": "Segundo a apresentação, por que Jesus não precisava provar que era Filho de Deus?",
+   "opcoes": [
+    "Porque já conhecia muitos versículos",
+    "Porque fazia milagres",
+    "Porque o Pai já havia declarado Sua identidade"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3:17"
+  },
+  {
+   "id": "941462a2-965e-56ed-94e7-b65da34e8f3f",
+   "numero": 88,
+   "nivel": "facil",
+   "contexto": "Tema: Moisés.",
+   "pergunta": "Qual destes personagens enxergava apenas um assassino quando olhava para si?",
+   "opcoes": [
+    "Pedro",
+    "José",
+    "Moisés"
+   ],
+   "correta": 2,
+   "referencia": "Moisés"
+  },
+  {
+   "id": "255c39e0-4553-5718-ae0e-988af278e504",
+   "numero": 89,
+   "nivel": "facil",
+   "contexto": "Tema: fidelidade de Deus.",
+   "pergunta": "Segundo a apresentação, qual destas frases é verdadeira?",
+   "opcoes": [
+    "Deus começa uma obra apenas em pessoas perfeitas",
+    "Deus termina apenas algumas obras",
+    "Deus é fiel para completar a obra que começou"
+   ],
+   "correta": 2,
+   "referencia": "Filipenses 1:6"
+  },
+  {
+   "id": "e61b9b25-ad8e-5dba-bd85-ca35e9052c78",
+   "numero": 90,
+   "nivel": "facil",
+   "contexto": "Tema: propósito.",
+   "pergunta": "Qual foi a maior diferença entre um acidente e um propósito, segundo a palestra?",
+   "opcoes": [
+    "Algumas pessoas nascem por acaso",
+    "Deus improvisa durante a vida",
+    "Ninguém é um acidente aos olhos de Deus; todos foram criados intencionalmente"
+   ],
+   "correta": 2,
+   "referencia": "Criado com propósito"
+  },
+  {
+   "id": "ced97f0e-8b64-5911-b146-33824cdae740",
+   "numero": 91,
+   "nivel": "dificil",
+   "contexto": "Tema: Poiema e poesia.",
+   "pergunta": "Na ilustração da poesia (Poiema), Deus foi comparado a...",
+   "opcoes": [
+    "Um guerreiro",
+    "Um juiz",
+    "Um autor que escreve uma história com propósito"
+   ],
+   "correta": 2,
+   "referencia": "Poesia de Deus"
+  },
+  {
+   "id": "b8c274e8-70a8-5d88-9cc5-ef75d2e3eaac",
+   "numero": 92,
+   "nivel": "dificil",
+   "contexto": "Tema: capítulo atual.",
+   "pergunta": "Segundo a apresentação, por que não devemos julgar nossa vida apenas pelo momento atual?",
+   "opcoes": [
+    "Porque o presente não existe",
+    "Porque tudo depende da sorte",
+    "Porque Deus ainda está escrevendo a história"
+   ],
+   "correta": 2,
+   "referencia": "Poesia de Deus"
+  },
+  {
+   "id": "b7f65f55-9561-5a7b-82e0-e114394ba0ba",
+   "numero": 93,
+   "nivel": "dificil",
+   "contexto": "Tema: aparente derrota.",
+   "pergunta": "Qual destes personagens foi citado como alguém que parecia derrotado, mas estava sendo preparado por Deus?",
+   "opcoes": [
+    "Esaú",
+    "Acã",
+    "José"
+   ],
+   "correta": 2,
+   "referencia": "José"
+  },
+  {
+   "id": "cfef0a82-fb70-5e5d-b52a-cb6818bc4add",
+   "numero": 94,
+   "nivel": "facil",
+   "contexto": "Tema: identidade antes da função.",
+   "pergunta": "Segundo a palestra, qual foi a primeira identidade apresentada por Deus antes de qualquer ministério?",
+   "opcoes": [
+    "Servo",
+    "Profeta",
+    "Filho"
+   ],
+   "correta": 2,
+   "referencia": "Mateus 3:17"
+  },
+  {
+   "id": "a6b22e99-3919-53cf-8a88-e044b95dd385",
+   "numero": 95,
+   "nivel": "facil",
+   "contexto": "Tema: comparação.",
+   "pergunta": "O que a comparação rouba, segundo um dos slides?",
+   "opcoes": [
+    "Amigos",
+    "Talentos",
+    "A identidade"
+   ],
+   "correta": 2,
+   "referencia": "Comparação"
+  },
+  {
+   "id": "0ddd570b-5b82-5752-bca4-7f2282494cc6",
+   "numero": 96,
+   "nivel": "dificil",
+   "contexto": "Tema: resumo da palestra.",
+   "pergunta": "Se você tivesse que explicar toda a apresentação em apenas uma frase para alguém que não assistiu, qual seria a melhor resposta?",
+   "opcoes": [
+    "Deus recompensa quem nunca falha",
+    "O sucesso define quem somos",
+    "Nossa identidade é definida por Deus, não pelas pessoas, pelos erros ou pelas circunstâncias"
+   ],
+   "correta": 2,
+   "referencia": "Síntese geral"
+  },
+  {
+   "id": "7964e91c-93f4-50cc-9312-444f4c51f25a",
+   "numero": 97,
+   "nivel": "dificil",
+   "contexto": "Tema: ataque à identidade.",
+   "pergunta": "Segundo a apresentação, por que o inimigo insiste tanto em atacar nossa identidade?",
+   "opcoes": [
+    "Porque ele conhece nosso futuro",
+    "Porque ele quer apenas que fiquemos tristes",
+    "Porque quem sabe quem é em Cristo vive com segurança, propósito e direção"
+   ],
+   "correta": 2,
+   "referencia": "O alvo do inimigo"
+  },
+  {
+   "id": "9e5894a7-144b-5f34-8f77-bb341e5a905a",
+   "numero": 98,
+   "nivel": "facil",
+   "contexto": "Tema: cruz e amor de Deus.",
+   "pergunta": "Qual foi a maior verdade ensinada sobre a cruz?",
+   "opcoes": [
+    "Ela demonstra apenas o sofrimento de Jesus",
+    "Ela mostra que todos são perfeitos",
+    "Ela prova definitivamente o amor de Deus por nós"
+   ],
+   "correta": 2,
+   "referencia": "Romanos 5:8"
+  },
+  {
+   "id": "b2368160-877d-51c4-be31-33ca95624cc8",
+   "numero": 99,
+   "nivel": "facil",
+   "contexto": "Tema: pergunta final da palestra.",
+   "pergunta": "Depois de todos os slides, qual é a resposta correta para a pergunta: \"Quem sou eu?\"",
+   "opcoes": [
+    "Sou aquilo que os outros dizem",
+    "Sou a soma dos meus erros",
+    "Sou quem Deus diz que eu sou, criado com propósito e amado em Cristo"
+   ],
+   "correta": 2,
+   "referencia": "Quem sou eu?"
+  },
+  {
+   "id": "c0c41fe3-3880-5e92-9e1b-d369bdf64367",
+   "numero": 100,
+   "nivel": "dificil",
+   "contexto": "Tema: grande final.",
+   "pergunta": "Durante toda a palestra, qual foi a maior mentira combatida do começo ao fim?",
+   "opcoes": [
+    "Que Deus existe apenas para algumas pessoas",
+    "Que a igreja é apenas um lugar de reuniões",
+    "Que nossa identidade é definida pelos erros, pelas pessoas, pelo desempenho ou pelas circunstâncias, quando, na verdade, ela é definida por Deus por meio de Jesus Cristo"
+   ],
+   "correta": 2,
+   "referencia": "Síntese final"
+  }
+ ]
+}

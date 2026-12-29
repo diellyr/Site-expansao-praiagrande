@@ -1,0 +1,67 @@
+---
+import type { Midia } from '../dominio/tipos';
+import Foto from './Foto.astro';
+
+interface Props { titulo: string; texto: string; foto?: Midia; botao?: string; botaoUrl?: string; botao2?: string; botao2Url?: string }
+const { titulo, texto, foto, botao, botaoUrl, botao2, botao2Url } = Astro.props;
+
+// Quebra em linhas curtas para o título acompanhar o desenho da seta. Quem edita pode quebrar à mão.
+const linhas = titulo.includes('\n')
+  ? titulo.split('\n')
+  : titulo.split(' ').reduce<string[]>((l, p) => {
+      const ultima = l[l.length - 1];
+      if (ultima !== undefined && (ultima + ' ' + p).length <= 10) l[l.length - 1] = `${ultima} ${p}`;
+      else l.push(p);
+      return l;
+    }, []);
+const maior = Math.max(...linhas.map((l) => l.trim().length));
+---
+<section class="abertura preto" style={`--letras:${maior}`}>
+  <div class="fundo">
+    <div class="foto-area"><Foto midia={foto} tamanhos="(max-width: 800px) 100vw, 66vw" largura={1600} prioridade /></div>
+    <div class="banda" aria-hidden="true"></div>
+    <div class="painel" aria-hidden="true"></div>
+  </div>
+  <div class="conteudo">
+    <h1>{linhas.map((l, i) => <><span style={`--i:${i}`}>{l.trim()}</span>{' '}</>)}</h1>
+    <p>{texto}</p>
+    <div class="acoes">
+      {botao && botaoUrl && <a class="botao" href={botaoUrl}>{botao}</a>}
+      {botao2 && botao2Url && <a class="segundo" href={botao2Url}>{botao2}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .abertura { display: flex; align-items: center; min-height: clamp(35rem, calc(100svh - var(--topo) - 6.5rem), 54rem); overflow: hidden; }
+  /* O fundo acompanha a altura do texto; por isso o bico da seta fica sempre em 45 graus */
+  .fundo { position: absolute; inset: 0; container-type: size; }
+  .foto-area { position: absolute; inset: 0 0 0 34%; }
+  .painel, .banda { --bico: 50cqh; position: absolute; inset: 0 auto 0 0; clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); }
+  .painel { width: 62%; background: var(--preto); animation: entrar 0.95s var(--varre) backwards; }
+  .banda { width: calc(62% + clamp(2.5rem, 7cqw, 7rem)); background: var(--ouro); animation: entrar 1.15s var(--varre) backwards; }
+  @keyframes entrar { from { transform: translateX(-100%); } }
+
+  .conteudo { position: relative; width: 54%; padding: 3rem 0 3rem var(--margem); display: grid; gap: 1.6rem; }
+  h1 { font-size: min(calc(68vw / var(--letras)), 15svh, 8.25rem); font-weight: 820; font-variation-settings: 'wdth' 125; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; }
+  h1 span { display: block; white-space: nowrap; animation: expandir 1.1s var(--suave) backwards; animation-delay: calc(0.25s + var(--i) * 0.09s); }
+  @keyframes expandir { from { font-variation-settings: 'wdth' 62; } }
+  p { max-width: 26em; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.5; color: #dededa; }
+  .segundo { font-weight: 640; padding: 0.75rem 0; text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .segundo:hover { color: var(--ouro); }
+
+  /* No celular a seta aponta para baixo: a foto vem primeiro e o texto segue a ponta */
+  @media (max-width: 800px) {
+    .abertura { display: block; min-height: 0; padding-bottom: 2.25rem; }
+    .fundo { position: relative; inset: auto; container-type: inline-size; height: 88vw; }
+    .painel { display: none; }
+    .foto-area, .banda { inset: 0; width: 100%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25cqw), 50% 100%, 0 calc(100% - 25cqw)); }
+    .foto-area { z-index: 1; }
+    .banda { top: 1.85rem; bottom: -1.85rem; animation-name: descer; }
+    @keyframes descer { from { transform: translateY(-100%); } }
+    .conteudo { width: auto; padding: 0 var(--margem); margin-top: -0.75rem; gap: 1.15rem; z-index: 1; }
+    h1 { font-size: min(calc(127vw / var(--letras)), 5rem); }
+    p { font-size: 1.0625rem; }
+    .acoes { gap: 0.25rem 1.5rem; }
+  }
+</style>

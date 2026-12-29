@@ -1,0 +1,139 @@
+{
+ "id": "89faf342-cda6-5e27-bfbb-4e070b25fa94",
+ "slug": "quem-e-voce",
+ "titulo": "Quem é você quando o Wi-Fi cai?",
+ "resumo": "Um estudo sobre identidade: quem você é quando a tela apaga e ninguém está olhando.",
+ "tipo": "slides",
+ "versiculo_texto": "Porque somos feitura sua, criados em Cristo Jesus para as boas obras, as quais Deus preparou para que andássemos nelas.",
+ "versiculo_ref": "Efésios 2:10",
+ "capa_id": null,
+ "ordem": 2,
+ "publicado": true,
+ "conteudo": {
+  "slides": [
+   {
+    "tipo": "capa",
+    "sobretitulo": "Sinal perdido",
+    "titulo": "Quem é você quando o Wi-Fi cai?",
+    "texto": "Expansão Youth",
+    "botao": "Começar a descobrir"
+   },
+   {
+    "tipo": "frase",
+    "sobretitulo": "Se o algoritmo sumir agora…",
+    "titulo": "Quem você continuaria sendo?",
+    "texto": ""
+   },
+   {
+    "tipo": "rotulos",
+    "titulo": "A sociedade dos rótulos",
+    "texto": "O algoritmo foca nos seus piores momentos para definir o seu perfil.",
+    "itens": [
+     "Fracasso",
+     "Incapaz",
+     "Problemático",
+     "Cancelado"
+    ],
+    "dica": "Toque nos rótulos para arrancar cada um."
+   },
+   {
+    "tipo": "frase",
+    "sobretitulo": "O erro é um evento.",
+    "titulo": "Não a sua identidade.",
+    "texto": ""
+   },
+   {
+    "tipo": "colunas",
+    "titulo": "O maior cancelamento da história",
+    "texto": "Pedro",
+    "colunas": [
+     {
+      "titulo": "Erro público",
+      "texto": "Negou Jesus 3 vezes no pior momento possível."
+     },
+     {
+      "titulo": "Veredito do mundo",
+      "texto": "Traidor. Fraude."
+     },
+     {
+      "titulo": "A resposta do Mestre",
+      "texto": "O seu pior capítulo não é o final do seu livro.",
+      "destaque": true
+     }
+    ]
+   },
+   {
+    "tipo": "frase",
+    "sobretitulo": "A armadilha do desempenho",
+    "titulo": "O seu valor humano não depende do seu último resultado.",
+    "texto": ""
+   },
+   {
+    "tipo": "versiculo",
+    "sobretitulo": "O design original",
+    "titulo": "Porque somos feitura dele…",
+    "referencia": "Efésios 2:10",
+    "texto": "*Poiema* (grego): a raiz da palavra “poesia” ou “obra-prima”. Você é uma criação intencional, não um acidente de percurso."
+   },
+   {
+    "tipo": "assinatura",
+    "titulo": "O valor está na assinatura",
+    "texto": "Um arranhão na superfície não anula a autoria. Suas falhas não apagam a etiqueta de quem te desenhou.",
+    "dica": "Toque na rachadura.",
+    "revela": "Feito pelo Mestre"
+   },
+   {
+    "tipo": "versiculo",
+    "sobretitulo": "O alvo do inimigo",
+    "titulo": "Se tu és o Filho de Deus…",
+    "referencia": "Mateus 4:3",
+    "texto": "O ataque no deserto nunca foi sobre o que Jesus podia fazer. Foi sobre colocar em dúvida *quem Ele era*."
+   },
+   {
+    "tipo": "colunas",
+    "titulo": "Duas vozes",
+    "texto": "Qual delas você tem ouvido?",
+    "colunas": [
+     {
+      "titulo": "Voz da culpa",
+      "subtitulo": "O acusador",
+      "itens": [
+       "Paralisa e faz você querer se esconder.",
+       "Foca exclusivamente no seu passado.",
+       "Diz: “Você não tem mais jeito.”"
+      ]
+     },
+     {
+      "titulo": "Voz do recomeço",
+      "subtitulo": "O Espírito Santo",
+      "destaque": true,
+      "itens": [
+       "Traz convicção, mas aponta uma saída.",
+       "Foca na correção de rota para o futuro.",
+       "Diz: “Levanta, vamos recomeçar.”"
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "desafio",
+    "sobretitulo": "Quem é você quando ninguém está olhando?",
+    "titulo": "Amado. Escolhido. Perdoado. Feitura.",
+    "texto": "O desafio dos 3 dias",
+    "itens": [
+     "Leia Efésios 2.",
+     "Ore durante 5 minutos agradecendo a Deus pela sua identidade.",
+     "Repita em voz alta: “Eu sou feitura de Deus. O erro foi um evento. Mas o plano dele para mim continua de pé.”"
+    ]
+   },
+   {
+    "tipo": "final",
+    "titulo": "Espaço aberto",
+    "texto": "Envie sua pergunta anonimamente ou levante a mão.",
+    "botao": "Iniciar quiz final",
+    "botao_url": "/aprendizado/quiz-quem-sou-eu"
+   }
+  ]
+ },
+ "perguntas": []
+}
