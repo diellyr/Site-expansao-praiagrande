@@ -166,26 +166,15 @@ export function invalidar(...tabelas: string[]) {
   }
 }
 
-const NO_SITE = new Set(['paginas', 'menu_itens', 'versiculos', 'congregacoes', 'integrantes', 'departamentos', 'departamento_equipe', 'eventos', 'albuns', 'album_fotos', 'videos', 'estudos', 'quiz_perguntas', 'configuracoes', 'testemunhos', 'ideias', 'avisos', 'midias']);
-let aviso: ReturnType<typeof setTimeout> | undefined;
-
-/** Pede ao site que busque o conteúdo novo. Várias gravações seguidas viram um pedido só. */
-function avisarSite() {
-  clearTimeout(aviso);
-  aviso = setTimeout(() => { fetch('/api/atualizar', { method: 'POST' }).catch(() => {}); }, 600);
-}
-
-/** Depois de gravar: renova as listas da tela e avisa o site que há conteúdo novo. */
+/** Depois de gravar: renova as listas da tela. O site confere sozinho se há conteúdo novo. */
 export function mudou(...tabelas: string[]) {
   invalidar(...tabelas, 'resumo');
-  if (tabelas.some((t) => NO_SITE.has(t))) avisarSite();
 }
 
 /** Desfaz um registro do histórico. Pode mexer em várias tabelas, então tudo se renova. */
 export async function desfazer(registro: number | string) {
   await rpc('desfazer', { p_id: registro });
   invalidar();
-  avisarSite();
 }
 
 export interface Resposta<T> { dados: T | undefined; erro: ErroDeDados | undefined; carregando: boolean; recarregar: () => void }

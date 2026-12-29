@@ -36,10 +36,14 @@ O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue 
 
 ## Publicar na Cloudflare
 
-1. Em **Workers & Pages**, escolha **Create application**, depois **GitHub**, e selecione este repositório.
-2. Deixe o nome `site-expansao-praiagrande`. O comando de build é `npm run build` e o de publicação é `npx wrangler deploy`.
-3. Clique em **Save and Deploy**. A cada envio para a branch de produção, que é a principal do repositório, a Cloudflare publica de novo.
-4. Para usar o domínio da Expansão, abra **Settings > Domains & Routes > Add > Custom Domain**. O domínio precisa estar na mesma conta da Cloudflare.
+O site está no ar no Worker `site-expansao-praiagrande`: https://site-expansao-praiagrande.diellyr.workers.dev
+
+O que se muda no painel aparece sozinho. Só mudanças no código precisam de uma nova publicação. Para a Cloudflare publicar sozinha a cada envio para a branch `main`, ligue o Worker a este repositório uma única vez:
+
+1. Em **Workers & Pages**, abra `site-expansao-praiagrande` e vá em **Settings > Builds > Connect**.
+2. Escolha **GitHub**, este repositório e a branch `main`. O comando de build é `npm run build` e o de publicação é `npx wrangler deploy`.
+
+Para usar o domínio da Expansão, abra **Settings > Domains & Routes > Add > Custom Domain** no mesmo Worker. O domínio precisa estar na mesma conta da Cloudflare.
 
 Não há variáveis para preencher: o endereço e a chave pública do Supabase já estão em `src/config/supabase.ts`.
 

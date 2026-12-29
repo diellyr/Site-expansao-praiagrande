@@ -2,52 +2,64 @@ import type { EstudoCompleto } from '../dominio/tipos';
 import { provedorSemente, provedorSupabase } from '../dados/provedor';
 import { Site } from './site';
 
-const FRESCO = 60_000;
-const ACEITAVEL = 30 * 60_000;
+/** Por este tempo a cópia em memória serve sem perguntar nada ao banco. */
+const FRESCO = 3_000;
+/** Quanto uma visita espera pela conferência antes de receber a cópia que já existe. */
+const PACIENCIA = 700;
+/** Depois de uma falha, as próximas visitas não ficam esperando pelo banco. */
+const TREGUA = 15_000;
 
-let memoria: { site: Site; em: number } | null = null;
-let renovandoDesde = 0;
+// O site roda em várias cópias ao mesmo tempo na Cloudflare, cada uma com a sua memória.
+let memoria: { site: Site; vez: number } | null = null;
+let conferirEm = 0;
+let vezes = 0;
 
 /** Pergunta primeiro se algo mudou. O conteúdo inteiro só é baixado de novo depois de uma edição. */
 async function buscar(): Promise<Site> {
+  const vez = ++vezes;
   const inicio = Date.now();
-  const mesma = memoria && (await provedorSupabase.versao()) === memoria.site.dados.versao;
-  const site = mesma ? memoria!.site : new Site(await provedorSupabase.conteudo());
-  memoria = { site, em: inicio };
+  const versao = memoria && (await provedorSupabase.versao());
+  const site = memoria && versao === memoria.site.dados.versao ? memoria.site : new Site(await provedorSupabase.conteudo());
+  // Uma busca antiga que demorou não passa por cima de outra mais nova.
+  if (!memoria || vez > memoria.vez) {
+    memoria = { site, vez };
+    conferirEm = inicio + FRESCO;
+  }
   return site;
 }
 
 interface Opcoes {
-  /** Confere no banco antes de responder (usado por quem está editando o site). */
+  /** Espera a conferência até o fim (usado por quem está editando o site). */
   agora?: boolean;
   /** Mantém uma tarefa viva depois que a resposta foi enviada. */
   depois?: (tarefa: Promise<unknown>) => void;
 }
 
-/**
- * Entrega o conteúdo do site. A cópia em memória vale por um minuto; depois disso o visitante
- * ainda recebe a cópia na hora e a atualização acontece em segundo plano.
- */
+/** Entrega o conteúdo do site em dia. Se o banco demorar ou falhar, vale a última cópia. */
 export async function obterSite({ agora = false, depois }: Opcoes = {}): Promise<Site> {
-  const idade = memoria ? Date.now() - memoria.em : Infinity;
-  if (!agora && memoria && idade < FRESCO) return memoria.site;
-  if (!agora && memoria && idade < ACEITAVEL && depois) {
-    if (Date.now() - renovandoDesde > 10_000) {
-      renovandoDesde = Date.now();
-      depois(buscar().catch((erro) => console.error('Atualização do conteúdo falhou:', erro)));
-    }
-    return memoria.site;
-  }
-  try {
-    return await buscar();
-  } catch (erro) {
+  const copia = memoria?.site;
+  if (copia && !agora && Date.now() < conferirEm) return copia;
+
+  const busca = buscar().catch((erro) => {
     console.error('Banco indisponível, usando a última cópia:', erro);
-    if (memoria) return memoria.site;
-    const site = new Site(await provedorSemente.conteudo());
-    // Guarda por pouco tempo: na próxima visita tenta o banco de novo.
-    memoria = { site, em: Date.now() - FRESCO + 5_000 };
-    return site;
+    conferirEm = Date.now() + TREGUA;
+    return memoria?.site;
+  });
+  if (copia && !agora) {
+    const demora = new Promise<undefined>((pronto) => setTimeout(pronto, PACIENCIA));
+    const site = await Promise.race([busca, demora]);
+    if (site) return site;
+    conferirEm = Math.max(conferirEm, Date.now() + FRESCO);
+    depois?.(busca);
+    return copia;
   }
+
+  const site = await busca;
+  if (site) return site;
+  // Primeira visita com o banco fora do ar: usa a cópia embutida e logo tenta de novo.
+  memoria = { site: new Site(await provedorSemente.conteudo()), vez: 0 };
+  conferirEm = Date.now() + 5_000;
+  return memoria.site;
 }
 
 const estudos = new Map<string, { estudo: EstudoCompleto | null; versao: string; valeAte: number }>();
@@ -64,7 +76,7 @@ export async function obterEstudo(slug: string, site: Site): Promise<EstudoCompl
   } catch (erro) {
     console.error('Estudo indisponível no banco, usando a cópia:', erro);
     const estudo = guardado?.estudo ?? (await provedorSemente.estudo(slug));
-    estudos.set(slug, { estudo, versao, valeAte: Date.now() + FRESCO });
+    estudos.set(slug, { estudo, versao, valeAte: Date.now() + TREGUA });
     return estudo;
   }
 }
