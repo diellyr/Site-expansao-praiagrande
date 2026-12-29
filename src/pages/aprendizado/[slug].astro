@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entrada from '../../componentes/Entrada.astro';
+import Enviar from '../../componentes/Enviar.astro';
+import Foto from '../../componentes/Foto.astro';
+import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
+import Seta from '../../componentes/Seta.astro';
+import Slides from '../../componentes/estudos/Slides.astro';
+import Quiz from '../../componentes/estudos/Quiz';
+import Avaliacao from '../../componentes/estudos/Avaliacao';
+import { obterEstudo } from '../../servicos/conteudo';
+import { formatarTexto, formatarVersiculo } from '../../dominio/texto';
+import type { ConfigQuiz } from '../../dominio/quiz';
+import type { ConteudoAvaliacao } from '../../dominio/avaliacao';
+
+const site = await Astro.locals.site();
+const slug = Astro.params.slug!;
+const estudo = site.dados.estudos.some((e) => e.slug === slug) ? await obterEstudo(slug, Astro.locals.editando) : null;
+if (!estudo) Astro.response.status = 404;
+const outros = site.dados.estudos.filter((e) => e.slug !== slug).sort((a, b) => a.ordem - b.ordem);
+const c = estudo?.conteudo ?? {};
+---
+<Base site={site} titulo={estudo?.titulo ?? 'Estudo não encontrado'} descricao={estudo?.resumo} imagem={site.midia(estudo?.capa_id)} semIndice={!estudo}>
+  {!estudo && <NaoEncontrada titulo="Estudo não encontrado" texto="Este estudo saiu do ar ou mudou de endereço." href="/aprendizado" botao="Ver todos os estudos" />}
+
+  {estudo?.tipo === 'slides' && (
+    <Slides slides={c.slides ?? []} estudo={estudo.titulo}>
+      <Enviar slot="enviar" botao="Enviar pergunta" pronto="Pergunta recebida." detalhe="Obrigado por perguntar. A liderança vai ler." />
+    </Slides>
+  )}
+
+  {estudo && estudo.tipo !== 'slides' && (
+    <>
+      <Entrada titulo={estudo.titulo} cor={estudo.tipo === 'quiz' ? 'ouro' : estudo.tipo === 'avaliacao' ? 'preto' : 'papel'} class="estudo">
+        {estudo.versiculo_texto && (
+          <figure class="abre">
+            <blockquote class="escritura"><p set:html={formatarVersiculo(estudo.versiculo_texto)} /></blockquote>
+            <figcaption class="referencia">{estudo.versiculo_ref}</figcaption>
+          </figure>
+        )}
+        <div class="guia" set:html={formatarTexto(estudo.tipo === 'quiz' ? c.intro : estudo.tipo === 'avaliacao' ? c.capa?.texto : estudo.resumo)} />
+      </Entrada>
+      {estudo.tipo === 'quiz' && <Quiz client:only="react" slug={slug} config={c as ConfigQuiz} perguntas={estudo.perguntas} />}
+      {estudo.tipo === 'avaliacao' && <Avaliacao client:only="react" slug={slug} titulo={estudo.titulo} conteudo={c as ConteudoAvaliacao} />}
+      {estudo.tipo === 'texto' && (
+        <section class="faixa branco leitura">
+          {estudo.capa_id && <div class="leitura-foto"><Foto midia={site.midia(estudo.capa_id)} tamanhos="(max-width: 900px) 100vw, 60vw" largura={1600} /></div>}
+          <div class="texto" set:html={formatarTexto(c.texto)} />
+        </section>
+      )}
+      <noscript><p class="faixa branco">Para usar esta página, ligue o JavaScript do navegador.</p></noscript>
+    </>
+  )}
+
+  {estudo && outros.length > 0 && (
+    <nav class="outros papel" aria-label="Outros estudos">
+      {outros.map((e) => <a href={`/aprendizado/${e.slug}`}><span>{e.titulo}</span><Seta /></a>)}
+    </nav>
+  )}
+</Base>
+
+<style>
+  .abre { max-width: 40rem; }
+  .abre figcaption { margin-top: 0.6rem; }
+  :global(.entrada.estudo h1) { font-size: min(calc(124vw / var(--letras)), clamp(2.8rem, 7.4vw, 7.5rem)); max-width: 11em; }
+  .leitura { display: grid; gap: 3rem; justify-items: center; }
+  .leitura-foto { width: 100%; max-height: 70svh; aspect-ratio: 16 / 9; }
+  .outros { display: grid; }
+  .outros a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem var(--margem); font-weight: 680; font-stretch: 108%; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.2; border-top: 1px solid var(--linha); transition: background-color 0.2s; }
+  .outros a:hover { background: var(--ouro); }
+  .outros :global(.seta) { width: 0.8em; flex: none; color: var(--marca); }
+  .outros a:hover :global(.seta) { color: var(--preto); transform: translateX(0.4em); transition: transform 0.3s var(--suave); }
+</style>

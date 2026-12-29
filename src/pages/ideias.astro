@@ -11,7 +11,7 @@ const c = p.conteudo;
 const ideias = [...site.dados.ideias].sort((a, b) => b.criado_em.localeCompare(a.criado_em));
 const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em análise', aprovada: 'Aprovada', realizada: 'Realizada' };
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={c.texto} cor="ouro" />
   <section class="enviar preto">
     <h2>{c.chamada}</h2>

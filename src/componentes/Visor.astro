@@ -1,0 +1,71 @@
+---
+---
+<dialog class="visor preto" data-visor aria-label="Foto ampliada">
+  <div class="visor-topo"><p data-visor-legenda></p><span data-visor-conta></span><button type="button" data-visor-fechar>Fechar</button></div>
+  <img alt="" data-visor-img />
+  <button class="visor-anda antes" type="button" data-visor-anda="-1" aria-label="Foto anterior"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M156 0H87L0 86.5 87 173h69L69.5 86.5z" /></svg></button>
+  <button class="visor-anda depois" type="button" data-visor-anda="1" aria-label="Próxima foto"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M0 0h69l87 86.5L69 173H0l86.5-86.5z" /></svg></button>
+</dialog>
+
+<style is:global>
+  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: #060606; }
+  .visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .visor-topo { display: flex; align-items: center; gap: 1.5rem; padding: 0 var(--margem); min-height: 4rem; }
+  .visor-topo p { flex: 1; min-width: 0; line-height: 1.35; }
+  .visor-topo span { color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .visor-topo button { font-weight: 640; min-height: 2.75rem; }
+  .visor img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
+  .visor-anda { position: absolute; top: 50%; width: 3.5rem; height: 5rem; margin-top: -2.5rem; display: grid; place-items: center; color: var(--ouro); }
+  .visor[data-unica] .visor-anda { display: none; }
+  .visor-anda svg { width: 1.35rem; filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.8)); transition: transform 0.35s var(--suave); }
+  .visor-anda.antes { left: 0.25rem; }
+  .visor-anda.depois { right: 0.25rem; }
+  .visor-anda:hover svg { transform: scale(1.25); }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
+    if (!visor || !document.querySelector('[data-foto]')) return;
+    const img = visor.querySelector<HTMLImageElement>('[data-visor-img]')!;
+    const legenda = visor.querySelector('[data-visor-legenda]')!;
+    const conta = visor.querySelector('[data-visor-conta]')!;
+    const { signal, abort } = (() => { const c = new AbortController(); return { signal: c.signal, abort: () => c.abort() }; })();
+    let lista: HTMLElement[] = [];
+    let atual = 0;
+    const mostrar = (n: number) => {
+      atual = (n + lista.length) % lista.length;
+      const b = lista[atual];
+      img.src = b.dataset.foto!;
+      img.alt = b.dataset.legenda ?? '';
+      legenda.textContent = b.dataset.legenda ?? '';
+      conta.textContent = lista.length > 1 ? `${atual + 1} de ${lista.length}` : '';
+      if (lista.length > 1) new Image().src = lista[(atual + 1) % lista.length].dataset.foto!;
+    };
+    document.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-album] [data-foto]');
+      if (!b) return;
+      lista = [...b.closest('[data-album]')!.querySelectorAll<HTMLElement>('[data-foto]')];
+      visor.toggleAttribute('data-unica', lista.length < 2);
+      mostrar(lista.indexOf(b));
+      visor.showModal();
+    }, { signal });
+    visor.addEventListener('click', (e) => {
+      const alvo = e.target as Element;
+      const anda = alvo.closest<HTMLElement>('[data-visor-anda]');
+      if (anda) mostrar(atual + Number(anda.dataset.visorAnda));
+      else if (alvo.closest('[data-visor-fechar]')) visor.close();
+    }, { signal });
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+    }, { signal });
+    let x0 = 0;
+    img.addEventListener('pointerdown', (e) => { x0 = e.clientX; }, { signal });
+    img.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 45) mostrar(atual + (dx < 0 ? 1 : -1)); }, { signal });
+    img.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
+    return abort;
+  });
+</script>

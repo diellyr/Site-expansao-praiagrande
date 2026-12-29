@@ -1,0 +1,105 @@
+.aval { scroll-margin-top: -1.5rem; }
+.aval h2 { outline: none; }
+.aval fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.aval-capa { display: grid; gap: 2.5rem; padding: var(--secao) var(--margem); }
+.aval-capa > div { display: grid; gap: 1.5rem; justify-items: start; }
+.aval-frase { font-size: clamp(2.2rem, 5.2vw, 5rem); font-weight: 780; font-stretch: 118%; line-height: 0.99; letter-spacing: -0.03em; text-wrap: balance; }
+@media (min-width: 900px) { .aval-capa { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; } }
+
+.aval-passos { position: sticky; top: var(--topo); z-index: 10; display: flex; background: var(--grafite); color: #8c8c85; font-family: var(--biblia); font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.aval-passos li { flex: 1; min-width: 0; }
+.aval-passos :is(span, button) { display: grid; place-items: center; width: 100%; height: 2.6rem; }
+.aval-passos .feito { background: #3a3000; color: var(--ouro); }
+.aval-passos .feito:hover { background: #544500; }
+.aval-passos .aqui { background: var(--ouro); color: var(--preto); clip-path: polygon(0 0, calc(100% - 0.6rem) 0, 100% 50%, calc(100% - 0.6rem) 100%, 0 100%); }
+
+.aval-tela { display: grid; }
+.aval-lado { padding: clamp(2rem, 5vw, 4rem) var(--margem); }
+.aval-lado > div { display: grid; gap: 1rem; }
+.aval-lado .numeral { font-family: var(--biblia); font-size: clamp(4rem, 10vw, 9rem); line-height: 0.8; }
+.aval-lado h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+.aval-lado p { font-weight: 560; color: var(--texto-2); }
+.aval-lado figure { margin-top: 1rem; display: grid; gap: 0.5rem; }
+.aval-lado blockquote { font-family: var(--biblia); font-size: clamp(1.25rem, 1.7vw, 1.55rem); line-height: 1.38; }
+.aval-perguntas { padding: clamp(2rem, 5vw, 4rem) var(--margem) clamp(4rem, 8vw, 7rem); }
+@media (min-width: 1000px) {
+  .aval-tela { grid-template-columns: 5fr 8fr; }
+  .aval-lado > div { position: sticky; top: calc(var(--topo) + 5rem); }
+  .aval-perguntas { padding-left: 5rem; }
+}
+.aval-q { padding: 1.6rem 0; border-bottom: 1px solid var(--linha); scroll-margin: 9rem; }
+.aval-q legend, .aval-q > label { display: block; padding: 0; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); font-weight: 600; line-height: 1.32; margin-bottom: 1rem; text-wrap: pretty; }
+.aval-q.falta { box-shadow: -1rem 0 0 var(--branco), -1.25rem 0 0 var(--preto); }
+.aval-q .aviso { margin-top: 0.75rem; font-weight: 640; }
+.aval-q .linha { width: 100%; max-width: 32rem; min-height: 3.25rem; padding: 0.7rem 1rem; border: 1.5px solid rgb(9 9 9 / 0.5); background: #fff; font-size: 1.125rem; border-radius: 0; }
+.aval-q .linha.curta { max-width: 9rem; }
+.aval-q .linha:focus { outline: 3px solid var(--ouro); border-color: var(--preto); }
+.aval-opcoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.aval-opcoes label, .aval-escala label { position: relative; cursor: pointer; }
+.aval-opcoes input, .aval-escala input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.aval-opcoes span { --bico: 0rem; display: flex; align-items: center; min-height: 3.1rem; padding: 0.5rem 1.4rem; font-weight: 600; background: var(--papel); clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); transition: background-color 0.15s, padding 0.3s var(--suave); }
+.aval-opcoes label:hover span { background: #e4e4de; }
+.aval-opcoes input:checked + span { --bico: 1.4rem; background: var(--ouro); padding-right: 2.5rem; }
+.aval :is(.aval-opcoes, .aval-escala) label:has(input:focus-visible) { outline: 3px solid var(--bronze); outline-offset: 3px; }
+.aval-escala { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.25rem; max-width: 34rem; }
+.aval-escala span { display: grid; place-items: center; height: 3.25rem; background: var(--papel); font-weight: 700; font-stretch: 110%; font-size: 1.125rem; transition: background-color 0.15s; }
+.aval-escala label:hover span { background: #e4e4de; }
+.aval-escala .cheio span { background: #ffe08a; }
+.aval-escala input:checked + span { background: var(--ouro); clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%); }
+.aval-pontas { display: flex; justify-content: space-between; max-width: 34rem; margin-top: 0.5rem; font-size: 0.9375rem; color: var(--cinza); }
+.aval-lembrete { margin: 2.5rem 0; font-size: clamp(1.35rem, 2.2vw, 2rem); font-weight: 760; font-stretch: 112%; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.aval-voltar { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 620; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--linha); }
+.aval-voltar:hover { text-decoration-color: currentColor; }
+
+.aval-nota { padding: var(--secao) var(--margem); display: grid; gap: 1.5rem; }
+.aval-nota h2 { font-size: clamp(2.6rem, 8.4vw, 8rem); font-weight: 820; font-stretch: 125%; line-height: 0.92; }
+.aval-pontos { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 560; }
+.aval-pontos b { font-size: 2.4em; font-weight: 820; font-stretch: 118%; line-height: 1; margin-right: 0.1em; }
+.aval-regua { position: relative; height: 3.25rem; margin-bottom: 2.25rem; background: var(--linha); }
+.aval-regua i { position: absolute; inset: 0 auto 0 0; width: calc(var(--nota) * 1%); min-width: 1.7rem; background: var(--marca); clip-path: polygon(0 0, calc(100% - 1.625rem) 0, 100% 50%, calc(100% - 1.625rem) 100%, 0 100%); animation: regua-cresce 1.2s var(--suave) backwards; }
+@keyframes regua-cresce { from { width: 0; } }
+.aval-regua span { position: absolute; top: 100%; padding: 0.4rem 0 0 0.45rem; border-left: 2px solid currentColor; height: 2rem; font-weight: 620; line-height: 1.4; }
+.aval-diagnostico { max-width: 40em; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.58; }
+.aval-obs { max-width: 42em; padding-left: 1.25rem; border-left: 4px solid var(--marca); }
+.aval-detalhe { display: grid; gap: 3rem 5rem; }
+.aval-detalhe > div { display: grid; gap: 1.1rem; align-content: start; }
+.aval-detalhe h3, .aval-conselho h3, .aval-frases h3 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+@media (min-width: 900px) { .aval-detalhe { grid-template-columns: 1fr 1fr; } .aval-detalhe > div:first-child { grid-row: span 3; } }
+.aval-areas li { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: 0.35rem 1rem; padding: 0.7rem 0; }
+.aval-areas span { font-weight: 600; }
+.aval-areas b { text-align: right; font-variant-numeric: tabular-nums; }
+.aval-areas i { grid-column: 1 / -1; position: relative; height: 0.7rem; background: var(--papel); }
+.aval-areas i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: max(0.5rem, calc(var(--parte) * 100%)); background: var(--cinza); clip-path: polygon(0 0, calc(100% - 0.35rem) 0, 100% 50%, calc(100% - 0.35rem) 100%, 0 100%); }
+.aval-areas .forte::before { background: var(--ouro); }
+.aval-areas .fraca::before { background: var(--preto); }
+.aval-lista { display: grid; gap: 0.55rem; }
+.aval-lista li { position: relative; padding-left: 1.4rem; }
+.aval-lista li::before { content: ''; position: absolute; left: 0; top: 0.48em; width: 0.6em; height: 0.68em; background: var(--bronze); clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 55% 50%); }
+.aval-conselho { display: grid; gap: 1.5rem; }
+.aval-frases { display: grid; gap: 1.5rem; }
+.aval-frases h3 { color: var(--ouro); }
+.aval-frases li { padding: 0.9rem 0; border-top: 1px solid var(--linha); font-size: clamp(1.25rem, 2.3vw, 2.1rem); font-weight: 700; font-stretch: 110%; line-height: 1.15; letter-spacing: -0.015em; }
+.so-impresso { display: none; }
+
+@media print {
+  @page { margin: 1.4cm; }
+  .outros { display: none !important; }
+  .so-impresso { display: block; font-size: 10pt; }
+  .entrada, .aval .acoes, .aval-passos { display: none !important; }
+  .aval :is(.ouro, .preto, .papel) { background: #fff; color: #000; --texto-2: #333; --marca: #755100; }
+  .aval :is(.faixa, .aval-nota) { padding: 0.6cm 0; }
+  .aval-nota h2 { font-size: 26pt; }
+  .aval-detalhe { display: block; }
+  .aval-detalhe > div { margin-bottom: 0.6cm; gap: 0.2cm; break-inside: avoid; }
+  .aval-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1cm; }
+  .aval-areas li { padding: 0.12cm 0; }
+  .aval-lista { display: block; columns: 2; }
+  .aval-lista li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .aval-regua { --marca: #755100; }
+  .aval h3 { font-size: 13pt; }
+  .aval p, .aval li { font-size: 10pt; line-height: 1.45; }
+  .aval-regua, .aval-regua i, .aval-areas i, .aval-areas i::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .aval-regua { height: 0.7cm; }
+  .aval-frases h3 { color: #000; }
+  .aval-frases li { font-size: 11pt; padding: 0.15cm 0; }
+}

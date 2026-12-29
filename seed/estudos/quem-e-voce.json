@@ -34,7 +34,8 @@
      "Problemático",
      "Cancelado"
     ],
-    "dica": "Toque nos rótulos para arrancar cada um."
+    "dica": "Toque nos rótulos para arrancar cada um.",
+    "revela": "Nenhum deles é o seu nome."
    },
    {
     "tipo": "frase",
@@ -135,5 +136,6 @@
    }
   ]
  },
- "perguntas": []
+ "perguntas": [],
+ "total_perguntas": 0
 }

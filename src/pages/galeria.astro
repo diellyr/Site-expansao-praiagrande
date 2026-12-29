@@ -1,44 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import Entrada from '../componentes/Entrada.astro';
-import Foto from '../componentes/Foto.astro';
-import { urlMidia } from '../dominio/midia';
+import GradeFotos from '../componentes/GradeFotos.astro';
 import { dataSimples } from '../dominio/datas';
 
 const site = await Astro.locals.site();
 const p = site.pagina('galeria')!;
 const albuns = site.albuns().filter((a) => a.fotos.length);
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="preto" />
   {albuns.map((a) => (
-    <section class="faixa preto album" id={a.slug} data-album>
+    <section class="faixa preto album" id={a.slug}>
       <div class="cabeca lado">
         <h2>{a.titulo}</h2>
         <div>{a.descricao && <p class="guia">{a.descricao}</p>}<p class="miudo">{[a.data && dataSimples(a.data), `${a.fotos.length} fotos`].filter(Boolean).join(', ')}</p></div>
       </div>
-      <div class="fotos">
-        {[...a.fotos].sort((x, y) => x.ordem - y.ordem).map((f) => {
-          const m = site.midia(f.midia_id);
-          if (!m) return null;
-          const r = m.w && m.h ? m.w / m.h : 1.5;
-          return (
-            <button type="button" style={`--r:${r.toFixed(3)}`} data-foto={urlMidia(m, 1600)} data-legenda={f.legenda || m.alt} aria-label={`Ampliar: ${f.legenda || m.alt}`}>
-              <Foto midia={m} tamanhos={r < 1 ? '(max-width: 700px) 50vw, 25vw' : '(max-width: 700px) 100vw, 45vw'} largura={960} />
-            </button>
-          );
-        })}
-      </div>
+      <GradeFotos fotos={[...a.fotos].sort((x, y) => x.ordem - y.ordem).flatMap((f) => { const midia = site.midia(f.midia_id); return midia ? [{ midia, legenda: f.legenda }] : []; })} />
     </section>
   ))}
   {!albuns.length && <section class="faixa preto"><p class="vazio">As fotos dos próximos encontros aparecem aqui.</p></section>}
-
-  <dialog class="visor preto" data-visor aria-label="Foto ampliada">
-    <div class="visor-topo"><p data-visor-legenda></p><span data-visor-conta></span><button type="button" data-visor-fechar>Fechar</button></div>
-    <img alt="" data-visor-img />
-    <button class="visor-anda antes" type="button" data-visor-anda="-1" aria-label="Foto anterior"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M156 0H87L0 86.5 87 173h69L69.5 86.5z" /></svg></button>
-    <button class="visor-anda depois" type="button" data-visor-anda="1" aria-label="Próxima foto"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M0 0h69l87 86.5L69 173H0l86.5-86.5z" /></svg></button>
-  </dialog>
 </Base>
 
 <style>
@@ -46,65 +27,4 @@ const albuns = site.albuns().filter((a) => a.fotos.length);
   .album h2 { font-size: clamp(2rem, 4.2vw, 4rem); }
   .album .cabeca { margin-bottom: 2rem; }
   .album .miudo { margin-top: 0.5rem; }
-  /* Linhas justificadas: cada foto cresce conforme a própria proporção, sem cortes */
-  .fotos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 calc(-0.5 * var(--margem)); }
-  .fotos button { flex: calc(var(--r) * 10) 1 calc(var(--r) * clamp(11rem, 23vw, 24rem)); aspect-ratio: var(--r); overflow: hidden; }
-  @media (min-width: 700px) { .fotos::after { content: ''; flex: 12 1 0; } }
-  .fotos :global(img) { transition: transform 0.8s var(--suave); }
-  .fotos button:hover :global(img) { transform: scale(1.025); }
-
-  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: #060606; }
-  .visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .visor-topo { display: flex; align-items: center; gap: 1.5rem; padding: 0 var(--margem); min-height: 4rem; }
-  .visor-topo p { flex: 1; min-width: 0; line-height: 1.35; }
-  .visor-topo span { color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .visor-topo button { font-weight: 640; min-height: 2.75rem; }
-  .visor img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
-  .visor-anda { position: absolute; top: 50%; width: 3.5rem; height: 5rem; margin-top: -2.5rem; display: grid; place-items: center; color: var(--ouro); }
-  .visor-anda svg { width: 1.35rem; filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.8)); transition: transform 0.35s var(--suave); }
-  .antes { left: 0.25rem; }
-  .depois { right: 0.25rem; }
-  .visor-anda:hover svg { transform: scale(1.25); }
 </style>
-
-<script>
-  import { aoAbrirPagina } from '../scripts/pagina';
-
-  aoAbrirPagina(() => {
-    const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
-    if (!visor) return;
-    const img = visor.querySelector<HTMLImageElement>('[data-visor-img]')!;
-    const legenda = visor.querySelector('[data-visor-legenda]')!;
-    const conta = visor.querySelector('[data-visor-conta]')!;
-    let lista: HTMLElement[] = [];
-    let atual = 0;
-    const mostrar = (n: number) => {
-      atual = (n + lista.length) % lista.length;
-      const b = lista[atual];
-      img.src = b.dataset.foto!;
-      img.alt = b.dataset.legenda ?? '';
-      legenda.textContent = b.dataset.legenda ?? '';
-      conta.textContent = `${atual + 1} de ${lista.length}`;
-      const seguinte = lista[(atual + 1) % lista.length];
-      new Image().src = seguinte.dataset.foto!;
-    };
-    document.querySelectorAll<HTMLElement>('[data-album]').forEach((album) => {
-      const fotos = [...album.querySelectorAll<HTMLElement>('[data-foto]')];
-      fotos.forEach((b, i) => b.addEventListener('click', () => { lista = fotos; mostrar(i); visor.showModal(); }));
-    });
-    visor.addEventListener('click', (e) => {
-      const alvo = e.target as Element;
-      const anda = alvo.closest<HTMLElement>('[data-visor-anda]');
-      if (anda) mostrar(atual + Number(anda.dataset.visorAnda));
-      else if (alvo.closest('[data-visor-fechar]')) visor.close();
-    });
-    visor.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') mostrar(atual + 1);
-      if (e.key === 'ArrowLeft') mostrar(atual - 1);
-    });
-    let x0 = 0;
-    img.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    img.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 45) mostrar(atual + (dx < 0 ? 1 : -1)); });
-    img.addEventListener('dragstart', (e) => e.preventDefault());
-  });
-</script>

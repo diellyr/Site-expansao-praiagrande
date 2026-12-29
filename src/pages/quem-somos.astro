@@ -10,7 +10,7 @@ const p = site.pagina('quem-somos')!;
 const c = p.conteudo;
 const versiculos = site.versiculos();
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} cor="ouro" />
 
   <section class="inicio preto">

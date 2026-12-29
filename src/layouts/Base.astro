@@ -2,15 +2,19 @@
 import '../estilos/base.css';
 import { ClientRouter } from 'astro:transitions';
 import type { Site } from '../servicos/site';
-import type { Midia } from '../dominio/tipos';
+import type { Midia, Pagina } from '../dominio/tipos';
 import { urlMidia } from '../dominio/midia';
 import Topo from '../componentes/Topo.astro';
 import Rodape from '../componentes/Rodape.astro';
 import Tocador from '../componentes/Tocador.astro';
 import TelaVideo from '../componentes/TelaVideo.astro';
+import Visor from '../componentes/Visor.astro';
+import Blocos from '../componentes/Blocos.astro';
 
 interface Props {
   site: Site;
+  /** Página do painel: dá o título, o resumo, a imagem e as seções extras do fim. */
+  pagina?: Pagina;
   titulo?: string;
   descricao?: string;
   imagem?: Midia;
@@ -18,7 +22,7 @@ interface Props {
   tipo?: 'website' | 'article';
   dadosEstruturados?: Record<string, unknown>;
 }
-const { site, titulo, descricao, imagem, semIndice = false, tipo = 'website', dadosEstruturados } = Astro.props;
+const { site, pagina, titulo = pagina?.titulo, descricao = pagina?.descricao, imagem = site.midia(pagina?.capa_id), semIndice = false, tipo = 'website', dadosEstruturados } = Astro.props;
 const { config } = site;
 const caminho = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/';
 const nomeCompleto = !titulo || titulo === config.nome ? `${config.nome}: ${config.slogan}` : `${titulo} | ${config.nome}`;
@@ -39,7 +43,7 @@ const canonica = new URL(Astro.url.pathname, Astro.url).href;
     <meta property="og:type" content={tipo} />
     <meta property="og:site_name" content={config.nome} />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content={titulo ?? config.nome} />
+    <meta property="og:title" content={titulo || config.nome} />
     <meta property="og:description" content={resumo} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={capa} />
@@ -62,10 +66,14 @@ const canonica = new URL(Astro.url.pathname, Astro.url).href;
       </div>
     )}
     <Topo site={site} caminho={caminho} />
-    <main id="conteudo"><slot /></main>
+    <main id="conteudo">
+      <slot />
+      {pagina && pagina.blocos.length > 0 && <Blocos blocos={pagina.blocos} site={site} />}
+    </main>
     <Rodape site={site} />
     <Tocador config={config} />
     <TelaVideo />
+    <Visor />
   </body>
 </html>
 

@@ -4637,7 +4637,8 @@
    "versiculo_ref": "Daniel 1:8",
    "capa_id": "d5161d54-1961-5dc5-be08-b41405dedfc9",
    "ordem": 1,
-   "publicado": true
+   "publicado": true,
+   "total_perguntas": 100
   },
   {
    "id": "89faf342-cda6-5e27-bfbb-4e070b25fa94",
@@ -4649,7 +4650,8 @@
    "versiculo_ref": "Efésios 2:10",
    "capa_id": null,
    "ordem": 2,
-   "publicado": true
+   "publicado": true,
+   "total_perguntas": 0
   },
   {
    "id": "1edd09ff-ff19-5346-a6f8-87364cbe837d",
@@ -4661,7 +4663,8 @@
    "versiculo_ref": "1 Samuel 16:7",
    "capa_id": null,
    "ordem": 3,
-   "publicado": true
+   "publicado": true,
+   "total_perguntas": 100
   },
   {
    "id": "9226ebbe-262f-519b-a921-4553aab36198",
@@ -4673,7 +4676,8 @@
    "versiculo_ref": "1 Coríntios 10:31",
    "capa_id": null,
    "ordem": 4,
-   "publicado": true
+   "publicado": true,
+   "total_perguntas": 0
   }
  ]
 }

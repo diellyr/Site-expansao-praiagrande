@@ -10,7 +10,7 @@ const site = await Astro.locals.site();
 const p = site.pagina('congregacoes')!;
 const igrejas = site.congregacoes();
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
 
   <section class="papel mapa-area"><Mapa congregacoes={igrejas} /></section>

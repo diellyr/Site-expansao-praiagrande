@@ -234,6 +234,7 @@ export interface Estudo {
   capa_id: string | null;
   ordem: number;
   publicado: boolean;
+  total_perguntas: number;
 }
 
 export interface Pergunta {

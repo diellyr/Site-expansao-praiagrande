@@ -23,7 +23,7 @@ function detalhe(i: Integrante): string {
 }
 const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamentos.filter((x) => x.ids.has(i.id)).map((x) => x.d.slug)].filter(Boolean).join(' ');
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} semIndice>
+<Base site={site} pagina={p} semIndice>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
   <section class="faixa branco pessoas">
     <div class="filtro" role="group" aria-label="Filtrar por departamento" data-filtro-pessoas>

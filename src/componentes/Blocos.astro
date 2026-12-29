@@ -1,0 +1,105 @@
+---
+import type { Bloco, Midia, Video } from '../dominio/tipos';
+import type { Site } from '../servicos/site';
+import { formatarTexto, formatarVersiculo } from '../dominio/texto';
+import { idYoutube } from '../dominio/youtube';
+import CapaVideo from './CapaVideo.astro';
+import Foto from './Foto.astro';
+import GradeFotos from './GradeFotos.astro';
+
+/** Seções montadas no painel. Entram em páginas novas e também no fim das páginas do site. */
+interface Props { blocos: Bloco[]; site: Site }
+const { blocos, site } = Astro.props;
+
+const CORES = ['branco', 'papel', 'ouro', 'preto'];
+const lista = blocos.map((b) => {
+  const t = (campo: string) => String(b[campo] ?? '').trim();
+  const youtube = idYoutube(t('youtube'));
+  return {
+    id: b.id,
+    tipo: b.tipo,
+    cor: CORES.includes(t('cor')) ? t('cor') : 'branco',
+    titulo: t('titulo'),
+    texto: t('texto'),
+    referencia: t('referencia'),
+    rotulo: t('rotulo'),
+    url: /^(https?:|mailto:|tel:|\/|#)/i.test(t('url')) ? t('url') : '',
+    lado: t('lado'),
+    largura: t('largura'),
+    legenda: t('legenda'),
+    deJesus: b.palavras_de_jesus === true,
+    midia: site.midia(b.midia_id as string),
+    fotos: ((b.midias ?? []) as string[]).map((id) => site.midia(id)).filter((m): m is Midia => Boolean(m)).map((midia) => ({ midia })),
+    video: youtube ? ({ id: b.id, youtube_id: youtube, titulo: t('titulo') || 'Vídeo', capa_id: (b.midia_id as string) ?? null, vertical: b.vertical === true } as Video) : null,
+  };
+});
+---
+{lista.map((b) => (
+  <section class:list={['bloco', 'faixa', b.cor, `bloco-${b.tipo}`, { cheio: b.largura === 'cheia', inverso: b.lado === 'direita' }]}>
+    {b.tipo === 'texto' && (
+      <div class="bloco-texto">
+        {b.titulo && <h2>{b.titulo}</h2>}
+        <div class="texto" set:html={formatarTexto(b.texto, 'h3')} />
+      </div>
+    )}
+    {b.tipo === 'texto_imagem' && (
+      <div class="bloco-par">
+        <div>{b.titulo && <h2>{b.titulo}</h2>}<div class="texto" set:html={formatarTexto(b.texto, 'h3')} /></div>
+        {b.midia && <figure><Foto midia={b.midia} tamanhos="(max-width: 900px) 100vw, 50vw" largura={960} /></figure>}
+      </div>
+    )}
+    {b.tipo === 'imagem' && b.midia && (
+      <figure class="bloco-imagem"><Foto midia={b.midia} tamanhos="100vw" largura={1600} />{b.legenda && <figcaption class="miudo">{b.legenda}</figcaption>}</figure>
+    )}
+    {b.tipo === 'galeria' && (
+      <>{b.titulo && <h2>{b.titulo}</h2>}<GradeFotos fotos={b.fotos} /></>
+    )}
+    {b.tipo === 'video' && b.video && (
+      <div class="bloco-video">
+        <div>{b.titulo && <h2>{b.titulo}</h2>}{b.texto && <div class="texto" set:html={formatarTexto(b.texto, 'h3')} />}</div>
+        <CapaVideo video={b.video} site={site} tamanhos="(max-width: 900px) 100vw, 60vw" />
+      </div>
+    )}
+    {b.tipo === 'versiculo' && (
+      <figure>
+        <blockquote class:list={['escritura', { 'de-jesus': b.deJesus }]}><p set:html={formatarVersiculo(b.texto)} /></blockquote>
+        {b.referencia && <figcaption class="referencia">{b.referencia}</figcaption>}
+      </figure>
+    )}
+    {b.tipo === 'destaque' && <p class="bloco-destaque">{b.texto}</p>}
+    {b.tipo === 'botao' && b.url && (
+      <div class="bloco-botao">
+        {b.texto && <p class="guia">{b.texto}</p>}
+        <a class="botao" href={b.url} target={/^https?:/.test(b.url) ? '_blank' : undefined} rel={/^https?:/.test(b.url) ? 'noopener' : undefined}>{b.rotulo || 'Abrir'}</a>
+      </div>
+    )}
+  </section>
+))}
+
+<style is:global>
+  .bloco { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+  .bloco h2 { font-size: clamp(2rem, 4.2vw, 4rem); margin-bottom: 1.5rem; }
+  .bloco figure { margin: 0; }
+  .bloco .escritura { max-width: 30em; }
+  .bloco .escritura + .referencia { margin-top: 0.9rem; }
+  .bloco-texto { display: grid; gap: 0.5rem 4rem; }
+  .bloco-par { display: grid; gap: 2.5rem; align-items: center; }
+  .bloco-par figure { aspect-ratio: 4 / 3; }
+  .bloco-imagem .foto { height: auto; max-height: 85svh; }
+  .bloco-imagem figcaption { margin-top: 0.75rem; }
+  .bloco.cheio { padding: 0; }
+  .bloco.cheio figcaption { padding: 0 var(--margem) 1rem; }
+  .bloco-galeria h2 { margin-bottom: 2rem; }
+  .bloco-video { display: grid; gap: 2rem; }
+  .bloco-destaque .bloco-destaque, p.bloco-destaque { font-size: clamp(2.1rem, 5.6vw, 5.4rem); font-weight: 780; font-stretch: 116%; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; max-width: 17em; }
+  .bloco-botao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+  @media (min-width: 900px) {
+    .bloco-texto:has(h2) { grid-template-columns: 5fr 7fr; }
+    .bloco-par { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .bloco-par figure { order: -1; }
+    .inverso .bloco-par figure { order: 1; }
+    .bloco-video { grid-template-columns: 4fr 7fr; gap: 4rem; align-items: center; }
+    .bloco-video > div:empty { display: none; }
+    .bloco-video:has(> div:empty) { grid-template-columns: 1fr; }
+  }
+</style>

@@ -11,7 +11,7 @@ const c = p.conteudo;
 const lista = site.testemunhos();
 const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: string; nota: string }[];
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} cor="preto">
     <figure class="abre">
       <blockquote class="escritura"><p set:html={formatarVersiculo(c.versiculo_texto)} /></blockquote>

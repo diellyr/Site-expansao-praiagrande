@@ -22,7 +22,7 @@
     "opcoes": [
      "Concluí",
      "Estou cursando",
-     "Não conclui"
+     "Não concluí"
     ]
    },
    {
@@ -637,7 +637,18 @@
    }
   ],
   "nota_idade": "Pela sua idade, este é sobretudo um tempo de preparação. Nenhuma pontuação substitui a estação certa: aproveite esta fase para crescer em Deus, nos estudos e no caráter, sem pressa.",
-  "nota_financeira": "Atenção: mesmo com boa pontuação, sua independência financeira ainda está em construção. Um namoro com propósito caminha junto com um plano concreto de estrutura de vida."
+  "nota_financeira": "Atenção: mesmo com boa pontuação, sua independência financeira ainda está em construção. Um namoro com propósito caminha junto com um plano concreto de estrutura de vida.",
+  "nota": "Este não é um teste de brincadeira. É um convite à honestidade diante de Deus. Responda com sinceridade: o resultado só é útil se as respostas forem verdadeiras. São 10 seções e leva cerca de 10 minutos.",
+  "frases": [
+   "Antes de procurar a pessoa certa, torne-se a pessoa certa.",
+   "Maturidade pesa mais do que idade.",
+   "Carência não é direção de Deus.",
+   "O amor verdadeiro não controla.",
+   "Conversas difíceis antes evitam conflitos difíceis depois.",
+   "A vontade de Deus nunca contradiz a Palavra de Deus.",
+   "O melhor relacionamento é aquele que aproxima você de Cristo."
+  ]
  },
- "perguntas": []
+ "perguntas": [],
+ "total_perguntas": 0
 }

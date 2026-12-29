@@ -5,7 +5,7 @@ import { formatarTexto } from '../dominio/texto';
 const site = await Astro.locals.site();
 const p = site.pagina('privacidade')!;
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} cor="papel" />
   <section class="faixa branco"><div class="texto" set:html={formatarTexto(p.conteudo.texto)} /></section>
 </Base>

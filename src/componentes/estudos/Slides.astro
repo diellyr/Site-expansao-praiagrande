@@ -1,0 +1,289 @@
+---
+import Seta from '../Seta.astro';
+import { formatarLinha, formatarVersiculo } from '../../dominio/texto';
+
+/** Apresentação em tela cheia. Funciona no celular (arrastando) e no projetor (com as setas do teclado). */
+interface Coluna { titulo: string; subtitulo?: string; texto?: string; itens?: string[]; destaque?: boolean }
+interface Slide {
+  tipo: 'capa' | 'frase' | 'rotulos' | 'colunas' | 'versiculo' | 'assinatura' | 'desafio' | 'final';
+  titulo: string;
+  sobretitulo?: string;
+  texto?: string;
+  referencia?: string;
+  itens?: string[];
+  colunas?: Coluna[];
+  dica?: string;
+  revela?: string;
+  botao?: string;
+  botao_url?: string;
+}
+interface Props { slides: Slide[]; estudo: string }
+const { slides, estudo } = Astro.props;
+
+const COR: Record<Slide['tipo'], string> = {
+  capa: 'preto', frase: 'ouro', rotulos: 'preto', colunas: 'papel', versiculo: 'branco', assinatura: 'preto', desafio: 'ouro', final: 'preto',
+};
+const maiorPalavra = (t: string) => Math.max(6, ...t.split(/\s+/).map((p) => p.length));
+---
+<section class="deck preto" data-deck aria-roledescription="apresentação" aria-label={slides[0]?.titulo}>
+  {slides.map((s, i) => (
+    <article class:list={['slide', `tipo-${s.tipo}`, COR[s.tipo]]} data-slide aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} data-ativo={i === 0 ? '' : undefined} style={`--letras:${maiorPalavra(s.titulo)}`}>
+      <div class="slide-dentro">
+        {s.tipo === 'capa' && (
+          <div class="sinal" aria-hidden="true"><Seta /><Seta /><Seta /><i></i></div>
+        )}
+        {s.sobretitulo && <p class="sobre">{s.sobretitulo}</p>}
+        {s.tipo === 'colunas' && s.texto && <p class="sobre">{s.texto}</p>}
+        {i === 0 ? <h1>{s.titulo}</h1> : s.tipo === 'versiculo' ? <h2 class="escritura" set:html={formatarVersiculo(s.titulo)} /> : <h2>{s.titulo}</h2>}
+        {s.referencia && <p class="referencia">{s.referencia}</p>}
+        {s.texto && s.tipo !== 'colunas' && <p class="fala" set:html={formatarLinha(s.texto)} />}
+
+        {s.tipo === 'rotulos' && (
+          <div class="rotulos" data-rotulos>
+            {(s.itens ?? []).map((r) => <button type="button" data-rotulo aria-label={`Arrancar o rótulo ${r}`}>{r}</button>)}
+            {s.revela && <p class="revela" data-revela hidden>{s.revela}</p>}
+          </div>
+        )}
+        {s.tipo === 'colunas' && (
+          <div class="colunas" style={`--n:${s.colunas?.length ?? 1}`}>
+            {(s.colunas ?? []).map((c) => (
+              <div class:list={['coluna', { destaque: c.destaque }]}>
+                <h3>{c.titulo}</h3>
+                {c.subtitulo && <p class="sub">{c.subtitulo}</p>}
+                {c.texto && <p set:html={formatarLinha(c.texto)} />}
+                {c.itens && <ul>{c.itens.map((x) => <li set:html={formatarLinha(x)} />)}</ul>}
+              </div>
+            ))}
+          </div>
+        )}
+        {s.tipo === 'assinatura' && (
+          <button type="button" class="quadro" data-assinatura aria-expanded="false">
+            <svg viewBox="0 0 600 260" aria-hidden="true" preserveAspectRatio="none"><path d="M372 0 352 46l31 27-46 41 24 31-37 27 19 38-27 50" /><path d="m337 114-58 12-34 29M361 145l49 13 21 27" /></svg>
+            <span class="nome" data-nome-assinado aria-hidden="true">{s.revela}</span>
+            <span class="dica">{s.dica}</span>
+          </button>
+        )}
+        {s.tipo === 'desafio' && s.itens && <ol class="passos">{s.itens.map((x) => <li set:html={formatarLinha(x)} />)}</ol>}
+        {s.tipo === 'rotulos' && s.dica && <p class="dica" data-dica>{s.dica}</p>}
+
+        {s.tipo === 'capa' && s.botao && <button type="button" class="botao" data-adiante>{s.botao}</button>}
+        {s.tipo === 'final' && (
+          <>
+            <form class="formulario pergunta" data-envio="pergunta">
+              <input type="hidden" name="estudo" value={estudo} />
+              <div class="campo"><label for="pergunta-anonima">Sua pergunta (ninguém vai saber quem enviou)</label><textarea id="pergunta-anonima" name="mensagem" required minlength="5" maxlength="1500" rows="3"></textarea></div>
+              <slot name="enviar" />
+            </form>
+            {s.botao && s.botao_url && <a class="siga" href={s.botao_url}><span>{s.botao}</span><Seta /></a>}
+          </>
+        )}
+      </div>
+    </article>
+  ))}
+
+  <div class="deck-pe" data-pe>
+    <button type="button" class="tela" data-tela-cheia hidden>Tela cheia</button>
+    <ol class="passo" aria-hidden="true">{slides.map(() => <li><Seta /></li>)}</ol>
+    <div class="setas">
+      <button type="button" data-atras aria-label="Slide anterior"><Seta /></button>
+      <button type="button" data-adiante aria-label="Próximo slide"><Seta /></button>
+    </div>
+  </div>
+  <p class="so-leitor" aria-live="polite" data-anuncio></p>
+</section>
+
+<style is:global>
+  .deck { height: calc(100svh - var(--topo)); min-height: 30rem; scroll-margin-top: -1.5rem; overflow: hidden; touch-action: pan-y; }
+  .slide { position: absolute; inset: 0; display: grid; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
+  .slide[data-ativo] { visibility: visible; z-index: 2; }
+  .slide[data-saindo] { visibility: visible; z-index: 1; }
+  .slide[data-entrando='adiante'] { animation: slide-adiante 0.7s var(--varre) both; }
+  .slide[data-entrando='atras'] { animation: slide-atras 0.7s var(--varre) both; }
+  @keyframes slide-adiante {
+    from { clip-path: polygon(200% 0, 100% 0, calc(100% + 45vh) 50%, 100% 100%, 200% 100%); }
+    to { clip-path: polygon(200% 0, -45vh 0, 0 50%, -45vh 100%, 200% 100%); }
+  }
+  @keyframes slide-atras {
+    from { clip-path: polygon(-100% 0, 0 0, -45vh 50%, 0 100%, -100% 100%); }
+    to { clip-path: polygon(-100% 0, calc(100% + 45vh) 0, 100% 50%, calc(100% + 45vh) 100%, -100% 100%); }
+  }
+  .slide-dentro { padding: clamp(1.75rem, 5svh, 4rem) var(--margem) 6rem; display: grid; align-content: center; justify-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); min-height: 100%; }
+  .slide h1, .slide h2 { font-size: min(calc(118vw / var(--letras)), clamp(2.4rem, 6.6vw, 7rem), 15svh); font-weight: 820; font-stretch: 122%; line-height: 0.94; letter-spacing: -0.035em; max-width: 13em; }
+  .slide .sobre { font-size: clamp(1.25rem, 2.3vw, 2.2rem); font-weight: 620; line-height: 1.2; color: var(--marca); }
+  .slide .fala { font-size: clamp(1.15rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 32em; color: var(--texto-2); }
+  .slide .fala strong { color: var(--branco); font-weight: 700; }
+  .slide.branco .fala strong, .slide.papel .fala strong { color: var(--preto); }
+  .slide h2.escritura { font-family: var(--biblia); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; }
+  .slide .referencia { font-size: 1.25rem; }
+  .slide .dica { font-size: 1.0625rem; color: var(--prata); }
+
+  /* Capa: o sinal do Wi-Fi feito com a seta da marca, caindo barra por barra */
+  .sinal { margin-left: 0.06em; display: grid; justify-items: center; font-size: clamp(4rem, 13svh, 8.5rem); margin-bottom: 0.5rem; }
+  .sinal .seta { grid-area: 1 / 1; transform: rotate(-90deg); color: var(--ouro); animation: sinal-cai 6s infinite; }
+  .sinal .seta:nth-child(1) { width: 1em; margin-bottom: 0; animation-delay: 0s; }
+  .sinal .seta:nth-child(2) { width: 0.62em; margin-top: 0.62em; animation-delay: 0.35s; }
+  .sinal .seta:nth-child(3) { width: 0.3em; margin-top: 1.08em; animation-delay: 0.7s; }
+  .sinal i { width: 0.17em; height: 0.17em; margin-top: 0.1em; background: #fff; transform: rotate(45deg); }
+  @keyframes sinal-cai { 0%, 22% { color: var(--ouro); } 30%, 92% { color: #2c2c29; } 100% { color: var(--ouro); } }
+
+  .rotulos { position: relative; display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; min-height: 5.5rem; align-items: center; }
+  .rotulos button { padding: 0.55rem 1.4rem; background: #fff; color: var(--preto); font-weight: 760; font-stretch: 112%; font-size: clamp(1.35rem, 3vw, 2.6rem); transform: rotate(-2deg); transition: transform 0.2s var(--suave); }
+  .rotulos button:nth-child(even) { transform: rotate(1.8deg); }
+  .rotulos button:hover { transform: rotate(-5deg) scale(1.03); transform-origin: 0 0; }
+  .rotulos button[data-arrancado] { animation: arranca 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) forwards; pointer-events: none; }
+  @keyframes arranca { 30% { transform: rotate(-9deg) translateY(-0.4rem); } 100% { transform: rotate(38deg) translateY(90vh); visibility: hidden; } }
+  .rotulos .revela { font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 760; font-stretch: 114%; line-height: 1.1; color: var(--ouro); animation: surge 0.6s var(--suave); }
+  @keyframes surge { from { opacity: 0; transform: translateX(-1rem); } }
+
+  .colunas { display: grid; gap: 0.75rem; width: 100%; }
+  .coluna { --bico: 0rem; padding: clamp(1rem, 2.4svh, 1.75rem) 1.5rem; background: #fff; display: grid; gap: 0.6rem; align-content: start; }
+  .coluna h3 { font-size: clamp(1.3rem, 2.2vw, 2.1rem); }
+  .coluna .sub { font-weight: 600; color: var(--bronze); }
+  .coluna p, .coluna li { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.4; }
+  .coluna ul { display: grid; gap: 0.6rem; }
+  .coluna li { padding-left: 1.3rem; position: relative; }
+  .coluna li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 0.5em; height: 0.58em; background: currentColor; clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 55% 50%); }
+  .coluna.destaque { background: var(--ouro); }
+  .coluna.destaque .sub { color: #453200; }
+  @media (min-width: 800px) { .colunas { grid-template-columns: repeat(var(--n), 1fr); } .coluna { min-height: 15rem; padding: 2rem; } }
+
+  .quadro { position: relative; width: min(100%, 52rem); height: clamp(9rem, 30svh, 18rem); background: var(--grafite); overflow: hidden; display: grid; place-items: center; }
+  .quadro svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .quadro path { fill: none; stroke: #8a8a82; stroke-width: 3; vector-effect: non-scaling-stroke; transition: stroke 0.5s; }
+  .quadro:hover path { stroke: var(--ouro); }
+  .quadro .nome { font-family: var(--biblia); font-style: italic; font-size: clamp(2rem, 6vw, 5rem); color: var(--ouro); clip-path: inset(-20% 100% -20% 0); transition: clip-path 1.1s var(--varre); }
+  .quadro .dica { position: absolute; left: 1.25rem; bottom: 0.8rem; }
+  .quadro[aria-expanded='true'] .nome { clip-path: inset(-20% -5% -20% 0); }
+  .quadro[aria-expanded='true'] path { stroke: #4a4a44; }
+  .quadro[aria-expanded='true'] .dica { visibility: hidden; }
+
+  .passos { counter-reset: p; display: grid; gap: 0; width: 100%; }
+  .passos li { counter-increment: p; display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: clamp(0.6rem, 1.6svh, 1.1rem) 0; border-top: 1px solid var(--linha); font-size: clamp(1.125rem, 1.9vw, 1.6rem); font-weight: 560; line-height: 1.3; max-width: 46em; }
+  .passos li::before { content: counter(p); font-weight: 820; font-stretch: 120%; font-size: 1.5em; line-height: 1; }
+  .slide.tipo-desafio .fala { color: var(--preto); font-weight: 700; }
+
+  .slide .pergunta { width: min(100%, 40rem); gap: 1rem; }
+  .slide .pergunta textarea { min-height: 6rem; }
+  .slide.tipo-final h2 { font-size: min(calc(118vw / var(--letras)), clamp(2.2rem, 5.4vw, 5.5rem), 11svh); }
+
+  .deck-pe { position: absolute; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: 1.5rem; padding: 0.9rem var(--margem); mix-blend-mode: normal; pointer-events: none; color: #fff; }
+  .deck[data-tom='claro'] .deck-pe { color: var(--preto); }
+  .deck-pe > * { pointer-events: auto; }
+  .deck-pe .tela { min-height: 2.75rem; font-size: 0.9375rem; font-weight: 600; }
+  .deck-pe .passo { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-right: auto; }
+  .deck-pe .passo .seta { width: 0.6rem; opacity: 0.28; transition: opacity 0.3s; }
+  .deck-pe .passo li[data-feito] .seta { opacity: 1; }
+  .deck-pe .setas { display: flex; }
+  .deck-pe .setas button { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; }
+  .deck-pe .setas .seta { width: 1.35rem; transition: transform 0.3s var(--suave); }
+  .deck-pe .setas button:first-child .seta { transform: scaleX(-1); }
+  .deck-pe .setas button:hover:last-child .seta { transform: translateX(0.3rem); }
+  .deck-pe .setas button:hover:first-child .seta { transform: scaleX(-1) translateX(0.3rem); }
+  .deck-pe .setas button:disabled { opacity: 0.25; }
+  .deck:fullscreen { height: 100vh; }
+  @media (max-width: 600px) { .deck-pe .tela { display: none; } }
+  @media (scripting: none) {
+    .deck { height: auto; overflow: visible; }
+    .slide { position: relative; visibility: visible; min-height: 70svh; }
+    .deck-pe { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .slide[data-entrando] { animation: none; } .sinal .seta:nth-child(1) { color: #2c2c29; animation: none; } .rotulos button[data-arrancado] { visibility: hidden; } }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const deck = document.querySelector<HTMLElement>('[data-deck]');
+    if (!deck) return;
+    const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+    const passos = [...deck.querySelectorAll<HTMLElement>('.passo li')];
+    const atras = deck.querySelector<HTMLButtonElement>('[data-atras]')!;
+    const adiante = [...deck.querySelectorAll<HTMLButtonElement>('[data-adiante]')];
+    const anuncio = deck.querySelector<HTMLElement>('[data-anuncio]')!;
+    const controle = new AbortController();
+    const { signal } = controle;
+    let atual = 0;
+
+    const marcar = () => {
+      passos.forEach((p, i) => p.toggleAttribute('data-feito', i <= atual));
+      atras.disabled = atual === 0;
+      adiante[adiante.length - 1].disabled = atual === slides.length - 1;
+      deck.dataset.tom = slides[atual].classList.contains('preto') ? 'escuro' : 'claro';
+      slides.forEach((s, i) => { s.inert = i !== atual; });
+    };
+
+    const ir = (destino: number) => {
+      if (destino < 0 || destino >= slides.length || destino === atual) return;
+      const direcao = destino > atual ? 'adiante' : 'atras';
+      slides.forEach((s) => { delete s.dataset.saindo; delete s.dataset.entrando; });
+      const sai = slides[atual];
+      const entra = slides[destino];
+      delete sai.dataset.ativo;
+      sai.dataset.saindo = '';
+      entra.scrollTop = 0;
+      entra.dataset.ativo = '';
+      entra.dataset.entrando = direcao;
+      atual = destino;
+      marcar();
+      // Quem apresenta pelo teclado continua com o slide inteiro na tela, mesmo que a página tenha rolado.
+      if (!document.fullscreenElement) deck.scrollIntoView({ block: 'start' });
+      anuncio.textContent = `Slide ${atual + 1} de ${slides.length}: ${entra.querySelector('h1, h2')?.textContent ?? ''}`;
+      const limpar = () => { delete sai.dataset.saindo; delete entra.dataset.entrando; };
+      entra.addEventListener('animationend', (e) => { if (e.target === entra) limpar(); }, { signal });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) limpar();
+      history.replaceState(history.state, '', atual ? `#slide-${atual + 1}` : location.pathname);
+    };
+
+    atras.addEventListener('click', () => ir(atual - 1), { signal });
+    adiante.forEach((b) => b.addEventListener('click', () => ir(atual + 1), { signal }));
+
+    addEventListener('keydown', (e) => {
+      const alvo = e.target as HTMLElement;
+      if (alvo.closest('input, textarea, select, dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
+      const emBotao = alvo.closest('button, a');
+      if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !emBotao)) { e.preventDefault(); ir(atual + 1); }
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); ir(0); }
+      else if (e.key === 'End') { e.preventDefault(); ir(slides.length - 1); }
+    }, { signal });
+
+    let x = 0, y = 0;
+    deck.addEventListener('touchstart', (e) => { x = e.changedTouches[0].clientX; y = e.changedTouches[0].clientY; }, { passive: true, signal });
+    deck.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) ir(atual + (dx < 0 ? 1 : -1));
+    }, { passive: true, signal });
+
+    const tela = deck.querySelector<HTMLButtonElement>('[data-tela-cheia]')!;
+    tela.hidden = !document.fullscreenEnabled;
+    tela.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else deck.requestFullscreen(); }, { signal });
+    document.addEventListener('fullscreenchange', () => { tela.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'; }, { signal });
+
+    deck.querySelectorAll<HTMLElement>('[data-rotulos]').forEach((grupo) => {
+      const rotulos = [...grupo.querySelectorAll<HTMLButtonElement>('[data-rotulo]')];
+      grupo.addEventListener('click', (e) => {
+        const r = (e.target as Element).closest<HTMLButtonElement>('[data-rotulo]');
+        if (!r) return;
+        r.dataset.arrancado = '';
+        r.disabled = true;
+        if (rotulos.every((b) => b.disabled)) setTimeout(() => {
+          rotulos.forEach((b) => { b.hidden = true; });
+          grupo.querySelector<HTMLElement>('[data-revela]')?.removeAttribute('hidden');
+          grupo.parentElement!.querySelector<HTMLElement>('[data-dica]')?.setAttribute('hidden', '');
+        }, 700);
+      }, { signal });
+    });
+
+    deck.querySelectorAll<HTMLButtonElement>('[data-assinatura]').forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-expanded', 'true');
+      b.querySelector('[data-nome-assinado]')?.removeAttribute('aria-hidden');
+    }, { signal }));
+
+    marcar();
+    const pedido = Number(location.hash.match(/^#slide-(\d+)$/)?.[1] ?? 1) - 1;
+    if (pedido > 0) ir(Math.min(pedido, slides.length - 1));
+    return () => controle.abort();
+  });
+</script>

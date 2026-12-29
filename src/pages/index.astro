@@ -28,7 +28,7 @@ const videos = site.videos('mensagem').slice(0, 3);
 const testemunhos = site.pagina('testemunhos')?.conteudo ?? {};
 const { config } = site;
 ---
-<Base site={site} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+<Base site={site} pagina={p} titulo="">
   <Abertura titulo={c.hero_titulo} texto={c.hero_texto} foto={site.midia(c.hero_midia) ?? site.midia(p.capa_id)} botao={c.hero_botao} botaoUrl={c.hero_botao_url} botao2={c.hero_botao2} botao2Url={c.hero_botao2_url} />
   {proximo && <ProximoEvento evento={proximo} site={site} />}
 

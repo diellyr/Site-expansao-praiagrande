@@ -10,7 +10,7 @@ const p = site.pagina('videos')!;
 const mensagens = site.videos('mensagem');
 const repertorio = site.videos('repertorio');
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id) ?? site.midia(mensagens[0]?.capa_id)}>
+<Base site={site} pagina={p} imagem={site.midia(p.capa_id) ?? site.midia(mensagens[0]?.capa_id)}>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
   <section class="faixa branco">
     <div class="grade">

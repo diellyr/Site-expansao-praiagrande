@@ -77,10 +77,10 @@ const contagens: Record<string, number> = {
 <style is:global>
   .topo { position: sticky; top: 0; z-index: 50; height: var(--topo); padding: 0 var(--margem); display: flex; align-items: center; gap: 1.5rem; view-transition-name: topo; }
   .topo-marca { font-size: 0.95rem; flex: none; padding: 0.5rem 0; }
-  .topo-menu { margin-left: auto; height: 100%; }
+  .topo-menu { margin-left: auto; height: 100%; min-width: 0; }
   .topo-menu > ul { display: flex; height: 100%; }
   .topo-menu > ul > li { position: relative; height: 100%; }
-  .topo-menu > ul > li > a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 clamp(0.5rem, 0.78vw, 0.95rem); font-size: 0.9375rem; font-weight: 520; color: #dcdcd7; transition: color 0.2s; }
+  .topo-menu > ul > li > a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 clamp(0.42rem, 0.78vw, 0.95rem); font-size: clamp(0.875rem, 0.74vw, 0.9375rem); font-weight: 520; white-space: nowrap; color: #dcdcd7; transition: color 0.2s; }
   .topo-menu > ul > li > a:hover, .topo-menu a[aria-current] { color: #fff; }
   /* Fitilho: marca a página aberta, como na Bíblia */
   .topo-menu > ul > li > a::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.7rem; height: 1.15rem; margin-left: -0.35rem; background: var(--ouro); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); transform: translateY(-101%); transition: transform 0.45s var(--suave); }
@@ -124,6 +124,10 @@ const contagens: Record<string, number> = {
     .topo-entrar { margin-left: auto; }
     .topo-abrir { display: inline-flex; }
   }
+  /* O menu é editado no painel: se ganhar itens demais para a largura da tela, vira o índice */
+  .topo[data-compacto] .topo-menu { position: absolute; visibility: hidden; pointer-events: none; }
+  .topo[data-compacto] .topo-entrar { margin-left: auto; }
+  .topo[data-compacto] .topo-abrir { display: inline-flex; }
   @media (max-width: 480px) {
     .topo-entrar { display: none; }
     .topo-abrir { margin-left: auto; }
@@ -145,8 +149,20 @@ const contagens: Record<string, number> = {
       if (atual) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    const caber = () => {
+      topo.removeAttribute('data-compacto');
+      const menu = topo.querySelector('.topo-menu')!;
+      const ultimo = menu.querySelector(':scope > ul > li:last-child');
+      if (ultimo && ultimo.getBoundingClientRect().right > menu.getBoundingClientRect().right + 1) topo.setAttribute('data-compacto', '');
+    };
+    caber();
+    document.fonts?.ready.then(caber);
+    const { signal, abort } = (() => { const c = new AbortController(); return { signal: c.signal, abort: () => c.abort() }; })();
+    addEventListener('resize', caber, { signal });
+
     if (indice.open) indice.close();
     (document.activeElement as HTMLElement | null)?.closest('.sub')?.querySelector<HTMLElement>(':focus')?.blur();
+    return abort;
   });
 
   document.addEventListener('click', (e) => {

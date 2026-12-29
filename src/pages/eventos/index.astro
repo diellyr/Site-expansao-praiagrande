@@ -17,7 +17,7 @@ const tipos = ORDEM_TIPOS.filter((t) => quantos(t) > 0);
 const explicados = ORDEM_TIPOS.filter((t) => t !== 'especial');
 const webcal = `webcal://${Astro.url.host}/agenda.ics`;
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao} imagem={site.midia(p.capa_id)}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={c.texto} cor="preto">
     <div class="acoes">
       <Siga href="/eventos/calendario">Ver no calendário</Siga>

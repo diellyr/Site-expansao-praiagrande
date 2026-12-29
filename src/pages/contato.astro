@@ -12,7 +12,7 @@ const { config } = site;
 const ASSUNTOS = [['geral', 'Quero falar com a Expansão'], ['oracao', 'Pedido de oração'], ['conselheiros', 'Quero conversar com um conselheiro'], ['participar', 'Quero participar ou servir'], ['eventos', 'Dúvida sobre eventos'], ['site', 'Assunto do site']];
 const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
 ---
-<Base site={site} titulo={p.titulo} descricao={p.descricao}>
+<Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={c.texto} cor="preto" />
   <section class="contato">
     <div class="ouro lado">
