@@ -9,3 +9,7 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Supabase (arquivos da cópia local)
+supabase/.temp/
+supabase/.branches/

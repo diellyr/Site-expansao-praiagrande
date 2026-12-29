@@ -1,0 +1,22 @@
+# Só para rodar uma cópia local do banco (npx supabase start). O projeto publicado é configurado no painel do Supabase.
+project_id = "expansao-praia-grande"
+
+[api]
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+site_url = "http://localhost:4321"
+minimum_password_length = 8
+
+[storage]
+file_size_limit = "50MiB"
+
+[functions.usuarios]
+# A função confere sozinha quem está chamando (precisa ser administrador).
+verify_jwt = false

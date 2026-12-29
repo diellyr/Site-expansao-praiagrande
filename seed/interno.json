@@ -1,0 +1,11 @@
+{
+  "grupos": [
+    { "id": "0f5a2c1e-6f0b-5a51-9d0c-1f6f1c7d0a01", "nome": "Grupo Expansão Praia Grande", "descricao": "O mural de toda a mocidade: recados, fotos e combinados de cada encontro.", "ordem": 1, "aberto": true, "publicado": true },
+    { "id": "0f5a2c1e-6f0b-5a51-9d0c-1f6f1c7d0a02", "nome": "Voluntários Ativos", "descricao": "Para quem serve nos eventos: montagem, recepção, som, mídia e o que mais precisar.", "ordem": 2, "aberto": true, "publicado": true },
+    { "id": "0f5a2c1e-6f0b-5a51-9d0c-1f6f1c7d0a03", "nome": "Amigos da Expansão", "descricao": "Quem caminha com a gente, de perto ou de longe.", "ordem": 3, "aberto": true, "publicado": true },
+    { "id": "0f5a2c1e-6f0b-5a51-9d0c-1f6f1c7d0a04", "nome": "Parceiros & Colaboradores", "descricao": "Conversa com parceiros e colaboradores do ministério. A liderança convida quem participa.", "ordem": 4, "aberto": false, "publicado": true }
+  ],
+  "avisos": [
+    { "id": "0f5a2c1e-6f0b-5a51-9d0c-1f6f1c7d0b01", "titulo": "Bem-vindo à área interna", "texto": "Aqui você acompanha os avisos da liderança, confirma as suas escalas, baixa materiais e participa dos grupos da mocidade.\n\nSe algo estiver errado no seu cadastro, fale com o administrador.", "visibilidade": "integrantes", "fixado": true, "publicado": true }
+  ]
+}
