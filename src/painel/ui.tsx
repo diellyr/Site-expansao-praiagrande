@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ReactNode, type SyntheticEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Elo } from './rota';
 import type { ErroDeDados } from './dados';
 
@@ -61,7 +62,12 @@ export function BotaoIcone({ icone, rotulo, className = '', ...resto }: ButtonHT
 // ---------------------------------------------------------------- janelas
 
 let janelas = 0;
+const parar = (e: SyntheticEvent) => e.stopPropagation();
 
+/**
+ * Janela por cima da tela. Vai para o fim da página para não herdar o visual do campo que a abriu
+ * nem enviar o formulário dele, e segura os arquivos soltos nela.
+ */
 export function Dialogo({ titulo, aoFechar, children, largo = false, pe }: { titulo: string; aoFechar: () => void; children: ReactNode; largo?: boolean; pe?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -69,26 +75,33 @@ export function Dialogo({ titulo, aoFechar, children, largo = false, pe }: { tit
     const d = ref.current!;
     if (!d.open) d.showModal();
     janelas += 1;
-    document.documentElement.classList.add('com-janela');
+    const raiz = document.documentElement;
+    if (janelas === 1) raiz.style.setProperty('--rolagem', `${innerWidth - raiz.clientWidth}px`);
+    raiz.classList.add('com-janela');
     return () => {
       janelas -= 1;
-      if (!janelas) document.documentElement.classList.remove('com-janela');
+      if (!janelas) raiz.classList.remove('com-janela');
     };
   }, []);
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       className={`janela ${largo ? 'larga' : ''}`}
       aria-labelledby={id}
       onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); aoFechar(); }}
       onMouseDown={(e) => { if (e.target === ref.current) aoFechar(); }}
+      onDragOver={parar}
+      onDragLeave={parar}
+      onDrop={parar}
+      onSubmit={parar}
     >
       <div className="janela-dentro">
         <header><h2 id={id}>{titulo}</h2><BotaoIcone icone="fechar" rotulo="Fechar" onClick={aoFechar} /></header>
         <div className="janela-corpo">{children}</div>
         {pe && <footer>{pe}</footer>}
       </div>
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
 
@@ -133,8 +146,17 @@ export const avisarErro = (e: unknown) => avisar((e as Error).message || 'Não c
 
 export function Recados() {
   const lista = useSyncExternalStore((f) => { ouvintesRecado.add(f); return () => { ouvintesRecado.delete(f); }; }, () => recados);
+  const ref = useRef<HTMLDivElement>(null);
+  const ultimo = lista.at(-1)?.id;
+  // Reabre a camada a cada recado novo, para ele aparecer também por cima de uma janela aberta.
+  useLayoutEffect(() => {
+    const camada = ref.current;
+    if (!camada?.showPopover) return;
+    if (camada.matches(':popover-open')) camada.hidePopover();
+    if (ultimo) camada.showPopover();
+  }, [ultimo]);
   return (
-    <div className="recados" role="status" aria-live="polite">
+    <div ref={ref} className="recados" popover="manual" role="status" aria-live="polite">
       {lista.map((r) => (
         <div key={r.id} className="recado" data-erro={r.erro || undefined}>
           <span>{r.texto}</span>

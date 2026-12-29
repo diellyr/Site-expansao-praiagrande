@@ -7,7 +7,8 @@
 .painel .miudo { font-size: 0.9375rem; }
 .painel .acoes { gap: 0.6rem 0.75rem; }
 .palavra svg { display: block; width: 100%; height: auto; }
-.com-janela { overflow: hidden; scrollbar-gutter: stable; }
+/* Com uma janela aberta a página não rola, e o espaço da barra de rolagem continua reservado. */
+.com-janela { overflow: hidden; padding-right: var(--rolagem, 0); }
 
 /* ---------------------------------------------------------------- casca */
 .casca { min-height: 100svh; }
@@ -277,6 +278,7 @@ button.linha[disabled] { cursor: default; }
 @media (min-width: 1500px) {
   .so-largo { display: inline-flex; }
   .edicao[data-previa] { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .edicao[data-previa] .barra { margin-right: 0; padding-right: 0; }
   .previa { display: grid; gap: 0.6rem; position: sticky; top: 1.5rem; }
   .previa-topo { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
   .previa-tela { width: 34rem; height: calc(100svh - 6rem); overflow: hidden; background: var(--branco); }
@@ -301,7 +303,8 @@ button.linha[disabled] { cursor: default; }
 .janela .botao { --fundo-botao: var(--preto); --texto-botao: var(--branco); }
 .janela .formulario { gap: 1.25rem; }
 @media (max-width: 639px) { .janela { width: 100vw; margin: auto 0 0; } .janela-dentro { max-height: 92svh; padding-bottom: env(safe-area-inset-bottom); } }
-.recados { position: fixed; z-index: 90; right: 1rem; left: 1rem; bottom: calc(var(--baixo) + 1rem); display: grid; gap: 0.5rem; justify-items: end; pointer-events: none; }
+.recados { position: fixed; z-index: 90; inset: auto 1rem calc(var(--baixo) + 5.25rem); width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; gap: 0.5rem; justify-items: end; pointer-events: none; }
+.recados:popover-open { display: grid; }
 .recado { pointer-events: auto; display: flex; align-items: center; gap: 0.75rem; max-width: 34rem; padding: 0.35rem 0.35rem 0.35rem 1.1rem; background: var(--preto); color: var(--branco); font-weight: 580; animation: recado-entra 0.4s var(--suave); }
 .recado::before { content: ''; flex: none; width: 0.7rem; height: 0.78rem; background: var(--ouro); clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 55% 50%); }
 .recado[data-erro] { background: var(--letra-vermelha); }

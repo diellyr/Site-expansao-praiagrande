@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { dataPorExtenso, hora } from '../../dominio/datas';
+import { conversaWhatsApp } from '../../dominio/links';
 import { textoPuro } from '../../dominio/texto';
 import { usarAcesso } from '../acesso';
 import { alterar, excluir, listar, usarDados, type Linha } from '../dados';
@@ -8,8 +9,6 @@ import { avisar, avisarErro, Botao, Busca, Cabecalho, Carregando, combina, confi
 
 export const ASSUNTOS: Record<string, string> = { geral: 'Fale conosco', oracao: 'Pedido de oração', conselheiros: 'Conselheiros', participar: 'Quer participar', eventos: 'Eventos', site: 'Site', pergunta: 'Pergunta de estudo' };
 const SITUACOES = [['nova', 'Novas'], ['lida', 'Lidas'], ['respondida', 'Respondidas'], ['arquivada', 'Arquivadas']] as const;
-
-function soNumeros(t: string) { const n = t.replace(/\D/g, ''); return n.length === 10 || n.length === 11 ? `55${n}` : n; }
 
 function Aberta({ m }: { m: Linha }) {
   const podeEditar = usarAcesso().nivel('mensagens') === 2;
@@ -23,7 +22,7 @@ function Aberta({ m }: { m: Linha }) {
     try { await excluir('mensagens', m.id); avisar('Mensagem excluída.'); irPara('mensagens'); } catch (e) { avisarErro(e); }
   };
   const saudacao = `A paz do Senhor${m.nome ? `, ${m.nome.split(' ')[0]}` : ''}!\n\n`;
-  const zap = soNumeros(m.telefone);
+  const zap = conversaWhatsApp(m.telefone, saudacao);
   return (
     <article className="mensagem">
       <header>
@@ -35,7 +34,7 @@ function Aberta({ m }: { m: Linha }) {
       {(m.email || m.telefone) ? (
         <div className="acoes">
           {m.email && <a className="b b-linha" href={`mailto:${m.email}?subject=${encodeURIComponent('Expansão Praia Grande')}&body=${encodeURIComponent(saudacao)}`}><Icone nome="responder" /><span>Responder por e-mail</span></a>}
-          {zap.length >= 12 && <a className="b b-linha" href={`https://wa.me/${zap}?text=${encodeURIComponent(saudacao)}`} target="_blank" rel="noopener"><Icone nome="responder" /><span>Responder no WhatsApp</span></a>}
+          {zap && <a className="b b-linha" href={zap} target="_blank" rel="noopener"><Icone nome="responder" /><span>Responder no WhatsApp</span></a>}
           {m.email && <Botao estilo="texto" onClick={() => copiar(m.email, 'E-mail copiado.')}>{m.email}</Botao>}
           {m.telefone && <Botao estilo="texto" onClick={() => copiar(m.telefone, 'Telefone copiado.')}>{m.telefone}</Botao>}
         </div>

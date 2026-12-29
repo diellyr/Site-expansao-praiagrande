@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { dataPorExtenso, diasAte, hora } from '../../dominio/datas';
+import { conversaWhatsApp, linkWhatsApp } from '../../dominio/links';
 import { criarSlug } from '../../dominio/texto';
 import { usarAcesso } from '../acesso';
 import { MODULOS, NOME_DA_TABELA, NOME_DO_PAPEL, SECOES, type Nivel, type Papel } from '../catalogo';
@@ -20,10 +21,10 @@ const PAPEIS: [Papel, string, string][] = [
 ];
 
 /** Texto pronto para a pessoa receber o acesso. A senha só aparece uma vez. */
-function SenhaPronta({ nome, email, senha, aoFechar }: { nome: string; email: string; senha: string; aoFechar: () => void }) {
+function SenhaPronta({ nome, email, senha, telefone, aoFechar }: { nome: string; email: string; senha: string; telefone?: string; aoFechar: () => void }) {
   const texto = `A paz do Senhor, ${nome.split(' ')[0]}!\n\nO seu acesso ao painel da Expansão está pronto.\n\nEntre em: ${location.origin}/entrar\nE-mail: ${email}\nSenha provisória: ${senha}\n\nNo primeiro acesso você escolhe a sua própria senha.`;
   return (
-    <Dialogo titulo="Acesso pronto" aoFechar={aoFechar} pe={<><Botao estilo="forte" onClick={() => copiar(texto, 'Mensagem copiada.')}>Copiar mensagem</Botao><a className="b b-linha" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener"><span>Mandar pelo WhatsApp</span></a></>}>
+    <Dialogo titulo="Acesso pronto" aoFechar={aoFechar} pe={<><Botao estilo="forte" onClick={() => copiar(texto, 'Mensagem copiada.')}>Copiar mensagem</Botao><a className="b b-linha" href={telefone ? conversaWhatsApp(telefone, texto) ?? linkWhatsApp(texto) : linkWhatsApp(texto)} target="_blank" rel="noopener"><span>Mandar pelo WhatsApp</span></a></>}>
       <p>Mande para {nome.split(' ')[0]}, só para essa pessoa. A senha não aparece de novo depois que você fechar.</p>
       <dl className="credencial"><div><dt>E-mail</dt><dd>{email}</dd></div><div><dt>Senha provisória</dt><dd>{senha}</dd></div></dl>
     </Dialogo>
@@ -73,7 +74,7 @@ function FormularioNovo({ inicio, usados, pedido }: { inicio: Valores; usados: S
       <Cabecalho titulo="Dar acesso a alguém" texto="O painel cria uma senha provisória. No primeiro acesso, a pessoa escolhe a própria senha." voltar={{ para: 'usuarios', rotulo: 'Usuários' }} />
       <Grupos grupos={[{ titulo: 'A pessoa', campos }]} valores={v} erros={erros} aoMudar={(n) => { setV(n); setErros({}); }} />
       <div className="barra" data-mudou=""><Botao estilo="forte" ocupado={ocupado} onClick={salvar}>{ocupado ? 'Criando…' : 'Criar acesso'}</Botao></div>
-      {pronto && <SenhaPronta nome={v.nome} {...pronto} aoFechar={() => irPara('usuarios')} />}
+      {pronto && <SenhaPronta nome={v.nome} telefone={v.telefone} {...pronto} aoFechar={() => irPara('usuarios')} />}
     </>
   );
 }
@@ -135,7 +136,7 @@ function EditarUsuario({ p, euMesmo, usados, ultimo }: { p: Linha; euMesmo: bool
       <Cabecalho titulo={p.nome || p.email} texto={quandoFoi(ultimo).replace(/^./, (l) => l.toUpperCase()) + (p.precisa_trocar_senha ? '. Ainda usa a senha provisória.' : '.')} voltar={{ para: 'usuarios', rotulo: 'Usuários' }}><Botao icone="cadeado" disabled={ocupado} onClick={novaSenha}>Senha nova</Botao></Cabecalho>
       <Grupos grupos={[{ titulo: 'O acesso', campos }]} valores={v} erros={erros} aoMudar={(n) => { setV(n); setErros({}); }} />
       <BarraDeSalvar mudou={mudou} ocupado={ocupado} salvar={salvar} descartar={() => setV(p)}>{!euMesmo && <Botao estilo="perigo" icone="lixo" disabled={ocupado} onClick={apagar}>Excluir</Botao>}</BarraDeSalvar>
-      {senha && <SenhaPronta nome={p.nome} {...senha} aoFechar={() => setSenha(null)} />}
+      {senha && <SenhaPronta nome={p.nome} telefone={p.telefone} {...senha} aoFechar={() => setSenha(null)} />}
     </>
   );
 }
@@ -144,7 +145,7 @@ function Pedidos() {
   const { dados, erro, recarregar } = usarDados('solicitacoes_acesso', () => listar('solicitacoes_acesso', { ordem: [['criado_em', false]] }));
   const { dados: perfis } = usarDados('perfis', () => listar('perfis', { ordem: [['nome', true]] }));
   const igrejas = usarTabela('congregacoes');
-  const [senha, setSenha] = useState<{ nome: string; email: string; senha: string } | null>(null);
+  const [senha, setSenha] = useState<{ nome: string; telefone: string; email: string; senha: string } | null>(null);
   if (erro) return <Falha erro={erro} tentar={recarregar} />;
   if (!dados || !perfis) return <Carregando linhas={3} />;
   const pendentes = dados.filter((s) => s.situacao === 'pendente');
@@ -153,7 +154,7 @@ function Pedidos() {
   const recusar = async (s: Linha) => { try { await alterar('solicitacoes_acesso', s.id, { situacao: 'recusada' }); avisar('Pedido recusado.'); } catch (e) { avisarErro(e); } };
   const gerar = async (s: Linha, p: Linha) => {
     if (!(await confirmar({ titulo: 'Criar senha nova?', texto: `Confirme com ${p.nome} que foi mesmo essa pessoa que pediu. Depois mande a senha só para ela.`, sim: 'Criar senha' }))) return;
-    try { setSenha({ nome: p.nome, ...(await contas<{ email: string; senha: string }>('nova_senha', { id: p.id, solicitacao_id: s.id })) }); } catch (e) { avisarErro(e); }
+    try { setSenha({ nome: p.nome, telefone: p.telefone || s.telefone, ...(await contas<{ email: string; senha: string }>('nova_senha', { id: p.id, solicitacao_id: s.id })) }); } catch (e) { avisarErro(e); }
   };
   const detalhe = (s: Linha) => [s.email, s.telefone, igrejas?.find((c) => c.id === s.congregacao_id)?.nome, dataPorExtenso(s.criado_em)].filter(Boolean).join(' · ');
   return (
@@ -266,6 +267,14 @@ export function Configuracoes() {
   return <><Cabecalho titulo="Configurações" texto="O que vale para o site inteiro." />{dados ? <EditarConfiguracoes key={dados.atualizado_em} linha={dados} /> : <Carregando />}</>;
 }
 
+/** Aceita o perfil escrito de qualquer jeito (@nome, link inteiro) e guarda do jeito que o site usa. */
+function arrumarRedes(v: Valores): Valores {
+  const instagram = String(v.instagram ?? '').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  const yt = String(v.youtube ?? '').trim();
+  const youtube = !yt || /^https?:\/\//i.test(yt) ? yt : /youtu/i.test(yt) ? `https://${yt}` : `https://youtube.com/@${yt.replace(/^@/, '')}`;
+  return { ...v, instagram, youtube, email: String(v.email ?? '').trim() };
+}
+
 function EditarConfiguracoes({ linha }: { linha: Linha }) {
   const [v, setV] = useState<Valores>(linha.dados);
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -276,7 +285,7 @@ function EditarConfiguracoes({ linha }: { linha: Linha }) {
     setErros(e);
     if (Object.keys(e).length || ocupado) { avisar('Confira os campos marcados.', { erro: true }); return; }
     setOcupado(true);
-    try { await alterar('configuracoes', linha.id, { dados: v }, linha.atualizado_em); avisar('Configurações salvas.'); } catch (erro) { avisarErro(erro); }
+    try { await alterar('configuracoes', linha.id, { dados: arrumarRedes(v) }, linha.atualizado_em); avisar('Configurações salvas.'); } catch (erro) { avisarErro(erro); }
     setOcupado(false);
   };
   return <><Grupos grupos={CONFIG} valores={v} erros={erros} aoMudar={(n) => { setV(n); setErros({}); }} /><BarraDeSalvar mudou={mudou} ocupado={ocupado} salvar={salvar} descartar={() => setV(linha.dados)} /></>;

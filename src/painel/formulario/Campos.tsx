@@ -7,10 +7,11 @@ import { BLOCOS, ORDEM_DOS_BLOCOS } from '../blocos';
 import { alterar, listar, usarDados, usarTabela } from '../dados';
 import { EscolherMidia, Foco, usarEnvio } from '../Biblioteca';
 import { ACEITA_IMAGEM, Miniatura, tamanho, usarMidias } from '../midias';
+import { rotular } from '../nomes';
 import { enviarMaterial } from '../recursos/materiais';
 import { avisarErro, Botao, BotaoIcone, confirmar, Dialogo, Icone, Ordenavel } from '../ui';
 import { usarAcesso } from '../acesso';
-import { deCampoLocal, gravarCampo, lerCampo, paraCampoLocal, validar, type Campo, type Valores } from './tipos';
+import { deCampoLocal, faltaNoBloco, gravarCampo, lerCampo, paraCampoLocal, validar, type Campo, type Valores } from './tipos';
 
 type CampoDe<T extends Campo['tipo']> = Extract<Campo, { tipo: T }>;
 interface Props<T extends Campo['tipo']> {
@@ -175,12 +176,12 @@ function CampoCor({ id, valor, mudar, travado }: Props<'cor'>) {
 
 function CampoRelacao({ campo, id, valor, mudar, travado, valores }: Props<'relacao'>) {
   const linhas = usarTabela(campo.tabela, campo.ordem);
-  const nomeDe = campo.nomeDe ?? ((l) => l.nome ?? l.titulo);
+  const rotulos = useMemo(() => rotular(linhas ?? [], campo.nomeDe), [linhas, campo.nomeDe]);
   const opcoes = (linhas ?? []).filter((l) => l.id === valor || !campo.filtro || campo.filtro(l, valores));
   return (
     <select id={id} value={valor ?? ''} disabled={travado || !linhas} onChange={(e) => mudar(e.target.value || null)}>
       <option value="">{linhas ? campo.vazio : 'Carregando…'}</option>
-      {opcoes.map((l) => <option key={l.id} value={l.id}>{nomeDe(l)}</option>)}
+      {opcoes.map((l) => <option key={l.id} value={l.id}>{rotulos.get(l.id)}</option>)}
     </select>
   );
 }
@@ -311,9 +312,22 @@ function ItemAberto({ titulo, nome, aberto, aoAbrir, aoTirar, aoCopiar, travado,
   );
 }
 
-function CampoLista({ campo, valor, mudar, travado }: Props<'lista'>) {
+/** Quando a pessoa tenta salvar com algo faltando, abre o item que precisa de atenção. */
+function usarAbrirErro(invalido: boolean, achar: () => string | undefined, abrir: (chave: string) => void) {
+  useEffect(() => {
+    const chave = invalido ? achar() : undefined;
+    if (chave) abrir(chave);
+    // Só interessa o momento em que o erro aparece.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [invalido]);
+}
+
+function CampoLista({ campo, valor, mudar, travado, invalido }: Props<'lista'>) {
   const itens = (valor ?? []) as Valores[];
   const [aberto, setAberto] = useState<string | null>(null);
+  const camposDe = (item: Valores) => (typeof campo.campos === 'function' ? campo.campos(item) : campo.campos);
+  const errosDe = (item: Valores) => validar(camposDe(item), item);
+  usarAbrirErro(invalido, () => { const ruim = itens.find((i) => Object.keys(errosDe(i)).length); return ruim && chaveDe(ruim); }, setAberto);
   const trocar = (i: number, novo: Valores) => { chaves.set(novo, chaveDe(itens[i])); mudar(itens.map((x, j) => (j === i ? novo : x))); };
   const incluir = (item: Valores, i = itens.length) => { setAberto(chaveDe(item)); mudar([...itens.slice(0, i), item, ...itens.slice(i)]); };
   return (
@@ -322,7 +336,7 @@ function CampoLista({ campo, valor, mudar, travado }: Props<'lista'>) {
         <Ordenavel itens={itens} aoMudar={mudar} chave={chaveDe} nome={campo.resumo}>
           {(item, i) => (
             <ItemAberto titulo={campo.resumo(item) || `${campo.um} ${i + 1}`} aberto={aberto === chaveDe(item)} travado={travado} aoAbrir={() => setAberto(aberto === chaveDe(item) ? null : chaveDe(item))} aoCopiar={() => incluir(structuredClone(item), i + 1)} aoTirar={() => mudar(itens.filter((x) => x !== item))}>
-              <Campos campos={typeof campo.campos === 'function' ? campo.campos(item) : campo.campos} valores={item} aoMudar={(v) => trocar(i, v)} travado={travado} />
+              <Campos campos={camposDe(item)} valores={item} erros={invalido ? errosDe(item) : undefined} aoMudar={(v) => trocar(i, v)} travado={travado} />
             </ItemAberto>
           )}
         </Ordenavel>
@@ -347,11 +361,16 @@ function CampoTextos({ campo, id, valor, mudar, travado }: Props<'textos'>) {
   );
 }
 
-const resumoDoBloco = (b: Bloco) => textoPuro(String(b.titulo || b.texto || b.legenda || b.rotulo || ''), 70);
+function resumoDoBloco(b: Bloco): string {
+  const fotos = (b.midias as string[] | undefined)?.length;
+  return textoPuro(String(b.titulo || b.texto || b.legenda || b.rotulo || ''), 70)
+    || (faltaNoBloco(b) ? 'Falta preencher' : fotos ? `${fotos} ${fotos === 1 ? 'foto' : 'fotos'}` : b.tipo === 'imagem' ? 'Sem legenda' : 'Sem título');
+}
 
-function CampoBlocos({ valor, mudar, travado }: Props<'blocos'>) {
+function CampoBlocos({ valor, mudar, travado, invalido }: Props<'blocos'>) {
   const blocos = (valor ?? []) as Bloco[];
   const [aberto, setAberto] = useState<string | null>(null);
+  usarAbrirErro(invalido, () => blocos.find(faltaNoBloco)?.id, setAberto);
   const [escolhendo, setEscolhendo] = useState(false);
   const incluir = (tipo: TipoBloco) => {
     const novo = { ...structuredClone(BLOCOS[tipo].padrao), id: crypto.randomUUID(), tipo } as Bloco;
@@ -364,10 +383,10 @@ function CampoBlocos({ valor, mudar, travado }: Props<'blocos'>) {
       {blocos.length > 0 && (
         <Ordenavel itens={blocos} aoMudar={mudar} nome={(b) => BLOCOS[b.tipo]?.nome ?? ''}>
           {(b, i) => BLOCOS[b.tipo] ? (
-            <ItemAberto nome={BLOCOS[b.tipo].nome} titulo={resumoDoBloco(b) || 'Sem texto ainda'} aberto={aberto === b.id} travado={travado} aoAbrir={() => setAberto(aberto === b.id ? null : b.id)}
+            <ItemAberto nome={BLOCOS[b.tipo].nome} titulo={resumoDoBloco(b)} aberto={aberto === b.id} travado={travado} aoAbrir={() => setAberto(aberto === b.id ? null : b.id)}
               aoCopiar={() => mudar([...blocos.slice(0, i + 1), { ...structuredClone(b), id: crypto.randomUUID() }, ...blocos.slice(i + 1)])}
               aoTirar={async () => { if (await confirmar({ titulo: 'Tirar esta seção?', texto: 'Ela sai da página quando você salvar.', sim: 'Tirar', perigo: true })) mudar(blocos.filter((x) => x.id !== b.id)); }}>
-              <Campos campos={BLOCOS[b.tipo].campos} valores={b} erros={aberto === b.id ? validar(BLOCOS[b.tipo].campos, b) : {}} silencioso aoMudar={(v) => mudar(blocos.map((x) => (x.id === b.id ? (v as Bloco) : x)))} travado={travado} />
+              <Campos campos={BLOCOS[b.tipo].campos} valores={b} erros={invalido ? validar(BLOCOS[b.tipo].campos, b) : undefined} aoMudar={(v) => mudar(blocos.map((x) => (x.id === b.id ? (v as Bloco) : x)))} travado={travado} />
             </ItemAberto>
           ) : null}
         </Ordenavel>
@@ -420,13 +439,11 @@ interface PropsCampos {
   valores: Valores;
   aoMudar: (v: Valores) => void;
   erros?: Record<string, string>;
-  /** Marca os campos com erro sem mostrar a mensagem (usado enquanto a pessoa ainda está preenchendo). */
-  silencioso?: boolean;
   travado?: boolean;
   novo?: boolean;
 }
 
-export function Campos({ campos, valores, aoMudar, erros = {}, silencioso = false, travado = false, novo = false }: PropsCampos) {
+export function Campos({ campos, valores, aoMudar, erros = {}, travado = false, novo = false }: PropsCampos) {
   const base = useId();
   const recente = useRef(valores);
   recente.current = valores;
@@ -440,7 +457,7 @@ export function Campos({ campos, valores, aoMudar, erros = {}, silencioso = fals
     <div className="campos">
       {visiveis.map((c) => {
         const id = `${base}${c.nome}`;
-        const erro = silencioso ? undefined : erros[c.nome];
+        const erro = erros[c.nome];
         const editor = <Editor campo={c} id={id} valor={c.tipo === 'mapa' ? null : lerCampo(valores, c.nome)} mudar={(v) => gravar({ [c.nome]: v })} gravar={gravar} valores={valores} travado={travado} invalido={Boolean(erro)} novo={novo} />;
         return (
           <div key={c.nome} className="campo" data-tipo={c.tipo} data-largura={c.largura} data-campo={c.nome} data-erro={erro ? '' : undefined}>

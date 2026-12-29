@@ -6,7 +6,9 @@ const LINK = /https?:\/\/[^\s<]+[^\s<.,;:!?)”"']/;
 const TRECHOS = new RegExp(`(${LINK.source})|(${EMAIL.source})|\\*([^*\\n]+)\\*|(?<![\\wÀ-ú])_([^_\\n]+)_(?![\\wÀ-ú])`, 'g');
 
 /** Formatação igual à do WhatsApp: *negrito*, _itálico_ e links automáticos. Todo o resto é escapado. */
-export function formatarLinha(t: string): string {
+export function formatarLinha(linha: string): string {
+  // Texto colado de outros lugares costuma vir com **dois asteriscos**.
+  const t = linha.replace(/\*\*([^*\n]+)\*\*/g, '*$1*');
   let saida = '';
   let fim = 0;
   for (const m of t.matchAll(TRECHOS)) {

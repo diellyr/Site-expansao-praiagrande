@@ -1,5 +1,6 @@
 ---
 import type { Site } from '../servicos/site';
+import { conversaWhatsApp } from '../dominio/links';
 import { formatarVersiculo } from '../dominio/texto';
 import Palavra from '../marca/palavra.svg';
 import Slogan from '../marca/slogan.svg';
@@ -8,6 +9,7 @@ import Seta from './Seta.astro';
 interface Props { site: Site }
 const { site } = Astro.props;
 const { config } = site;
+const whatsapp = conversaWhatsApp(config.whatsapp);
 const menu = site.menu();
 const v = site.versiculoDoDia();
 const ano = new Date().getFullYear();
@@ -38,7 +40,7 @@ const comFilhos = menu.filter((i) => i.filhos.length);
         <li><a href={`mailto:${config.email}`}>{config.email.split('@')[0]}<wbr />@{config.email.split('@')[1]}</a></li>
         {config.instagram && <li><a href={`https://www.instagram.com/${config.instagram}`} target="_blank" rel="noopener">Instagram @{config.instagram}</a></li>}
         {config.youtube && <li><a href={config.youtube} target="_blank" rel="noopener">YouTube</a></li>}
-        {config.whatsapp && <li><a href={`https://wa.me/${config.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+        {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>}
         {config.agenda_google && <li><a href={config.agenda_google} target="_blank" rel="noopener">Agenda no Google</a></li>}
         <li><button type="button" data-tocar>Ouvir o tema da Expansão</button></li>
       </ul>

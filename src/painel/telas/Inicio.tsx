@@ -40,7 +40,7 @@ export function Inicio() {
     a.nivel('escalas') === 2 && { nome: 'Montar escala', para: 'escalas/novo' },
     a.nivel('paginas') === 2 && { nome: 'Editar as páginas', para: 'paginas' },
     a.admin && { nome: 'Dar acesso a alguém', para: 'usuarios/novo' },
-    ...a.departamentos.filter((d) => d.lider && a.nivel('departamentos') === 1).map((d) => ({ nome: `Cuidar do ${d.nome}`, para: `departamentos/${d.id}` })),
+    ...a.departamentos.filter((d) => d.lider && a.nivel('departamentos') === 1).map((d) => ({ nome: `Cuidar da página ${d.nome}`, para: `departamentos/${d.id}` })),
     a.nivel('escalas') === 1 && { nome: 'Ver as escalas', para: 'escalas' },
     a.nivel('materiais') === 1 && { nome: 'Baixar materiais', para: 'materiais' },
     a.nivel('grupos') === 1 && { nome: 'Entrar nos grupos', para: 'grupos' },

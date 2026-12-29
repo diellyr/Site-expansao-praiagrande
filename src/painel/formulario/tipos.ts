@@ -1,3 +1,5 @@
+import type { Bloco } from '../../dominio/tipos';
+import { BLOCOS } from '../blocos';
 import type { Linha } from '../dados';
 import { idYoutube } from '../../dominio/youtube';
 
@@ -67,10 +69,16 @@ export function validar(campos: Campo[], valores: Valores): Record<string, strin
     else if (c.tipo === 'lista') {
       const ruim = (v as Valores[]).findIndex((item) => Object.keys(validar(typeof c.campos === 'function' ? c.campos(item) : c.campos, item)).length);
       if (ruim >= 0) erros[c.nome] = `Confira o item ${ruim + 1}: falta preencher algum campo.`;
+    } else if (c.tipo === 'blocos') {
+      const ruim = (v as Bloco[]).findIndex(faltaNoBloco);
+      if (ruim >= 0) erros[c.nome] = `Confira a seção ${ruim + 1} (${BLOCOS[(v as Bloco[])[ruim].tipo].nome}): falta preencher algum campo.`;
     }
   }
   return erros;
 }
+
+/** A seção tem campo obrigatório vazio ou preenchido errado. */
+export const faltaNoBloco = (b: Bloco) => Boolean(BLOCOS[b.tipo]) && Object.keys(validar(BLOCOS[b.tipo].campos, b)).length > 0;
 
 /** Hora de Brasília no formato que o campo de data do navegador usa, e de volta para o instante exato. */
 export { paraCampoLocal, deCampoLocal } from '../../dominio/datas';

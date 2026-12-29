@@ -10,6 +10,13 @@ export const linkMapa = (endereco: string) => `https://www.google.com/maps/searc
 export const linkWaze = (endereco: string) => `https://waze.com/ul?q=${enc(endereco)}&navigate=yes`;
 export const linkWhatsApp = (texto: string) => `https://wa.me/?text=${enc(texto)}`;
 
+/** Conversa com um número. Só com DDD, ganha o código do Brasil; número incompleto não vira link. */
+export function conversaWhatsApp(telefone: string, texto = ''): string | null {
+  const n = telefone.replace(/\D/g, '').replace(/^0+/, '');
+  const completo = n.length === 10 || n.length === 11 ? `55${n}` : n;
+  return completo.length < 12 ? null : `https://wa.me/${completo}${texto && `?text=${enc(texto)}`}`;
+}
+
 export function linkGoogleAgenda(e: Evento, site: Site, url: string): string {
   const l = site.lugar(e);
   const p = new URLSearchParams({

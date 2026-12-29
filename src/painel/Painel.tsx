@@ -76,7 +76,7 @@ export default function Painel() {
   if (acesso.perfil.status === 'bloqueado') return <Porta titulo="Acesso bloqueado"><p className="guia">O seu acesso está suspenso. Se isso não era esperado, fale com um administrador.</p><Botao estilo="forte" onClick={sair}>Sair</Botao></Porta>;
   if (acesso.perfil.status === 'pendente') return <Porta titulo="Quase lá"><p className="guia">O seu acesso ainda precisa ser liberado por um administrador.</p><div className="acoes"><Botao estilo="forte" onClick={abrir}>Conferir de novo</Botao><Botao estilo="texto" onClick={sair}>Sair</Botao></div></Porta>;
   if (acesso.perfil.precisa_trocar_senha) {
-    return <Porta titulo={`Bem-vindo à Expansão, ${acesso.primeiroNome}.`}><p className="guia">Antes de começar, escolha a sua senha. A provisória deixa de valer.</p><TrocarSenha botao="Salvar e entrar" aoTrocar={() => { invalidar(); abrir(); }} /></Porta>;
+    return <Porta titulo={`Que bom ter você aqui, ${acesso.primeiroNome}.`}><p className="guia">Antes de começar, escolha a sua senha. A provisória deixa de valer.</p><TrocarSenha botao="Salvar e entrar" aoTrocar={() => { invalidar(); abrir(); }} /></Porta>;
   }
   return <ContextoAcesso.Provider value={acesso}><Casca /><Confirmacao /><Recados /></ContextoAcesso.Provider>;
 }

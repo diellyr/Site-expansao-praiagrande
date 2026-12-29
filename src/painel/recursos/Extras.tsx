@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { dataPorExtenso, diaDaSemana, faixaDeHorario, hora } from '../../dominio/datas';
 import { TIPOS_EVENTO } from '../../dominio/eventos';
+import { linkWhatsApp } from '../../dominio/links';
 import type { TipoEvento } from '../../dominio/tipos';
 import { usarAcesso } from '../acesso';
 import { EscolherMidia, Soltar } from '../Biblioteca';
@@ -8,6 +9,7 @@ import { alterar, criar, excluir, listar, ordenar, usarDados, usarTabela, type L
 import { Campos } from '../formulario/Campos';
 import type { Campo, Valores } from '../formulario/tipos';
 import { Miniatura } from '../midias';
+import { rotular } from '../nomes';
 import { avisar, avisarErro, Botao, BotaoIcone, Busca, Carregando, combina, confirmar, copiar, Dialogo, Filtros, Icone, Marca, Ordenavel, usarOrdem } from '../ui';
 
 interface Props { linha: Linha; podeEditar: boolean }
@@ -63,7 +65,7 @@ export function PresencasDoEvento({ linha: e, podeEditar }: Props) {
       {e.publicado && (
         <Parte titulo="Convite" ajuda="Pronto para mandar no grupo da mocidade.">
           <pre className="convite">{texto}</pre>
-          <div className="acoes"><Botao icone="copiar" onClick={() => copiar(texto, 'Convite copiado.')}>Copiar convite</Botao><a className="b b-linha" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener"><Icone nome="abrir" /><span>Mandar pelo WhatsApp</span></a></div>
+          <div className="acoes"><Botao icone="copiar" onClick={() => copiar(texto, 'Convite copiado.')}>Copiar convite</Botao><a className="b b-linha" href={linkWhatsApp(texto)} target="_blank" rel="noopener"><Icone nome="abrir" /><span>Mandar pelo WhatsApp</span></a></div>
         </Parte>
       )}
       <Parte titulo="Quem confirmou" ajuda="As confirmações chegam pela página do evento.">
@@ -94,13 +96,15 @@ function NovaPessoa({ pessoas, botao, aoIncluir, primeiro = [] }: { pessoas: Lin
   const [ocupado, setOcupado] = useState(false);
   const campo = useRef<HTMLSelectElement>(null);
   const daEquipe = new Set(primeiro);
+  const todas = usarTabela('integrantes', [['nome', true]]);
+  const rotulos = useMemo(() => rotular(todas ?? []), [todas]);
   const incluir = async () => {
     if (!quem || (quem === 'outra' && !nome.trim())) { avisar('Escolha a pessoa ou escreva o nome dela.', { erro: true }); return; }
     setOcupado(true);
     if (await aoIncluir({ integrante_id: quem === 'outra' ? null : quem, nome: quem === 'outra' ? nome.trim() : '', funcao: funcao.trim() })) { setQuem(''); setNome(''); setFuncao(''); campo.current?.focus(); }
     setOcupado(false);
   };
-  const opcao = (p: Linha) => <option key={p.id} value={p.id}>{p.nome}</option>;
+  const opcao = (p: Linha) => <option key={p.id} value={p.id}>{rotulos.get(p.id) ?? p.nome}</option>;
   return (
     <div className="nova-pessoa" onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) { e.preventDefault(); incluir(); } }}>
       <div className="campo"><label htmlFor="np-quem">Pessoa</label>
@@ -286,9 +290,11 @@ export function PessoasDaEscala({ linha: e, podeEditar }: Props) {
   const nomeDe = (m: Linha) => m.nome || pessoas.find((p) => p.id === m.integrante_id)?.nome || 'Sem nome';
   const escalados = new Set(itens.map((m) => m.integrante_id));
   const faltam = (equipe ?? []).filter((m) => (m.integrante_id ? !escalados.has(m.integrante_id) : !itens.some((i) => i.nome === m.nome)));
-  const quantos = (r: string) => itens.filter((i) => i.resposta === r).length;
+  const respostas = ([['confirmado', 'confirmou', 'confirmaram'], ['nao_posso', 'não pode', 'não podem'], ['pendente', 'ainda não respondeu', 'ainda não responderam']] as const)
+    .map(([r, um, varios]) => ({ n: itens.filter((i) => i.resposta === r).length, um, varios }))
+    .filter((x) => x.n > 0).map((x) => plural(x.n, x.um, x.varios));
   return (
-    <Parte titulo="Pessoas" ajuda={itens.length ? `${plural(quantos('confirmado'), 'confirmou', 'confirmaram')}, ${plural(quantos('nao_posso'), 'não pode', 'não podem')} e ${plural(quantos('pendente'), 'ainda não respondeu', 'ainda não responderam')}.` : undefined}>
+    <Parte titulo="Pessoas" ajuda={respostas.length ? `${new Intl.ListFormat('pt-BR').format(respostas)}.` : undefined}>
       {!itens.length && <p className="miudo">Ninguém escalado ainda.</p>}
       <Ordenavel className="linhas pessoas" itens={itens} aoMudar={setItens} aoSoltar={(l) => tentar(() => ordenar('escala_itens', l.map((x) => x.id)))} nome={nomeDe}>
         {(m) => (

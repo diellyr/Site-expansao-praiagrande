@@ -12,6 +12,17 @@ interface Props { blocos: Bloco[]; site: Site }
 const { blocos, site } = Astro.props;
 
 const CORES = ['branco', 'papel', 'ouro', 'preto'];
+/** Seção sem o principal não aparece, para não deixar uma faixa vazia no meio da página. */
+const TEM_CONTEUDO: Record<string, (b: { titulo: string; texto: string; url: string; midia?: Midia; fotos: unknown[]; video: Video | null }) => boolean> = {
+  texto: (b) => Boolean(b.titulo || b.texto),
+  texto_imagem: (b) => Boolean(b.titulo || b.texto || b.midia),
+  imagem: (b) => Boolean(b.midia),
+  galeria: (b) => b.fotos.length > 0,
+  video: (b) => Boolean(b.video),
+  versiculo: (b) => Boolean(b.texto),
+  destaque: (b) => Boolean(b.texto),
+  botao: (b) => Boolean(b.url),
+};
 const lista = blocos.map((b) => {
   const t = (campo: string) => String(b[campo] ?? '').trim();
   const youtube = idYoutube(t('youtube'));
@@ -32,10 +43,10 @@ const lista = blocos.map((b) => {
     fotos: ((b.midias ?? []) as string[]).map((id) => site.midia(id)).filter((m): m is Midia => Boolean(m)).map((midia) => ({ midia })),
     video: youtube ? ({ id: b.id, youtube_id: youtube, titulo: t('titulo') || 'Vídeo', capa_id: (b.midia_id as string) ?? null, vertical: b.vertical === true } as Video) : null,
   };
-});
+}).filter((b) => TEM_CONTEUDO[b.tipo]?.(b));
 ---
 {lista.map((b) => (
-  <section class:list={['bloco', 'faixa', b.cor, `bloco-${b.tipo}`, { cheio: b.largura === 'cheia', inverso: b.lado === 'direita' }]}>
+  <section class:list={['bloco', 'faixa', b.cor, { cheio: b.largura === 'cheia', inverso: b.lado === 'direita' }]} data-tipo={b.tipo}>
     {b.tipo === 'texto' && (
       <div class="bloco-texto">
         {b.titulo && <h2>{b.titulo}</h2>}
@@ -78,6 +89,8 @@ const lista = blocos.map((b) => {
 
 <style is:global>
   .bloco { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+  /* Duas seções seguidas da mesma cor dividem o mesmo respiro. */
+  :is(.bloco.branco + .bloco.branco, .bloco.papel + .bloco.papel, .bloco.ouro + .bloco.ouro, .bloco.preto + .bloco.preto):not(.cheio) { padding-top: 0; }
   .bloco h2 { font-size: clamp(2rem, 4.2vw, 4rem); margin-bottom: 1.5rem; }
   .bloco figure { margin: 0; }
   .bloco .escritura { max-width: 30em; }
@@ -89,9 +102,10 @@ const lista = blocos.map((b) => {
   .bloco-imagem figcaption { margin-top: 0.75rem; }
   .bloco.cheio { padding: 0; }
   .bloco.cheio figcaption { padding: 0 var(--margem) 1rem; }
-  .bloco-galeria h2 { margin-bottom: 2rem; }
+  .bloco[data-tipo='galeria'] h2 { margin-bottom: 2rem; }
+  .bloco .fotos { margin: 0; }
   .bloco-video { display: grid; gap: 2rem; }
-  .bloco-destaque .bloco-destaque, p.bloco-destaque { font-size: clamp(2.1rem, 5.6vw, 5.4rem); font-weight: 780; font-stretch: 116%; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; max-width: 17em; }
+  .bloco-destaque { font-size: clamp(2.1rem, 5.6vw, 5.4rem); font-weight: 780; font-stretch: 116%; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; max-width: 17em; }
   .bloco-botao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
   @media (min-width: 900px) {
     .bloco-texto:has(h2) { grid-template-columns: 5fr 7fr; }

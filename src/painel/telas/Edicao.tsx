@@ -71,12 +71,13 @@ export function BarraDeSalvar({ mudou, ocupado, salvar, descartar, novo, proximo
   );
 }
 
+/** Leva a pessoa até o primeiro campo com erro, mesmo que ele esteja dentro de uma seção que acabou de abrir. */
 function primeiroErro() {
-  requestAnimationFrame(() => {
-    const campo = document.querySelector<HTMLElement>('.campo[data-erro]');
+  setTimeout(() => {
+    const campo = document.querySelector<HTMLElement>('.campo[data-erro]:not(:has(.campo[data-erro]))');
     campo?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     campo?.querySelector<HTMLElement>('input, textarea, select, button')?.focus({ preventScroll: true });
-  });
+  }, 60);
 }
 
 export function Edicao({ recurso: r, id, busca }: { recurso: Recurso; id: string; busca: URLSearchParams }) {

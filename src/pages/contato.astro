@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro';
 import Entrada from '../componentes/Entrada.astro';
 import Enviar from '../componentes/Enviar.astro';
 import Siga from '../componentes/Siga.astro';
+import { conversaWhatsApp } from '../dominio/links';
 import { formatarTexto } from '../dominio/texto';
 
 const site = await Astro.locals.site();
 const p = site.pagina('contato')!;
 const c = p.conteudo;
 const { config } = site;
+const whatsapp = conversaWhatsApp(config.whatsapp);
 const ASSUNTOS = [['geral', 'Quero falar com a Expansão'], ['oracao', 'Pedido de oração'], ['conselheiros', 'Quero conversar com um conselheiro'], ['participar', 'Quero participar ou servir'], ['eventos', 'Dúvida sobre eventos'], ['site', 'Assunto do site']];
 const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
 ---
@@ -20,7 +22,7 @@ const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
       <div class="guia" set:html={formatarTexto(c.nota)} />
       <ul>
         {config.instagram && <li><Siga href={`https://www.instagram.com/${config.instagram}`}>Instagram @{config.instagram}</Siga></li>}
-        {config.whatsapp && <li><Siga href={`https://wa.me/${config.whatsapp.replace(/\D/g, '')}`}>WhatsApp</Siga></li>}
+        {whatsapp && <li><Siga href={whatsapp}>WhatsApp</Siga></li>}
         <li><Siga href={`mailto:${config.email}`}>{config.email}</Siga></li>
         <li><Siga href="/congregacoes">Encontrar uma congregação</Siga></li>
       </ul>
