@@ -218,6 +218,7 @@ export interface Aviso {
   titulo: string;
   texto: string;
   fixado: boolean;
+  expira_em: string | null;
   criado_em: string;
 }
 

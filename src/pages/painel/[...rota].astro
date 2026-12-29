@@ -1,0 +1,24 @@
+---
+import '../../estilos/base.css';
+import '../../painel/painel.css';
+import Painel from '../../painel/Painel';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Painel da Expansão</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#090909" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="manifest" href="/manifesto.webmanifest" />
+    <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="painel">
+    <Painel client:only="react" />
+    <noscript><p class="branco faixa">Para usar o painel, ligue o JavaScript do navegador.</p></noscript>
+  </body>
+</html>

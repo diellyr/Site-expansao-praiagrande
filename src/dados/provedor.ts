@@ -4,6 +4,8 @@ import semente from '../../seed/conteudo.json';
 
 /** De onde vem o conteúdo do site. As páginas nunca falam com o banco direto, só com o serviço. */
 export interface ProvedorConteudo {
+  /** Muda a cada edição no painel: evita baixar tudo de novo quando nada mudou. */
+  versao(): Promise<string>;
   conteudo(): Promise<Conteudo>;
   estudo(slug: string): Promise<EstudoCompleto | null>;
 }
@@ -12,6 +14,9 @@ const estudosSemente = import.meta.glob<{ default: unknown }>('../../seed/estudo
 
 /** Cópia embutida no próprio site: garante que ele nunca fique vazio, mesmo com o banco fora do ar. */
 export const provedorSemente: ProvedorConteudo = {
+  async versao() {
+    return (semente as unknown as Conteudo).versao;
+  },
   async conteudo() {
     return semente as unknown as Conteudo;
   },
@@ -33,6 +38,7 @@ async function rpc<T>(funcao: string, parametros: Record<string, string> = {}): 
 }
 
 export const provedorSupabase: ProvedorConteudo = {
+  versao: () => rpc<string>('versao_do_site'),
   conteudo: () => rpc<Conteudo>('conteudo_do_site'),
   estudo: (slug) => rpc<EstudoCompleto | null>('estudo_publico', { p_slug: slug }),
 };

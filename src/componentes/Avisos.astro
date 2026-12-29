@@ -1,0 +1,29 @@
+---
+import type { Site } from '../servicos/site';
+import { formatarTexto } from '../dominio/texto';
+
+/** Avisos que a liderança abriu para todo mundo. Sem nenhum aviso, a seção não aparece. */
+interface Props { site: Site }
+const { site } = Astro.props;
+const avisos = site.avisos().slice(0, 4);
+---
+{avisos.length > 0 && (
+  <section class="faixa branco avisos" id="avisos">
+    <h2>{avisos.length > 1 ? 'Avisos' : 'Aviso'}</h2>
+    <ul>
+      {avisos.map((a) => (
+        <li>
+          <h3>{a.titulo}</h3>
+          <div class="texto" set:html={formatarTexto(a.texto, 'h4')} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .avisos { display: grid; gap: 2rem 4rem; padding-block: clamp(3rem, 6vw, 5.5rem); }
+  li { display: grid; gap: 0.6rem; padding: 1.6rem 0; border-top: 1px solid var(--linha); }
+  li:last-child { padding-bottom: 0; }
+  @media (min-width: 900px) { .avisos { grid-template-columns: 4fr 8fr; } }
+</style>

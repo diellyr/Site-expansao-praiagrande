@@ -7,16 +7,18 @@ const ACEITAVEL = 30 * 60_000;
 
 let memoria: { site: Site; em: number } | null = null;
 let renovandoDesde = 0;
-const estudos = new Map<string, { estudo: EstudoCompleto | null; em: number }>();
 
+/** Pergunta primeiro se algo mudou. O conteúdo inteiro só é baixado de novo depois de uma edição. */
 async function buscar(): Promise<Site> {
-  const site = new Site(await provedorSupabase.conteudo());
-  memoria = { site, em: Date.now() };
+  const inicio = Date.now();
+  const mesma = memoria && (await provedorSupabase.versao()) === memoria.site.dados.versao;
+  const site = mesma ? memoria!.site : new Site(await provedorSupabase.conteudo());
+  memoria = { site, em: inicio };
   return site;
 }
 
 interface Opcoes {
-  /** Ignora o que está guardado (usado por quem está editando o site). */
+  /** Confere no banco antes de responder (usado por quem está editando o site). */
   agora?: boolean;
   /** Mantém uma tarefa viva depois que a resposta foi enviada. */
   depois?: (tarefa: Promise<unknown>) => void;
@@ -48,20 +50,21 @@ export async function obterSite({ agora = false, depois }: Opcoes = {}): Promise
   }
 }
 
-export async function obterEstudo(slug: string, agora = false): Promise<EstudoCompleto | null> {
+const estudos = new Map<string, { estudo: EstudoCompleto | null; versao: string; valeAte: number }>();
+
+/** O estudo guardado vale enquanto a versão do site for a mesma. */
+export async function obterEstudo(slug: string, site: Site): Promise<EstudoCompleto | null> {
+  const { versao } = site.dados;
   const guardado = estudos.get(slug);
-  if (!agora && guardado && Date.now() - guardado.em < 5 * FRESCO) return guardado.estudo;
+  if (guardado && guardado.versao === versao && Date.now() < guardado.valeAte) return guardado.estudo;
   try {
     const estudo = await provedorSupabase.estudo(slug);
-    estudos.set(slug, { estudo, em: Date.now() });
+    estudos.set(slug, { estudo, versao, valeAte: Infinity });
     return estudo;
   } catch (erro) {
     console.error('Estudo indisponível no banco, usando a cópia:', erro);
-    return guardado?.estudo ?? provedorSemente.estudo(slug);
+    const estudo = guardado?.estudo ?? (await provedorSemente.estudo(slug));
+    estudos.set(slug, { estudo, versao, valeAte: Date.now() + FRESCO });
+    return estudo;
   }
-}
-
-export function esquecerConteudo() {
-  memoria = null;
-  estudos.clear();
 }

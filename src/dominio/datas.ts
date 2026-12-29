@@ -57,3 +57,21 @@ export function dataSimples(data: string): string {
   const [a, m, d] = data.split('-').map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;
 }
+
+const dois = (n: number) => String(n).padStart(2, '0');
+
+/** "2027-02-06T19:30" no horário de Brasília, como os campos de data e hora do navegador usam. */
+export function paraCampoLocal(instante: string | null | undefined): string {
+  if (!instante) return '';
+  const d = local(instante);
+  return `${d.ano}-${dois(d.mes)}-${dois(d.dia)}T${dois(d.hora)}:${dois(d.minuto)}`;
+}
+
+/** Caminho de volta: a hora digitada é sempre a de Brasília, mesmo que o aparelho esteja em outro fuso. */
+export function deCampoLocal(texto: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(texto)) return null;
+  const alvo = Date.parse(`${texto.slice(0, 16)}:00Z`);
+  const p = local(new Date(alvo));
+  const desvio = Date.UTC(p.ano, p.mes - 1, p.dia, p.hora, p.minuto) - alvo;
+  return new Date(alvo - desvio).toISOString();
+}

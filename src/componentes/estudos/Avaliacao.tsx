@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { calcular, type ConteudoAvaliacao, type Perfil, type PerguntaAvaliacao, type Resposta, type Respostas } from '../../dominio/avaliacao';
 import './avaliacao.css';
 
@@ -47,7 +47,7 @@ export default function Avaliacao({ slug, titulo, conteudo: c }: Props) {
     if (faltando.has(id)) setFaltando(new Set([...faltando].filter((x) => x !== id)));
   };
 
-  const continuar = (e: FormEvent) => {
+  const continuar = (e: { preventDefault(): void }) => {
     e.preventDefault();
     const faltam = passo === 0
       ? ['nome', 'idade', ...c.perfil.map((f) => f.id)].filter((id) => !perfil[id]?.trim())

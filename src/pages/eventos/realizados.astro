@@ -8,7 +8,7 @@ const site = await Astro.locals.site();
 const realizados = site.realizados();
 const texto = realizados.length ? `${realizados.length} encontros que já fazem parte da nossa história. Até aqui nos ajudou o Senhor.` : 'Os eventos que passaram aparecem aqui.';
 ---
-<Base site={site} titulo="Eventos realizados" descricao="Os encontros da Expansão Praia Grande que já aconteceram.">
+<Base site={site} titulo="Eventos realizados" descricao="Os encontros da Expansão Praia Grande que já aconteceram." editar="/painel/eventos">
   <Entrada titulo="Eventos realizados" texto={texto} cor="preto">
     <div class="acoes"><Siga href="/eventos">Próximos eventos</Siga><Siga href="/galeria">Ver as fotos</Siga></div>
   </Entrada>

@@ -19,10 +19,13 @@ interface Props {
   descricao?: string;
   imagem?: Midia;
   semIndice?: boolean;
+  semRodape?: boolean;
+  /** Tela do painel que edita o que está nesta página. */
+  editar?: string;
   tipo?: 'website' | 'article';
   dadosEstruturados?: Record<string, unknown>;
 }
-const { site, pagina, titulo = pagina?.titulo, descricao = pagina?.descricao, imagem = site.midia(pagina?.capa_id), semIndice = false, tipo = 'website', dadosEstruturados } = Astro.props;
+const { site, pagina, titulo = pagina?.titulo, descricao = pagina?.descricao, imagem = site.midia(pagina?.capa_id), semIndice = false, semRodape = false, editar = pagina ? `/painel/paginas/${pagina.id}` : '/painel', tipo = 'website', dadosEstruturados } = Astro.props;
 const { config } = site;
 const caminho = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/';
 const nomeCompleto = !titulo || titulo === config.nome ? `${config.nome}: ${config.slogan}` : `${titulo} | ${config.nome}`;
@@ -70,14 +73,17 @@ const canonica = new URL(Astro.url.pathname, Astro.url).href;
       <slot />
       {pagina && pagina.blocos.length > 0 && <Blocos blocos={pagina.blocos} site={site} />}
     </main>
-    <Rodape site={site} />
+    {!semRodape && <Rodape site={site} />}
     <Tocador config={config} />
     <TelaVideo />
     <Visor />
+    {Astro.locals.editando && !Astro.url.searchParams.has('previa') && <a class="editar-aqui botao" href={editar} data-astro-reload>Editar esta página</a>}
   </body>
 </html>
 
 <style is:global>
   .aviso-topo { padding: 0.65rem var(--margem); font-weight: 640; font-size: 0.9688rem; text-align: center; line-height: 1.35; }
   .aviso-topo a { text-decoration: underline; text-underline-offset: 3px; }
+  .editar-aqui { position: fixed; right: var(--margem); bottom: 1.25rem; z-index: 45; min-height: 2.85rem; font-size: 0.9688rem; filter: drop-shadow(0 0 1px var(--preto)) drop-shadow(0 0.5rem 0.9rem rgb(0 0 0 / 0.35)); }
+  @media print { .editar-aqui { display: none; } }
 </style>

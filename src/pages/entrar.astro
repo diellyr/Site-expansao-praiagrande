@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Enviar from '../componentes/Enviar.astro';
+
+const site = await Astro.locals.site();
+---
+<Base site={site} titulo="Área interna" descricao="Entrada da liderança e dos integrantes da Expansão Praia Grande." semIndice semRodape>
+  <section class="porta">
+    <div class="porta-palavra ouro">
+      <h1>Área interna</h1>
+      <figure>
+        <blockquote class="escritura de-jesus"><p>Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa e com ele cearei, e ele, comigo.</p></blockquote>
+        <figcaption class="referencia">Apocalipse 3:20</figcaption>
+      </figure>
+    </div>
+
+    <div class="porta-lado branco" data-porta>
+      <div class="filtro" role="group" aria-label="O que você quer fazer">
+        <button type="button" data-ir="entrar" aria-pressed="true">Entrar</button>
+        <button type="button" data-ir="pedir-acesso" aria-pressed="false">Pedir acesso</button>
+        <button type="button" data-ir="esqueci" aria-pressed="false">Esqueci a senha</button>
+      </div>
+
+      <form class="formulario" data-parte="entrar" data-login>
+        <p class="guia">Para administradores, líderes e integrantes com acesso.</p>
+        <div class="campo"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" /></div>
+        <div class="campo">
+          <label for="l-senha">Senha</label>
+          <div class="senha"><input id="l-senha" name="senha" type="password" required autocomplete="current-password" /><button type="button" data-ver aria-controls="l-senha" aria-pressed="false">Mostrar</button></div>
+        </div>
+        <div class="acoes"><button class="botao" type="submit">Entrar</button><p class="retorno" role="status" aria-live="polite"></p></div>
+      </form>
+
+      <form class="formulario" data-parte="pedir-acesso" data-envio="acesso" hidden>
+        <p class="guia">É da mocidade ou da liderança? Peça o seu acesso e um administrador responde pelo contato que você deixar.</p>
+        <div class="campo"><label for="a-nome">Nome completo</label><input id="a-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+        <div class="dupla">
+          <div class="campo"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
+          <div class="campo"><label for="a-tel">WhatsApp</label><input id="a-tel" name="telefone" type="tel" required maxlength="30" autocomplete="tel" /></div>
+        </div>
+        <div class="campo"><label for="a-cong">Congregação</label>
+          <select id="a-cong" name="congregacao_id"><option value="">Escolha a sua</option>{site.congregacoes().map((c) => <option value={c.id}>{c.nome}</option>)}</select>
+        </div>
+        <div class="campo"><label for="a-msg">Onde você serve? (opcional)</label><textarea id="a-msg" name="mensagem" maxlength="600" rows="3" placeholder="Departamento, função ou quem te convidou"></textarea></div>
+        <Enviar botao="Pedir acesso" pronto="Pedido enviado." detalhe="Um administrador vai conferir e mandar a sua senha provisória pelo contato que você deixou." />
+      </form>
+
+      <form class="formulario" data-parte="esqueci" data-envio="senha" hidden>
+        <p class="guia">Escreva o e-mail do seu acesso. Um administrador gera uma senha provisória e fala com você.</p>
+        <div class="campo"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
+        <Enviar botao="Pedir nova senha" pronto="Pedido enviado." detalhe="Se este e-mail tiver acesso, um administrador vai te passar uma senha nova." />
+      </form>
+      <noscript><p>Para entrar, ligue o JavaScript do navegador.</p></noscript>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .porta { display: grid; min-height: calc(100svh - var(--topo)); background: var(--branco); }
+  .porta-palavra { display: grid; align-content: space-between; gap: clamp(2rem, 6vw, 5rem); padding: clamp(2.5rem, 6vw, 5rem) var(--margem); }
+  h1 { font-size: clamp(3rem, 8.2vw, 8rem); font-weight: 820; font-stretch: 125%; line-height: 0.88; letter-spacing: -0.04em; animation: titulo-expande 0.9s var(--suave) backwards; }
+  @keyframes titulo-expande { from { font-stretch: 70%; } }
+  figure { max-width: 30rem; }
+  figcaption { margin-top: 0.75rem; }
+  .porta-lado { display: grid; align-content: center; gap: 2.25rem; padding: clamp(2.5rem, 6vw, 5rem) var(--margem); }
+  .porta-lado form { max-width: 34rem; }
+  .dupla { display: grid; gap: 1.35rem; }
+  .senha { position: relative; }
+  .senha input { padding-right: 6.5rem !important; }
+  .senha button { position: absolute; right: 0; top: 0; bottom: 0; padding: 0 1rem; font-weight: 640; font-size: 0.9688rem; }
+  @media (min-width: 640px) { .dupla { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 899px) { .porta-palavra { gap: 1.5rem; } .porta-palavra .escritura { font-size: 1.25rem; } }
+  @media (min-width: 900px) {
+    .porta { --b: 7rem; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+    .porta-palavra { padding-right: calc(var(--b) + 2rem); margin-right: calc(-0.5 * var(--b)); clip-path: polygon(0 0, calc(100% - var(--b)) 0, 100% 50%, calc(100% - var(--b)) 100%, 0 100%); z-index: 1; }
+    .porta-lado { padding-left: 6.5rem; }
+  }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  const MENSAGENS: Record<string, string> = {
+    invalid_credentials: 'E-mail ou senha não conferem.',
+    email_not_confirmed: 'Este acesso ainda não foi liberado.',
+    user_banned: 'Este acesso está bloqueado. Fale com um administrador.',
+    over_request_rate_limit: 'Muitas tentativas seguidas. Espere um minuto e tente de novo.',
+  };
+
+  /** Só aceita voltar para dentro do painel, nunca para outro endereço. */
+  function destino(): string {
+    const para = new URLSearchParams(location.search).get('para') ?? '';
+    return /^\/painel(\/[\w\-/]*)?$/.test(para) ? para : '/painel';
+  }
+
+  aoAbrirPagina(() => {
+    const porta = document.querySelector<HTMLElement>('[data-porta]');
+    if (!porta) return;
+    try { if (localStorage.getItem('expansao-acesso')) { location.replace(destino()); return; } } catch { /* navegador sem armazenamento */ }
+
+    const mostrar = (parte: string) => {
+      porta.querySelectorAll<HTMLElement>('[data-parte]').forEach((f) => { f.hidden = f.dataset.parte !== parte; });
+      porta.querySelectorAll<HTMLElement>('[data-ir]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ir === parte)));
+    };
+    porta.addEventListener('click', (e) => {
+      const alvo = e.target as Element;
+      const ir = alvo.closest<HTMLElement>('[data-ir]')?.dataset.ir;
+      if (ir) { mostrar(ir); history.replaceState(history.state, '', ir === 'entrar' ? location.pathname + location.search : `#${ir}`); }
+      const ver = alvo.closest<HTMLButtonElement>('[data-ver]');
+      if (ver) {
+        const campo = ver.previousElementSibling as HTMLInputElement;
+        const aberto = campo.type === 'password';
+        campo.type = aberto ? 'text' : 'password';
+        ver.textContent = aberto ? 'Esconder' : 'Mostrar';
+        ver.setAttribute('aria-pressed', String(aberto));
+      }
+    });
+    const parte = location.hash.slice(1);
+    if (porta.querySelector(`[data-parte="${CSS.escape(parte)}"]`)) mostrar(parte);
+
+    const form = porta.querySelector<HTMLFormElement>('[data-login]')!;
+    form.addEventListener('focusin', () => { import('../painel/cliente'); }, { once: true });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const retorno = form.querySelector<HTMLElement>('.retorno')!;
+      const botao = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+      retorno.textContent = '';
+      botao.disabled = true;
+      let erro = '';
+      try {
+        const { banco } = await import('../painel/cliente');
+        const dados = new FormData(form);
+        const { error } = await banco.auth.signInWithPassword({ email: String(dados.get('email')).trim(), password: String(dados.get('senha')) });
+        if (error) erro = MENSAGENS[error.code ?? ''] ?? (error.status ? 'Não consegui entrar agora. Tente de novo em alguns minutos.' : 'Sem conexão. Confira a sua internet e tente de novo.');
+      } catch {
+        erro = 'Sem conexão. Confira a sua internet e tente de novo.';
+      }
+      if (!erro) { location.assign(destino()); return; }
+      retorno.dataset.estado = 'erro';
+      retorno.textContent = erro;
+      botao.disabled = false;
+    });
+  });
+</script>

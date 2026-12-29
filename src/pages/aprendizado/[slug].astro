@@ -15,12 +15,12 @@ import type { ConteudoAvaliacao } from '../../dominio/avaliacao';
 
 const site = await Astro.locals.site();
 const slug = Astro.params.slug!;
-const estudo = site.dados.estudos.some((e) => e.slug === slug) ? await obterEstudo(slug, Astro.locals.editando) : null;
+const estudo = site.dados.estudos.some((e) => e.slug === slug) ? await obterEstudo(slug, site) : null;
 if (!estudo) Astro.response.status = 404;
 const outros = site.dados.estudos.filter((e) => e.slug !== slug).sort((a, b) => a.ordem - b.ordem);
 const c = estudo?.conteudo ?? {};
 ---
-<Base site={site} titulo={estudo?.titulo ?? 'Estudo não encontrado'} descricao={estudo?.resumo} imagem={site.midia(estudo?.capa_id)} semIndice={!estudo}>
+<Base site={site} titulo={estudo?.titulo ?? 'Estudo não encontrado'} descricao={estudo?.resumo} imagem={site.midia(estudo?.capa_id)} semIndice={!estudo} editar={estudo ? `/painel/aprendizado/${estudo.id}` : undefined}>
   {!estudo && <NaoEncontrada titulo="Estudo não encontrado" texto="Este estudo saiu do ar ou mudou de endereço." href="/aprendizado" botao="Ver todos os estudos" />}
 
   {estudo?.tipo === 'slides' && (

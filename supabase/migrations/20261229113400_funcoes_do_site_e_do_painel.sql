@@ -250,6 +250,18 @@ begin
   if not found then raise exception 'Esta escala já passou ou não é sua.'; end if;
 end $$;
 
+create function public.ordenar(p_tabela text, p_ids uuid[]) returns void
+language plpgsql set search_path = '' as $$
+declare v_coluna text := case when p_tabela = 'quiz_perguntas' then 'numero' else 'ordem' end;
+begin
+  -- Uma ação só, com o acesso de quem pede: as regras de cada tabela continuam valendo.
+  if p_tabela not in ('menu_itens', 'versiculos', 'congregacoes', 'integrantes', 'departamentos', 'departamento_equipe', 'albuns', 'album_fotos',
+    'videos', 'estudos', 'quiz_perguntas', 'grupos', 'materiais', 'escala_itens') then
+    raise exception 'Esta lista não tem ordem.';
+  end if;
+  execute format('update public.%1$I t set %2$I = x.n from unnest($1) with ordinality as x (id, n) where t.id = x.id and t.%2$I is distinct from x.n', p_tabela, v_coluna) using p_ids;
+end $$;
+
 create function public.uso_da_midia(p_id uuid) returns table (tabela text, registro_id uuid, titulo text)
 language sql stable security definer set search_path = '' as $$
   select u.* from (
@@ -320,7 +332,7 @@ end $$;
 
 grant execute on function public.versao_do_site(), public.conteudo_do_site(), public.estudo_publico(text), public.enviar(text, jsonb) to anon, authenticated, service_role;
 grant execute on function public.meu_acesso(), public.pessoas(), public.ideias_publicas(), public.resumo_do_painel(),
-  public.responder_escala(uuid, text, text), public.uso_da_midia(uuid), public.acessos(), public.desfazer(bigint) to authenticated, service_role;
+  public.responder_escala(uuid, text, text), public.ordenar(text, uuid[]), public.uso_da_midia(uuid), public.acessos(), public.desfazer(bigint) to authenticated, service_role;
 
 insert into public.configuracoes (id) values (1);
 

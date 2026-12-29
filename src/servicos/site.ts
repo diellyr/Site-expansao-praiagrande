@@ -1,5 +1,5 @@
 import type {
-  Album, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
+  Album, Aviso, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
 } from '../dominio/tipos';
 import { local, MESES } from '../dominio/datas';
 
@@ -149,6 +149,13 @@ export class Site {
 
   testemunhos(): Testemunho[] {
     return [...this.dados.testemunhos].sort((a, b) => (b.publicado_em ?? '').localeCompare(a.publicado_em ?? ''));
+  }
+
+  /** Avisos abertos a todos, os fixados primeiro. */
+  avisos(agora = Date.now()): Aviso[] {
+    return this.dados.avisos
+      .filter((a) => !a.expira_em || Date.parse(a.expira_em) > agora)
+      .sort((a, b) => Number(b.fixado) - Number(a.fixado) || b.criado_em.localeCompare(a.criado_em));
   }
 
   versiculos(): Versiculo[] {

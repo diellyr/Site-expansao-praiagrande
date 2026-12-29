@@ -253,6 +253,20 @@ const edicao = (await lista(admin, `auditoria?tabela=eq.congregacoes&acao=eq.alt
 await rpc(admin, 'desfazer', { p_id: edicao.id });
 const depois = (await lista(admin, `congregacoes?id=eq.${antes.id}`))[0];
 conferir('desfazer devolve os valores de antes', depois.nome === antes.nome && depois.lat === antes.lat, JSON.stringify(depois));
+
+// Arrastar para mudar a ordem
+const fila = async () => (await servico('GET', '/rest/v1/versiculos?select=id&order=ordem,criado_em')).dados.map((v) => v.id);
+const original = await fila();
+const invertida = [...original].reverse();
+await rpc(membro, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida });
+conferir('integrante não muda a ordem', (await fila()).join() === original.join());
+conferir('visitante não chama a função de ordem', barrou(await rpc(null, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida })));
+conferir('líder com nível de edição muda a ordem', (await rpc(lider, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida })).status < 300 && (await fila()).join() === invertida.join());
+const daOrdem = (await lista(admin, 'auditoria?tabela=eq.versiculos&acao=eq.alterou&order=id.desc&limit=1'))[0];
+conferir('mudar a ordem é uma ação só no histórico', (await quantos(admin, `auditoria?lote=eq.${daOrdem.lote}`)) > 1);
+conferir('desfazer devolve a ordem inteira', deu(await rpc(admin, 'desfazer', { p_id: daOrdem.id })) && (await fila()).join() === original.join());
+conferir('só as listas com ordem aceitam ser ordenadas', barrou(await rpc(admin, 'ordenar', { p_tabela: 'perfis', p_ids: [admin.id] })));
+
 const versao1 = (await rpc(null, 'versao_do_site')).dados;
 await mudar(admin, `congregacoes?id=eq.${antes.id}`, { ordem: antes.ordem });
 conferir('a versão muda a cada edição', (await rpc(null, 'versao_do_site')).dados !== versao1);
@@ -269,7 +283,7 @@ conferir('trocar a senha provisória libera o acesso', (await rpc(provisoria, 'm
 
 // ------------------------------------------------------------------ limpeza
 
-for (const [t, f] of [['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste Regras?'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=eq.teste-lider']])
+for (const [t, f] of [['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste%20Regras%3F'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=eq.teste-lider']])
   await servico('DELETE', `/rest/v1/${t}?${f}`);
 for (const p of [admin, lider, membro, outro, pendente, bloqueado, provisoria]) await servico('DELETE', `/auth/v1/admin/users/${p.id}`);
 

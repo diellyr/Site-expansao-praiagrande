@@ -22,7 +22,7 @@ const endereco = c ? [c.endereco, c.bairro, c.cidade, c.uf, c.cep].filter(Boolea
 const maior = c ? Math.max(6, ...c.nome.split(' ').map((x) => x.length)) : 8;
 const anoAtual = local(new Date()).ano;
 ---
-<Base site={site} titulo={c ? `Congregação ${c.nome}` : 'Congregação não encontrada'} descricao={c ? `${endereco}. ${c.dia_mocidade ? `Culto de mocidade: ${c.dia_mocidade.toLowerCase()}.` : c.horarios}` : ''} imagem={c && site.midia(c.capa_id)} semIndice={!c}>
+<Base site={site} titulo={c ? `Congregação ${c.nome}` : 'Congregação não encontrada'} descricao={c ? `${endereco}. ${c.dia_mocidade ? `Culto de mocidade: ${c.dia_mocidade.toLowerCase()}.` : c.horarios}` : ''} imagem={c && site.midia(c.capa_id)} semIndice={!c} editar={c && `/painel/congregacoes/${c.id}`}>
   {!c ? <NaoEncontrada titulo="Congregação não encontrada" href="/congregacoes" botao="Ver todas" /> : (
     <Fragment>
       <header class="cabecalho ouro" style={`--letras:${maior}`}>

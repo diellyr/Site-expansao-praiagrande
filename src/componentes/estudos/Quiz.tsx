@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Pergunta } from '../../dominio/tipos';
 import {
   classificar, embaralhar, novaPartida, ordemDasOpcoes, passarVez, pontosDe, responder, type ConfigQuiz, type Partida,
@@ -110,7 +110,7 @@ function Preparar({ config, perguntas, guardada, aoComecar }: { config: ConfigQu
   const disponiveis = perguntas.filter((p) => nivel === 'todas' || p.nivel === nivel);
   const maximo = Math.max(config.times.length, 7);
 
-  const enviar = (e: FormEvent) => {
+  const enviar = (e: { preventDefault(): void }) => {
     e.preventDefault();
     const semente = Date.now();
     if (modo === 'solo') {

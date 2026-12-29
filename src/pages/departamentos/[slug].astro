@@ -21,7 +21,7 @@ const outros = todos.filter((x) => !x.pai_id && x.id !== d?.id && x.id !== pai?.
 const conselho = d?.slug === 'conselheiros';
 const papel = (f: string) => (f === 'Equipe' ? '' : f);
 ---
-<Base site={site} titulo={d ? d.nome : 'Departamento não encontrado'} descricao={d ? `${d.lema}. ${d.descricao}` : ''} imagem={d && site.midia(d.capa_id)} semIndice={!d}>
+<Base site={site} titulo={d ? d.nome : 'Departamento não encontrado'} descricao={d ? `${d.lema}. ${d.descricao}` : ''} imagem={d && site.midia(d.capa_id)} semIndice={!d} editar={d && `/painel/departamentos/${d.id}`}>
   {!d ? <NaoEncontrada titulo="Departamento não encontrado" href="/departamentos" botao="Ver os departamentos" /> : (
     <Fragment>
       <header class="cabecalho ouro">

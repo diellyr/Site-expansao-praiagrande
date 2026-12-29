@@ -10,8 +10,8 @@ const ler = (caminho) => JSON.parse(readFileSync(new URL(caminho, raiz), 'utf8')
 const config = readFileSync(new URL('src/config/supabase.ts', raiz), 'utf8');
 const doCodigo = (nome) => config.match(new RegExp(`${nome} = '([^']+)'`))[1];
 
-const URL_BASE = process.env.SUPABASE_URL ?? doCodigo('SUPABASE_URL');
-const CHAVE = process.env.SUPABASE_CHAVE ?? doCodigo('SUPABASE_CHAVE');
+const URL_BASE = process.env.SUPABASE_URL ?? doCodigo('PROJETO');
+const CHAVE = process.env.SUPABASE_CHAVE ?? doCodigo('CHAVE_PUBLICA');
 const { ADMIN_EMAIL, ADMIN_SENHA } = process.env;
 if (!ADMIN_EMAIL || !ADMIN_SENHA) throw new Error('Informe ADMIN_EMAIL e ADMIN_SENHA de um administrador.');
 

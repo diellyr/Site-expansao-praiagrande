@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Abertura from '../componentes/Abertura.astro';
 import ProximoEvento from '../componentes/ProximoEvento.astro';
+import Avisos from '../componentes/Avisos.astro';
 import VersiculoVivo from '../componentes/VersiculoVivo.astro';
 import LinhaEvento from '../componentes/LinhaEvento.astro';
 import Mapa from '../componentes/Mapa.astro';
@@ -31,6 +32,7 @@ const { config } = site;
 <Base site={site} pagina={p} titulo="">
   <Abertura titulo={c.hero_titulo} texto={c.hero_texto} foto={site.midia(c.hero_midia) ?? site.midia(p.capa_id)} botao={c.hero_botao} botaoUrl={c.hero_botao_url} botao2={c.hero_botao2} botao2Url={c.hero_botao2_url} />
   {proximo && <ProximoEvento evento={proximo} site={site} />}
+  <Avisos site={site} />
 
   <Dedo itens={[
     { id: 'palavra', curto: 'Is', nome: 'Versículo' },

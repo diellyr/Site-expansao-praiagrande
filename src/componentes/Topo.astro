@@ -38,7 +38,7 @@ const contagens: Record<string, number> = {
     </ul>
   </nav>
 
-  <a class="topo-entrar" href="/entrar" data-astro-reload>Entrar</a>
+  <a class="topo-entrar" href="/entrar" data-astro-reload data-entrar>Entrar</a>
   <button class="topo-abrir" type="button" aria-haspopup="dialog" data-abrir-indice>
     <span>Menu</span>
     <svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><path d="M0 1.25h22M0 8h15M0 14.75h22" stroke="currentColor" stroke-width="2.5" /></svg>
@@ -68,7 +68,7 @@ const contagens: Record<string, number> = {
       </ul>
     </nav>
     <div class="indice-pe">
-      <a class="botao" href="/entrar" data-astro-reload>Entrar na área interna</a>
+      <a class="botao" href="/entrar" data-astro-reload data-entrar="Abrir a área interna">Entrar na área interna</a>
       {site.config.instagram && <a class="indice-insta" href={`https://www.instagram.com/${site.config.instagram}`} rel="noopener" target="_blank">@{site.config.instagram}</a>}
     </div>
   </dialog>
@@ -149,6 +149,14 @@ const contagens: Record<string, number> = {
       if (atual) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    let conectado = false;
+    try { conectado = Boolean(localStorage.getItem('expansao-acesso')); } catch { /* navegador sem armazenamento */ }
+    if (conectado) {
+      topo.querySelectorAll<HTMLAnchorElement>('[data-entrar]').forEach((a) => {
+        a.href = '/painel';
+        a.textContent = a.dataset.entrar || 'Painel';
+      });
+    }
     const caber = () => {
       topo.removeAttribute('data-compacto');
       const menu = topo.querySelector('.topo-menu')!;

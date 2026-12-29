@@ -5,8 +5,7 @@ import type { Site } from './servicos/site';
 
 export const onRequest = defineMiddleware(async (contexto, seguir) => {
   const { url, cookies, locals, request } = contexto;
-  const antigo = destinoAntigo(url.pathname);
-  if (antigo) return contexto.redirect(antigo, 301);
+  const interno = /^\/(painel|entrar)(\/|$)/.test(url.pathname);
 
   locals.editando = cookies.get('expansao-editando')?.value === '1';
   let site: Promise<Site> | undefined;
@@ -15,6 +14,10 @@ export const onRequest = defineMiddleware(async (contexto, seguir) => {
     return (site ??= obterSite({ agora: locals.editando, depois: ctx ? (t) => ctx.waitUntil(t) : undefined }));
   };
 
+  const antigo = destinoAntigo(url.pathname);
+  // Uma página criada no painel com o mesmo endereço tem preferência sobre o desvio.
+  if (antigo && !(await locals.site()).pagina(url.pathname.slice(1))) return contexto.redirect(antigo, 301);
+
   const resposta = await seguir();
   if (request.method === 'GET' && resposta.headers.get('content-type')?.includes('text/html')) {
     resposta.headers.set('X-Content-Type-Options', 'nosniff');
@@ -22,7 +25,9 @@ export const onRequest = defineMiddleware(async (contexto, seguir) => {
     resposta.headers.set('X-Frame-Options', 'SAMEORIGIN');
     resposta.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     resposta.headers.set('Strict-Transport-Security', 'max-age=31536000');
-    if (!resposta.headers.has('Cache-Control')) resposta.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    if (interno || locals.editando) resposta.headers.set('Cache-Control', 'private, no-store');
+    else if (!resposta.headers.has('Cache-Control')) resposta.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    if (interno) resposta.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   return resposta;
 });
