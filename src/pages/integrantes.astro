@@ -36,7 +36,7 @@ const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamen
       {letras.map((l) => (
         <Fragment>
           <li class="letra" id={`letra-${l}`} data-letra={l}><h2 aria-label={`Letra ${l}`}>{l}</h2></li>
-          {grupos.get(l)!.map((i) => <li data-deps={marcas(i)} data-da-letra={l}><Retrato nome={i.nome} detalhe={detalhe(i)} foto={site.midia(i.foto_id)} /></li>)}
+          {grupos.get(l)!.map((i) => <li id={i.slug} class="pessoa" data-deps={marcas(i)} data-da-letra={l}><Retrato nome={i.nome} detalhe={detalhe(i)} foto={site.midia(i.foto_id)} /></li>)}
         </Fragment>
       ))}
     </ul>
@@ -49,6 +49,10 @@ const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamen
   /* Como uma concordância: cada letra abre o próprio grupo dentro do mesmo mosaico */
   .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12.5rem), 1fr)); gap: 1.75rem 0.75rem; }
   .letra { scroll-margin-top: 4.5rem; container-type: inline-size; }
+  .pessoa { scroll-margin-top: 6rem; }
+  /* Quem chega por um link direto encontra a pessoa em cores, com o marcador amarelo */
+  .pessoa:target :global(.retrato-foto) { box-shadow: -0.375rem 0 0 var(--ouro); }
+  .pessoa:target :global(.retrato-foto img) { filter: none; }
   .letra h2 { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 0 0 6cqw 7cqw; background: var(--ouro); font-size: 72cqw; font-weight: 840; font-stretch: 125%; line-height: 0.74; letter-spacing: -0.04em; }
   @media (min-width: 900px) { .pessoas { padding-right: calc(var(--margem) + 3.5rem); } }
 </style>

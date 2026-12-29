@@ -207,6 +207,8 @@ function EditarPergunta({ estudo, pergunta, proximo, aoFechar }: { estudo: strin
   const [v, setV] = useState<Valores>(pergunta ?? PERGUNTA_VAZIA);
   const [ocupado, setOcupado] = useState(false);
   const [vez, setVez] = useState(0);
+  // Ao escrever várias seguidas, a lista pode ainda não ter chegado com a última.
+  const ultimo = useRef(0);
   const mudarOpcao = (i: number, t: string) => setV({ ...v, opcoes: v.opcoes.map((o: string, j: number) => (j === i ? t : o)) });
   const salvar = async (outra: boolean) => {
     const opcoes = v.opcoes.map((o: string) => o.trim());
@@ -214,9 +216,11 @@ function EditarPergunta({ estudo, pergunta, proximo, aoFechar }: { estudo: strin
     if (new Set(opcoes.map((o: string) => o.toLowerCase())).size < opcoes.length) { avisar('Há duas alternativas iguais.', { erro: true }); return; }
     setOcupado(true);
     const dados = { pergunta: v.pergunta.trim(), contexto: v.contexto.trim(), nivel: v.nivel, opcoes, correta: v.correta, referencia: v.referencia.trim() };
-    const ok = await tentar(() => (pergunta ? alterar('quiz_perguntas', pergunta.id, dados) : criar('quiz_perguntas', { ...dados, estudo_id: estudo, numero: proximo + vez })), 'Pergunta salva.');
+    const numero = Math.max(proximo, ultimo.current + 1);
+    const ok = await tentar(() => (pergunta ? alterar('quiz_perguntas', pergunta.id, dados) : criar('quiz_perguntas', { ...dados, estudo_id: estudo, numero })), 'Pergunta salva.');
     setOcupado(false);
     if (!ok) return;
+    ultimo.current = numero;
     if (outra) { setV(PERGUNTA_VAZIA); setVez(vez + 1); } else aoFechar();
   };
   return (

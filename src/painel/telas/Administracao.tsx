@@ -4,7 +4,7 @@ import { conversaWhatsApp, linkWhatsApp } from '../../dominio/links';
 import { criarSlug } from '../../dominio/texto';
 import { usarAcesso } from '../acesso';
 import { MODULOS, NOME_DA_TABELA, NOME_DO_PAPEL, SECOES, type Nivel, type Papel } from '../catalogo';
-import { alterar, contas, excluir, invalidar, listar, obter, rpc, usarDados, usarTabela, type Linha } from '../dados';
+import { alterar, contas, desfazer, excluir, listar, obter, rpc, usarDados, usarTabela, type Linha } from '../dados';
 import { validar, type Campo, type Grupo, type Valores } from '../formulario/tipos';
 import { Miniatura } from '../midias';
 import { Elo, irPara } from '../rota';
@@ -355,17 +355,17 @@ export function Historico() {
     for (const l of lotes) { const d = dataPorExtenso(l[0].quando); m.set(d, [...(m.get(d) ?? []), l]); }
     return [...m];
   }, [lotes]);
-  const desfazer = async (itens: Linha[]) => {
+  const voltar = async (itens: Linha[]) => {
     const p = itens[itens.length - 1];
     const texto = p.acao === 'criou' ? 'O que foi criado é excluído.' : p.acao === 'excluiu' ? 'O que foi excluído volta para o lugar.' : 'Volta a ficar como estava antes desta mudança.';
     if (!(await confirmar({ titulo: 'Desfazer esta ação?', texto: `${texto}${itens.length > 1 ? ` São ${itens.length} itens.` : ''}`, sim: 'Desfazer' }))) return;
-    try { await rpc('desfazer', { p_id: p.id }); invalidar(); fetch('/api/atualizar', { method: 'POST' }).catch(() => {}); avisar('Desfeito.'); } catch (e) { avisarErro(e); }
+    try { await desfazer(p.id); avisar('Desfeito.'); } catch (e) { avisarErro(e); }
   };
   return (
     <>
       <Cabecalho titulo="Histórico" texto="Tudo o que mudou nos últimos seis meses, quem mudou e quando. Mensagens e conversas dos grupos não entram aqui." />
       <div className="ferramentas"><select aria-label="Parte do site" value={tabela} onChange={(e) => { setTabela(e.target.value); setLimite(PASSO); }}><option value="">Tudo</option>{Object.entries(NOME_DA_TABELA).filter(([t]) => !['mensagens', 'solicitacoes_acesso'].includes(t)).sort((a, b) => a[1].localeCompare(b[1])).map(([t, n]) => <option key={t} value={t}>{n}</option>)}</select></div>
-      {erro ? <Falha erro={erro} tentar={recarregar} /> : !dados ? <Carregando /> : !dados.length ? <Vazio titulo="Nada por aqui ainda" /> : dias.map(([dia, l]) => <section key={dia} className="dia"><h2>{dia}</h2><ul>{l.map((i) => <Lote key={i[0].lote} itens={i} desfazer={desfazer} />)}</ul></section>)}
+      {erro ? <Falha erro={erro} tentar={recarregar} /> : !dados ? <Carregando /> : !dados.length ? <Vazio titulo="Nada por aqui ainda" /> : dias.map(([dia, l]) => <section key={dia} className="dia"><h2>{dia}</h2><ul>{l.map((i) => <Lote key={i[0].lote} itens={i} desfazer={voltar} />)}</ul></section>)}
       {(dados?.length ?? 0) >= limite && <Botao onClick={() => setLimite(limite + PASSO)}>Mostrar mais</Botao>}
     </>
   );

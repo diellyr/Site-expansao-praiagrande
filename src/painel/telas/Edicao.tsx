@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { usarAcesso } from '../acesso';
 import { moduloDe } from '../catalogo';
-import { alterar, criar, ErroDeDados, excluir, listar, obter, rpc, invalidar, type Linha } from '../dados';
+import { alterar, criar, desfazer, ErroDeDados, excluir, listar, obter, type Linha } from '../dados';
 import { Campos } from '../formulario/Campos';
 import { gravarCampo, validar, type Grupo, type Valores } from '../formulario/tipos';
 import type { Recurso } from '../recursos/tipos';
@@ -20,8 +20,7 @@ function diferencas(antes: Valores, depois: Valores): Valores {
 export async function desfazerExclusao(tabela: string, id: string) {
   const [registro] = await listar<{ id: number }>('auditoria', { campos: 'id', filtro: (q) => q.eq('tabela', tabela).eq('registro_id', id).eq('acao', 'excluiu'), ordem: [['id', false]], limite: 1 });
   if (!registro) throw new ErroDeDados('Não achei o registro desta exclusão no histórico.');
-  await rpc('desfazer', { p_id: registro.id });
-  invalidar();
+  await desfazer(registro.id);
 }
 
 async function copiarFilhos(f: NonNullable<Recurso['filhos']>, de: string, para: string) {
