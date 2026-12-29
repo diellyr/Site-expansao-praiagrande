@@ -15,7 +15,7 @@ const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em an√
   <Entrada titulo={p.titulo} texto={c.texto} cor="ouro" />
   <section class="enviar preto">
     <h2>{c.chamada}</h2>
-    <form class="formulario" data-envio="ideia">
+    <form method="post" class="formulario" data-envio="ideia">
       <div class="dupla">
         <div class="campo"><label for="i-nome">Nome</label><input id="i-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
         <div class="campo"><label for="i-contato">E-mail ou telefone (opcional)</label><input id="i-contato" name="contato" maxlength="120" /></div>

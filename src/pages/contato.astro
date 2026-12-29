@@ -27,7 +27,7 @@ const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
         <li><Siga href="/congregacoes">Encontrar uma congregação</Siga></li>
       </ul>
     </div>
-    <form class="formulario branco" data-envio="mensagem">
+    <form method="post" class="formulario branco" data-envio="mensagem">
       <div class="campo"><label for="c-nome">Nome</label><input id="c-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
       <div class="dupla">
         <div class="campo"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>

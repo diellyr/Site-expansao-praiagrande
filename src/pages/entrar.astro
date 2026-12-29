@@ -21,7 +21,7 @@ const site = await Astro.locals.site();
         <button type="button" data-ir="esqueci" aria-pressed="false">Esqueci a senha</button>
       </div>
 
-      <form class="formulario" data-parte="entrar" data-login>
+      <form method="post" class="formulario" data-parte="entrar" data-login>
         <p class="guia">Para administradores, líderes e integrantes com acesso.</p>
         <div class="campo"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" /></div>
         <div class="campo">
@@ -31,7 +31,7 @@ const site = await Astro.locals.site();
         <div class="acoes"><button class="botao" type="submit">Entrar</button><p class="retorno" role="status" aria-live="polite"></p></div>
       </form>
 
-      <form class="formulario" data-parte="pedir-acesso" data-envio="acesso" hidden>
+      <form method="post" class="formulario" data-parte="pedir-acesso" data-envio="acesso" hidden>
         <p class="guia">É da mocidade ou da liderança? Peça o seu acesso e um administrador responde pelo contato que você deixar.</p>
         <div class="campo"><label for="a-nome">Nome completo</label><input id="a-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
         <div class="dupla">
@@ -45,7 +45,7 @@ const site = await Astro.locals.site();
         <Enviar botao="Pedir acesso" pronto="Pedido enviado." detalhe="Um administrador vai conferir e mandar a sua senha provisória pelo contato que você deixou." />
       </form>
 
-      <form class="formulario" data-parte="esqueci" data-envio="senha" hidden>
+      <form method="post" class="formulario" data-parte="esqueci" data-envio="senha" hidden>
         <p class="guia">Escreva o e-mail do seu acesso. Um administrador gera uma senha provisória e fala com você.</p>
         <div class="campo"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
         <Enviar botao="Pedir nova senha" pronto="Pedido enviado." detalhe="Se este e-mail tiver acesso, um administrador vai te passar uma senha nova." />

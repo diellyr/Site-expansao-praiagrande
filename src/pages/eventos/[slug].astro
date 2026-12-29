@@ -87,7 +87,7 @@ const dadosEstruturados = e && {
             <h2>Você vai?</h2>
             <p class="guia">Avise que você vem. Isso ajuda a equipe a preparar tudo para receber a mocidade.</p>
           </div>
-          <form class="formulario" data-envio="presenca">
+          <form method="post" class="formulario" data-envio="presenca">
             <input type="hidden" name="evento_id" value={e.id} />
             <div class="campo"><label for="p-nome">Seu nome</label><input id="p-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
             <div class="dupla">

@@ -31,7 +31,11 @@ function ler(form: HTMLFormElement): Record<string, Valor> {
   return dados;
 }
 
-/** Liga todos os formulários marcados com data-envio="tipo". */
+/**
+ * Liga todos os formulários marcados com data-envio="tipo".
+ * Escuta na fase de captura para chegar antes da transição entre páginas do Astro: ela trataria o
+ * envio como navegação, recarregando a tela e deixando os dados da pessoa no endereço.
+ */
 export function ligarFormularios() {
   document.addEventListener('submit', async (e) => {
     const form = e.target as HTMLFormElement;
@@ -61,5 +65,5 @@ export function ligarFormularios() {
     } finally {
       botao.disabled = false;
     }
-  });
+  }, { capture: true });
 }

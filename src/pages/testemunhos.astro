@@ -40,7 +40,7 @@ const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: strin
       <div class="guia" set:html={formatarTexto(c.texto)} />
       {!lista.length && <p class="guia"><strong>{c.vazio}</strong></p>}
     </div>
-    <form class="formulario" data-envio="testemunho">
+    <form method="post" class="formulario" data-envio="testemunho">
       <div class="campo"><label for="t-nome">Como você quer ser chamado</label><input id="t-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
       <div class="dupla">
         <div class="campo"><label for="t-igreja">Congregação</label><select id="t-igreja" name="congregacao_id"><option value="">Prefiro não dizer</option>{site.congregacoes().map((i) => <option value={i.id}>{i.nome}</option>)}</select></div>

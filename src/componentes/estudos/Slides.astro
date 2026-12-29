@@ -69,7 +69,7 @@ const maiorPalavra = (t: string) => Math.max(6, ...t.split(/\s+/).map((p) => p.l
         {s.tipo === 'capa' && s.botao && <button type="button" class="botao" data-adiante>{s.botao}</button>}
         {s.tipo === 'final' && (
           <>
-            <form class="formulario pergunta" data-envio="pergunta">
+            <form method="post" class="formulario pergunta" data-envio="pergunta">
               <input type="hidden" name="estudo" value={estudo} />
               <div class="campo"><label for="pergunta-anonima">Sua pergunta (ninguém vai saber quem enviou)</label><textarea id="pergunta-anonima" name="mensagem" required minlength="5" maxlength="1500" rows="3"></textarea></div>
               <slot name="enviar" />
