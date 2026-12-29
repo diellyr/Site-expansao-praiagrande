@@ -2,7 +2,7 @@ import { defineConfig } from 'cf/config';
 
 export default defineConfig({
   worker: {
-    name: 'expansao-praia-grande',
+    name: 'site-expansao-praiagrande',
     compatibilityDate: '2026-12-01',
   },
 });

@@ -1,7 +1,7 @@
 // Usado só quando a publicação roda `npx wrangler deploy` (padrão do painel da Cloudflare).
 // O build do Astro gera a pasta .cloudflare/output; a configuração principal fica em cloudflare.config.ts.
 {
-  "name": "expansao-praia-grande",
+  "name": "site-expansao-praiagrande",
   "main": ".cloudflare/output/v1/workers/default/bundle/entry.mjs",
   "compatibility_date": "2026-12-01",
   "no_bundle": true,
