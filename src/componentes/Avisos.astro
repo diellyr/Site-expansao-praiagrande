@@ -8,7 +8,7 @@ const { site } = Astro.props;
 const avisos = site.avisos().slice(0, 4);
 ---
 {avisos.length > 0 && (
-  <section class="faixa branco avisos" id="avisos">
+  <section class="faixa branco avisos" id="avisos" data-secao="avisos">
     <h2>{avisos.length > 1 ? 'Avisos' : 'Aviso'}</h2>
     <ul>
       {avisos.map((a) => (

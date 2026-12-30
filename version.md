@@ -18,6 +18,8 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.9.0 | 30/12/2026 | Tela Saúde do banco no painel: espaço usado no Supabase, quanto cresce, as maiores tabelas e um aviso se alguma ficar aberta. O banco se mede sozinho todo dia |
+| 2.8.0 | 30/12/2026 | Tela Observabilidade no painel: quantas pessoas visitam o site, de onde vêm, o que abrem e o que tocam, sem cookies e sem identificar ninguém |
 | 2.7.0 | 30/12/2026 | Qualquer pessoa cria a sua conta pelo site e só entra depois que um administrador aprova e escolhe a função: administrador, integrante ou uma de cada departamento. O que cada função acessa fica em Permissões |
 | 2.6.0 | 30/12/2026 | Festa no dia do aniversário: confetes por toda a tela quando o site abre e bexigas em volta do nome |
 | 2.5.1 | 30/12/2026 | As 12 vigílias de Santos de 2027 entraram na agenda, e o lugar dos eventos não repete mais a cidade |

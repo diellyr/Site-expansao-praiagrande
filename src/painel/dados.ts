@@ -178,7 +178,14 @@ export async function desfazer(registro: number | string) {
   invalidar();
 }
 
-export interface Resposta<T> { dados: T | undefined; erro: ErroDeDados | undefined; carregando: boolean; recarregar: () => void }
+export interface Resposta<T> {
+  dados: T | undefined;
+  erro: ErroDeDados | undefined;
+  carregando: boolean;
+  /** A última atualização não deu certo, e o que está na tela é de antes. */
+  desatualizado: boolean;
+  recarregar: () => void;
+}
 
 /** Lê uma lista e mantém a tela em dia quando ela muda. A chave começa sempre com o nome da tabela. */
 export function usarDados<T>(chave: string | null, buscar: () => Promise<T>): Resposta<T> {
@@ -195,7 +202,7 @@ export function usarDados<T>(chave: string | null, buscar: () => Promise<T>): Re
   }, [chave]);
   const recarregar = useCallback(() => { if (chave) { pegar(chave).velho = true; carregar(chave); redesenhar(); } }, [chave]);
   const g = chave ? memoria.get(chave) : undefined;
-  return { dados: g?.dados as T | undefined, erro: g?.dados === undefined ? g?.erro : undefined, carregando: Boolean(chave) && g?.dados === undefined && !g?.erro, recarregar };
+  return { dados: g?.dados as T | undefined, erro: g?.dados === undefined ? g?.erro : undefined, carregando: Boolean(chave) && g?.dados === undefined && !g?.erro, desatualizado: g?.dados !== undefined && Boolean(g.erro), recarregar };
 }
 
 /** Lista completa de uma tabela pequena, usada para escolher itens ligados. */

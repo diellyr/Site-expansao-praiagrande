@@ -38,6 +38,9 @@ O que cada função vê ou muda é ajustado em **Permissões**, tela por tela. S
 | Escolher o que cada função acessa | **Permissões** |
 | Atender quem esqueceu a senha | **Usuários**, aba **Pedidos**. Gere uma nova senha provisória |
 | Recuperar algo apagado | **Histórico**, botão **Desfazer** |
+| Saber quantas pessoas visitam o site, de onde vêm e o que procuram | **Observabilidade**. Começa só com os administradores. Para outra função ver, libere em **Permissões** |
+| Medir a procura de um cartaz ou de um link | Ponha `?utm_source=cartaz` no fim do endereço, com a palavra que quiser. Ela aparece em **Observabilidade**, no quadro **De onde as pessoas vêm** |
+| Ver se o banco está enchendo ou se alguma tabela ficou aberta | **Saúde do banco**, só para administradores |
 | Mudar contato, redes sociais, música e aparência no Google | **Configurações** |
 
 O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue **Deixar o Google mostrar o site** em Configurações. As páginas de integrantes e de aniversariantes ficam sempre de fora, para proteger os menores de idade.
@@ -84,6 +87,8 @@ Depois das migrações, faltam três passos em um projeto novo:
 
 Recomendado: em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**. O cadastro do site passa pela função `usuarios` e não depende dessa opção. Quem se cadastrasse por fora também nasceria esperando aprovação, mas sem o limite de envios.
 
+O próprio banco cuida de duas tarefas por dia, com a extensão `pg_cron`, que as migrações ligam: medir o espaço usado, às 3h, e apagar as visitas com mais de 13 meses, às 3h17. O horário da medição se muda em **Saúde do banco**.
+
 Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. Os aniversariantes ficam só no banco, sem cópia no código. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
 
 ## Rodar no computador
@@ -115,6 +120,7 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local. 
 | `src/pages` | As páginas do site, a entrada e o painel |
 | `src/componentes`, `src/estilos` | As peças visuais e o estilo |
 | `public/midia/capa`, `public/fontes` | A foto da capa em vários tamanhos, com um recorte para o celular, e as letras do site |
+| `src/scripts` | O que roda no navegador de quem visita: menu, formulários, festa e a contagem de visitas (`visitas.ts`) |
 | `src/painel` | O painel. `catalogo.ts` é a lista única de módulos: monta o menu, protege as telas e alimenta as permissões |
 | `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
 | `src/dominio` | Regras de datas, eventos, links e textos |

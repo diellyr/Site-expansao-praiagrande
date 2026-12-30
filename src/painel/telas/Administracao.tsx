@@ -309,7 +309,7 @@ export function Permissoes() {
                 <div key={m.chave} className="permissao" role="radiogroup" aria-labelledby={`p-${m.chave}`}>
                   <h3 id={`p-${m.chave}`}>{m.nome}</h3>
                   <p className="miudo">{n === 2 ? m.editar : n === 1 ? m.ver : 'Não aparece no painel'}</p>
-                  <div className="niveis">{NIVEIS.filter(([v]) => v !== 1 || !m.semVer).map(([v, rotulo]) => <label key={v} data-nivel={v}><input type="radio" name={`${papel}-${m.chave}`} checked={n === v} onChange={() => mudar(m.chave, v, m.nome)} /><span>{rotulo}</span></label>)}</div>
+                  <div className="niveis">{NIVEIS.filter(([v]) => !(v === 1 && m.semVer) && !(v === 2 && m.soVer)).map(([v, rotulo]) => <label key={v} data-nivel={v}><input type="radio" name={`${papel}-${m.chave}`} checked={n === v} onChange={() => mudar(m.chave, v, m.nome)} /><span>{rotulo}</span></label>)}</div>
                 </div>
               );
             })}

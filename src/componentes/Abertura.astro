@@ -37,7 +37,7 @@ const LARGA = 'max(100vw, 172vh)';
     <h1 id="abertura-titulo">{linhas.map((l) => <><span>{l.map((t) => (t.realce ? <em>{t.texto}</em> : t.texto))}</span>{' '}</>)}</h1>
     <p class="abertura-sobre">{colado}</p>
     <div class="abertura-acoes">
-      {botao && botaoUrl && <a class="botao" href={botaoUrl}>{botao}</a>}
+      {botao && botaoUrl && <a class="botao" href={botaoUrl} data-clique="cta">{botao}</a>}
       {filme && <a class="assistir" href="#filme" data-assistir><span class="assistir-icone"><Icone nome="tocar" /></span>{filme}</a>}
     </div>
   </div>

@@ -13,6 +13,8 @@ export interface Modulo {
   editar?: string;
   /** Módulos em que apenas ver não faz sentido. */
   semVer?: boolean;
+  /** Módulos em que não há nada para editar. */
+  soVer?: boolean;
 }
 
 /** Lista única de módulos: monta o menu, protege cada tela e alimenta a tela de permissões. */
@@ -36,10 +38,12 @@ export const MODULOS: Modulo[] = [
   { chave: 'ideias', nome: 'Banco de ideias', secao: 'Mocidade', ver: 'Envia ideias e lê as aprovadas', editar: 'Analisa, responde e publica' },
   { chave: 'mensagens', nome: 'Mensagens', secao: 'Mocidade', ver: 'Lê as mensagens e pedidos de oração', editar: 'Lê, anota e arquiva' },
   { chave: 'midias', nome: 'Biblioteca de mídia', secao: 'Administração', ver: '', editar: 'Envia e troca fotos, músicas e arquivos', semVer: true },
+  { chave: 'observabilidade', nome: 'Observabilidade', secao: 'Administração', ver: 'Vê quantas pessoas visitam o site e o que elas procuram', soVer: true },
   { chave: 'usuarios', nome: 'Usuários', secao: 'Administração', soAdmin: true },
   { chave: 'permissoes', nome: 'Permissões', secao: 'Administração', soAdmin: true },
   { chave: 'configuracoes', nome: 'Configurações', secao: 'Administração', soAdmin: true },
   { chave: 'historico', nome: 'Histórico', secao: 'Administração', soAdmin: true },
+  { chave: 'saude', nome: 'Saúde do banco', secao: 'Administração', soAdmin: true },
 ];
 
 export const SECOES = ['Site', 'Mocidade', 'Administração'] as const;

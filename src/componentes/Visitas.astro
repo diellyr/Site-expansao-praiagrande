@@ -1,0 +1,9 @@
+---
+/** Marca a página para entrar na contagem de visitas (scripts/visitas.ts). Endereços que não existem contam todos juntos. */
+interface Props { naoEncontrada: boolean }
+---
+<i hidden data-visitas={Astro.props.naoEncontrada ? '/404' : ''}></i>
+
+<script>
+  import '../scripts/visitas';
+</script>

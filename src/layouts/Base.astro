@@ -11,6 +11,7 @@ import TelaVideo from '../componentes/TelaVideo.astro';
 import Visor from '../componentes/Visor.astro';
 import Blocos from '../componentes/Blocos.astro';
 import Festa from '../componentes/Festa.astro';
+import Visitas from '../componentes/Visitas.astro';
 
 interface Props {
   site: Site;
@@ -35,6 +36,8 @@ const capa = new URL(imagem ? urlMidia(imagem, 1200) : config.imagem_compartilha
 const canonica = new URL(Astro.url.pathname, Astro.url).href;
 const { previaDaFesta } = Astro.locals;
 const festa = caminho !== '/entrar' && (previaDaFesta || site.proximoAniversario()?.hoje);
+// Quem cuida do site, a prévia do painel e a página de entrada não contam como visita.
+const contaVisita = caminho !== '/entrar' && !Astro.locals.editando && !Astro.url.searchParams.has('previa');
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -82,6 +85,7 @@ const festa = caminho !== '/entrar' && (previaDaFesta || site.proximoAniversario
     <TelaVideo />
     <Visor />
     {festa && <Festa />}
+    {contaVisita && <Visitas naoEncontrada={Astro.response.status === 404} />}
     {Astro.locals.editando && !Astro.url.searchParams.has('previa') && <a class="editar-aqui botao" href={editar} data-astro-reload>Editar esta página</a>}
   </body>
 </html>

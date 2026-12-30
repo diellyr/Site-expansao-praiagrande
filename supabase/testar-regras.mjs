@@ -384,6 +384,41 @@ conferir('o último admin não sai do cargo', barrou(await mudar(admin, `perfis?
 conferir('o último admin não é excluído', (await servico('DELETE', `/auth/v1/admin/users/${admin.id}`)).status >= 400);
 for (const a of admins) await servico('PATCH', `/rest/v1/perfis?id=eq.${a.id}`, { papel: 'admin' });
 
+// ------------------------------------------------------------------ visitas ao site e saúde do banco
+
+const daVisita = { visitor: crypto.randomUUID(), session: crypto.randomUUID() };
+const registrar = (p, eventos, resto = {}) => rpc(p, 'analytics_track', { p: { ...daVisita, events: eventos, visible_ms: 5000, device: 'mobile', browser: 'Chrome', os: 'Android', ...resto } });
+const visitas = (p) => rpc(p, 'analytics_summary', { p_from: new Date(Date.now() - 3600e3).toISOString(), p_to: new Date(Date.now() + 60e3).toISOString() });
+const contadas = async (p) => { const k = (await visitas(p)).dados?.kpis; return k && `${k.sessions} visitas, ${k.pageviews} páginas`; };
+const inicio = (await visitas(admin)).dados.kpis;
+const comUmaAMais = `${inicio.sessions + 1} visitas, ${inicio.pageviews + 1} páginas`;
+conferir('visitante registra a visita e não recebe nada de volta', await registrar(anonimo, [{ event: 'pageview', path: '/regras' }]).then((r) => r.status < 300 && !r.dados) && (await contadas(admin)) === comUmaAMais);
+conferir('visita sem página aberta, com código torto ou com endereço estranho é ignorada sem erro', (await Promise.all([
+  registrar(anonimo, [{ event: 'click', path: '/', target: 'cta' }], { session: crypto.randomUUID() }), registrar(anonimo, [{ event: 'pageview', path: '/' }], { session: 'x' }),
+  registrar(anonimo, [{ event: 'pageview', path: 'https://outro.site/' }], { session: crypto.randomUUID() }), rpc(anonimo, 'analytics_track', { p: 'x' }),
+])).every((r) => r.status < 300) && (await contadas(admin)) === comUmaAMais);
+conferir('ninguém mexe na visita de outro navegador', (await registrar(anonimo, [{ event: 'pageview', path: '/regras' }], { visitor: crypto.randomUUID() })).status < 300 && (await contadas(admin)) === comUmaAMais);
+conferir('visitante não vê os números', barrou(await visitas(anonimo)));
+for (const p of [membro, lia, pendente, bloqueado, provisoria]) conferir(`${p.nome} não vê os números sem permissão`, (await visitas(p)).status === 403);
+await liberar(adore, { observabilidade: 1 });
+conferir('função com permissão vê os números', (await contadas(lia)) === comUmaAMais && (await visitas(davi)).status === 403);
+conferir('as tabelas das visitas não estão na internet', (await Promise.all([anonimo, membro, admin].flatMap((p) => ['analytics_sessions', 'analytics_events', 'measurements', 'run_log'].map((t) => chamar('GET', `/rest/v1/${t}?limit=1`, { token: p?.token }))))).every((r) => r.status === 404));
+
+const horario = (p, acao, h, m) => rpc(p, `db_health_${acao}_schedule`, { p_hour: h, p_minute: m });
+for (const p of [anonimo, membro, lia, pendente, bloqueado, provisoria]) {
+  const respostas = await Promise.all([rpc(p, 'db_health_get_report'), rpc(p, 'db_health_run_now'), horario(p, 'add', 4, 44), horario(p, 'remove', 3, 0)]);
+  conferir(`${p?.nome ?? 'visitante'} não vê nem mexe na saúde do banco`, respostas.every((r) => r.status === 403 || r.status === 401), JSON.stringify(respostas.map((r) => r.status)));
+}
+const medida = await rpc(admin, 'db_health_run_now');
+const saude = (await rpc(admin, 'db_health_get_report')).dados;
+conferir('administrador mede o banco e vê o resultado', medida.dados?.ok === true && saude.latest.dbSizeBytes > 0 && saude.lastAttempt.status === 'success');
+conferir('nenhuma tabela da internet está sem regra de acesso', saude.latest.securityFindings.length === 0, JSON.stringify(saude.latest.securityFindings));
+const horarios = saude.schedules.length;
+conferir('administrador inclui um horário, sem repetir', (await horario(admin, 'add', 4, 44)).dados.length === horarios + 1 && (await horario(admin, 'add', 4, 44)).dados.length === horarios + 1);
+conferir('horário que não existe não entra', barrou(await horario(admin, 'add', 24, 0)) && barrou(await horario(admin, 'add', 3, 60)));
+conferir('administrador tira o horário', (await horario(admin, 'remove', 4, 44)).dados.length === horarios);
+if (horarios === 1) conferir('o último horário não sai', barrou(await horario(admin, 'remove', saude.schedules[0].hour, saude.schedules[0].minute)));
+
 // Trocar a senha provisória libera a conta
 await chamar('PUT', '/auth/v1/user', { token: provisoria.token, corpo: { password: 'Outra-senha-2' } });
 conferir('trocar a senha provisória libera o acesso', (await rpc(provisoria, 'meu_acesso')).dados.perfil.precisa_trocar_senha === false && (await quantos(provisoria, 'perfis')) > 1);

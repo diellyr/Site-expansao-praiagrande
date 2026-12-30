@@ -37,9 +37,9 @@ const { config } = site;
   <Aniversario site={site} />
   <Avisos site={site} />
 
-  <section class="faixa papel" id="palavra"><VersiculoVivo texto={c.versiculo_texto} referencia={c.versiculo_ref} /></section>
+  <section class="faixa papel" id="palavra" data-secao="palavra"><VersiculoVivo texto={c.versiculo_texto} referencia={c.versiculo_ref} /></section>
 
-  <section class="quem papel" id="quem-somos">
+  <section class="quem papel" id="quem-somos" data-secao="quem-somos">
     <div class="quem-foto"><Foto midia={site.midia(c.quem_midia)} tamanhos="(max-width: 899px) 90vw, 52vw" largura={1600} /></div>
     <div class="quem-texto">
       <h2>{c.quem_titulo}</h2>
@@ -48,7 +48,7 @@ const { config } = site;
     </div>
   </section>
 
-  <section class="faixa preto" id="eventos">
+  <section class="faixa preto" id="eventos" data-secao="eventos">
     <div class="cabeca lado">
       <h2>{c.eventos_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.eventos_texto)} />
@@ -63,7 +63,7 @@ const { config } = site;
     </div>
   </section>
 
-  <section class="faixa papel igrejas" id="congregacoes">
+  <section class="faixa papel igrejas" id="congregacoes" data-secao="congregacoes">
     <div class="igrejas-texto">
       <h2>{c.congregacoes_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.congregacoes_texto)} />
@@ -75,7 +75,7 @@ const { config } = site;
     <div class="igrejas-mapa"><Mapa congregacoes={igrejas} /></div>
   </section>
 
-  <section class="preto noite pessoas" id="pessoas">
+  <section class="preto noite pessoas" id="pessoas" data-secao="pessoas">
     <div class="faixa">
       <div class="cabeca lado">
         <h2>{c.pessoas_titulo}</h2>
@@ -91,7 +91,7 @@ const { config } = site;
     <div class="acoes pessoas-pe"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
   </section>
 
-  <section class="preto filme" id="filme">
+  <section class="preto filme" id="filme" data-secao="filme">
     <div class="filme-tela" data-filme>
       <video src={config.filme_url} poster={config.filme_capa} preload="none" playsinline aria-label={`Filme da marca ${config.nome}`}></video>
       <button class="assistir" type="button"><span class="assistir-icone"><Icone nome="tocar" /></span>Assistir ao filme</button>
@@ -103,7 +103,7 @@ const { config } = site;
     </div>
   </section>
 
-  <section class="faixa papel" id="videos">
+  <section class="faixa papel" id="videos" data-secao="videos">
     <div class="cabeca lado">
       <h2>{c.videos_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.videos_texto)} />
@@ -114,7 +114,7 @@ const { config } = site;
     <div class="depois"><Siga href="/videos">Todos os vídeos</Siga></div>
   </section>
 
-  <section class="faixa branco" id="aprendizado">
+  <section class="faixa branco" id="aprendizado" data-secao="aprendizado">
     <div class="cabeca lado">
       <h2>{c.aprendizado_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.aprendizado_texto)} />
@@ -126,7 +126,7 @@ const { config } = site;
     </ul>
   </section>
 
-  <section class="participe" id="participe">
+  <section class="participe" id="participe" data-secao="participe">
     <div class="preto">
       <h2>{c.testemunhos_titulo}</h2>
       <p class="guia">{c.testemunhos_texto}</p>
@@ -143,7 +143,7 @@ const { config } = site;
     </div>
   </section>
 
-  <section class="faixa papel fale">
+  <section class="faixa papel fale" data-secao="fale">
     <h2>{c.contato_titulo}</h2>
     <div>
       <p class="guia">{c.contato_texto}</p>

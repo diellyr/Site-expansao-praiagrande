@@ -15,7 +15,9 @@ import { Lista } from './telas/Lista';
 import { Mensagens } from './telas/Mensagens';
 import { Menu } from './telas/Menu';
 import { Avisos, Escalas, Ideias } from './telas/Mocidade';
+import { Observabilidade } from './telas/Observabilidade';
 import { Perfil, TrocarSenha } from './telas/Perfil';
+import { SaudeDoBanco } from './telas/SaudeDoBanco';
 import { Botao, BotaoIcone, Cabecalho, Confirmacao, Icone, Recados, Vazio } from './ui';
 
 const Marca = () => <span className="palavra" role="img" aria-label="Expansão Praia Grande" dangerouslySetInnerHTML={{ __html: palavra }} />;
@@ -172,6 +174,8 @@ function Tela() {
   if (modulo === 'permissoes') return <Permissoes />;
   if (modulo === 'configuracoes') return <Configuracoes />;
   if (modulo === 'historico') return <Historico />;
+  if (modulo === 'observabilidade') return <Observabilidade />;
+  if (modulo === 'saude') return <SaudeDoBanco />;
   if (modulo === 'grupos' && !id) return <Grupos />;
   if (modulo === 'grupos' && id !== 'novo' && !(acao === 'editar' && nivel === 2)) return <Mural id={id} />;
   if (nivel === 1 && modulo === 'escalas') return <Escalas />;

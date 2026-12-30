@@ -18,7 +18,11 @@ async function mandar(caminho: string, corpo: unknown): Promise<Response> {
 /** Envia um formulário público. O banco valida tudo de novo e limita a quantidade de envios. */
 export async function enviar(tipo: string, dados: Record<string, Valor>): Promise<void> {
   const resposta = await mandar('/rest/v1/rpc/enviar', { p_tipo: tipo, p_dados: dados });
-  if (resposta.ok) return;
+  if (resposta.ok) {
+    // Para a contagem de visitas: só o tipo do formulário, nunca o que foi escrito.
+    document.dispatchEvent(new CustomEvent('obs:conversion', { detail: { target: tipo } }));
+    return;
+  }
   const erro = await resposta.json().catch(() => ({}));
   throw new Error(erro.code === 'P0001' && erro.message ? erro.message : 'Não consegui enviar agora. Tente de novo em alguns minutos.');
 }

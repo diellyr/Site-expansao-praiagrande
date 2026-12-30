@@ -15,7 +15,7 @@ const mapa = e && mapaDoEvento(e, site);
 const acontecendo = e ? Date.parse(e.inicio) <= Date.now() : false;
 const quando = e ? `${diaDaSemana(e.inicio)}, ${faixaDeHorario(e.inicio, e.fim)}` : '';
 ---
-<section class:list={['proximo preto noite', { comprido: titulo.length > 26, 'sem-encontro': !e }]} aria-labelledby="proximo-titulo">
+<section class:list={['proximo preto noite', { comprido: titulo.length > 26, 'sem-encontro': !e }]} aria-labelledby="proximo-titulo" data-secao="proximo">
   {e && d ? (
     <Fragment>
       <time class="proximo-data" datetime={e.inicio}>
