@@ -1,0 +1,33 @@
+---
+/**
+ * Bexigas em volta de um nome, no dia do aniversário. Vai dentro do elemento com a classe "festejado", que reserva o
+ * espaço ao redor do texto para elas. São enfeite: não passam por cima do nome, não são lidas nem recebem toque.
+ */
+const VERMELHA = '#e5383b', AZUL = '#1f78e0', VERDE = '#0fa36b', ROSA = '#f4549a', ROXA = '#7c4ddb', CLARA = 'var(--bexiga-clara)';
+// [lugar, tamanho, cor, inclinação]
+const BEXIGAS = [
+  ['left:15%;top:0.85rem', 1, VERMELHA, -12], ['left:33%;top:0', 1.12, AZUL, -5], ['left:51%;top:0.6rem', 0.95, CLARA, 2],
+  ['left:69%;top:-0.05rem', 1.1, ROSA, 6], ['left:86%;top:0.9rem', 1, VERDE, 13],
+  ['left:4%;top:32%', 1.12, ROXA, -14], ['left:96%;top:32%', 1.12, CLARA, 14],
+  ['left:9%;top:59%', 0.95, VERDE, -26], ['left:91%;top:59%', 0.95, AZUL, 26],
+  ['left:30%;top:calc(100% - 3.2rem)', 0.9, ROSA, -16], ['left:70%;top:calc(100% - 3.1rem)', 0.9, VERMELHA, 17],
+] as const;
+---
+<span class="bexigas" data-bexigas aria-hidden="true">
+  {BEXIGAS.map(([lugar, tamanho, cor, giro], i) => <svg style={`${lugar};color:${cor};--t:${tamanho};--giro:${giro}deg;--i:${i}`}><use href="#bexiga" /></svg>)}
+</span>
+
+<style is:global>
+  .festejado { --bexiga: 2.125rem; --bexiga-clara: var(--ouro); position: relative; width: fit-content; min-width: min(100%, 17rem); max-width: 100%; padding: 3.8rem 3.75rem 3.4rem; text-align: center; }
+  .festejado p { justify-content: center; }
+  .ouro .festejado { --bexiga-clara: #fff; }
+  .bexigas { position: absolute; inset: 0; pointer-events: none; }
+  .bexigas svg { position: absolute; width: calc(var(--bexiga) * var(--t)); height: calc(var(--bexiga) * var(--t) * 1.65); margin-left: calc(var(--bexiga) * var(--t) / -2); overflow: visible; transform: rotate(var(--giro)); transform-origin: 50% 100%; }
+  .bexigas[data-pulando] svg { animation: bexiga 4.2s ease-in-out calc(var(--i) * 0.07s); }
+  @keyframes bexiga {
+    12% { transform: translateY(-0.6rem) rotate(calc(var(--giro) + 7deg)) scale(1.07); }
+    30% { transform: translateY(0.1rem) rotate(calc(var(--giro) - 6deg)); }
+    50% { transform: translateY(-0.4rem) rotate(calc(var(--giro) + 5deg)); }
+    74% { transform: rotate(calc(var(--giro) - 3deg)); }
+  }
+</style>

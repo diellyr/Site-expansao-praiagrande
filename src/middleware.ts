@@ -8,6 +8,7 @@ export const onRequest = defineMiddleware(async (contexto, seguir) => {
   const interno = /^\/(painel|entrar)(\/|$)/.test(url.pathname);
 
   locals.editando = cookies.get('expansao-editando')?.value === '1';
+  locals.previaDaFesta = locals.editando && url.searchParams.has('festa');
   let site: Promise<Site> | undefined;
   locals.site = () => {
     const ctx = (locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;

@@ -84,8 +84,8 @@
 .busca { position: relative; flex: 1 1 14rem; max-width: 24rem; }
 .busca .icone { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--cinza); pointer-events: none; }
 .busca input { width: 100%; min-height: 2.6rem; padding: 0.45rem 0.8rem 0.45rem 2.6rem; border: 1.5px solid rgb(12 12 11 / 0.35); background: var(--branco); border-radius: var(--canto); }
-.ferramentas select { min-height: 2.6rem; padding: 0.4rem 2rem 0.4rem 0.75rem; border: 1.5px solid rgb(12 12 11 / 0.35); background: var(--branco); border-radius: var(--canto); max-width: 100%; }
-.busca input:focus, .ferramentas select:focus { outline: 3px solid var(--ouro); border-color: var(--preto); }
+:is(.ferramentas, .funcao) select { min-height: 2.6rem; padding: 0.4rem 2rem 0.4rem 0.75rem; border: 1.5px solid rgb(12 12 11 / 0.35); background: var(--branco); border-radius: var(--canto); max-width: 100%; }
+.busca input:focus, :is(.ferramentas, .funcao) select:focus { outline: 3px solid var(--ouro); border-color: var(--preto); }
 
 /* ---------------------------------------------------------------- botões */
 .painel .botao { gap: 0.6rem; min-height: 2.85rem; padding: 0.55rem 1.5rem; font-size: 1rem; }
@@ -404,7 +404,7 @@ button.linha[disabled] { cursor: default; }
 .minha-escala[data-resposta='pendente'] { box-shadow: inset 0 0 0 2px var(--ouro); }
 .responder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.75rem; }
 .avisos, .ideias { display: grid; gap: 4px; }
-.aviso-cartao, .ideia, .pedidos > li { padding: 1.35rem 1.25rem; border-radius: var(--canto); background: var(--branco); display: grid; gap: 0.6rem; }
+.aviso-cartao, .ideia, .pedidos > li { padding: 1.35rem 1.25rem; border-radius: var(--canto); background: var(--branco); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .aviso-cartao[data-fixado] { box-shadow: inset 0 0 0 2px var(--ouro); }
 :is(.aviso-cartao, .ideia, .pedidos, .mensagem, .escala, .recado-mural) .texto { font-size: 1.0625rem; }
 .ideia header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
@@ -446,7 +446,16 @@ button.linha[disabled] { cursor: default; }
 .credencial { display: grid; gap: 1rem; padding: 1.25rem; border-radius: var(--canto); background: var(--ouro); }
 .credencial dt { font-weight: 600; font-size: 0.9375rem; }
 .credencial dd { font-size: 1.375rem; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
-.pedidos { display: grid; gap: 4px; }
+.pedidos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.pedidos > li { gap: 1.1rem; }
+.pedidos .campos { padding-top: 1.1rem; border-top: 1px solid var(--linha); }
+.guia-lista { max-width: 44rem; margin: -0.25rem 0 0.9rem; color: var(--texto-2); text-wrap: pretty; }
+.ficha { display: grid; gap: 0.75rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); max-width: 46rem; }
+.ficha dt { color: var(--texto-2); font-size: 0.9375rem; }
+.ficha dd { font-weight: 620; overflow-wrap: anywhere; }
+.ficha a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.funcao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+.funcao p { flex: 1 1 20rem; max-width: 40rem; color: var(--texto-2); text-wrap: pretty; }
 .permissoes { margin-top: 2.25rem; }
 .permissoes > h2 { margin-bottom: 0.75rem; }
 .permissao { display: grid; gap: 0.15rem 2rem; align-items: center; padding: 0.95rem 1.25rem; border-radius: var(--canto); background: var(--branco); }
@@ -468,7 +477,7 @@ button.linha[disabled] { cursor: default; }
 .registro-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; min-height: 2.6rem; }
 .registro time { flex: none; width: 3.4rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
 .registro p { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; } .registro p small { color: var(--texto-2); font-size: 0.9375rem; margin-left: 0.35rem; }
-.registro[data-desfeito] p { opacity: 0.55; }
+.registro[data-desfeito] p { color: var(--texto-2); }
 .mudancas { display: grid; gap: 0.6rem; padding: 0.75rem 0 0.75rem 4.4rem; font-size: 0.9688rem; }
 .mudancas dt { font-weight: 640; } .mudancas dt::first-letter { text-transform: uppercase; }
 .mudancas dd { display: grid; gap: 0.15rem; overflow-wrap: anywhere; }

@@ -18,5 +18,5 @@ minimum_password_length = 8
 file_size_limit = "50MiB"
 
 [functions.usuarios]
-# A função confere sozinha quem está chamando (precisa ser administrador).
+# Criar a própria conta é aberto. Para o resto, a função confere sozinha se quem chamou é administrador.
 verify_jwt = false

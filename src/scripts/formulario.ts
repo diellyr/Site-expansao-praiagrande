@@ -2,22 +2,33 @@ import { SUPABASE_CHAVE, SUPABASE_URL } from '../config/supabase';
 
 type Valor = string | number | boolean | null;
 
-/** Envia um formulário público. O banco valida tudo de novo e limita a quantidade de envios. */
-export async function enviar(tipo: string, dados: Record<string, Valor>): Promise<void> {
-  let resposta: Response;
+async function mandar(caminho: string, corpo: unknown): Promise<Response> {
   try {
-    resposta = await fetch(`${SUPABASE_URL}/rest/v1/rpc/enviar`, {
+    return await fetch(`${SUPABASE_URL}${caminho}`, {
       method: 'POST',
       headers: { apikey: SUPABASE_CHAVE, 'content-type': 'application/json' },
-      body: JSON.stringify({ p_tipo: tipo, p_dados: dados }),
+      body: JSON.stringify(corpo),
       signal: AbortSignal.timeout(15000),
     });
   } catch {
     throw new Error('Não consegui enviar. Confira a sua internet e tente de novo.');
   }
+}
+
+/** Envia um formulário público. O banco valida tudo de novo e limita a quantidade de envios. */
+export async function enviar(tipo: string, dados: Record<string, Valor>): Promise<void> {
+  const resposta = await mandar('/rest/v1/rpc/enviar', { p_tipo: tipo, p_dados: dados });
   if (resposta.ok) return;
   const erro = await resposta.json().catch(() => ({}));
   throw new Error(erro.code === 'P0001' && erro.message ? erro.message : 'Não consegui enviar agora. Tente de novo em alguns minutos.');
+}
+
+/** Cria a conta de quem preencheu. Ela nasce esperando a aprovação de um administrador. */
+export async function criarConta(dados: Record<string, unknown>): Promise<void> {
+  const resposta = await mandar('/functions/v1/usuarios', { acao: 'cadastrar', ...dados });
+  if (resposta.ok) return;
+  const { erro } = await resposta.json().catch(() => ({}));
+  throw new Error(erro ?? 'Não consegui criar a conta agora. Tente de novo em alguns minutos.');
 }
 
 function ler(form: HTMLFormElement): Record<string, Valor> {

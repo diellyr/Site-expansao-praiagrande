@@ -21,7 +21,7 @@ export function CartaoAviso({ aviso: a, departamento }: { aviso: Linha; departam
     <article className="aviso-cartao" data-fixado={a.fixado || undefined}>
       <h3>{a.titulo}</h3>
       {a.texto && <Texto>{a.texto}</Texto>}
-      <p className="miudo">{dataPorExtenso(a.criado_em)}{departamento && ` · ${departamento}`}{a.visibilidade === 'lideres' && ' · só líderes'}</p>
+      <p className="miudo">{dataPorExtenso(a.criado_em)}{departamento && ` · ${departamento}`}{a.visibilidade === 'departamentos' && ' · só departamentos'}</p>
     </article>
   );
 }

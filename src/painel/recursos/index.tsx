@@ -5,7 +5,7 @@ import { textoPuro } from '../../dominio/texto';
 import type { TipoEstudo } from '../../dominio/tipos';
 import { idYoutube } from '../../dominio/youtube';
 import { banco } from '../cliente';
-import { listar, type Linha } from '../dados';
+import { invalidar, listar, type Linha } from '../dados';
 import type { Campo, Grupo, Valores } from '../formulario/tipos';
 import { ColocarNoMenu, EquipeDoDepartamento, FotosDoAlbum, PerguntasDoQuiz, PessoasDaEscala, PresencasDoEvento } from './Extras';
 import { SITUACAO_DA_IDEIA } from '../telas/Mocidade';
@@ -123,7 +123,7 @@ const congregacoes: Recurso = {
 };
 
 const departamentos: Recurso = {
-  modulo: 'departamentos', proximo: 'Depois de salvar, você monta a equipe.', tabela: 'departamentos', um: 'este departamento', novo: 'Novo departamento', salvo: 'Departamento salvo.',
+  modulo: 'departamentos', proximo: 'Depois de salvar, você monta a equipe. Ele também ganha uma função em Permissões.', tabela: 'departamentos', um: 'este departamento', novo: 'Novo departamento', salvo: 'Departamento salvo.',
   texto: 'A página de cada departamento e a equipe que serve nele.', vazio: 'Cadastre o primeiro departamento.',
   ordem: [['ordem', true], ['nome', true]], ordenavel: true,
   busca: (l) => ler(l, 'nome', 'lema'),
@@ -142,7 +142,10 @@ const departamentos: Recurso = {
   ],
   padrao: () => ({ nome: '', lema: '', descricao: '', pai_id: null, versiculo_texto: '', versiculo_ref: '', palavras_de_jesus: false, logo: '', logo_id: null, capa_id: null, publicado: true, slug: '' }),
   nomeDe: (l) => l.nome, site: (l) => (l.publicado ? `/departamentos/${l.slug}` : null),
-  podeEditar: (l, a) => a.nivel('departamentos') === 1 && a.lidera(l.id),
+  podeEditar: (l, a) => a.cuidaDe(l.id),
+  antesDeExcluir: async () => 'A função dele e as permissões dela também saem.',
+  // O departamento novo ganha uma função, com as permissões dela.
+  depoisDeSalvar: async (_, antes) => { if (!antes) invalidar('permissoes'); },
   Extras: EquipeDoDepartamento,
 };
 
@@ -178,7 +181,8 @@ const esteMes = () => local(new Date()).mes;
 
 const aniversariantes: Recurso = {
   modulo: 'aniversariantes', tabela: 'aniversariantes', um: 'este aniversariante', novo: 'Novo aniversariante', salvo: 'Aniversariante salvo.',
-  texto: 'No dia, o nome aparece na página inicial. O mês inteiro fica na página Aniversariantes. Basta o dia e o mês: a lista vale para todos os anos.',
+  texto: 'No dia, o site abre com confetes e o nome aparece na página inicial com bexigas em volta. O mês inteiro fica na página Aniversariantes. Basta o dia e o mês: a lista vale para todos os anos.',
+  verNoSite: { rotulo: 'Ver a festa', endereco: '/?festa' },
   vazio: 'Cadastre o primeiro aniversariante.',
   ordem: [['mes', true], ['dia', true], ['nome', true]], refs: ['congregacoes'],
   parte: (l) => nomeDoMes(l.mes),
@@ -303,7 +307,7 @@ const paginas: Recurso = {
   Extras: ColocarNoMenu,
 };
 
-const QUEM_VE: Record<string, string> = { site: 'Todos, no site', integrantes: 'Integrantes e líderes', lideres: 'Só líderes' };
+const QUEM_VE: Record<string, string> = { site: 'Todos, no site', integrantes: 'Quem tem conta', departamentos: 'Só departamentos' };
 const avisos: Recurso = {
   modulo: 'avisos', tabela: 'avisos', um: 'este aviso', novo: 'Novo aviso', salvo: 'Aviso salvo.',
   texto: 'Recados para o site inteiro ou só para quem entra no painel.', vazio: 'Escreva o primeiro recado para a mocidade.',
@@ -319,8 +323,8 @@ const avisos: Recurso = {
     {
       titulo: 'Quem recebe',
       campos: [
-        { nome: 'visibilidade', rotulo: 'Quem vê', tipo: 'escolha', opcoes: [['site', 'Todos', 'Aparece na página inicial do site'], ['integrantes', 'Integrantes e líderes', 'Só depois de entrar no painel'], ['lideres', 'Só líderes', 'Só líderes e administradores']] },
-        { nome: 'departamento_id', rotulo: 'Departamento', tipo: 'relacao', tabela: 'departamentos', vazio: 'Todos os departamentos', quando: (v) => v.visibilidade === 'integrantes', ajuda: 'Líderes veem os avisos de todos os departamentos.' },
+        { nome: 'visibilidade', rotulo: 'Quem vê', tipo: 'escolha', opcoes: [['site', 'Todos', 'Aparece na página inicial do site'], ['integrantes', 'Quem tem conta', 'Só depois de entrar no painel'], ['departamentos', 'Só departamentos', 'Quem tem a função de algum departamento']] },
+        { nome: 'departamento_id', rotulo: 'Departamento', tipo: 'relacao', tabela: 'departamentos', vazio: 'Para todos', quando: (v) => v.visibilidade === 'integrantes', ajuda: 'Escolha um para o aviso chegar só a quem é dele.' },
         { nome: 'fixado', rotulo: 'Manter no alto da lista', tipo: 'sim_nao' }, { nome: 'expira_em', rotulo: 'Sai do ar em', tipo: 'datahora', largura: 'meia', ajuda: 'Deixe vazio para ficar até você tirar.' }, { nome: 'publicado', rotulo: 'Aviso no ar', tipo: 'sim_nao' },
       ],
     },
@@ -337,7 +341,7 @@ const materiais: Recurso = {
   busca: (l) => ler(l, 'titulo', 'categoria', 'descricao', 'arquivo_nome'),
   linha: (l, nome) => ({
     titulo: l.titulo, detalhe: [l.categoria, nome('departamentos', l.departamento_id), l.arquivo ? l.arquivo_nome : l.url.replace(/^https?:\/\/(www\.)?([^/]+).*/, '$2')].filter(Boolean).join(' · '),
-    marcas: [...(l.nivel_minimo === 'integrante' ? [] : [{ texto: l.nivel_minimo === 'lider' ? 'Líderes' : 'Administradores', tom: 'preto' as const }]), ...seFora(l)],
+    marcas: [...(l.nivel_minimo === 'integrante' ? [] : [{ texto: l.nivel_minimo === 'admin' ? 'Administradores' : 'Só departamentos', tom: 'preto' as const }]), ...seFora(l)],
   }),
   grupos: (_, acesso) => [
     { titulo: 'O material', campos: [{ nome: 'titulo', rotulo: 'Título', tipo: 'texto', max: 160, obrigatorio: true }, { nome: 'descricao', rotulo: 'Descrição', tipo: 'paragrafo', linhas: 3 }, { nome: 'categoria', rotulo: 'Assunto', tipo: 'texto', max: 60, exemplo: 'Cifras', largura: 'meia' }] },
@@ -345,8 +349,9 @@ const materiais: Recurso = {
     {
       titulo: 'Quem vê',
       campos: [
-        { nome: 'nivel_minimo', rotulo: 'Liberado para', tipo: 'escolha', opcoes: [['integrante', 'Integrantes e líderes'], ['lider', 'Só líderes'], ...(acesso.admin ? [['admin', 'Só administradores'] as [string, string]] : [])] },
-        { nome: 'departamento_id', rotulo: 'Departamento', tipo: 'relacao', tabela: 'departamentos', vazio: 'Todos os departamentos', quando: (v) => v.nivel_minimo === 'integrante' }, { nome: 'publicado', rotulo: 'Material liberado', tipo: 'sim_nao' },
+        { nome: 'nivel_minimo', rotulo: 'Liberado para', tipo: 'escolha', opcoes: [['integrante', 'Quem tem conta'], ['departamento', 'Só departamentos'], ...(acesso.admin ? [['admin', 'Só administradores'] as [string, string]] : [])] },
+        { nome: 'departamento_id', rotulo: 'Departamento', tipo: 'relacao', tabela: 'departamentos', vazio: 'Para todos', quando: (v) => v.nivel_minimo === 'integrante', filtro: (l) => acesso.admin || acesso.departamentos.some((d) => d.id === l.id), ajuda: 'Escolha um para só quem é dele, e os administradores, abrirem o material.' },
+        { nome: 'publicado', rotulo: 'Material liberado', tipo: 'sim_nao' },
       ],
     },
   ],

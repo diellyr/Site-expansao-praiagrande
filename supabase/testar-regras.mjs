@@ -2,7 +2,7 @@
 //
 //   npx supabase start && SUPABASE_URL=... SUPABASE_CHAVE=... SERVICO=... node supabase/testar-regras.mjs
 //
-// Cria e apaga contas de teste: por segurança, só roda em localhost.
+// Cria e apaga contas de teste: por segurança, só roda em localhost. A função "usuarios" precisa estar no ar (npx supabase start já liga).
 const { SUPABASE_URL, SUPABASE_CHAVE, SERVICO } = process.env;
 if (!/127\.0\.0\.1|localhost/.test(SUPABASE_URL ?? '')) throw new Error('Este teste só roda na cópia local do banco.');
 
@@ -47,20 +47,23 @@ const mudar = (p, filtro, corpo) => chamar('PATCH', `/rest/v1/${filtro}`, { toke
 const apagar = (p, filtro) => chamar('DELETE', `/rest/v1/${filtro}`, { token: p?.token });
 const rpc = (p, nome, corpo = {}) => chamar('POST', `/rest/v1/rpc/${nome}`, { token: p?.token, corpo });
 const enviar = (tipo, dados, p, ip) => chamar('POST', '/rest/v1/rpc/enviar', { token: p?.token, corpo: { p_tipo: tipo, p_dados: dados }, cabecalhos: ip ? { 'cf-connecting-ip': ip } : {} });
+const contas = (p, acao, dados, ip) => chamar('POST', '/functions/v1/usuarios', { token: p?.token, corpo: { acao, ...dados }, cabecalhos: ip ? { 'cf-connecting-ip': ip } : {} });
 const deu = (r) => r.status < 300 && (!Array.isArray(r.dados) || r.dados.length > 0);
 const barrou = (r) => r.status >= 400 || (Array.isArray(r.dados) && r.dados.length === 0);
 
 // ------------------------------------------------------------------ preparo
 
 const integrantes = (await servico('GET', '/rest/v1/integrantes?select=id,nome&order=nome&limit=6')).dados;
-const departamentos = (await servico('GET', '/rest/v1/departamentos?select=id,slug')).dados;
+const departamentos = (await servico('GET', '/rest/v1/departamentos?select=id,slug,nome,ordem')).dados;
 const adore = departamentos.find((d) => d.slug === 'adore').id;
 const criative = departamentos.find((d) => d.slug === 'criative').id;
 const conselheiros = departamentos.find((d) => d.slug === 'conselheiros').id;
 const equipeAdore = (await servico('GET', `/rest/v1/departamento_equipe?departamento_id=eq.${adore}&lider=is.true&select=integrante_id`)).dados[0].integrante_id;
 
 const admin = await pessoa('ana-admin', 'admin');
-const lider = await pessoa('lia-lider', 'lider', 'ativo', { integrante_id: equipeAdore });
+const lia = await pessoa('lia-adore', adore);
+const davi = await pessoa('davi-criative', criative);
+const sara = await pessoa('sara-conselheiros', conselheiros);
 const membro = await pessoa('ivo-integrante', 'integrante', 'ativo', { integrante_id: integrantes.find((i) => i.id !== equipeAdore).id });
 const outro = await pessoa('beto-integrante', 'integrante');
 const pendente = await pessoa('pedro-pendente', 'admin', 'pendente');
@@ -97,32 +100,116 @@ conferir('integrante não lê mensagens', (await quantos(membro, 'mensagens')) =
 conferir('integrante não lê testemunhos com contato', (await quantos(membro, 'testemunhos')) === 0);
 conferir('integrante não lê o histórico', (await quantos(membro, 'auditoria?limit=1')) === 0);
 conferir('integrante só vê as próprias permissões', (await lista(membro, 'permissoes')).every((x) => x.papel === 'integrante'));
+conferir('integrante não vê contas esperando', (await rpc(membro, 'resumo_do_painel')).dados.contas === 0);
 conferir('integrante vê os eventos', (await quantos(membro, 'eventos?limit=3')) === 3);
 conferir('integrante vê as pessoas sem e-mail', (await rpc(membro, 'pessoas')).dados.every((x) => x.nome && !('email' in x) && !('telefone' in x)));
 
-// ------------------------------------------------------------------ líder
+// ------------------------------------------------------------------ funções: uma por departamento
 
-const evento = await criar(lider, 'eventos', { slug: 'teste-lider', titulo: 'Teste do líder', inicio: '2030-01-01T22:00:00Z', publicado: false });
-conferir('líder cria evento', deu(evento), JSON.stringify(evento));
-conferir('integrante não vê rascunho de evento', (await quantos(membro, 'eventos?slug=eq.teste-lider')) === 0);
-conferir('rascunho não sai no site', !(await rpc(null, 'conteudo_do_site')).dados.eventos.some((e) => e.slug === 'teste-lider'));
-conferir('líder não cria página', barrou(await criar(lider, 'paginas', { slug: 'pg-lider', titulo: 'x' })));
-conferir('líder não muda o menu', barrou(await mudar(lider, 'menu_itens?rotulo=eq.Eventos', { rotulo: 'x' })));
-conferir('líder não muda configurações', barrou(await mudar(lider, 'configuracoes?id=eq.1', { dados: {} })));
-conferir('líder não muda permissões', barrou(await mudar(lider, 'permissoes?papel=eq.lider&modulo=eq.paginas', { nivel: 2 })));
-conferir('líder não promove ninguém', barrou(await mudar(lider, `perfis?id=eq.${membro.id}`, { papel: 'admin' })));
-conferir('líder não vê pedidos de acesso', (await quantos(lider, 'solicitacoes_acesso')) === 0);
-conferir('líder edita o próprio departamento', deu(await mudar(lider, `departamentos?id=eq.${adore}`, { lema: 'O louvor da mocidade' })));
-conferir('líder não edita outro departamento', barrou(await mudar(lider, `departamentos?id=eq.${criative}`, { lema: 'x' })));
-const naEquipe = await criar(lider, 'departamento_equipe', { departamento_id: adore, nome: 'Teste', funcao: 'Voz' });
-conferir('líder põe gente na própria equipe', deu(naEquipe), JSON.stringify(naEquipe));
-conferir('líder não põe gente em outra equipe', barrou(await criar(lider, 'departamento_equipe', { departamento_id: criative, nome: 'Teste' })));
-conferir('líder não leva a pessoa para outra equipe', barrou(await mudar(lider, `departamento_equipe?id=eq.${naEquipe.dados[0].id}`, { departamento_id: criative })));
-conferir('líder tira gente da própria equipe', deu(await apagar(lider, `departamento_equipe?id=eq.${naEquipe.dados[0].id}`)));
+const niveisDe = async (papel) => Object.fromEntries((await servico('GET', `/rest/v1/permissoes?papel=eq.${papel}&select=modulo,nivel&order=modulo`)).dados.map((x) => [x.modulo, x.nivel]));
+/** O que um administrador faz na tela Permissões. */
+const liberar = (papel, niveis) => Promise.all(Object.entries(niveis).map(([modulo, nivel]) => mudar(admin, `permissoes?id=eq.${papel}:${modulo}`, { nivel })));
+const doIntegrante = await niveisDe('integrante');
+for (const d of departamentos) {
+  const esperado = { ...doIntegrante, departamentos: 1, ...(d.slug === 'conselheiros' ? { mensagens: 1 } : {}) };
+  conferir(`${d.nome} começa com o acesso de integrante e a própria página`, JSON.stringify(await niveisDe(d.id)) === JSON.stringify(esperado), JSON.stringify(await niveisDe(d.id)));
+}
+conferir('administrador não entra na tabela de permissões', barrou(await servico('POST', '/rest/v1/permissoes', { papel: 'admin', modulo: 'eventos', nivel: 0 })));
+conferir('função que não existe não é aceita', barrou(await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: 'lider' })) && barrou(await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: '00000000-0000-4000-8000-000000000000' })));
+
+const acessoDaLia = (await rpc(lia, 'meu_acesso')).dados;
+conferir('quem tem a função do departamento cuida dele, mesmo sem ficha na equipe', acessoDaLia.departamentos.length === 1 && acessoDaLia.departamentos[0].id === adore && acessoDaLia.departamentos[0].cuida === true, JSON.stringify(acessoDaLia.departamentos));
+conferir('função do departamento só vê as próprias permissões', (await lista(lia, 'permissoes')).every((x) => x.papel === adore));
+conferir('função do departamento edita a própria página', deu(await mudar(lia, `departamentos?id=eq.${adore}`, { lema: 'O louvor da mocidade' })));
+conferir('função do departamento não edita outra página', barrou(await mudar(lia, `departamentos?id=eq.${criative}`, { lema: 'x' })));
+const naEquipe = await criar(lia, 'departamento_equipe', { departamento_id: adore, nome: 'Teste', funcao: 'Voz' });
+conferir('função do departamento põe gente na própria equipe', deu(naEquipe), JSON.stringify(naEquipe));
+conferir('função do departamento não põe gente em outra equipe', barrou(await criar(lia, 'departamento_equipe', { departamento_id: criative, nome: 'Teste' })));
+conferir('função do departamento não leva a pessoa para outra equipe', barrou(await mudar(lia, `departamento_equipe?id=eq.${naEquipe.dados[0].id}`, { departamento_id: criative })));
+conferir('função do departamento tira gente da própria equipe', deu(await apagar(lia, `departamento_equipe?id=eq.${naEquipe.dados[0].id}`)));
+await servico('PATCH', `/rest/v1/departamentos?id=eq.${adore}`, { publicado: false });
+conferir('departamento fora do site: quem cuida continua vendo e editando, os outros não veem', deu(await mudar(lia, `departamentos?id=eq.${adore}`, { lema: 'O louvor' })) && (await quantos(membro, `departamentos?id=eq.${adore}`)) === 0);
+await servico('PATCH', `/rest/v1/departamentos?id=eq.${adore}`, { publicado: true });
+
+const eventoDe = (p, slug) => criar(p, 'eventos', { slug, titulo: 'Teste da função', inicio: '2030-01-01T22:00:00Z', publicado: false });
+conferir('sem permissão, a função do departamento não cria evento', barrou(await eventoDe(lia, 'teste-adore')));
+conferir('função do departamento não muda permissões', barrou(await mudar(lia, `permissoes?id=eq.${adore}:eventos`, { nivel: 2 })) && (await rpc(lia, 'copiar_permissoes', { p_de: 'integrante', p_para: criative })) && (await niveisDe(criative)).departamentos === 1);
+await liberar(adore, { eventos: 2, galeria: 2, videos: 2, versiculos: 2, testemunhos: 2, avisos: 2, escalas: 2, grupos: 2, ideias: 2, mensagens: 1, materiais: 2, midias: 2 });
+const evento = await eventoDe(lia, 'teste-adore');
+conferir('liberado em Permissões, passa a criar evento na hora', deu(evento), JSON.stringify(evento));
+conferir('a permissão de um departamento não vale para outro', barrou(await eventoDe(davi, 'teste-criative')));
+conferir('integrante não vê rascunho de evento', (await quantos(membro, 'eventos?slug=eq.teste-adore')) === 0);
+conferir('rascunho não sai no site', !(await rpc(null, 'conteudo_do_site')).dados.eventos.some((e) => e.slug === 'teste-adore'));
+conferir('função do departamento não cria página', barrou(await criar(lia, 'paginas', { slug: 'pg-adore', titulo: 'x' })));
+conferir('função do departamento não muda o menu', barrou(await mudar(lia, 'menu_itens?rotulo=eq.Eventos', { rotulo: 'x' })));
+conferir('função do departamento não muda configurações', barrou(await mudar(lia, 'configuracoes?id=eq.1', { dados: {} })));
+conferir('função do departamento não promove ninguém', barrou(await mudar(lia, `perfis?id=eq.${membro.id}`, { papel: 'admin' })) && barrou(await mudar(lia, `perfis?id=eq.${lia.id}`, { papel: 'admin' })));
+conferir('função do departamento não vê pedidos nem contas', (await quantos(lia, 'solicitacoes_acesso')) === 0 && (await quantos(lia, 'perfis')) === 1);
+
+await rpc(admin, 'copiar_permissoes', { p_de: adore, p_para: criative });
+conferir('admin copia os acessos de uma função para outra', JSON.stringify(await niveisDe(criative)) === JSON.stringify(await niveisDe(adore)) && deu(await eventoDe(davi, 'teste-criative')));
+await rpc(admin, 'copiar_permissoes', { p_de: 'integrante', p_para: criative });
+await liberar(criative, { departamentos: 2 });
+conferir('com Departamentos em "edita", mexe em todos', deu(await mudar(davi, `departamentos?id=eq.${adore}`, { lema: 'O louvor da mocidade' })));
+await liberar(criative, { departamentos: 0 });
+conferir('com Departamentos em "não acessa", nem no próprio', barrou(await mudar(davi, `departamentos?id=eq.${criative}`, { lema: 'x' })));
+await liberar(criative, { departamentos: 1 });
+
+// Departamento novo, com a função dele
+const novo = (await criar(admin, 'departamentos', { slug: 'regras-novo', nome: 'Regras Novo' })).dados[0].id;
+conferir('departamento novo já nasce com a função', JSON.stringify(await niveisDe(novo)) === JSON.stringify({ ...doIntegrante, departamentos: 1 }));
+conferir('criar departamento é uma linha só no histórico', (await quantos(admin, `auditoria?lote=eq.${(await lista(admin, `auditoria?registro_id=eq.${novo}`))[0].lote}`)) === 1);
+await liberar(novo, { avisos: 2, eventos: 0 });
+await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: novo });
+const comGente = await apagar(admin, `departamentos?id=eq.${novo}`);
+conferir('departamento com gente na função não é excluído, e o aviso explica', comGente.dados?.code === 'P0001' && /outra função/.test(comGente.dados.message), JSON.stringify(comGente));
+await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: 'integrante' });
+conferir('sem ninguém na função, o departamento sai e leva as permissões', deu(await apagar(admin, `departamentos?id=eq.${novo}`)) && Object.keys(await niveisDe(novo)).length === 0);
+const saida = (await lista(admin, `auditoria?tabela=eq.departamentos&registro_id=eq.${novo}&acao=eq.excluiu`))[0];
+const devolvido = await rpc(admin, 'desfazer', { p_id: saida.id });
+conferir('desfazer devolve o departamento com as permissões que tinha', deu(devolvido) && JSON.stringify(await niveisDe(novo)) === JSON.stringify({ ...doIntegrante, departamentos: 1, avisos: 2, eventos: 0 }), JSON.stringify([devolvido, await niveisDe(novo)]));
+await apagar(admin, `departamentos?id=eq.${novo}`);
+
+// ------------------------------------------------------------------ contas criadas pelo site
+
+const ip = () => `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+const cadastro = (dados, de = ip()) => contas(null, 'cadastrar', { nome: 'Teste Regras', email: 'nova@regras.local', senha: 'Minha-senha-1', telefone: '13 90000-0000', ...dados }, de);
+const perfilDe = async (email) => (await servico('GET', `/rest/v1/perfis?email=eq.${email}`)).dados[0];
+const daNova = await perfilDe('nova@regras.local');
+if (daNova) await servico('DELETE', `/auth/v1/admin/users/${daNova.id}`);
+const congregacao = (await servico('GET', '/rest/v1/congregacoes?limit=1')).dados[0].id;
+const feita = await cadastro({ email: ' Nova@Regras.local ', congregacao_id: congregacao, departamento_id: criative, papel: 'admin', status: 'ativo' });
+const nova = { ...(await perfilDe('nova@regras.local')) };
+conferir('conta criada pelo site nasce esperando e sem função escolhida por ela', feita.status === 200 && nova.status === 'pendente' && nova.papel === 'integrante' && nova.precisa_trocar_senha === false, JSON.stringify([feita, nova]));
+conferir('a resposta do cadastro não traz nada da conta', JSON.stringify(feita.dados) === '{"ok":true}');
+conferir('o que a pessoa contou fica para quem aprova', nova.telefone === '13 90000-0000' && nova.congregacao_id === congregacao && nova.departamento_informado === criative);
+nova.token = (await chamar('POST', '/auth/v1/token?grant_type=password', { corpo: { email: 'nova@regras.local', password: 'Minha-senha-1' } })).dados.access_token;
+conferir('ela entra com a própria senha, mas não vê nada', Boolean(nova.token) && (await quantos(nova, 'eventos')) === 0 && Object.keys((await rpc(nova, 'meu_acesso')).dados.niveis).length === 0);
+for (const mudanca of [{ status: 'ativo' }, { papel: criative }, { papel: 'admin' }, { departamento_informado: adore }]) conferir(`quem espera não muda ${Object.keys(mudanca)[0]}`, barrou(await mudar(nova, `perfis?id=eq.${nova.id}`, mudanca)));
+conferir('admin vê que há conta esperando', (await rpc(admin, 'resumo_do_painel')).dados.contas >= 1);
+conferir('admin aprova e já escolhe a função', deu(await mudar(admin, `perfis?id=eq.${nova.id}`, { status: 'ativo', papel: criative })) && (await quantos(nova, 'eventos?limit=3')) === 3 && deu(await mudar(nova, `departamentos?id=eq.${criative}`, { ordem: departamentos.find((d) => d.id === criative).ordem })));
+for (const [caso, dados, aviso] of [['e-mail repetido', {}, /Já existe/], ['senha curta', { email: 'b@regras.local', senha: 'abc1' }, /8 caracteres/], ['senha sem número', { email: 'b@regras.local', senha: 'abcdefghij' }, /números/], ['senha longa demais', { email: 'b@regras.local', senha: `a1${'ç'.repeat(40)}` }, /longa/], ['sem nome', { email: 'b@regras.local', nome: ' ' }, /nome/], ['e-mail torto', { email: 'b@regras' }, /e-mail/], ['sem WhatsApp', { email: 'b@regras.local', telefone: '' }, /WhatsApp/]]) {
+  const r = await cadastro(dados);
+  conferir(`cadastro com ${caso} volta com aviso claro`, r.status === 400 && aviso.test(r.dados?.erro), JSON.stringify(r));
+}
+conferir('cadastro de robô não cria conta', (await cadastro({ email: 'robo@regras.local', site: 'http://spam' })).status === 200 && !(await perfilDe('robo@regras.local')));
+const wifi = ip();
+let cheio;
+for (let n = 0; n < 41; n += 1) cheio = await cadastro({ email: 'nova@regras.local' }, wifi);
+conferir('muitos cadastros do mesmo lugar são barrados', /várias vezes/.test(cheio.dados?.erro), JSON.stringify(cheio));
+for (const p of [null, membro, lia, pendente, provisoria]) {
+  const quem = p?.nome ?? 'visitante';
+  for (const acao of ['criar', 'nova_senha', 'trocar_email', 'excluir']) conferir(`${quem} não usa "${acao}"`, [401, 403].includes((await contas(p, acao, { id: membro.id, nome: 'x', email: 'x@regras.local', papel: 'admin' })).status));
+  conferir(`${quem} não chama o limite de cadastros`, barrou(await rpc(p, 'conter_cadastro', { p_ip: 'x' })));
+}
+const daLista = await contas(admin, 'criar', { nome: 'Regras Convite', email: 'convite@regras.local', papel: conselheiros });
+conferir('admin cria conta já com a função do departamento', daLista.status === 200 && (await perfilDe('convite@regras.local'))?.papel === conselheiros, JSON.stringify(daLista.status));
+conferir('admin não cria conta com função que não existe', (await contas(admin, 'criar', { nome: 'x', email: 'x@regras.local', papel: 'lider' })).status === 400 && !(await perfilDe('x@regras.local')));
+conferir('recusar apaga a conta', (await contas(admin, 'excluir', { id: nova.id })).status === 200 && !(await perfilDe('nova@regras.local')) && barrou(await chamar('POST', '/auth/v1/token?grant_type=password', { corpo: { email: 'nova@regras.local', password: 'Minha-senha-1' } })));
+await contas(admin, 'excluir', { id: daLista.dados.id });
 
 // ------------------------------------------------------------------ formulários públicos
 
-const ip = () => `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
 conferir('mensagem entra', deu(await enviar('mensagem', { nome: 'Teste Regras', email: 'a@b.com', telefone: '', assunto: 'oracao', mensagem: 'Orem por mim', site: '' }, null, ip())));
 conferir('mensagem para conselheiros entra', deu(await enviar('mensagem', { nome: 'Teste Regras', email: 'a@b.com', assunto: 'conselheiros', mensagem: 'Preciso conversar', site: '' }, null, ip())));
 const semNome = await enviar('mensagem', { nome: '', email: 'a@b.com', mensagem: 'x' }, null, ip());
@@ -141,50 +228,53 @@ conferir('presença com número absurdo é limitada', (await servico('GET', '/re
 conferir('presença em evento passado não entra', barrou(await enviar('presenca', { evento_id: passado.id, nome: 'x', pessoas: '1' }, null, ip())));
 conferir('presença em rascunho não entra', barrou(await enviar('presenca', { evento_id: evento.dados[0].id, nome: 'x', pessoas: '1' }, null, ip())));
 conferir('tipo desconhecido não entra', barrou(await enviar('qualquer', { nome: 'x' }, null, ip())));
-conferir('pedido de acesso entra', deu(await enviar('acesso', { nome: 'Teste Regras', email: 'Novo@Regras.local', telefone: '', congregacao_id: '', mensagem: '' }, null, ip())));
-conferir('segundo pedido igual não duplica', deu(await enviar('acesso', { nome: 'Outro nome', email: 'novo@regras.local' }, null, ip())) && (await servico('GET', '/rest/v1/solicitacoes_acesso?email=eq.novo@regras.local')).dados.length === 1);
 conferir('senha esquecida de e-mail desconhecido responde igual', deu(await enviar('senha', { email: 'ninguem@regras.local' }, null, ip())) && (await servico('GET', '/rest/v1/solicitacoes_acesso?email=eq.ninguem@regras.local')).dados.length === 0);
-conferir('senha esquecida de quem tem conta vira pedido', deu(await enviar('senha', { email: membro.email }, null, ip())) && (await servico('GET', `/rest/v1/solicitacoes_acesso?email=eq.${membro.email}&tipo=eq.senha`)).dados.length === 1);
+conferir('senha esquecida de quem tem conta vira um pedido só', deu(await enviar('senha', { email: membro.email }, null, ip())) && deu(await enviar('senha', { email: membro.email.toUpperCase() }, null, ip())) && (await servico('GET', `/rest/v1/solicitacoes_acesso?email=eq.${membro.email}&tipo=eq.senha`)).dados.length === 1);
 const mesmo = ip();
 let barrado = false;
 for (let i = 0; i < 12; i += 1) barrado = barrou(await enviar('mensagem', { nome: 'Teste Regras', email: 'a@b.com', mensagem: 'x' }, null, mesmo));
 conferir('muitos envios seguidos são barrados', barrado);
 
-conferir('líder lê os pedidos de oração', (await quantos(lider, 'mensagens?assunto=eq.oracao')) > 0);
-conferir('líder não lê conversa de conselheiros', (await quantos(lider, 'mensagens?assunto=eq.conselheiros')) === 0);
-conferir('líder não apaga mensagem (só vê)', barrou(await apagar(lider, 'mensagens?nome=eq.Teste Regras')));
+conferir('função com Mensagens em "vê" lê os pedidos de oração', (await quantos(lia, 'mensagens?assunto=eq.oracao')) > 0);
+conferir('mas não lê conversa de conselheiros', (await quantos(lia, 'mensagens?assunto=eq.conselheiros')) === 0);
+conferir('nem apaga mensagem (só vê)', barrou(await apagar(lia, 'mensagens?nome=eq.Teste Regras')));
 conferir('admin lê conversa de conselheiros', (await quantos(admin, 'mensagens?assunto=eq.conselheiros')) > 0);
+conferir('a função Conselheiros lê a conversa reservada', (await quantos(sara, 'mensagens?assunto=eq.conselheiros')) > 0);
+await servico('PATCH', `/rest/v1/perfis?id=eq.${lia.id}`, { integrante_id: equipeAdore });
 await servico('POST', '/rest/v1/departamento_equipe', { departamento_id: conselheiros, integrante_id: equipeAdore, funcao: 'Teste' });
-conferir('quem é da equipe de Conselheiros lê a conversa reservada', (await quantos(lider, 'mensagens?assunto=eq.conselheiros')) > 0);
+conferir('quem está na equipe de Conselheiros pela ficha também lê', (await quantos(lia, 'mensagens?assunto=eq.conselheiros')) > 0);
 await servico('DELETE', `/rest/v1/departamento_equipe?departamento_id=eq.${conselheiros}&integrante_id=eq.${equipeAdore}`);
 
 // Ideias e testemunhos
 const ideia = (await servico('GET', '/rest/v1/ideias?nome=eq.Teste Regras')).dados[0];
 conferir('integrante não vê ideia dos outros com contato', (await quantos(membro, 'ideias')) === 0);
 conferir('integrante envia ideia e vê a própria', deu(await enviar('ideia', { nome: 'Ivo', titulo: 'Ideia do Ivo' }, membro, ip())) && (await quantos(membro, 'ideias')) === 1);
-await mudar(lider, `ideias?id=eq.${ideia.id}`, { publica: true, situacao: 'aprovada' });
+await mudar(lia, `ideias?id=eq.${ideia.id}`, { publica: true, situacao: 'aprovada' });
 conferir('ideia aprovada aparece sem contato', (await rpc(membro, 'ideias_publicas')).dados.some((i) => i.id === ideia.id && !('contato' in i)));
 const testemunho = (await servico('GET', '/rest/v1/testemunhos?nome=eq.Teste Regras')).dados[0];
-await mudar(lider, `testemunhos?id=eq.${testemunho.id}`, { situacao: 'publicado' });
+await mudar(lia, `testemunhos?id=eq.${testemunho.id}`, { situacao: 'publicado' });
 const doSite = (await rpc(null, 'conteudo_do_site')).dados;
 conferir('testemunho publicado sai no site sem contato', doSite.testemunhos.some((t) => t.id === testemunho.id && t.publicado_em && !('contato' in t)));
 conferir('ideia pública sai no site sem contato', doSite.ideias.some((i) => i.id === ideia.id && !('contato' in i) && !('perfil_id' in i)));
 
 // ------------------------------------------------------------------ avisos, escalas, grupos, materiais
 
-await criar(lider, 'avisos', { titulo: 'Regras líderes', visibilidade: 'lideres' });
-await criar(lider, 'avisos', { titulo: 'Regras vencido', expira_em: '2020-01-01T00:00:00Z' });
-await criar(lider, 'avisos', { titulo: 'Regras adore', departamento_id: adore });
-await criar(lider, 'avisos', { titulo: 'Regras site', visibilidade: 'site' });
+await criar(lia, 'avisos', { titulo: 'Regras departamentos', visibilidade: 'departamentos' });
+await criar(lia, 'avisos', { titulo: 'Regras criative', departamento_id: criative });
+await criar(lia, 'avisos', { titulo: 'Regras vencido', expira_em: '2020-01-01T00:00:00Z' });
+await criar(lia, 'avisos', { titulo: 'Regras adore', departamento_id: adore });
+await criar(lia, 'avisos', { titulo: 'Regras site', visibilidade: 'site' });
 const avisosDoMembro = (await lista(membro, 'avisos?titulo=like.Regras*')).map((a) => a.titulo).sort();
 conferir('integrante vê só os avisos dele', avisosDoMembro.join() === 'Regras site', avisosDoMembro.join());
+const avisosDoDavi = (await lista(davi, 'avisos?titulo=like.Regras*')).map((a) => a.titulo).sort();
+conferir('função do departamento vê os avisos dos departamentos e os do seu', avisosDoDavi.join() === 'Regras criative,Regras departamentos,Regras site', avisosDoDavi.join());
 const avisosDoSite = (await rpc(null, 'conteudo_do_site')).dados.avisos.map((a) => a.titulo);
 conferir('site mostra só avisos abertos', avisosDoSite.join() === 'Regras site', avisosDoSite.join());
 
-const escala = (await criar(lider, 'escalas', { titulo: 'Regras', inicio: '2030-01-01T00:00:00Z' })).dados[0];
+const escala = (await criar(lia, 'escalas', { titulo: 'Regras', inicio: '2030-01-01T00:00:00Z' })).dados[0];
 const meuIntegrante = (await rpc(membro, 'meu_acesso')).dados.perfil.integrante_id;
-const item = (await criar(lider, 'escala_itens', { escala_id: escala.id, integrante_id: meuIntegrante, funcao: 'Recepção' })).dados[0];
-const deOutro = (await criar(lider, 'escala_itens', { escala_id: escala.id, integrante_id: equipeAdore, funcao: 'Voz' })).dados[0];
+const item = (await criar(lia, 'escala_itens', { escala_id: escala.id, integrante_id: meuIntegrante, funcao: 'Recepção' })).dados[0];
+const deOutro = (await criar(lia, 'escala_itens', { escala_id: escala.id, integrante_id: equipeAdore, funcao: 'Voz' })).dados[0];
 conferir('integrante conta a escala pendente', (await rpc(membro, 'resumo_do_painel')).dados.escalas === 1);
 conferir('integrante confirma a própria escala', deu(await rpc(membro, 'responder_escala', { p_item: item.id, p_resposta: 'confirmado' })) && (await lista(membro, `escala_itens?id=eq.${item.id}`))[0].resposta === 'confirmado');
 conferir('integrante não responde pelos outros', barrou(await rpc(membro, 'responder_escala', { p_item: deOutro.id, p_resposta: 'confirmado' })));
@@ -201,18 +291,21 @@ const post = await criar(membro, 'grupo_posts', { grupo_id: aberto.id, autor_id:
 conferir('integrante escreve, sem fixar nem trocar o nome', deu(post) && post.dados[0].fixado === false && post.dados[0].autor_nome === 'ivo-integrante', JSON.stringify(post));
 conferir('integrante não escreve como outra pessoa', barrou(await criar(membro, 'grupo_posts', { grupo_id: aberto.id, autor_id: admin.id, texto: 'oi' })) || (await lista(admin, 'grupo_posts?texto=eq.oi')).every((x) => x.autor_id === membro.id));
 conferir('outro integrante lê o mural aberto, mas não apaga', (await quantos(outro, `grupo_posts?id=eq.${post.dados[0].id}`)) === 1 && barrou(await apagar(outro, `grupo_posts?id=eq.${post.dados[0].id}`)));
-conferir('líder fixa o recado', (await mudar(lider, `grupo_posts?id=eq.${post.dados[0].id}`, { fixado: true })).dados[0]?.fixado === true);
+conferir('quem edita os grupos fixa o recado', (await mudar(lia, `grupo_posts?id=eq.${post.dados[0].id}`, { fixado: true })).dados[0]?.fixado === true);
 conferir('dono edita o próprio recado', deu(await mudar(membro, `grupo_posts?id=eq.${post.dados[0].id}`, { texto: 'Paz a todos!' })));
 
 await criar(admin, 'materiais', { titulo: 'Regras admin', nivel_minimo: 'admin', url: 'https://exemplo.com' });
-await criar(lider, 'materiais', { titulo: 'Regras lider', nivel_minimo: 'lider', url: 'https://exemplo.com' });
-await criar(lider, 'materiais', { titulo: 'Regras todos', url: 'https://exemplo.com' });
-await criar(lider, 'materiais', { titulo: 'Regras adore', departamento_id: adore, url: 'https://exemplo.com' });
+await criar(lia, 'materiais', { titulo: 'Regras departamentos', nivel_minimo: 'departamento', url: 'https://exemplo.com' });
+await criar(lia, 'materiais', { titulo: 'Regras todos', url: 'https://exemplo.com' });
+await criar(lia, 'materiais', { titulo: 'Regras adore', departamento_id: adore, url: 'https://exemplo.com' });
+await criar(admin, 'materiais', { titulo: 'Regras conselheiros', departamento_id: conselheiros, url: 'https://exemplo.com' });
 const m1 = (await lista(membro, 'materiais?titulo=like.Regras*')).map((x) => x.titulo).join();
-const m2 = (await lista(lider, 'materiais?titulo=like.Regras*&order=titulo')).map((x) => x.titulo).join();
+const m2 = (await lista(lia, 'materiais?titulo=like.Regras*&order=titulo')).map((x) => x.titulo).join();
+const m3 = (await lista(sara, 'materiais?titulo=like.Regras*&order=titulo')).map((x) => x.titulo).join();
 conferir('integrante vê só material de integrante', m1 === 'Regras todos', m1);
-conferir('líder não vê material da administração', m2 === 'Regras adore,Regras lider,Regras todos', m2);
-conferir('líder não cria material da administração', barrou(await criar(lider, 'materiais', { titulo: 'x', nivel_minimo: 'admin' })));
+conferir('quem edita materiais não vê os da administração nem os de outro departamento', m2 === 'Regras adore,Regras departamentos,Regras todos', m2);
+conferir('a função Conselheiros vê o material dos Conselheiros', m3 === 'Regras conselheiros,Regras departamentos,Regras todos', m3);
+conferir('quem edita materiais não cria para a administração nem para outro departamento', barrou(await criar(lia, 'materiais', { titulo: 'x', nivel_minimo: 'admin' })) && barrou(await criar(lia, 'materiais', { titulo: 'x', departamento_id: conselheiros })));
 
 // ------------------------------------------------------------------ arquivos
 
@@ -222,13 +315,13 @@ const selo = Date.now();
 conferir('visitante não envia arquivo', !(await subir(null, 'midia', `regras/${selo}-v.png`)).ok);
 conferir('integrante não envia imagem', !(await subir(membro, 'midia', `regras/${selo}-i.png`)).ok);
 conferir('conta com senha provisória não envia', !(await subir(provisoria, 'midia', `regras/${selo}-p.png`)).ok);
-conferir('líder envia imagem', (await subir(lider, 'midia', `regras/${selo}-l.png`)).ok);
+conferir('função com a biblioteca liberada envia imagem', (await subir(lia, 'midia', `regras/${selo}-l.png`)).ok);
 conferir('imagem enviada abre para todo mundo', (await fetch(`${SUPABASE_URL}/storage/v1/object/public/midia/regras/${selo}-l.png`)).ok);
 conferir('página HTML não entra na pasta pública', !(await subir(admin, 'midia', `regras/${selo}.html`, 'text/html')).ok);
 conferir('admin envia material reservado', (await subir(admin, 'materiais', `regras/${selo}.pdf`, 'application/pdf')).ok);
 await criar(admin, 'materiais', { titulo: 'Regras arquivo admin', nivel_minimo: 'admin', arquivo: `regras/${selo}.pdf` });
 conferir('admin baixa o material reservado', (await baixar(admin, 'authenticated/materiais', `regras/${selo}.pdf`)).ok);
-conferir('líder não baixa o material da administração', !(await baixar(lider, 'authenticated/materiais', `regras/${selo}.pdf`)).ok);
+conferir('função do departamento não baixa o material da administração', !(await baixar(lia, 'authenticated/materiais', `regras/${selo}.pdf`)).ok);
 conferir('visitante não baixa material', !(await baixar(null, 'public/materiais', `regras/${selo}.pdf`)).ok);
 await mudar(admin, 'materiais?titulo=eq.Regras arquivo admin', { nivel_minimo: 'integrante' });
 conferir('liberado para integrantes, o integrante baixa', (await baixar(membro, 'authenticated/materiais', `regras/${selo}.pdf`)).ok);
@@ -236,14 +329,14 @@ conferir('liberado para integrantes, o integrante baixa', (await baixar(membro, 
 // ------------------------------------------------------------------ admin, histórico e desfazer
 
 conferir('admin vê todos os perfis', (await quantos(admin, 'perfis')) >= 7);
-conferir('admin muda o tipo de acesso', deu(await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: 'lider' })));
+conferir('admin muda a função', deu(await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: criative })));
 conferir('página do sistema não é excluída', barrou(await apagar(admin, 'paginas?slug=eq.eventos')));
 conferir('endereço reservado não vira página', barrou(await criar(admin, 'paginas', { slug: 'painel', titulo: 'x' })));
 const album = (await servico('GET', '/rest/v1/albuns?slug=eq.imersao-2025&select=id,album_fotos(id)')).dados[0];
 conferir('admin exclui um álbum', deu(await apagar(admin, `albuns?id=eq.${album.id}`)) && (await quantos(admin, `album_fotos?album_id=eq.${album.id}`)) === 0);
 const registro = (await lista(admin, `auditoria?tabela=eq.albuns&acao=eq.excluiu&order=id.desc&limit=1`))[0];
 conferir('o histórico diz quem excluiu', registro?.quem === admin.id && registro.resumo !== '', JSON.stringify(registro));
-conferir('líder não desfaz', barrou(await rpc(lider, 'desfazer', { p_id: registro.id })));
+conferir('função do departamento não desfaz', barrou(await rpc(lia, 'desfazer', { p_id: registro.id })));
 const volta = await rpc(admin, 'desfazer', { p_id: registro.id });
 conferir('desfazer traz o álbum com todas as fotos', deu(volta) && (await quantos(admin, `album_fotos?album_id=eq.${album.id}`)) === album.album_fotos.length, JSON.stringify(volta));
 conferir('não desfaz duas vezes', barrou(await rpc(admin, 'desfazer', { p_id: registro.id })));
@@ -261,12 +354,11 @@ const aniversariosNoSite = async () => (await rpc(null, 'conteudo_do_site')).dad
 conferir('admin cria aniversariante, até de 29 de fevereiro', deu(aniversario), JSON.stringify(aniversario));
 for (const [dia, mes] of [[30, 2], [31, 4], [0, 1], [32, 1], [1, 13]]) conferir(`${dia}/${mes} não entra como aniversário`, barrou(await criar(admin, 'aniversariantes', { nome: 'x', dia, mes })));
 conferir('aniversariante sai no site', (await aniversariosNoSite()) === 1);
-for (const p of [lider, membro]) conferir(`${p.nome} não muda nem exclui aniversariante`, barrou(await mudar(p, doAniversario, { dia: 1 })) && barrou(await apagar(p, doAniversario)));
+for (const p of [lia, membro]) conferir(`${p.nome} não muda nem exclui aniversariante`, barrou(await mudar(p, doAniversario, { dia: 1 })) && barrou(await apagar(p, doAniversario)));
 await mudar(admin, doAniversario, { publicado: false });
-conferir('aniversariante escondido não sai no site nem para quem não edita', (await aniversariosNoSite()) === 0 && (await quantos(lider, doAniversario)) === 0 && (await quantos(admin, doAniversario)) === 1);
-await servico('PATCH', '/rest/v1/permissoes?papel=eq.lider&modulo=eq.aniversariantes', { nivel: 2 });
-conferir('líder com permissão edita os aniversariantes', deu(await mudar(lider, doAniversario, { dia: 28, publicado: true })) && (await aniversariosNoSite()) === 1);
-await servico('PATCH', '/rest/v1/permissoes?papel=eq.lider&modulo=eq.aniversariantes', { nivel: 0 });
+conferir('aniversariante escondido não sai no site nem para quem não edita', (await aniversariosNoSite()) === 0 && (await quantos(lia, doAniversario)) === 0 && (await quantos(admin, doAniversario)) === 1);
+await liberar(adore, { aniversariantes: 2 });
+conferir('função com permissão edita os aniversariantes', deu(await mudar(lia, doAniversario, { dia: 28, publicado: true })) && (await aniversariosNoSite()) === 1);
 conferir('o endereço dos aniversariantes não vira outra página', barrou(await criar(admin, 'paginas', { slug: 'aniversariantes', titulo: 'x' })));
 
 // Arrastar para mudar a ordem
@@ -276,7 +368,7 @@ const invertida = [...original].reverse();
 await rpc(membro, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida });
 conferir('integrante não muda a ordem', (await fila()).join() === original.join());
 conferir('visitante não chama a função de ordem', barrou(await rpc(null, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida })));
-conferir('líder com nível de edição muda a ordem', (await rpc(lider, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida })).status < 300 && (await fila()).join() === invertida.join());
+conferir('função com nível de edição muda a ordem', (await rpc(lia, 'ordenar', { p_tabela: 'versiculos', p_ids: invertida })).status < 300 && (await fila()).join() === invertida.join());
 const daOrdem = (await lista(admin, 'auditoria?tabela=eq.versiculos&acao=eq.alterou&order=id.desc&limit=1'))[0];
 conferir('mudar a ordem é uma ação só no histórico', (await quantos(admin, `auditoria?lote=eq.${daOrdem.lote}`)) > 1);
 conferir('desfazer devolve a ordem inteira', deu(await rpc(admin, 'desfazer', { p_id: daOrdem.id })) && (await fila()).join() === original.join());
@@ -287,8 +379,8 @@ await mudar(admin, `congregacoes?id=eq.${antes.id}`, { ordem: antes.ordem });
 conferir('a versão muda a cada edição', (await rpc(null, 'versao_do_site')).dados !== versao1);
 
 const admins = (await servico('GET', '/rest/v1/perfis?papel=eq.admin&status=eq.ativo&select=id')).dados.filter((a) => a.id !== admin.id);
-for (const a of admins) await servico('PATCH', `/rest/v1/perfis?id=eq.${a.id}`, { papel: 'lider' });
-conferir('o último admin não sai do cargo', barrou(await mudar(admin, `perfis?id=eq.${admin.id}`, { papel: 'lider' })));
+for (const a of admins) await servico('PATCH', `/rest/v1/perfis?id=eq.${a.id}`, { papel: 'integrante' });
+conferir('o último admin não sai do cargo', barrou(await mudar(admin, `perfis?id=eq.${admin.id}`, { papel: adore })));
 conferir('o último admin não é excluído', (await servico('DELETE', `/auth/v1/admin/users/${admin.id}`)).status >= 400);
 for (const a of admins) await servico('PATCH', `/rest/v1/perfis?id=eq.${a.id}`, { papel: 'admin' });
 
@@ -298,9 +390,13 @@ conferir('trocar a senha provisória libera o acesso', (await rpc(provisoria, 'm
 
 // ------------------------------------------------------------------ limpeza
 
-for (const [t, f] of [['aniversariantes', 'nome=eq.Regras Aniversário'], ['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste%20Regras%3F'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=eq.teste-lider']])
+for (const [t, f] of [['aniversariantes', 'nome=eq.Regras Aniversário'], ['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste%20Regras%3F'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=in.(teste-adore,teste-criative)']])
   await servico('DELETE', `/rest/v1/${t}?${f}`);
-for (const p of [admin, lider, membro, outro, pendente, bloqueado, provisoria]) await servico('DELETE', `/auth/v1/admin/users/${p.id}`);
+for (const d of departamentos) {
+  await rpc(admin, 'copiar_permissoes', { p_de: 'integrante', p_para: d.id });
+  await liberar(d.id, { departamentos: 1, mensagens: d.slug === 'conselheiros' ? 1 : 0 });
+}
+for (const p of [lia, davi, sara, membro, outro, pendente, bloqueado, provisoria, admin]) await servico('DELETE', `/auth/v1/admin/users/${p.id}`);
 
 console.log(`${feitos - falhas} de ${feitos} regras conferidas${falhas ? `, ${falhas} com falha` : ''}.`);
 process.exit(falhas ? 1 : 0);

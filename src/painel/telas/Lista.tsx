@@ -81,7 +81,10 @@ export function Lista({ recurso: r }: { recurso: Recurso }) {
 
   return (
     <>
-      <Cabecalho titulo={modulo.nome} texto={r.texto}>{podeCriar && <Botao estilo="forte" para={`${r.modulo}/novo`}>{r.novo}</Botao>}</Cabecalho>
+      <Cabecalho titulo={modulo.nome} texto={r.texto}>
+        {podeCriar && r.verNoSite && dados?.some((l) => l.publicado) && <a className="b b-linha" href={r.verNoSite.endereco} target="_blank" rel="noopener"><Icone nome="abrir" /><span>{r.verNoSite.rotulo}</span></a>}
+        {podeCriar && <Botao estilo="forte" para={`${r.modulo}/novo`}>{r.novo}</Botao>}
+      </Cabecalho>
       {erro ? <Falha erro={erro} tentar={recarregar} /> : !dados ? <Carregando /> : (
         <>
           {(r.filtros || dados.length > 8) && (

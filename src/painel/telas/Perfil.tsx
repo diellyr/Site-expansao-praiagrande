@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { usarAcesso } from '../acesso';
-import { NOME_DO_PAPEL } from '../catalogo';
 import { banco } from '../cliente';
 import { alterar, traduzirErro, usarTabela } from '../dados';
 import type { Grupo, Valores } from '../formulario/tipos';
@@ -64,12 +63,12 @@ export function Perfil() {
   const todosOsAparelhos = async () => { const { error } = await banco.auth.signOut({ scope: 'others' }); if (error) avisarErro(traduzirErro({ message: error.message })); else avisar('Os outros aparelhos vão pedir a senha de novo.'); };
   return (
     <>
-      <Cabecalho titulo="Seu perfil" texto={`${NOME_DO_PAPEL[a.perfil.papel]}. Você entra com ${a.perfil.email}.`}><Botao onClick={a.sair}>Sair do painel</Botao></Cabecalho>
+      <Cabecalho titulo="Seu perfil" texto={`Função: ${a.funcao}. Você entra com ${a.perfil.email}.`}><Botao onClick={a.sair}>Sair do painel</Botao></Cabecalho>
       <Grupos grupos={CAMPOS} valores={v} aoMudar={setV} />
       <section className="grupo"><header><h2>Na mocidade</h2></header>
         <div className="campos">
-          <p>{ficha ? <>Você aparece na lista de integrantes como <b>{ficha.nome}</b>.</> : 'O seu acesso ainda não está ligado à lista de integrantes. Um administrador pode ligar em Usuários.'}</p>
-          {a.departamentos.length > 0 && <ul className="linhas simples">{a.departamentos.map((d) => <li key={`${d.id}${d.funcao}`}><div className="linha"><span className="linha-texto"><b>{d.nome}</b><small>{[d.funcao, d.lider && 'liderança'].filter(Boolean).join(', ')}</small></span></div></li>)}</ul>}
+          <p>{ficha ? <>Você aparece na lista de integrantes como <b>{ficha.nome}</b>.</> : 'A sua conta ainda não está ligada à lista de integrantes. Um administrador pode ligar em Usuários.'}</p>
+          {a.departamentos.length > 0 && <ul className="linhas simples">{a.departamentos.map((d) => <li key={`${d.id}${d.funcao}`}><div className="linha"><span className="linha-texto"><b>{d.nome}</b><small>{[d.funcao, a.nivel('departamentos') > 0 && a.cuidaDe(d.id) && 'você cuida da página'].filter(Boolean).join(', ')}</small></span></div></li>)}</ul>}
         </div>
       </section>
       <section className="grupo"><header><h2>Senha</h2><p>Use uma senha que você não usa em outro lugar.</p></header><div className="campos"><TrocarSenha aoTrocar={() => avisar('Senha trocada.')} /><Botao estilo="texto" onClick={todosOsAparelhos}>Sair dos outros aparelhos</Botao></div></section>

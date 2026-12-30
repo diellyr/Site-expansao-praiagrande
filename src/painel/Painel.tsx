@@ -2,7 +2,7 @@ import { Component, useCallback, useEffect, useMemo, useRef, useState, type Reac
 import palavra from '../marca/palavra.svg?raw';
 import { Acesso, ContextoAcesso, usarAcesso, type DadosDeAcesso } from './acesso';
 import { BibliotecaInteira } from './Biblioteca';
-import { MODULOS, moduloDe, NOME_DO_PAPEL, SECOES } from './catalogo';
+import { MODULOS, moduloDe, SECOES } from './catalogo';
 import { banco } from './cliente';
 import { ErroDeDados, invalidar, rpc, traduzirErro } from './dados';
 import { RECURSOS } from './recursos';
@@ -75,9 +75,9 @@ export default function Painel() {
     return erro ? <Porta titulo="Não consegui abrir o painel"><p className="guia">{erro.message}</p><div className="acoes"><Botao estilo="forte" onClick={abrir}>Tentar de novo</Botao><Botao estilo="texto" onClick={sair}>Sair</Botao></div></Porta>
       : <div className="abrindo preto" role="status"><Marca /><span className="so-leitor">Abrindo o painel</span></div>;
   }
-  if (!acesso) return <Porta titulo="Acesso não encontrado"><p className="guia">Esta conta não está mais ligada ao painel. Peça um acesso novo na página de entrada.</p><Botao estilo="forte" onClick={sair}>Voltar para a entrada</Botao></Porta>;
+  if (!acesso) return <Porta titulo="Conta não encontrada"><p className="guia">Esta conta não existe mais. Você pode criar outra na página de entrada.</p><Botao estilo="forte" onClick={sair}>Voltar para a entrada</Botao></Porta>;
   if (acesso.perfil.status === 'bloqueado') return <Porta titulo="Acesso bloqueado"><p className="guia">O seu acesso está suspenso. Se isso não era esperado, fale com um administrador.</p><Botao estilo="forte" onClick={sair}>Sair</Botao></Porta>;
-  if (acesso.perfil.status === 'pendente') return <Porta titulo="Quase lá"><p className="guia">O seu acesso ainda precisa ser liberado por um administrador.</p><div className="acoes"><Botao estilo="forte" onClick={abrir}>Conferir de novo</Botao><Botao estilo="texto" onClick={sair}>Sair</Botao></div></Porta>;
+  if (acesso.perfil.status === 'pendente') return <Porta titulo={`Quase lá, ${acesso.primeiroNome}.`}><p className="guia">A sua conta foi criada e está esperando a aprovação de um administrador. Depois disso, é só entrar com o mesmo e-mail e a mesma senha.</p><div className="acoes"><Botao estilo="forte" onClick={abrir}>Conferir de novo</Botao><Botao estilo="texto" onClick={sair}>Sair</Botao></div></Porta>;
   if (acesso.perfil.precisa_trocar_senha) {
     return <Porta titulo={`Que bom ter você aqui, ${acesso.primeiroNome}.`}><p className="guia">Antes de começar, escolha a sua senha. A provisória deixa de valer.</p><TrocarSenha botao="Salvar e entrar" aoTrocar={() => { invalidar(); abrir(); }} /></Porta>;
   }
@@ -92,8 +92,7 @@ function Porta({ titulo, children }: { titulo: string; children: ReactNode }) {
 
 // ---------------------------------------------------------------- casca
 
-const CONTAS: Record<string, keyof Resumo> = { mensagens: 'mensagens', testemunhos: 'testemunhos', ideias: 'ideias', usuarios: 'solicitacoes', escalas: 'escalas' };
-const ATALHOS = { admin: ['eventos', 'paginas', 'mensagens'], lider: ['eventos', 'escalas', 'avisos'], integrante: ['escalas', 'grupos', 'avisos'] };
+const CONTAS: Record<string, (r: Resumo) => number> = { mensagens: (r) => r.mensagens, testemunhos: (r) => r.testemunhos, ideias: (r) => r.ideias, usuarios: (r) => r.contas + r.solicitacoes, escalas: (r) => r.escalas };
 const RESERVA = ['eventos', 'escalas', 'avisos', 'grupos', 'materiais', 'ideias'];
 
 function usarModulos() {
@@ -113,10 +112,10 @@ function Navegacao({ aoIr }: { aoIr?: () => void }) {
     <>
       <nav aria-label="Painel">
         <ul>{item('', 'Início')}</ul>
-        {SECOES.map((s) => { const itens = modulos.filter((m) => m.secao === s); return itens.length > 0 && <div key={s}><h2>{s}</h2><ul>{itens.map((m) => item(m.chave, m.nome, CONTAS[m.chave] ? resumo?.[CONTAS[m.chave]] : 0))}</ul></div>; })}
+        {SECOES.map((s) => { const itens = modulos.filter((m) => m.secao === s); return itens.length > 0 && <div key={s}><h2>{s}</h2><ul>{itens.map((m) => item(m.chave, m.nome, resumo && CONTAS[m.chave]?.(resumo)))}</ul></div>; })}
       </nav>
       <div className="quem-sou">
-        <Elo para="perfil" onClick={aoIr} aria-current={partes[0] === 'perfil' ? 'page' : undefined}><b>{a.perfil.nome}</b><small>{NOME_DO_PAPEL[a.perfil.papel]}</small></Elo>
+        <Elo para="perfil" onClick={aoIr} aria-current={partes[0] === 'perfil' ? 'page' : undefined}><b>{a.perfil.nome}</b><small>{a.funcao}</small></Elo>
         <button type="button" onClick={a.sair}>Sair</button>
       </div>
     </>
@@ -140,7 +139,7 @@ function Casca() {
   // Com muitos menus, o item aberto pode estar fora da vista na barra lateral.
   useEffect(() => { document.querySelector('.lateral nav [aria-current]')?.scrollIntoView({ block: 'nearest' }); }, [partes[0]]);
   useEffect(() => { if (menu) gaveta.current?.showModal(); else gaveta.current?.close(); }, [menu]);
-  const atalhos = [...new Set([...ATALHOS[a.perfil.papel], ...RESERVA])].map((c) => modulos.find((m) => m.chave === c)).filter((m) => m !== undefined).slice(0, 3);
+  const atalhos = [...new Set([...(a.admin ? ['eventos', 'paginas', 'mensagens'] : ['escalas', 'grupos', 'avisos']), ...RESERVA])].map((c) => modulos.find((m) => m.chave === c)).filter((m) => m !== undefined).slice(0, 3);
   return (
     <div className="casca">
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -169,7 +168,7 @@ function Tela() {
   if (modulo === 'menu') return <Menu />;
   if (modulo === 'midias') return <><Cabecalho titulo="Biblioteca de mídia" texto="Todas as fotos, músicas e arquivos do site. Toque em um para ver detalhes, trocar a descrição ou excluir." /><BibliotecaInteira /></>;
   if (modulo === 'mensagens') return <Mensagens id={id} />;
-  if (modulo === 'usuarios') return id === 'novo' ? <NovoUsuario busca={busca} /> : id && id !== 'pedidos' ? <Usuario id={id} /> : <Usuarios aba={id === 'pedidos' ? 'pedidos' : 'pessoas'} />;
+  if (modulo === 'usuarios') return id === 'novo' ? <NovoUsuario /> : id && id !== 'pedidos' ? <Usuario id={id} /> : <Usuarios aba={id === 'pedidos' ? 'pedidos' : 'pessoas'} />;
   if (modulo === 'permissoes') return <Permissoes />;
   if (modulo === 'configuracoes') return <Configuracoes />;
   if (modulo === 'historico') return <Historico />;

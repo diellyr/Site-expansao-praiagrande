@@ -133,7 +133,7 @@ export function EquipeDoDepartamento({ linha: d, podeEditar }: Props) {
   const naEquipe = new Set(itens.map((m) => m.integrante_id));
   if (!dados || !pessoas) return <Parte titulo="Equipe"><Carregando linhas={3} /></Parte>;
   return (
-    <Parte titulo="Equipe" ajuda={podeEditar ? 'O que você muda aqui vai para o site na hora. Líderes marcados podem cuidar desta página.' : undefined}>
+    <Parte titulo="Equipe" ajuda={podeEditar ? 'O que você muda aqui vai para o site na hora. Quem tem a função deste departamento pode cuidar desta página.' : undefined}>
       {!itens.length && <p className="miudo">Ninguém na equipe ainda.</p>}
       {podeEditar ? (
         <Ordenavel className="linhas pessoas" itens={itens} aoMudar={setItens} aoSoltar={(l) => tentar(() => ordenar('departamento_equipe', l.map((x) => x.id)))} nome={nomeDe}>

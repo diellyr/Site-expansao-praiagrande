@@ -10,15 +10,17 @@ Site e painel do Ministério Expansão Jovem de Praia Grande. O site roda na Clo
 
 ## Usar o painel
 
-O painel fica em `/entrar`. No primeiro acesso, cada pessoa troca a senha provisória pela sua. O que for salvo aparece no site em poucos segundos.
+O painel fica em `/entrar`. O que for salvo aparece no site em poucos segundos.
 
-| Papel | O que faz |
+Cada pessoa cria a própria conta em `/entrar`, na aba **Criar conta**, e só entra depois que um administrador aprova e escolhe a função dela.
+
+| Função | O que acessa no começo |
 | --- | --- |
 | Administrador | Tudo: textos, fotos, vídeos, menu, usuários, permissões, configurações e histórico |
-| Líder | Eventos, galeria, vídeos, versículos, avisos, escalas, grupos, materiais, testemunhos e ideias. Edita também a página do departamento que lidera |
+| Uma para cada departamento | O mesmo que o integrante, mais a página e a equipe do próprio departamento. Conselheiros também lê as conversas reservadas |
 | Integrante | Avisos, escalas (confirma a sua), grupos, materiais e banco de ideias |
 
-O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, módulo por módulo. **Aniversariantes** começa só com os administradores.
+O que cada função vê ou muda é ajustado em **Permissões**, tela por tela. Só o administrador não tem limite. Um departamento novo ganha a sua função sozinho.
 
 | Para | Abra |
 | --- | --- |
@@ -27,10 +29,14 @@ O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, 
 | Criar uma página nova | **Páginas**, depois **Menu do site** para ela aparecer no menu |
 | Colocar um evento | **Eventos** |
 | Incluir ou corrigir um aniversariante | **Aniversariantes**. Basta o nome, o dia e o mês: a lista vale para todos os anos |
+| Ver a festa do aniversário antes do dia | **Aniversariantes**, botão **Ver a festa**. No dia, o site abre com confetes e o nome aparece na página inicial com bexigas em volta |
 | Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
 | Colocar um vídeo | **Vídeos**, com o link do YouTube ou um arquivo |
-| Dar acesso a alguém | **Usuários**, botão **Dar acesso a alguém**. O painel cria a senha provisória e a mensagem pronta para enviar |
-| Atender quem esqueceu a senha | **Usuários**, em pedidos. Gere uma nova senha provisória |
+| Aprovar uma conta nova | **Usuários**, aba **Pedidos**. Escolha a função e aprove. Antes, confirme com a pessoa: o site não confere e-mail nem telefone |
+| Dar acesso a alguém sem esperar o cadastro | **Usuários**, botão **Dar acesso a alguém**. O painel cria a senha provisória, que a pessoa troca no primeiro acesso, e a mensagem pronta para enviar |
+| Mudar a função de alguém ou bloquear | **Usuários**, no nome da pessoa |
+| Escolher o que cada função acessa | **Permissões** |
+| Atender quem esqueceu a senha | **Usuários**, aba **Pedidos**. Gere uma nova senha provisória |
 | Recuperar algo apagado | **Histórico**, botão **Desfazer** |
 | Mudar contato, redes sociais, música e aparência no Google | **Configurações** |
 
@@ -67,16 +73,16 @@ O banco é criado pelos arquivos de `supabase/migrations`, em ordem. Quem proteg
 
 Depois das migrações, faltam três passos em um projeto novo:
 
-1. Criar o primeiro usuário em **Authentication**, com o e-mail já confirmado, e deixá-lo com `papel = 'admin'` e `status = 'ativo'` na tabela `perfis`. Os outros acessos são criados pelo painel.
+1. Criar o primeiro usuário em **Authentication**, com o e-mail já confirmado, e deixá-lo com `papel = 'admin'` e `status = 'ativo'` na tabela `perfis`. As outras contas são criadas pelo painel ou pelas próprias pessoas em `/entrar`.
 2. Carregar o conteúdo de `seed/`. Pode rodar mais de uma vez, sem duplicar:
 
    ```bash
    ADMIN_EMAIL=... ADMIN_SENHA=... node supabase/semear.mjs
    ```
 
-3. Publicar a função `supabase/functions/usuarios`, que cria acessos e senhas, com a verificação de JWT desligada. Ela confere sozinha se quem chamou é administrador.
+3. Publicar a função `supabase/functions/usuarios`, que cria contas e senhas, com a verificação de JWT desligada. Criar a própria conta é aberto, com limite de envios. Para o resto, ela confere sozinha se quem chamou é administrador.
 
-Recomendado: em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**. Quem se cadastrasse por fora já nasceria sem nenhum acesso, mas assim nem a conta é criada. O painel continua criando acessos normalmente.
+Recomendado: em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**. O cadastro do site passa pela função `usuarios` e não depende dessa opção. Quem se cadastrasse por fora também nasceria esperando aprovação, mas sem o limite de envios.
 
 Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. Os aniversariantes ficam só no banco, sem cópia no código. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
 
@@ -100,7 +106,7 @@ Para conferir as regras de acesso em uma cópia local do banco (`npx supabase st
 SUPABASE_URL=... SUPABASE_CHAVE=... SERVICO=... node supabase/testar-regras.mjs
 ```
 
-O teste cria e apaga usuários e registros, por isso só aceita a cópia local.
+O teste cria e apaga usuários e registros, por isso só aceita a cópia local. Ele usa também a função `usuarios`, que o `npx supabase start` já liga.
 
 ## Onde fica cada coisa
 
@@ -113,5 +119,5 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local.
 | `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
 | `src/dominio` | Regras de datas, eventos, links e textos |
 | `seed` | O conteúdo inicial do site |
-| `supabase` | Banco, regras de acesso, função de usuários e testes |
+| `supabase` | Banco, regras de acesso, função das contas e testes |
 | `version.md` | O número da versão e o que mudou em cada uma |

@@ -31,6 +31,8 @@ export interface Recurso {
   texto: string;
   vazio: string;
   ordem: [string, boolean][];
+  /** Botão no alto da lista que abre o site para quem edita ver como fica. */
+  verNoSite?: { rotulo: string; endereco: string };
   /** Item que fica sempre no alto da lista. */
   primeiro?: (l: Linha) => boolean;
   /** O que a pessoa faz depois de criar, quando ainda falta uma parte (fotos, equipe, perguntas). */

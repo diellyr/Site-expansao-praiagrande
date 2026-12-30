@@ -4,7 +4,7 @@ import Enviar from '../componentes/Enviar.astro';
 
 const site = await Astro.locals.site();
 ---
-<Base site={site} titulo="Área interna" descricao="Entrada da liderança e dos integrantes da Expansão Praia Grande." semIndice semRodape>
+<Base site={site} titulo="Área interna" descricao="Entre ou crie a sua conta na Expansão Praia Grande." semIndice semRodape>
   <section class="porta">
     <div class="porta-palavra preto">
       <h1 class="titulo-pagina">Área interna</h1>
@@ -17,12 +17,12 @@ const site = await Astro.locals.site();
     <div class="porta-lado branco" data-porta>
       <div class="filtro" role="group" aria-label="O que você quer fazer">
         <button type="button" data-ir="entrar" aria-pressed="true">Entrar</button>
-        <button type="button" data-ir="pedir-acesso" aria-pressed="false">Pedir acesso</button>
+        <button type="button" data-ir="criar-conta" aria-pressed="false">Criar conta</button>
         <button type="button" data-ir="esqueci" aria-pressed="false">Esqueci a senha</button>
       </div>
 
       <form method="post" class="formulario" data-parte="entrar" data-login>
-        <p class="guia">Para administradores, líderes e integrantes com acesso.</p>
+        <p class="guia">Para quem já tem conta. Se a sua ainda está esperando aprovação, você também entra por aqui para conferir.</p>
         <div class="campo"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" /></div>
         <div class="campo">
           <label for="l-senha">Senha</label>
@@ -31,24 +31,34 @@ const site = await Astro.locals.site();
         <div class="acoes"><button class="botao" type="submit">Entrar</button><p class="retorno" role="status" aria-live="polite"></p></div>
       </form>
 
-      <form method="post" class="formulario" data-parte="pedir-acesso" data-envio="acesso" hidden>
-        <p class="guia">É da mocidade ou da liderança? Peça o seu acesso e um administrador responde pelo contato que você deixar.</p>
-        <div class="campo"><label for="a-nome">Nome completo</label><input id="a-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
+      <form method="post" class="formulario" data-parte="criar-conta" data-cadastro hidden>
+        <p class="guia">É da mocidade? Crie a sua conta. Depois que um administrador aprovar, você entra na área interna com o e-mail e a senha que escolher aqui.</p>
+        <div class="campo"><label for="c-nome">Nome completo</label><input id="c-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
         <div class="dupla">
-          <div class="campo"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
-          <div class="campo"><label for="a-tel">WhatsApp</label><input id="a-tel" name="telefone" type="tel" required maxlength="30" autocomplete="tel" /></div>
+          <div class="campo"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" required maxlength="120" autocomplete="username" autocapitalize="none" spellcheck="false" /></div>
+          <div class="campo"><label for="c-tel">WhatsApp</label><input id="c-tel" name="telefone" type="tel" required maxlength="30" autocomplete="tel" /></div>
         </div>
-        <div class="campo"><label for="a-cong">Congregação</label>
-          <select id="a-cong" name="congregacao_id"><option value="">Escolha a sua</option>{site.congregacoes().map((c) => <option value={c.id}>{c.nome}</option>)}</select>
+        <div class="dupla">
+          <div class="campo"><label for="c-cong">Congregação</label>
+            <select id="c-cong" name="congregacao_id"><option value="">Escolha a sua</option>{site.congregacoes().map((c) => <option value={c.id}>{c.nome}</option>)}</select>
+          </div>
+          <div class="campo"><label for="c-dep">Departamento em que serve</label>
+            <select id="c-dep" name="departamento_id"><option value="">Nenhum por enquanto</option>{site.departamentos().map((d) => <option value={d.id}>{d.nome}</option>)}</select>
+          </div>
         </div>
-        <div class="campo"><label for="a-msg">Onde você serve? (opcional)</label><textarea id="a-msg" name="mensagem" maxlength="600" rows="3" placeholder="Departamento, função ou quem te convidou"></textarea></div>
-        <Enviar botao="Pedir acesso" pronto="Pedido enviado." detalhe="Um administrador vai conferir e mandar a sua senha provisória pelo contato que você deixou." />
+        <div class="campo">
+          <label for="c-senha">Senha</label>
+          <div class="senha"><input id="c-senha" name="senha" type="password" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="c-senha-ajuda" /><button type="button" data-ver aria-controls="c-senha" aria-pressed="false">Mostrar</button></div>
+          <p class="ajuda" id="c-senha-ajuda">Pelo menos 8 caracteres, com letras e números.</p>
+        </div>
+        <p class="miudo">Só os administradores veem o seu e-mail e o seu WhatsApp. Veja como <a href="/privacidade">cuidamos dos seus dados</a>.</p>
+        <Enviar botao="Criar conta" pronto="Conta criada." detalhe="Agora é só esperar a aprovação de um administrador. Depois, entre com o seu e-mail e a sua senha." />
       </form>
 
       <form method="post" class="formulario" data-parte="esqueci" data-envio="senha" hidden>
-        <p class="guia">Escreva o e-mail do seu acesso. Um administrador gera uma senha provisória e fala com você.</p>
+        <p class="guia">Escreva o e-mail da sua conta. Um administrador gera uma senha provisória e fala com você.</p>
         <div class="campo"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
-        <Enviar botao="Pedir nova senha" pronto="Pedido enviado." detalhe="Se este e-mail tiver acesso, um administrador vai te passar uma senha nova." />
+        <Enviar botao="Pedir nova senha" pronto="Pedido enviado." detalhe="Se houver uma conta com este e-mail, um administrador vai te passar uma senha nova." />
       </form>
       <noscript><p>Para entrar, ligue o JavaScript do navegador.</p></noscript>
     </div>
@@ -74,14 +84,27 @@ const site = await Astro.locals.site();
 </style>
 
 <script>
+  import { criarConta } from '../scripts/formulario';
   import { aoAbrirPagina } from '../scripts/pagina';
 
   const MENSAGENS: Record<string, string> = {
     invalid_credentials: 'E-mail ou senha não conferem.',
-    email_not_confirmed: 'Este acesso ainda não foi liberado.',
-    user_banned: 'Este acesso está bloqueado. Fale com um administrador.',
+    email_not_confirmed: 'Esta conta ainda não foi liberada.',
+    user_banned: 'Esta conta está bloqueada. Fale com um administrador.',
     over_request_rate_limit: 'Muitas tentativas seguidas. Espere um minuto e tente de novo.',
   };
+
+  /** Devolve o que deu errado, pronto para mostrar. Vazio, a pessoa entrou. */
+  async function entrar(email: string, senha: string): Promise<string> {
+    try {
+      const { banco } = await import('../painel/cliente');
+      const { error } = await banco.auth.signInWithPassword({ email: email.trim(), password: senha });
+      if (!error) return '';
+      return MENSAGENS[error.code ?? ''] ?? (error.status ? 'Não consegui entrar agora. Tente de novo em alguns minutos.' : 'Sem conexão. Confira a sua internet e tente de novo.');
+    } catch {
+      return 'Sem conexão. Confira a sua internet e tente de novo.';
+    }
+  }
 
   /** Só aceita voltar para dentro do painel, nunca para outro endereço. */
   function destino(): string {
@@ -114,27 +137,43 @@ const site = await Astro.locals.site();
     const parte = location.hash.slice(1);
     if (porta.querySelector(`[data-parte="${CSS.escape(parte)}"]`)) mostrar(parte);
 
-    const form = porta.querySelector<HTMLFormElement>('[data-login]')!;
-    form.addEventListener('focusin', () => { import('../painel/cliente'); }, { once: true });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    /** Um envio por vez, com o que deu errado escrito ao lado do botão. */
+    const aoEnviar = (seletor: string, enviar: (campo: (nome: string) => string, form: HTMLFormElement) => Promise<string>) => {
+      const form = porta.querySelector<HTMLFormElement>(seletor)!;
       const retorno = form.querySelector<HTMLElement>('.retorno')!;
       const botao = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
-      retorno.textContent = '';
-      botao.disabled = true;
-      let erro = '';
-      try {
-        const { banco } = await import('../painel/cliente');
+      form.addEventListener('focusin', () => { import('../painel/cliente'); }, { once: true });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
         const dados = new FormData(form);
-        const { error } = await banco.auth.signInWithPassword({ email: String(dados.get('email')).trim(), password: String(dados.get('senha')) });
-        if (error) erro = MENSAGENS[error.code ?? ''] ?? (error.status ? 'Não consegui entrar agora. Tente de novo em alguns minutos.' : 'Sem conexão. Confira a sua internet e tente de novo.');
-      } catch {
-        erro = 'Sem conexão. Confira a sua internet e tente de novo.';
-      }
-      if (!erro) { location.assign(destino()); return; }
-      retorno.dataset.estado = 'erro';
-      retorno.textContent = erro;
-      botao.disabled = false;
+        retorno.textContent = '';
+        botao.disabled = true;
+        const erro = await enviar((nome) => String(dados.get(nome) ?? ''), form);
+        if (!erro) return;
+        retorno.dataset.estado = 'erro';
+        retorno.textContent = erro;
+        botao.disabled = false;
+      });
+    };
+
+    aoEnviar('[data-login]', async (campo) => {
+      const erro = await entrar(campo('email'), campo('senha'));
+      if (!erro) location.assign(destino());
+      return erro;
+    });
+
+    aoEnviar('[data-cadastro]', async (campo, form) => {
+      const senha = campo('senha');
+      if (senha.length < 8 || !/[a-z]/i.test(senha) || !/\d/.test(senha)) return 'A senha precisa ter pelo menos 8 caracteres, com letras e números.';
+      try {
+        await criarConta({ nome: campo('nome'), email: campo('email'), telefone: campo('telefone'), congregacao_id: campo('congregacao_id'), departamento_id: campo('departamento_id'), senha, site: campo('site') });
+      } catch (erro) { return (erro as Error).message; }
+      // Já entra: o painel conta que falta a aprovação e abre sozinho quando ela sair.
+      if (!(await entrar(campo('email'), senha))) { location.assign('/painel'); return ''; }
+      const pronto = form.querySelector<HTMLElement>('[data-pronto]')!;
+      [...form.children].forEach((f) => { (f as HTMLElement).hidden = f !== pronto; });
+      pronto.focus();
+      return '';
     });
   });
 </script>

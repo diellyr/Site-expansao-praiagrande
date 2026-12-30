@@ -9,5 +9,7 @@ declare namespace App {
     site(): Promise<import('./servicos/site').Site>;
     /** Verdadeiro quando quem navega está com o painel aberto (vê as mudanças na hora). */
     editando: boolean;
+    /** Quem edita o site pode ver a festa de aniversário antes do dia, em /?festa. */
+    previaDaFesta: boolean;
   }
 }

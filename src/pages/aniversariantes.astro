@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Bexigas from '../componentes/Bexigas.astro';
 import Icone from '../componentes/Icone.astro';
 import { aniversarioEm, diaDaSemanaSimples, hojeSimples, MESES, MESES_CURTOS } from '../dominio/datas';
 
@@ -34,7 +35,8 @@ const endereco = (m: number) => `/aniversariantes?mes=${m}`;
         {pessoas.map((p) => (
           <li class:list={{ hoje: p.hoje }}>
             <time datetime={p.data}><b>{String(p.dia).padStart(2, '0')}</b><span>{MESES_CURTOS[mes - 1]}</span></time>
-            <div>
+            <div class:list={{ festejado: p.hoje }}>
+              {p.hoje && <Bexigas />}
               <h2>{p.nome}</h2>
               {(p.semana || p.hoje) && <p>{p.semana}{p.hoje && <strong>Hoje</strong>}</p>}
             </div>
@@ -66,13 +68,13 @@ const endereco = (m: number) => `/aniversariantes?mes=${m}`;
   .andar .contorno { min-height: 3.25rem; }
   .andar .contorno, .meses a { text-transform: capitalize; }
 
-  .lista { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
+  .lista { padding-top: clamp(1.75rem, 3.5vw, 3rem); overflow-x: clip; }
   .nomes li { display: grid; grid-template-columns: 9.5rem minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 0 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linha); }
   .nomes li:last-child { border-bottom: 1px solid var(--linha); }
   .nomes time { display: flex; align-items: center; gap: 0.8rem; font-family: var(--sans); }
   .nomes time b { font-size: clamp(2.6rem, 4.1vw, 3.75rem); font-weight: 650; letter-spacing: -0.08em; line-height: 0.95; font-variant-numeric: tabular-nums; }
   .nomes time span { font-size: 0.9375rem; font-weight: 680; text-transform: uppercase; }
-  h2 { font-size: clamp(1.35rem, 1.8vw, 1.6875rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.035em; word-spacing: 0.05em; }
+  h2 { font-size: clamp(1.35rem, 1.8vw, 1.6875rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.035em; word-spacing: 0.05em; overflow-wrap: anywhere; }
   .nomes p { color: var(--texto-2); line-height: 1.4; }
   .nomes div p { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
   .nomes strong { padding: 0.15rem 0.7rem; border-radius: 5rem; background: var(--ouro); color: var(--preto); font-size: 0.875rem; font-weight: 680; }
@@ -88,11 +90,20 @@ const endereco = (m: number) => `/aniversariantes?mes=${m}`;
     .topo-mes { grid-template-columns: minmax(0, 1fr) auto; align-items: end; --parte: 0.68; }
     .andar { padding-bottom: 0.6rem; }
   }
+  /* Quem faz aniversário hoje tem bexigas em volta: a congregação desce para sobrar largura */
+  @media (max-width: 1100px) {
+    .nomes .hoje { grid-template-columns: 9.5rem minmax(0, 1fr); }
+    .hoje .festejado { justify-self: center; }
+    .hoje .onde { grid-column: 2; text-align: center; }
+  }
   @media (max-width: 760px) {
     .nomes li { grid-template-columns: 4.4rem minmax(0, 1fr); align-items: start; gap: 0 1rem; padding: 1.25rem 0; }
     .nomes time { grid-row: 1 / span 2; display: block; }
     .nomes time span { display: block; margin-top: 0.35rem; font-size: 0.8125rem; }
     .onde { grid-column: 2; }
+    .nomes .hoje { grid-template-columns: minmax(0, 1fr); }
+    .hoje time { grid-row: auto; }
+    .hoje .onde { grid-column: 1; }
   }
   /* Os doze meses numa linha só quando cabem; senão, 6 ou 4 por linha */
   @media (max-width: 1100px) {

@@ -1,5 +1,7 @@
-// Contas do painel: criar, gerar senha provisória, trocar o e-mail e excluir.
-// Só um administrador ativo pode chamar. A senha provisória aparece uma única vez, na resposta.
+// Contas do painel.
+// "cadastrar" é aberta: a pessoa cria a própria conta pelo site e ela nasce esperando a aprovação de um administrador.
+// O resto (criar, gerar senha provisória, trocar o e-mail e excluir) só um administrador ativo pode chamar.
+// A senha provisória aparece uma única vez, na resposta.
 
 const URL_BASE = Deno.env.get('SUPABASE_URL')!;
 
@@ -26,11 +28,12 @@ interface Erro { code?: string; error_code?: string; msg?: string; message?: str
 
 function explicar(e: Erro): string {
   const codigo = e.error_code ?? e.code ?? '';
-  if (codigo === 'email_exists' || codigo === 'user_already_exists') return 'Já existe um acesso com este e-mail.';
+  if (codigo === 'email_exists' || codigo === 'user_already_exists') return 'Já existe uma conta com este e-mail.';
   if (codigo === 'email_address_invalid' || codigo === 'validation_failed') return 'Confira o e-mail: ele não foi aceito.';
+  if (codigo === 'weak_password') return 'Esta senha é fácil de adivinhar. Escolha outra.';
   if (codigo === '23505') return 'Esta ficha de integrante já está ligada a outro acesso.';
   if (codigo === 'P0001' && e.message) return e.message;
-  if (codigo === 'user_not_found') return 'Este acesso não existe mais.';
+  if (codigo === 'user_not_found') return 'Esta conta não existe mais.';
   return 'Não consegui concluir. Tente de novo em alguns instantes.';
 }
 
@@ -66,6 +69,53 @@ function novaSenha(): string {
 const texto = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 const uuid = (v: unknown) => (/^[0-9a-f-]{36}$/i.test(String(v ?? '')) ? String(v) : null);
 
+function lerEmail(v: unknown): string {
+  const email = texto(v, 160).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) throw new Aviso('Confira o e-mail: parece que falta alguma parte.');
+  return email;
+}
+
+/** O id, quando ele existe mesmo na tabela. */
+async function existente(tabela: 'congregacoes' | 'departamentos', v: unknown): Promise<string | null> {
+  const id = uuid(v);
+  return id && (await pedir('GET', `/rest/v1/${tabela}?id=eq.${id}&select=id`)).length ? id : null;
+}
+
+const criarUsuario = (nome: string, email: string, senha: string): Promise<{ id: string }> =>
+  pedir('POST', '/auth/v1/admin/users', { corpo: { email, password: senha, email_confirm: true, user_metadata: { nome } } });
+
+/** Sem perfil completo a conta não serve para nada: melhor não deixar pela metade. */
+async function completar(id: string, resto: () => Promise<unknown>) {
+  try {
+    await resto();
+  } catch (erro) {
+    await pedir('DELETE', `/auth/v1/admin/users/${id}`).catch(() => {});
+    throw erro;
+  }
+}
+
+async function cadastrar(req: Request, d: Record<string, unknown>) {
+  // Campo invisível para pessoas: quem preenche é robô. Responde como se tivesse dado certo.
+  if (texto(d.site, 10)) return { ok: true };
+  const nome = texto(d.nome, 120);
+  const telefone = texto(d.telefone, 40);
+  const senha = String(d.senha ?? '');
+  if (!nome) throw new Aviso('Escreva o seu nome.');
+  const email = lerEmail(d.email);
+  if (!telefone) throw new Aviso('Deixe o seu WhatsApp: é por ele que a gente confirma que é você.');
+  if (senha.length < 8 || !/[a-z]/i.test(senha) || !/\d/.test(senha)) throw new Aviso('A senha precisa ter pelo menos 8 caracteres, com letras e números.');
+  if (new TextEncoder().encode(senha).length > 72) throw new Aviso('A senha ficou longa demais. Use até 72 caracteres.');
+
+  const ip = req.headers.get('cf-connecting-ip') ?? (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
+  await pedir('POST', '/rest/v1/rpc/conter_cadastro', { corpo: { p_ip: ip } });
+  const { id } = await criarUsuario(nome, email, senha);
+  await completar(id, async () => pedir('PATCH', `/rest/v1/perfis?id=eq.${id}`, {
+    prefer: 'return=minimal',
+    corpo: { telefone, congregacao_id: await existente('congregacoes', d.congregacao_id), departamento_informado: await existente('departamentos', d.departamento_id) },
+  }));
+  return { ok: true };
+}
+
 interface Admin { id: string; nome: string; token: string }
 
 /** O histórico registra quem pediu, e não "o sistema". */
@@ -73,20 +123,16 @@ async function assinar(admin: Admin, id: string, acao: 'criou' | 'excluiu') {
   await pedir('PATCH', `/rest/v1/auditoria?tabela=eq.perfis&registro_id=eq.${id}&acao=eq.${acao}&quem=is.null`, { corpo: { quem: admin.id, quem_nome: admin.nome }, prefer: 'return=minimal' });
 }
 
-const fecharPedido = (id: string | null) =>
-  id && pedir('PATCH', `/rest/v1/solicitacoes_acesso?id=eq.${id}`, { corpo: { situacao: 'aprovada' }, prefer: 'return=minimal' });
-
 async function criar(admin: Admin, d: Record<string, unknown>) {
   const nome = texto(d.nome, 120);
-  const email = texto(d.email, 160).toLowerCase();
-  const papel = texto(d.papel, 20);
   if (!nome) throw new Aviso('Escreva o nome da pessoa.');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) throw new Aviso('Confira o e-mail: parece que falta alguma parte.');
-  if (!['admin', 'lider', 'integrante'].includes(papel)) throw new Aviso('Escolha o tipo de acesso.');
+  const email = lerEmail(d.email);
+  const papel = d.papel === 'admin' || d.papel === 'integrante' ? d.papel : await existente('departamentos', d.papel);
+  if (!papel) throw new Aviso('Escolha a função.');
 
   const senha = novaSenha();
-  const { id } = await pedir('POST', '/auth/v1/admin/users', { corpo: { email, password: senha, email_confirm: true, user_metadata: { nome } } });
-  try {
+  const { id } = await criarUsuario(nome, email, senha);
+  await completar(id, async () => {
     await assinar(admin, id, 'criou');
     let integrante = uuid(d.integrante_id);
     if (!integrante && d.criar_ficha === true) {
@@ -99,12 +145,7 @@ async function criar(admin: Admin, d: Record<string, unknown>) {
       prefer: 'return=minimal',
       corpo: { nome, papel, status: 'ativo', telefone: texto(d.telefone, 40), congregacao_id: uuid(d.congregacao_id), integrante_id: integrante, precisa_trocar_senha: true },
     });
-  } catch (erro) {
-    // Sem perfil completo a conta não serve para nada: melhor não deixar pela metade.
-    await pedir('DELETE', `/auth/v1/admin/users/${id}`).catch(() => {});
-    throw erro;
-  }
-  await fecharPedido(uuid(d.solicitacao_id));
+  });
   return { id, email, senha };
 }
 
@@ -114,14 +155,15 @@ async function gerarSenha(admin: Admin, d: Record<string, unknown>) {
   const senha = novaSenha();
   const usuario = await pedir('PUT', `/auth/v1/admin/users/${id}`, { corpo: { password: senha } });
   await pedir('PATCH', `/rest/v1/perfis?id=eq.${id}`, { token: admin.token, corpo: { precisa_trocar_senha: true }, prefer: 'return=minimal' });
-  await fecharPedido(uuid(d.solicitacao_id));
+  const pedido = uuid(d.solicitacao_id);
+  if (pedido) await pedir('PATCH', `/rest/v1/solicitacoes_acesso?id=eq.${pedido}`, { corpo: { situacao: 'aprovada' }, prefer: 'return=minimal' });
   return { id, email: usuario.email, senha };
 }
 
 async function trocarEmail(d: Record<string, unknown>) {
   const id = uuid(d.id);
-  const email = texto(d.email, 160).toLowerCase();
-  if (!id || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) throw new Aviso('Confira o e-mail: parece que falta alguma parte.');
+  if (!id) throw new Aviso('Escolha a pessoa.');
+  const email = lerEmail(d.email);
   await pedir('PUT', `/auth/v1/admin/users/${id}`, { corpo: { email, email_confirm: true } });
   return { id, email };
 }
@@ -129,7 +171,7 @@ async function trocarEmail(d: Record<string, unknown>) {
 async function excluir(admin: Admin, d: Record<string, unknown>) {
   const id = uuid(d.id);
   if (!id) throw new Aviso('Escolha a pessoa.');
-  if (id === admin.id) throw new Aviso('Você não pode excluir o seu próprio acesso.');
+  if (id === admin.id) throw new Aviso('Você não pode excluir a sua própria conta.');
   await pedir('DELETE', `/auth/v1/admin/users/${id}`);
   await assinar(admin, id, 'excluiu');
   return { id };
@@ -139,6 +181,10 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (req.method !== 'POST') return responder({ erro: 'Pedido inválido.' }, 405);
   try {
+    const { acao, ...dados } = await req.json().catch(() => ({}));
+    if (acao === 'cadastrar') return responder(await cadastrar(req, dados));
+
+    // Daqui para baixo, só administradores.
     const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
     const quem = token.split('.').length === 3 ? await pedir('GET', '/auth/v1/user', { token }).catch(() => null) : null;
     if (!quem?.id) throw new Aviso('Entre de novo para continuar.', 401);
@@ -146,7 +192,6 @@ Deno.serve(async (req) => {
     if (!perfil) throw new Aviso('Só administradores podem cuidar dos acessos.', 403);
     const admin: Admin = { ...perfil, token };
 
-    const { acao, ...dados } = await req.json().catch(() => ({}));
     if (acao === 'criar') return responder(await criar(admin, dados));
     if (acao === 'nova_senha') return responder(await gerarSenha(admin, dados));
     if (acao === 'trocar_email') return responder(await trocarEmail(dados));

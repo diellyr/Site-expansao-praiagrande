@@ -1,0 +1,62 @@
+---
+/**
+ * A festa do dia em que alguém da lista faz aniversário: confetes por toda a tela a cada vez que o site é aberto
+ * e as bexigas em volta do nome (Bexigas.astro). O layout só desenha isto no dia; nos outros, nada é carregado.
+ */
+---
+<svg class="so-leitor" aria-hidden="true">
+  <symbol id="bexiga" viewBox="0 0 40 66">
+    <path d="M20 47c-4 5 4 8 1 13s-2 4-1 6" fill="none" stroke="#0c0c0b" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round" />
+    <path d="m20 41-4.4 6.6q4.4 1.6 8.8 0Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" />
+    <path d="M20 0c11 0 19.5 8.400 19.500 19.500 0 11.500-9.500 21-19.500 23.500C10 40.500.5 31 .5 19.500.5 8.400 9 0 20 0Z" fill="currentColor" />
+    <path d="M37 11.500c1.600 2.400 2.500 5.100 2.500 8 0 11.500-9.500 21-19.500 23.500-3.600-.9-7.100-2.700-10.200-5.100C25 38 36 27 37 11.500Z" fill="#0c0c0b" fill-opacity="0.14" />
+    <path d="M7.600 16.500c.7-4.700 3.500-8.300 7.700-10" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" />
+  </symbol>
+</svg>
+
+<script>
+  import { soltarConfetes } from '../scripts/confetes';
+  import { aoAbrirPagina, semMovimento } from '../scripts/pagina';
+
+  /** Abrir ou recarregar o site vale. Voltar no histórico, seguir um link de uma página dele ou ver a prévia do painel, não. */
+  function acabouDeAbrir(): boolean {
+    if (window !== window.top) return false;
+    const [chegada] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (chegada?.type === 'back_forward') return false;
+    if (chegada?.type === 'reload' || !document.referrer) return true;
+    const de = new URL(document.referrer);
+    return de.origin !== location.origin || /^\/(painel|entrar)(\/|$)/.test(de.pathname);
+  }
+
+  let festejou = !acabouDeAbrir();
+  aoAbrirPagina(() => {
+    if (semMovimento()) return;
+
+    // Os confetes esperam a página aparecer: aberta em outra aba, a festa começa quando a pessoa chegar nela.
+    let parar: (() => void) | undefined;
+    const festejar = () => {
+      if (festejou || document.hidden) return;
+      festejou = true;
+      parar = soltarConfetes();
+    };
+    const espera = setTimeout(festejar, 300);
+    document.addEventListener('visibilitychange', festejar);
+
+    // As bexigas dão um pulo quando entram na tela, e de novo quando alguém passa por elas.
+    const pular = (b: Element) => { b.removeAttribute('data-pulando'); b.getBoundingClientRect(); b.setAttribute('data-pulando', ''); };
+    const olho = new IntersectionObserver((vistas) => {
+      for (const v of vistas) if (v.isIntersecting) { olho.unobserve(v.target); pular(v.target); }
+    }, { threshold: 0.7 });
+    document.querySelectorAll('[data-bexigas]').forEach((b) => {
+      olho.observe(b);
+      b.parentElement!.addEventListener('pointerenter', () => pular(b));
+    });
+
+    return () => {
+      clearTimeout(espera);
+      document.removeEventListener('visibilitychange', festejar);
+      olho.disconnect();
+      parar?.();
+    };
+  });
+</script>

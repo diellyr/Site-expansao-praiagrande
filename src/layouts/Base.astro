@@ -10,6 +10,7 @@ import Tocador from '../componentes/Tocador.astro';
 import TelaVideo from '../componentes/TelaVideo.astro';
 import Visor from '../componentes/Visor.astro';
 import Blocos from '../componentes/Blocos.astro';
+import Festa from '../componentes/Festa.astro';
 
 interface Props {
   site: Site;
@@ -32,6 +33,8 @@ const nomeCompleto = !titulo || titulo === config.nome ? `${config.nome}: ${conf
 const resumo = descricao || config.descricao;
 const capa = new URL(imagem ? urlMidia(imagem, 1200) : config.imagem_compartilhar, Astro.url).href;
 const canonica = new URL(Astro.url.pathname, Astro.url).href;
+const { previaDaFesta } = Astro.locals;
+const festa = caminho !== '/entrar' && (previaDaFesta || site.proximoAniversario()?.hoje);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -68,6 +71,7 @@ const canonica = new URL(Astro.url.pathname, Astro.url).href;
         {config.aviso_topo_url ? <a href={config.aviso_topo_url}>{config.aviso_topo}</a> : <p>{config.aviso_topo}</p>}
       </div>
     )}
+    {previaDaFesta && <div class="aviso-topo ouro"><p>Prévia da festa. No site, ela aparece sozinha no dia do aniversário. <a href="/" data-astro-reload>Sair da prévia</a></p></div>}
     <Topo site={site} caminho={caminho} />
     <main id="conteudo">
       <slot />
@@ -77,6 +81,7 @@ const canonica = new URL(Astro.url.pathname, Astro.url).href;
     <Tocador config={config} />
     <TelaVideo />
     <Visor />
+    {festa && <Festa />}
     {Astro.locals.editando && !Astro.url.searchParams.has('previa') && <a class="editar-aqui botao" href={editar} data-astro-reload>Editar esta página</a>}
   </body>
 </html>

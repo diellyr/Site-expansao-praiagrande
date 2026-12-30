@@ -1,21 +1,23 @@
 ---
 import type { Site } from '../servicos/site';
 import { MESES, MESES_CURTOS } from '../dominio/datas';
+import Bexigas from './Bexigas.astro';
 import Icone from './Icone.astro';
 
 /**
- * Anúncio de aniversário, logo abaixo do próximo encontro. No dia, a faixa fica amarela com quem faz aniversário;
- * nos outros, mostra quem é o próximo. O Google não usa estes nomes nos resultados da busca (data-nosnippet).
+ * Anúncio de aniversário, logo abaixo do próximo encontro. No dia, a faixa fica amarela, com bexigas em volta de quem
+ * faz aniversário; nos outros, mostra quem é o próximo. O Google não usa estes nomes nos resultados da busca (data-nosnippet).
  */
 interface Props { site: Site }
 const { site } = Astro.props;
 const a = site.proximoAniversario();
+const hoje = a?.hoje || Astro.locals.previaDaFesta;
 const [, mes, dia] = a?.data.split('-').map(Number) ?? [];
 const varios = (a?.pessoas.length ?? 0) > 1;
-const rotulo = a?.hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do dia') : varios ? 'Próximos aniversários' : 'Próximo aniversário';
+const rotulo = hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do dia') : varios ? 'Próximos aniversários' : 'Próximo aniversário';
 ---
 {a && (
-  <section class:list={['aniversario', a.hoje ? 'ouro' : 'preto noite', { varios }]} aria-labelledby="aniversario-titulo" data-nosnippet>
+  <section class:list={['aniversario', hoje ? 'ouro festa' : 'preto noite', { varios }]} aria-labelledby="aniversario-titulo" data-nosnippet>
     <time class="aniversario-data" datetime={a.data}>
       <span class="so-leitor">{dia} de {MESES[mes - 1]}</span>
       <b aria-hidden="true">{dia}</b>
@@ -25,7 +27,8 @@ const rotulo = a?.hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do
       <h2 id="aniversario-titulo">{rotulo}</h2>
       <ul>
         {a.pessoas.map((p) => (
-          <li class:list={{ comprido: p.nome.length > 26 }}>
+          <li class:list={{ comprido: p.nome.length > 26, festejado: hoje }}>
+            {hoje && <Bexigas />}
             <strong>{p.nome}</strong>
             {site.congregacaoDe(p) && <p><Icone nome="lugar" traco={2} /><span class="so-leitor">Congregação </span>{site.congregacaoDe(p)}</p>}
           </li>
@@ -38,7 +41,7 @@ const rotulo = a?.hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do
 
 <style>
   .aniversario { display: grid; border-top: 1px solid var(--linha); }
-  .aniversario.ouro { border-top: 0; }
+  .festa { border-top: 0; overflow: hidden; }
   .aniversario-data { color: var(--marca); font-family: var(--sans); font-weight: 680; line-height: 1; text-transform: uppercase; }
   .aniversario-data b { display: block; font-weight: 650; line-height: 0.72; letter-spacing: -0.09em; margin-left: -0.045em; }
   h2 { display: flex; align-items: center; font-weight: 700; line-height: 1.2; letter-spacing: 0.085em; word-spacing: 0; text-transform: uppercase; color: var(--marca); }
@@ -62,6 +65,10 @@ const rotulo = a?.hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do
     li p { gap: 0.5625rem; margin-top: 0.55rem; font-size: 0.875rem; }
     li p :global(.icone) { width: 0.9688rem; height: 0.9688rem; margin-top: 0.12rem; }
     .botao { grid-column: 1 / -1; justify-self: start; }
+    /* No dia, o nome desce para a largura toda, com espaço para as bexigas */
+    .festa .aniversario-quem { display: contents; }
+    .festa h2 { align-self: center; }
+    .festa ul { grid-column: 1 / -1; justify-items: center; margin-top: -0.75rem; }
   }
 
   /* Computador: a data e o nome caem na mesma linha dos do próximo encontro */
@@ -77,5 +84,6 @@ const rotulo = a?.hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do
     :is(.comprido, .varios) strong { font-size: clamp(1.25rem, 1.75vw, 1.625rem); line-height: 1.1; }
     li p { gap: 0.75rem; margin-top: 0.6rem; font-size: clamp(1rem, 1.181vw, 1.0625rem); }
     li p :global(.icone) { width: 1.0938rem; height: 1.0938rem; margin-top: 0.2rem; }
+    .festa ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   }
 </style>

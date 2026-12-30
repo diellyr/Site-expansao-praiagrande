@@ -7,7 +7,7 @@ import { Cabecalho, Icone } from '../ui';
 import { BlocoData } from './Lista';
 import { CartaoAviso, MinhaEscala, usarAvisos, usarMinhasEscalas } from './Mocidade';
 
-export interface Resumo { mensagens: number; testemunhos: number; ideias: number; solicitacoes: number; escalas: number }
+export interface Resumo { mensagens: number; testemunhos: number; ideias: number; contas: number; solicitacoes: number; escalas: number }
 export const usarResumo = () => usarDados('resumo', () => rpc<Resumo>('resumo_do_painel')).dados;
 
 const conta = (n: number, um: string, varios: string) => (n === 1 ? um : varios.replace('#', String(n)));
@@ -27,7 +27,8 @@ export function Inicio() {
   const versiculo = ativos[Math.floor(Date.UTC(hoje.ano, hoje.mes - 1, hoje.dia) / 86_400_000) % (ativos.length || 1)];
 
   const atencao = resumo ? [
-    resumo.solicitacoes > 0 && a.admin && { texto: conta(resumo.solicitacoes, 'Uma pessoa pediu acesso ao painel', '# pessoas pediram acesso ao painel'), para: 'usuarios/pedidos' },
+    resumo.contas > 0 && a.admin && { texto: conta(resumo.contas, 'Uma conta nova espera a sua aprovação', '# contas novas esperam a sua aprovação'), para: 'usuarios/pedidos' },
+    resumo.solicitacoes > 0 && a.admin && { texto: conta(resumo.solicitacoes, 'Uma pessoa esqueceu a senha', '# pessoas esqueceram a senha'), para: 'usuarios/pedidos' },
     resumo.mensagens > 0 && { texto: conta(resumo.mensagens, 'Uma mensagem para ler', '# mensagens para ler'), para: 'mensagens' },
     resumo.testemunhos > 0 && { texto: conta(resumo.testemunhos, 'Um testemunho espera a sua avaliação', '# testemunhos esperam avaliação'), para: 'testemunhos' },
     resumo.ideias > 0 && { texto: conta(resumo.ideias, 'Uma ideia nova', '# ideias novas'), para: 'ideias' },
@@ -40,7 +41,7 @@ export function Inicio() {
     a.nivel('escalas') === 2 && { nome: 'Montar escala', para: 'escalas/novo' },
     a.nivel('paginas') === 2 && { nome: 'Editar as páginas', para: 'paginas' },
     a.admin && { nome: 'Dar acesso a alguém', para: 'usuarios/novo' },
-    ...a.departamentos.filter((d) => d.lider && a.nivel('departamentos') === 1).map((d) => ({ nome: `Cuidar da página ${d.nome}`, para: `departamentos/${d.id}` })),
+    ...a.departamentos.filter((d) => a.nivel('departamentos') === 1 && a.cuidaDe(d.id)).map((d) => ({ nome: `Cuidar da página ${d.nome}`, para: `departamentos/${d.id}` })),
     a.nivel('escalas') === 1 && { nome: 'Ver as escalas', para: 'escalas' },
     a.nivel('materiais') === 1 && { nome: 'Baixar materiais', para: 'materiais' },
     a.nivel('grupos') === 1 && { nome: 'Entrar nos grupos', para: 'grupos' },
@@ -54,7 +55,7 @@ export function Inicio() {
         {versiculo && <figure><blockquote className={versiculo.palavras_de_jesus ? 'escritura de-jesus' : 'escritura'}><p dangerouslySetInnerHTML={{ __html: formatarVersiculo(versiculo.texto) }} /></blockquote><figcaption className="referencia">{versiculo.referencia}</figcaption></figure>}
       </section>
 
-      {atencao.length > 0 && <ul className="atencao">{atencao.map((x) => <li key={x.para}><Elo para={x.para}><span>{x.texto}</span><Icone nome="seguir" /></Elo></li>)}</ul>}
+      {atencao.length > 0 && <ul className="atencao">{atencao.map((x) => <li key={x.texto}><Elo para={x.para}><span>{x.texto}</span><Icone nome="seguir" /></Elo></li>)}</ul>}
 
       {minhas.length > 0 && <section className="bloco-lista"><h2>{minhas.length === 1 ? 'A sua escala' : 'As suas escalas'}</h2>{minhas.map((i) => <MinhaEscala key={i.id} item={i} />)}</section>}
 

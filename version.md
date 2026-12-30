@@ -18,6 +18,8 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.7.0 | 30/12/2026 | Qualquer pessoa cria a sua conta pelo site e só entra depois que um administrador aprova e escolhe a função: administrador, integrante ou uma de cada departamento. O que cada função acessa fica em Permissões |
+| 2.6.0 | 30/12/2026 | Festa no dia do aniversário: confetes por toda a tela quando o site abre e bexigas em volta do nome |
 | 2.5.1 | 30/12/2026 | As 12 vigílias de Santos de 2027 entraram na agenda, e o lugar dos eventos não repete mais a cidade |
 | 2.5.0 | 30/12/2026 | Aniversariantes do dia na página inicial, página com os aniversariantes de cada mês e a tela Aniversariantes no painel |
 | 2.4.0 | 30/12/2026 | Botão "Baixar o calendário" no alto de Eventos e do Calendário, para Google Agenda, iPhone e arquivo |
