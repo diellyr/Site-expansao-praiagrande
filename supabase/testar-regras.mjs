@@ -239,7 +239,7 @@ conferir('admin vê todos os perfis', (await quantos(admin, 'perfis')) >= 7);
 conferir('admin muda o tipo de acesso', deu(await mudar(admin, `perfis?id=eq.${outro.id}`, { papel: 'lider' })));
 conferir('página do sistema não é excluída', barrou(await apagar(admin, 'paginas?slug=eq.eventos')));
 conferir('endereço reservado não vira página', barrou(await criar(admin, 'paginas', { slug: 'painel', titulo: 'x' })));
-const album = (await servico('GET', '/rest/v1/albuns?slug=eq.geracao-eleita&select=id,album_fotos(id)')).dados[0];
+const album = (await servico('GET', '/rest/v1/albuns?slug=eq.imersao-2025&select=id,album_fotos(id)')).dados[0];
 conferir('admin exclui um álbum', deu(await apagar(admin, `albuns?id=eq.${album.id}`)) && (await quantos(admin, `album_fotos?album_id=eq.${album.id}`)) === 0);
 const registro = (await lista(admin, `auditoria?tabela=eq.albuns&acao=eq.excluiu&order=id.desc&limit=1`))[0];
 conferir('o histórico diz quem excluiu', registro?.quem === admin.id && registro.resumo !== '', JSON.stringify(registro));
