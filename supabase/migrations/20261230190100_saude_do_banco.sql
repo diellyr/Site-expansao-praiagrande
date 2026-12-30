@@ -64,15 +64,6 @@ language sql stable security definer set search_path = '' as $$
 $$;
 comment on function db_health.measure() is 'Só lê: tamanho do banco e dos arquivos, as maiores tabelas e o que está aberto na API sem regra de acesso (RLS).';
 
-create function db_health.cleanup() returns void
-language plpgsql security definer set search_path = '' as $$
-begin
-  delete from db_health.measurements where measurement_date < (now() at time zone 'America/Sao_Paulo')::date - 30;
-  delete from db_health.run_log where started_at < now() - interval '30 days';
-  -- O agendador guarda para sempre o registro de cada execução. Aqui ficam só os últimos 30 dias.
-  delete from cron.job_run_details where start_time < now() - interval '30 days';
-end $$;
-
 create function db_health.collect(p_origin text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare

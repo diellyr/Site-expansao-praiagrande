@@ -2,8 +2,6 @@
 -- Sem cookies, sem endereço de internet (IP) e sem nada que diga quem é a pessoa: só um código aleatório por navegador e outro por visita.
 -- Ninguém lê nem escreve direto nas tabelas. Entra por analytics_track, que confere tudo, e sai por analytics_summary, para quem tem a permissão.
 
-create extension if not exists pg_cron;
-
 create table private.analytics_sessions (
   id uuid primary key,
   visitor_id uuid not null,
@@ -217,22 +215,6 @@ begin
   );
 end $$;
 comment on function public.analytics_summary(timestamptz, timestamptz) is 'Tudo o que a tela Observabilidade mostra, numa chamada só. Horas e dias no fuso de Brasília.';
-
--- ---------------------------------------------------------------- limpeza
-
-create function private.analytics_cleanup() returns void
-language plpgsql security definer set search_path = '' as $$
-declare
-  v_antes timestamptz := now() - interval '13 months';
-  v_teto timestamptz;
-begin
-  -- Guarda 13 meses, para dar para comparar com o ano anterior, e no máximo 600 mil registros (uns 100 MB).
-  select e.created_at into v_teto from private.analytics_events e order by e.id desc offset 600000 limit 1;
-  delete from private.analytics_sessions s where s.started_at < greatest(v_antes, v_teto);
-end $$;
-
--- Todo dia às 3h17 de Brasília.
-select cron.schedule('analytics-retencao', '17 6 * * *', 'select private.analytics_cleanup()');
 
 -- ---------------------------------------------------------------- quem pode
 
