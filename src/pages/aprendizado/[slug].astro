@@ -69,5 +69,5 @@ const c = estudo?.conteudo ?? {};
   .outros { display: grid; }
   .outros a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem var(--margem); font-weight: 680; letter-spacing: -0.035em; word-spacing: 0.05em; font-size: clamp(1.125rem, 1.7vw, 1.4375rem); line-height: 1.2; border-top: 1px solid var(--linha); transition: background-color 0.2s; }
   .outros :global(.icone) { width: 1.75rem; height: 1.75rem; flex: none; transition: transform 0.45s var(--suave); }
-  .outros a:hover :global(.icone) { transform: translateX(0.4rem); }
+  .outros a:is(:hover, [data-toque], [data-aceso]) :global(.icone) { transform: translateX(0.4rem); }
 </style>

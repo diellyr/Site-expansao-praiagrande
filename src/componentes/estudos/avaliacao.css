@@ -11,6 +11,7 @@
 .aval-passos :is(span, button) { display: grid; place-items: center; width: 100%; height: 2.6rem; }
 .aval-passos .feito { background: #3a3000; color: var(--ouro); }
 @media (hover: hover) { .aval-passos .feito:hover { background: #544500; } }
+.aval-passos .feito[data-toque] { background: #544500; }
 .aval-passos .aqui { background: var(--ouro); color: var(--preto); }
 
 .aval-tela { display: grid; }
@@ -39,18 +40,20 @@
 .aval-opcoes input, .aval-escala input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .aval-opcoes span { display: flex; align-items: center; min-height: 3.1rem; padding: 0.5rem 1.4rem; border-radius: 1.6rem; font-weight: 600; letter-spacing: -0.02em; background: var(--papel); transition: background-color 0.15s; }
 @media (hover: hover) { .aval-opcoes label:hover span { background: #e4e4de; } }
+.aval-opcoes label[data-toque] span { background: #e4e4de; }
 .aval-opcoes input:checked + span { background: var(--ouro); }
 .aval :is(.aval-opcoes, .aval-escala) label:has(input:focus-visible) { outline: 3px solid var(--bronze); outline-offset: 3px; border-radius: 1.6rem; }
 .aval .aval-escala label:has(input:focus-visible) { border-radius: 0.75rem; }
 .aval-escala { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.25rem; max-width: 34rem; }
 .aval-escala span { display: grid; place-items: center; height: 3.25rem; border-radius: 0.75rem; background: var(--papel); font-weight: 660; font-size: 1.125rem; transition: background-color 0.15s; }
 @media (hover: hover) { .aval-escala label:hover span { background: #e4e4de; } }
+.aval-escala label[data-toque] span { background: #e4e4de; }
 .aval-escala .cheio span { background: #ffe08a; }
 .aval-escala input:checked + span { background: var(--ouro); }
 .aval-pontas { display: flex; justify-content: space-between; max-width: 34rem; margin-top: 0.5rem; font-size: 0.9375rem; color: var(--cinza); }
 .aval-lembrete { margin: 2.5rem 0; font-family: var(--sans); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.045em; word-spacing: 0.06em; text-wrap: balance; }
 .aval-voltar { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 620; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--linha); }
-.aval-voltar:hover { text-decoration-color: currentColor; }
+.aval-voltar:is(:hover, [data-toque]) { text-decoration-color: currentColor; }
 
 .aval-nota { padding: var(--secao) var(--margem); display: grid; gap: 1.5rem; }
 .aval-nota h2 { font-size: clamp(2.6rem, 6.4vw, 7rem); line-height: 0.98; }

@@ -19,6 +19,10 @@ const capa = site.midia(v.capa_id);
   .video::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(8 8 8 / 0.55)); pointer-events: none; }
   .video-tocar { position: absolute; z-index: 1; left: 1.125rem; bottom: 1.125rem; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--ouro); color: var(--preto); transition: transform 0.45s var(--suave); }
   .video-tocar .icone { width: 1.35rem; height: 1.35rem; }
-  .video:hover .video-tocar { transform: scale(1.08); }
-  .video:hover img { transform: scale(1.03); }
+  @media (hover: hover) {
+    .video:hover .video-tocar { transform: scale(1.08); }
+    .video:hover img { transform: scale(1.03); }
+  }
+  .video:is([data-toque], [data-aceso]) .video-tocar { transform: scale(1.12); }
+  .video:is([data-toque], [data-aceso]) img { transform: scale(1.06); }
 </style>

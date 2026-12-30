@@ -103,7 +103,7 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
   td.hoje .cal-dia { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 5px; }
   .cal-evento { display: block; padding: 0.3rem 0.75rem 0.55rem; font-weight: 640; font-size: 0.9688rem; letter-spacing: -0.02em; line-height: 1.22; }
   .cal-evento small { display: block; font-weight: 400; letter-spacing: 0; margin-top: 0.15rem; }
-  .cal-evento:hover { background: var(--preto); color: #fff; }
+  .cal-evento:is(:hover, [data-toque]) { background: var(--preto); color: #fff; }
   .cal-evento.cancelado span { text-decoration: line-through; }
 
   .cal-ano { display: flex; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
@@ -114,7 +114,7 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
   .cal-ano a.tem { font-weight: 680; color: var(--preto); }
   .cal-ano small { font-size: 0.8125rem; font-weight: 400; margin: -0.5em 0 0 0.25em; }
   .cal-ano a[aria-current] { background: var(--ouro); }
-  .cal-ano a:hover:not([aria-current]) { background: rgb(127 127 120 / 0.18); }
+  .cal-ano a:is(:hover, [data-toque]):not([aria-current]) { background: rgb(127 127 120 / 0.18); }
   .pe { margin-top: 2.5rem; }
 
   /* Sem largura para os três na mesma linha, o botão desce e o nome do mês encolhe até caber ao lado das setas. O mais comprido, "novembro", mede 4,65 vezes o tamanho da letra. */
@@ -124,7 +124,9 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
     .cal-topo :global(.botao) { grid-area: 2 / 1 / auto / -1; justify-self: start; }
   }
   @media (max-width: 760px) {
-    td { height: 3.6rem; }
+    td { height: 3.6rem; transition: background-color 0.3s, color 0.3s; }
+    /* Aqui o dia inteiro é o botão do evento, e é ele que responde ao toque */
+    td:has(.cal-evento[data-toque]) { background: var(--preto); color: #fff; transition-duration: 0.05s; }
     th { padding: 0.4rem 0; text-align: center; font-size: 0.8125rem; }
     .cal-dia { text-align: center; padding: 0.7rem 0; font-size: 1.125rem; }
     .cal-evento { position: relative; padding: 0; height: 0; }

@@ -6,7 +6,7 @@
 .jogo-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem var(--margem); border-bottom: 1px solid var(--linha); font-size: 0.9375rem; }
 .jogo-barra > div { display: flex; gap: 0.4rem 1.4rem; flex-wrap: wrap; justify-content: flex-end; }
 .jogo-barra button { min-height: 2.75rem; color: var(--prata); }
-.jogo-barra button:hover { color: #fff; }
+.jogo-barra button:is(:hover, [data-toque]) { color: #fff; }
 @media (max-width: 600px) { .jogo-barra .tela { display: none; } }
 
 .jogo-preparar { width: 100%; padding: clamp(2.5rem, 6vw, 5rem) var(--margem); display: grid; gap: 2.25rem; justify-items: start; }
@@ -17,7 +17,7 @@
 .jogo-times-edicao li:focus-within { box-shadow: inset 0 0 0 2px var(--ouro); }
 .jogo-times-edicao input { flex: 1; min-width: 0; background: none; border: 0; padding: 0 1rem; color: #fff; font-weight: 640; font-size: 1.0625rem; outline: none; }
 .jogo-times-edicao button { padding: 0 1rem; color: var(--prata); font-size: 0.9375rem; }
-.jogo-times-edicao button:hover { color: #fff; }
+.jogo-times-edicao button:is(:hover, [data-toque]) { color: #fff; }
 .jogo-times-edicao .mais { width: 100%; text-align: left; color: var(--ouro); font-weight: 620; font-size: 1rem; }
 
 .jogo-mesa { padding: 1.25rem var(--margem) 1.5rem; display: grid; gap: 1.25rem; flex: 1; align-content: start; }
@@ -36,6 +36,7 @@
 .jogo-numeros button { width: 100%; min-height: 3.1rem; display: grid; place-items: center; border-radius: 0.625rem; font-family: var(--sans); font-weight: 640; letter-spacing: -0.045em; font-size: 1.25rem; font-variant-numeric: tabular-nums; background: var(--grafite); transition: background-color 0.15s, color 0.15s; }
 .jogo-numeros .dificil { color: var(--ouro); }
 @media (hover: hover) { .jogo-numeros button:hover { background: var(--ouro); color: var(--preto); } }
+.jogo-numeros button[data-toque] { background: var(--ouro); color: var(--preto); }
 .jogo-numeros .certa, .jogo-numeros .errada { background: transparent; color: #6d6d67; font-weight: 450; }
 .jogo-numeros .certa { box-shadow: inset 0 -3px 0 var(--ouro); }
 .jogo-numeros .errada { box-shadow: inset 0 -3px 0 #44443f; }
@@ -62,6 +63,7 @@
 .jogo-opcoes { display: grid; gap: 0.6rem; }
 .jogo-opcoes button { width: 100%; min-height: clamp(3.8rem, 8.5svh, 5.5rem); display: flex; align-items: center; gap: 1.25rem; padding: 0.7rem 1.5rem; border-radius: var(--raio); background: var(--grafite); text-align: left; font-family: var(--sans); font-size: clamp(1.0625rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; word-spacing: 0.05em; line-height: 1.22; color: #fff; transition: background-color 0.2s; }
 @media (hover: hover) { .jogo-opcoes button:enabled:hover { background: #34342f; } }
+.jogo-opcoes button:enabled[data-toque] { background: #34342f; }
 .jogo-opcoes b { width: 1.4em; font-size: 1.15em; font-weight: 680; color: var(--ouro); flex: none; }
 .jogo-opcoes small { margin-left: auto; font-weight: 450; letter-spacing: 0; font-size: 0.9375rem; color: var(--prata); white-space: nowrap; }
 @media (max-width: 600px) {

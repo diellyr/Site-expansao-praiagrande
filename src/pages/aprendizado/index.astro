@@ -46,7 +46,7 @@ const dificil = (n: number, estudo: number) => (Math.imul(n + estudo * 131, 0x9e
   .fala { padding: 2.25rem var(--margem) 2.75rem; display: grid; gap: 0.9rem; justify-items: start; position: relative; }
   .painel h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); max-width: 12em; }
   .fala p { color: var(--texto-2); font-size: 1.125rem; line-height: 1.5; max-width: 30em; }
-  .painel:hover .siga :global(.icone) { transform: translateX(0.3em); }
+  .painel:is(:hover, [data-aceso]) .siga :global(.icone) { transform: translateX(0.3em); }
   .painel:focus-visible { outline-offset: -6px; }
   .desenho { padding: clamp(1.5rem, 3vw, 2.5rem) var(--margem) 0; display: grid; align-items: center; min-height: 15rem; }
   /* Quiz: o próprio tabuleiro de números */
@@ -54,18 +54,18 @@ const dificil = (n: number, estudo: number) => (Math.imul(n + estudo * 131, 0x9e
   .numeros i { font-style: normal; display: grid; place-items: center; height: clamp(1.45rem, 2.05vw, 1.9rem); border-radius: 0.5rem; transition: background-color 0.25s, color 0.25s; }
   .numeros .d { background: var(--ouro); color: var(--preto); }
   .ouro .numeros .d { background: var(--preto); color: var(--ouro); }
-  .painel:hover .numeros i { background: rgb(127 127 120 / 0.2); }
-  .painel:hover .numeros .d { background: transparent; color: inherit; }
-  /* Slides: o Wi-Fi quase sem sinal, que volta quando o cursor passa */
+  .painel:is(:hover, [data-aceso]) .numeros i { background: rgb(127 127 120 / 0.2); }
+  .painel:is(:hover, [data-aceso]) .numeros .d { background: transparent; color: inherit; }
+  /* Slides: o Wi-Fi quase sem sinal, que volta quando o cursor passa ou, no celular, quando o painel chega ao meio da tela */
   .ondas { width: clamp(11rem, 19vw, 17.5rem); height: auto; margin-left: -0.35rem; color: rgb(127 127 120 / 0.4); }
   .ondas > * { transition: color 0.3s; }
-  .ondas circle, .painel:hover .ondas path { color: var(--marca); }
-  .painel:hover .ondas path:nth-child(2) { transition-delay: 0.1s; }
-  .painel:hover .ondas path:nth-child(1) { transition-delay: 0.2s; }
+  .ondas circle, .painel:is(:hover, [data-aceso]) .ondas path { color: var(--marca); }
+  .painel:is(:hover, [data-aceso]) .ondas path:nth-child(2) { transition-delay: 0.1s; }
+  .painel:is(:hover, [data-aceso]) .ondas path:nth-child(1) { transition-delay: 0.2s; }
   /* Avaliação: as dez seções em algarismos romanos */
   .numerais { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 0.08em 0.6em; font-family: var(--biblia); font-size: clamp(2.2rem, 5vw, 5rem); line-height: 1.02; color: #8a8a82; }
   .numerais li { transition: color 0.25s; }
-  .painel:hover .numerais li { color: var(--preto); }
+  .painel:is(:hover, [data-aceso]) .numerais li { color: var(--preto); }
   .linhas { font-family: var(--biblia); font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.25; }
   @media (min-width: 900px) {
     .estudos { grid-template-columns: 1fr 1fr; }

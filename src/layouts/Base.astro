@@ -90,6 +90,11 @@ const contaVisita = caminho !== '/entrar' && !Astro.locals.editando && !Astro.ur
   </body>
 </html>
 
+<script>
+  import '../scripts/toque';
+  import '../scripts/aceso';
+</script>
+
 <style is:global>
   .aviso-topo { padding: 0.65rem var(--margem); font-weight: 640; font-size: 0.9688rem; text-align: center; line-height: 1.35; }
   .aviso-topo a { text-decoration: underline; text-underline-offset: 3px; }

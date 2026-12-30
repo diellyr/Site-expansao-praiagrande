@@ -66,6 +66,7 @@ const LARGA = 'max(100vw, 172vh)';
   .assistir { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--sans); font-weight: 600; letter-spacing: -0.042em; word-spacing: 0.08em; color: #fff; }
   .assistir-icone { flex: none; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); transition: background-color 0.2s, color 0.2s; }
   @media (hover: hover) { .assistir:hover .assistir-icone { background: #fff; color: var(--preto); } }
+  .assistir[data-toque] .assistir-icone { background: #fff; color: var(--preto); transition-duration: 0.05s; }
 
   /* Celular e telas em pé: a foto ocupa o alto e some no fundo; o título começa sobre ela */
   @media (max-width: 599px), (max-width: 899px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 1/1) {

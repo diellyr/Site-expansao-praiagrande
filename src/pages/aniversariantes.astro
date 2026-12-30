@@ -84,7 +84,7 @@ const endereco = (m: number) => `/aniversariantes?mes=${m}`;
   .meses a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 5rem; font-weight: 680; letter-spacing: -0.02em; }
   .meses small { font-size: 0.8125rem; font-weight: 400; margin: -0.5em 0 0 0.25em; }
   .meses a[aria-current] { background: var(--ouro); }
-  .meses a:hover:not([aria-current]) { background: rgb(127 127 120 / 0.18); }
+  .meses a:is(:hover, [data-toque]):not([aria-current]) { background: rgb(127 127 120 / 0.18); }
 
   @media (min-width: 900px) {
     .topo-mes { grid-template-columns: minmax(0, 1fr) auto; align-items: end; --parte: 0.68; }

@@ -97,12 +97,15 @@
 .b-linha { box-shadow: inset 0 0 0 1px var(--linha-forte, rgb(12 12 11 / 0.4)); background: var(--branco); }
 .b-linha[aria-pressed='true'] { background: var(--preto); color: var(--branco); box-shadow: none; }
 @media (hover: hover) { .b-linha:not([disabled]):hover { background: var(--preto); color: var(--branco); box-shadow: none; } }
+.b-linha:not([disabled])[data-toque] { background: var(--preto); color: var(--branco); box-shadow: none; }
 .b-texto { padding-inline: 0.5rem; }
 .b-texto:not([disabled]):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .b-perigo { color: var(--letra-vermelha); }
 @media (hover: hover) { .b-perigo:not([disabled]):hover { background: var(--letra-vermelha); color: var(--branco); } }
+.b-perigo:not([disabled])[data-toque] { background: var(--letra-vermelha); color: var(--branco); }
 .bi { flex: none; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--texto-2, var(--cinza)); transition: background-color 0.15s, color 0.15s; }
 @media (hover: hover) { .bi:hover { background: rgb(127 127 120 / 0.22); color: inherit; } }
+.bi[data-toque] { background: rgb(127 127 120 / 0.22); color: inherit; }
 
 /* ---------------------------------------------------------------- marcas, vazios e espera */
 .marca { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 1rem; font-size: 0.8438rem; font-weight: 620; line-height: 1.4; background: rgb(12 12 11 / 0.08); white-space: nowrap; }
@@ -120,6 +123,7 @@
 .linhas > li { display: flex; align-items: center; min-width: 0; border-radius: var(--canto); background: var(--branco); }
 .linha { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.6rem 1rem; min-height: 4.25rem; padding: 0.6rem 1rem; border-radius: var(--canto); text-align: left; transition: background-color 0.15s; }
 @media (hover: hover) { :is(a, button).linha:not([disabled]):hover { background: rgb(255 202 52 / 0.28); } }
+:is(a, button).linha:not([disabled])[data-toque] { background: rgb(255 202 52 / 0.28); }
 button.linha[disabled] { cursor: default; }
 .linha > .icone { color: var(--cinza); opacity: 0; transition: opacity 0.15s; }
 .linha:is(:hover, :focus-visible) > .icone { opacity: 1; }
@@ -384,12 +388,13 @@ button.linha[disabled] { cursor: default; }
 .atencao li + li { border-top: 1px solid rgb(255 255 255 / 0.18); }
 .atencao a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-weight: 640; font-size: 1.0625rem; }
 .atencao .icone { flex: none; color: var(--ouro); transition: transform 0.3s var(--suave); }
-.atencao a:hover { color: var(--ouro); } .atencao a:hover .icone { transform: translateX(0.4rem); }
+.atencao a:is(:hover, [data-toque]) { color: var(--ouro); } .atencao a:is(:hover, [data-toque]) .icone { transform: translateX(0.4rem); }
 .bloco-lista { margin-top: 2.75rem; }
 .bloco-lista > h2 { margin-bottom: 1rem; }
 .atalhos ul { display: grid; gap: 4px; }
 .atalhos a { display: flex; align-items: center; gap: 0.85rem; min-height: 3.3rem; padding: 0.5rem 1rem; border-radius: var(--canto); background: var(--branco); font-weight: 640; transition: background-color 0.15s; }
 @media (hover: hover) { .atalhos a:hover { background: var(--ouro); } }
+.atalhos a[data-toque] { background: var(--ouro); }
 .atalhos .icone { color: var(--bronze); }
 @media (hover: hover) { .atalhos a:hover .icone { color: var(--preto); } }
 @media (min-width: 1024px) {

@@ -32,8 +32,8 @@ const d = local(e.inicio);
   .agenda-nome p { margin-top: 0.35rem; }
   .agenda-linha .icone { width: 1.75rem; height: 1.75rem; transition: transform 0.45s var(--suave), color 0.2s; }
   .agenda-linha.cancelado h3 { text-decoration: line-through; text-decoration-thickness: 2px; }
-  .agenda-linha:hover :is(b, .icone) { color: var(--marca); }
-  .agenda-linha:hover .icone { transform: translateX(0.4rem); }
+  .agenda-linha:is(:hover, [data-toque], [data-aceso]) :is(b, .icone) { color: var(--marca); }
+  .agenda-linha:is(:hover, [data-toque], [data-aceso]) .icone { transform: translateX(0.4rem); }
   .agenda-linha:focus-visible { outline-offset: -3px; }
   @media (max-width: 760px) {
     .agenda-linha { grid-template-columns: 4.4rem minmax(0, 1fr) 1.375rem; gap: 0 1rem; padding: 1.25rem 0; }

@@ -46,7 +46,7 @@ const principais = todos.filter((d) => !d.pai_id);
   @media (min-width: 1000px) {
     .deps a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 1.75rem; }
     .deps a > :global(.icone) { display: block; width: 1.75rem; height: 1.75rem; transition: transform 0.45s var(--suave); }
-    .deps a:hover > :global(.icone) { transform: translateX(0.5rem); }
+    .deps a:is(:hover, [data-toque], [data-aceso]) > :global(.icone) { transform: translateX(0.5rem); }
     .rostos { margin: -1.5rem 0 3rem calc(5 / 11 * (100% - 1.75rem - 2 * clamp(2rem, 5vw, 5rem)) + clamp(2rem, 5vw, 5rem)); }
   }
 </style>

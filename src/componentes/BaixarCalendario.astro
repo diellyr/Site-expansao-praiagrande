@@ -45,6 +45,8 @@ const google = Astro.props.site.config.agenda_google;
     .baixar-topo button:hover { background: var(--papel); }
     a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   }
+  .baixar-topo button[data-toque] { background: var(--papel); }
+  a[data-toque] strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .miudo { margin-top: 1.1rem; }
   /* No celular a janela sobe da base da tela, ao alcance do dedo */
   @media (max-width: 640px) {

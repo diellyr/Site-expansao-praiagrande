@@ -123,7 +123,7 @@ const COR: Record<Slide['tipo'], string> = {
   .rotulos { position: relative; display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; min-height: 5.5rem; align-items: center; }
   .rotulos button { padding: 0.55rem 1.4rem; border-radius: 0.5rem; background: #fff; color: var(--preto); font-weight: 700; letter-spacing: -0.045em; font-size: clamp(1.35rem, 3vw, 2.6rem); transform: rotate(-2deg); transition: transform 0.2s var(--suave); }
   .rotulos button:nth-child(even) { transform: rotate(1.8deg); }
-  .rotulos button:hover { transform: rotate(-5deg) scale(1.03); transform-origin: 0 0; }
+  .rotulos button:is(:hover, [data-toque]) { transform: rotate(-5deg) scale(1.03); transform-origin: 0 0; }
   .rotulos button[data-arrancado] { animation: arranca 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) forwards; pointer-events: none; }
   @keyframes arranca { 30% { transform: rotate(-9deg) translateY(-0.4rem); } 100% { transform: rotate(38deg) translateY(90vh); visibility: hidden; } }
   .rotulos .revela { font-family: var(--sans); font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.045em; word-spacing: 0.08em; line-height: 1.08; color: var(--ouro); animation: surge 0.6s var(--suave); }
@@ -144,7 +144,7 @@ const COR: Record<Slide['tipo'], string> = {
   .quadro { position: relative; width: min(100%, 52rem); height: clamp(9rem, 30svh, 18rem); border-radius: var(--raio); background: var(--grafite); overflow: hidden; display: grid; place-items: center; }
   .quadro svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
   .quadro path { fill: none; stroke: #8a8a82; stroke-width: 3; vector-effect: non-scaling-stroke; transition: stroke 0.5s; }
-  .quadro:hover path { stroke: var(--ouro); }
+  .quadro:is(:hover, [data-toque]) path { stroke: var(--ouro); }
   .quadro .nome { font-family: var(--biblia); font-style: italic; font-size: clamp(2rem, 6vw, 5rem); color: var(--ouro); clip-path: inset(-20% 100% -20% 0); transition: clip-path 1.1s var(--varre); }
   .quadro .dica { position: absolute; left: 1.25rem; bottom: 0.8rem; }
   .quadro[aria-expanded='true'] .nome { clip-path: inset(-20% -5% -20% 0); }
@@ -171,6 +171,8 @@ const COR: Record<Slide['tipo'], string> = {
   .deck-pe .setas button { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(127 127 120 / 0.7); transition: background-color 0.2s, color 0.2s; }
   .deck-pe .setas .icone { width: 1.35rem; height: 1.35rem; }
   @media (hover: hover) { .deck-pe .setas button:enabled:hover { background: var(--preto); color: #fff; box-shadow: none; } .deck[data-tom='escuro'] .deck-pe .setas button:enabled:hover { background: #fff; color: var(--preto); } }
+  .deck-pe .setas button:enabled[data-toque] { background: var(--preto); color: #fff; box-shadow: none; }
+  .deck[data-tom='escuro'] .deck-pe .setas button:enabled[data-toque] { background: #fff; color: var(--preto); }
   .deck-pe .setas button:disabled { opacity: 0.35; }
   .deck:fullscreen { height: 100vh; }
   @media (max-width: 600px) { .deck-pe .tela { display: none; } }

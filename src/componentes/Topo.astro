@@ -66,7 +66,7 @@ const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
       <ul class="indice-lista">
         {menu.map((i) => (
           <li>
-            <a class="indice-item" href={i.url} data-rota={i.url} aria-current={atual(i.url)} target={alvo(i.nova_aba)}>{i.rotulo}</a>
+            <a class="indice-item" href={i.url} data-rota={i.url} aria-current={atual(i.url)} target={alvo(i.nova_aba)}><span>{i.rotulo}</span></a>
             {dentro(i).length > 0 && <ul class="indice-sub">{dentro(i).map((f) => <li><a href={f.url} data-rota={f.url} aria-current={atual(f.url)} target={alvo(f.nova_aba)}>{f.rotulo}</a></li>)}</ul>}
           </li>
         ))}
@@ -109,9 +109,11 @@ const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
   /* O fundo leve garante a leitura quando a foto da capa é clara atrás do botão */
   .topo-entrar { justify-self: end; background: rgb(8 8 8 / 0.14); }
   @media (hover: hover) { :is(.topo-entrar, .indice-entrar):hover { background: #fff; color: var(--preto); } }
+  :is(.topo-entrar, .indice-entrar)[data-toque] { background: #fff; color: var(--preto); transition-duration: 0.05s; }
   :is(.topo-entrar, .indice-entrar, .mais-interna) .icone { flex: none; width: 1.125rem; height: 1.125rem; }
 
-  .topo-abrir, .indice-topo button { justify-self: end; align-items: center; gap: 0.8125rem; min-height: 2.75rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 620; letter-spacing: -0.02em; }
+  .topo-abrir, .indice-topo button { justify-self: end; align-items: center; gap: 0.8125rem; min-height: 2.75rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 620; letter-spacing: -0.02em; transition: color 0.3s; }
+  :is(.topo-abrir, .indice-topo button)[data-toque] { color: var(--ouro); transition-duration: 0.05s; }
   .topo-abrir { display: none; }
 
   /* Painel do "Mais" */
@@ -131,7 +133,9 @@ const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
   .indice[open] { display: flex; flex-direction: column; animation: abrir-indice 0.3s var(--suave); }
   .indice::backdrop { background: transparent; }
   @keyframes abrir-indice { from { opacity: 0; transform: translateY(-0.75rem); } }
-  .indice-topo { position: sticky; top: 0; z-index: 1; flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--topo); background: var(--preto); }
+  .indice-topo { position: sticky; top: 0; z-index: 1; flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--topo-alto); background: var(--preto); }
+  /* O logotipo e o botão ficam no mesmo lugar em que estavam no cabeçalho, que encolhe ao rolar */
+  .topo[data-rolou] .indice-topo { height: var(--topo); }
   .indice-topo a { display: flex; }
   .indice-topo button { display: inline-flex; }
   .indice-topo .icone { width: 1.3125rem; height: 1.3125rem; }
@@ -140,10 +144,15 @@ const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
   .indice-lista > li { padding: 0.55rem 0; border-bottom: 1px solid var(--linha); }
   .indice-lista > li:last-child { border-bottom: 0; }
   .indice-item { display: flex; align-items: center; min-height: 2.75rem; font-family: var(--sans); font-size: clamp(1.5rem, 6.7vw, 2.1rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; }
+  /* A mesma linha dourada do menu do computador: cresce no item da página aberta e no que é tocado */
+  .indice-item span { padding-bottom: 0.12em; background: linear-gradient(var(--ouro), var(--ouro)) 0 100% / 0 3px no-repeat; transition: background-size 0.35s var(--suave); }
+  .indice-item:is([aria-current], [data-toque]) span { background-size: 100% 3px; }
+  .indice[open] .indice-item[aria-current] span { animation: riscar-item 0.6s var(--suave) 0.15s backwards; }
+  @keyframes riscar-item { from { background-size: 0 3px; } }
   .indice-titulo { padding: 0.7rem 0 0.2rem; font-family: var(--sans); font-weight: 640; letter-spacing: -0.02em; }
   .indice-sub { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
   .indice-sub a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c4c4be; }
-  .indice a[aria-current], .indice-sub a:hover { color: var(--ouro); }
+  .indice a[aria-current], .indice-sub a:hover, .indice nav a[data-toque] { color: var(--ouro); }
   .indice-pe { position: sticky; bottom: 0; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 calc(-1 * var(--margem)); padding: 0.9rem var(--margem) max(0.9rem, env(safe-area-inset-bottom)); background: var(--noite); border-top: 1px solid var(--linha); }
   .indice-insta { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c4c4be; overflow-wrap: anywhere; }
 

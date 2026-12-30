@@ -18,6 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.10.0 | 30/12/2026 | As animações que dependiam do mouse chegam ao celular: ao rolar, as fotos aproximam, as setas andam, as linhas douradas crescem e o pino da congregação acende no mapa quando chegam ao meio da tela. Os botões respondem na hora do toque, o cabeçalho encolhe e os confetes têm o tamanho dos do computador |
 | 2.9.0 | 30/12/2026 | Tela Saúde do banco no painel: espaço usado no Supabase, quanto cresce, as maiores tabelas e um aviso se alguma ficar aberta. O banco se mede sozinho todo dia |
 | 2.8.0 | 30/12/2026 | Tela Observabilidade no painel: quantas pessoas visitam o site, de onde vêm, o que abrem e o que tocam, sem cookies e sem identificar ninguém |
 | 2.7.0 | 30/12/2026 | Qualquer pessoa cria a sua conta pelo site e só entra depois que um administrador aprova e escolhe a função: administrador, integrante ou uma de cada departamento. O que cada função acessa fica em Permissões |

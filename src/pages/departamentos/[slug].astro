@@ -103,5 +103,5 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
   .outros :global(:is(svg, img)) { height: 2.4rem; width: auto; transition: color 0.2s; }
   .outros :global(svg[aria-label='Criative']) { height: 3.5rem; }
   .outros :global(:is(svg[aria-label='Simplifique'], svg[aria-label='Conselheiros'])) { height: 1.85rem; }
-  .outros a:hover :global(svg) { color: var(--ouro); }
+  .outros a:is(:hover, [data-toque], [data-aceso]) :global(svg) { color: var(--ouro); }
 </style>

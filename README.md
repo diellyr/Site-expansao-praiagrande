@@ -120,7 +120,7 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local. 
 | `src/pages` | As páginas do site, a entrada e o painel |
 | `src/componentes`, `src/estilos` | As peças visuais e o estilo |
 | `public/midia/capa`, `public/fontes` | A foto da capa em vários tamanhos, com um recorte para o celular, e as letras do site |
-| `src/scripts` | O que roda no navegador de quem visita: menu, formulários, festa e a contagem de visitas (`visitas.ts`) |
+| `src/scripts` | O que roda no navegador de quem visita: menu, formulários, festa, a contagem de visitas (`visitas.ts`) e as animações do celular (`aceso.ts` ao rolar, `toque.ts` ao tocar) |
 | `src/painel` | O painel. `catalogo.ts` é a lista única de módulos: monta o menu, protege as telas e alimenta as permissões |
 | `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
 | `src/dominio` | Regras de datas, eventos, links e textos |

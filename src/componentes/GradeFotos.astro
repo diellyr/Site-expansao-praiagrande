@@ -35,5 +35,7 @@ const tamanhos = (i: number) => {
   @media (min-width: 1100px) { .fotos button { --parte: var(--p3); --vaos: var(--v3); } }
   @media (min-width: 1700px) { .fotos button { --parte: var(--p4); --vaos: var(--v4); } }
   .fotos img { transition: transform 0.8s var(--suave); }
-  .fotos button:hover img { transform: scale(1.025); }
+  @media (hover: hover) { .fotos button:hover img { transform: scale(1.025); } }
+  /* No celular as fotos são menores: para o mesmo movimento aparecer, elas aproximam mais */
+  .fotos button:is([data-toque], [data-aceso]) img { transform: scale(1.06); }
 </style>

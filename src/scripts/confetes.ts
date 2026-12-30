@@ -33,14 +33,13 @@ export function soltarConfetes(): () => void {
   const estouros = Array.from({ length: pontos }, (_, i) => ({ x: ((i + entre(0.15, 0.85)) / pontos) * L, y: entre(0.3, 0.85) * A }))
     .sort(() => Math.random() - 0.5)
     .map((e, i) => ({ ...e, hora: i * (1.1 / pontos) }));
-  const medio = L < 700 ? 0.8 : 1;
 
   const papeis = Array.from({ length: quantos }, (_, i) => {
     const chuva = i % 3 === 2;
     const de = estouros[i % pontos];
     const direcao = entre(0, Math.PI * 2);
     const forca = entre(0.2, 1) * Math.min(L, A) * 1.15;
-    const largo = entre(9, 17) * medio;
+    const largo = entre(9, 17);
     return {
       hora: chuva ? entre(0.1, 2.2) : de.hora + entre(0, 0.08),
       x: chuva ? entre(0, L) : de.x,

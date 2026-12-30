@@ -67,8 +67,8 @@ const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((
     };
     for (const el of pares) {
       const s = el.dataset.lugar;
-      el.addEventListener('pointerenter', () => ligar(s, true));
-      el.addEventListener('pointerleave', () => ligar(s, false));
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') ligar(s, true); });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') ligar(s, false); });
       el.addEventListener('focusin', () => ligar(s, true));
       el.addEventListener('focusout', () => ligar(s, false));
     }
@@ -82,12 +82,22 @@ const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((
     const ALCANCE = 44;
     let toque = false;
     let escolhido: Element | null = null;
+    let daVez: string | undefined;
+    const acenderDaVez = (s?: string) => { ligar(daVez, false); daVez = s; ligar(s, true); };
     const escolher = (p: Element | null) => {
+      acenderDaVez();
       if (escolhido) ligar((escolhido as SVGElement).dataset.pino, false);
       escolhido = p;
       if (p) ligar((p as SVGElement).dataset.pino, true);
       for (const el of pares) el.classList.toggle('ligado', Boolean(p) && el.dataset.lugar === (p as SVGElement).dataset.pino);
     };
+    // Ao rolar no celular (scripts/aceso.ts), a congregação da vez acende o seu pino, um só. Se a pessoa escolheu um no mapa, fica o dela.
+    for (const el of pares) {
+      el.addEventListener('aceso', (e) => {
+        const s = el.dataset.lugar;
+        if ((e as CustomEvent<boolean>).detail) { if (!escolhido) acenderDaVez(s); } else if (s === daVez) acenderDaVez();
+      });
+    }
     mapa.addEventListener('pointerdown', (e) => { toque = e.pointerType === 'touch'; });
     mapa.addEventListener('click', (e) => {
       if (!toque || !e.detail) return;

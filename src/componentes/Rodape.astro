@@ -64,17 +64,17 @@ const comFilhos = menu.filter((i) => i.filhos.length);
   .rodape-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2.5rem 2rem; font-size: 1rem; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
   .rodape-menu > div { min-width: 0; }
   .rodape-menu ul a, .rodape-menu button { display: inline-block; padding: 0.32rem 0; color: var(--prata); overflow-wrap: anywhere; text-align: left; }
-  .rodape-menu a:hover, .rodape-menu button:hover { color: var(--ouro); }
+  .rodape-menu :is(a, button):is(:hover, [data-toque]) { color: var(--ouro); }
   .rodape-menu .rodape-forte { display: inline-block; padding: 0.32rem 0; color: #fff; font-weight: 660; }
   .rodape-marca { display: flex; align-items: center; gap: 2.4%; width: 100%; }
   .rodape-marca .seta { width: 10.2%; color: var(--ouro); transition: transform 0.6s var(--suave); }
-  .rodape-marca:hover .seta { transform: translateX(6%); }
+  .rodape-marca:is(:hover, [data-toque], [data-aceso]) .seta { transform: translateX(6%); }
   .rodape-marca svg:last-child { width: 87.4%; height: auto; transform: translateY(8%); }
   .rodape-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); font-size: 0.9375rem; color: var(--prata); }
   .rodape-slogan { height: 1.05rem; width: auto; color: #fff; }
   .rodape-fim ul { display: flex; gap: 1.5rem; margin-left: auto; }
   .rodape-fim a { padding: 0.4rem 0; display: inline-block; }
-  .rodape-fim a:hover { color: var(--ouro); }
+  .rodape-fim a:is(:hover, [data-toque]) { color: var(--ouro); }
   @media (any-pointer: coarse) { .rodape-menu :is(ul a, button, .rodape-forte), .rodape-fim a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-block: 0; } }
   @media (max-width: 700px) { .rodape-fim ul { margin-left: 0; } .rodape-menu { grid-template-columns: 1fr 1fr; } .rodape-menu > div:last-child { grid-column: 1 / -1; } }
 </style>

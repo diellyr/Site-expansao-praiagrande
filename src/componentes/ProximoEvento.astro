@@ -57,13 +57,14 @@ const quando = e ? `${diaDaSemana(e.inicio)}, ${faixaDeHorario(e.inicio, e.fim)}
   h2 a { position: relative; transition: color 0.2s; }
   h2 a::after { content: ''; position: absolute; inset: -0.6rem 0; }
   @media (hover: hover) { h2 a:hover { color: var(--ouro); } }
+  h2 a[data-toque] { color: var(--ouro); }
   .proximo-onde { display: grid; color: var(--papel); line-height: 1.35; }
   .proximo-onde li { display: flex; align-items: flex-start; }
   .proximo-onde :global(.icone) { flex: none; color: var(--ouro); }
   .proximo-ir { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--sans); font-weight: 620; letter-spacing: -0.03em; white-space: nowrap; }
   .proximo-ir :global(.icone) { flex: none; transition: transform 0.35s var(--suave); }
-  .proximo-ir:hover :global(.icone) { transform: translate(0.15rem, -0.15rem); }
-  .proximo-ir[href^='/']:hover :global(.icone) { transform: translateX(0.25rem); }
+  .proximo-ir:is(:hover, [data-toque], [data-aceso]) :global(.icone) { transform: translate(0.15rem, -0.15rem); }
+  .proximo-ir[href^='/']:is(:hover, [data-toque], [data-aceso]) :global(.icone) { transform: translateX(0.25rem); }
 
   /* Celular: data à esquerda e todo o resto à direita */
   @media (max-width: 899px) {
