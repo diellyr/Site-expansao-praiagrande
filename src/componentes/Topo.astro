@@ -179,14 +179,17 @@ const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
   const rolar = () => topo()?.toggleAttribute('data-rolou', scrollY > 12);
   addEventListener('scroll', rolar, { passive: true });
   // O cabeçalho continua o mesmo na troca de página: precisa se acertar antes de a página nova aparecer.
-  document.addEventListener('astro:after-swap', rolar);
+  // Os menus fecham aqui, e não ao terminar de carregar: numa rede lenta, quem já abriu um deles o veria fechar sozinho.
+  document.addEventListener('astro:after-swap', () => {
+    mostrarMais(false);
+    const menu = indice();
+    if (menu?.open) menu.close();
+    rolar();
+  });
 
   aoAbrirPagina(() => {
     const t = topo();
-    const menu = indice();
-    if (!t || !menu) return;
-    mostrarMais(false);
-    if (menu.open) menu.close();
+    if (!t) return;
     rolar();
 
     const aqui = decodeURI(location.pathname).replace(/\/$/, '') || '/';
