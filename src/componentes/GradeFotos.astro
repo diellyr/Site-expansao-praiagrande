@@ -30,7 +30,7 @@ const tamanhos = (i: number) => {
 <style is:global>
   .fotos { --vao: 0.5rem; display: flex; flex-wrap: wrap; gap: var(--vao); margin: 0 calc(-0.5 * var(--margem)); }
   /* O desconto mínimo evita que um arredondamento jogue a última foto para a linha de baixo */
-  .fotos button { --parte: var(--p1); --vaos: var(--v1); flex: none; width: calc((100% - var(--vaos) * var(--vao)) * var(--parte) - 0.05px); aspect-ratio: var(--r); overflow: hidden; }
+  .fotos button { --parte: var(--p1); --vaos: var(--v1); flex: none; width: calc((100% - var(--vaos) * var(--vao)) * var(--parte) - 0.05px); aspect-ratio: var(--r); overflow: hidden; border-radius: calc(0.6 * var(--raio)); }
   @media (min-width: 700px) { .fotos button { --parte: var(--p2); --vaos: var(--v2); } }
   @media (min-width: 1100px) { .fotos button { --parte: var(--p3); --vaos: var(--v3); } }
   @media (min-width: 1700px) { .fotos button { --parte: var(--p4); --vaos: var(--v4); } }

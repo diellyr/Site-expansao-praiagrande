@@ -17,6 +17,17 @@ export function conversaWhatsApp(telefone: string, texto = ''): string | null {
   return completo.length < 12 ? null : `https://wa.me/${completo}${texto && `?text=${enc(texto)}`}`;
 }
 
+/** Endereço de um encontro do jeito que os aplicativos de mapa entendem. */
+export function enderecoDoEvento(e: Evento, site: Site): string {
+  const l = site.lugar(e);
+  return [l.endereco, l.congregacao && !e.endereco ? l.congregacao.bairro : '', l.cidade, 'SP'].filter(Boolean).join(', ');
+}
+
+/** Mapa do encontro. Sem rua cadastrada, ou em encontro on-line, não há para onde levar. */
+export function mapaDoEvento(e: Evento, site: Site): string | null {
+  return !e.online && site.lugar(e).endereco.trim() ? linkMapa(enderecoDoEvento(e, site)) : null;
+}
+
 /** Nome e endereço numa linha só, sem repetir a cidade quando é só isso que se sabe. */
 const ondeFica = (l: ReturnType<Site['lugar']>) => [...new Set([l.nome, l.completo])].filter(Boolean).join(', ');
 

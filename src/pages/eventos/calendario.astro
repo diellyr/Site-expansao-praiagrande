@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Seta from '../../componentes/Seta.astro';
+import Icone from '../../componentes/Icone.astro';
 import LinhaEvento from '../../componentes/LinhaEvento.astro';
 import Siga from '../../componentes/Siga.astro';
 import { hora, local, MESES, MESES_CURTOS } from '../../dominio/datas';
@@ -36,13 +36,15 @@ for (const e of todos) { const d = local(e.inicio); const k = chave(d.ano, d.mes
 const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), nome: MESES_CURTOS[i], n: contagem.get(chave(ano, i + 1)) ?? 0 }));
 ---
 <Base site={site} titulo={`Calendário de ${MESES[mes - 1]} de ${ano}`} descricao="O calendário de eventos da Expansão Praia Grande, mês a mês." editar="/painel/eventos">
-  <section class="faixa papel calendario">
-    <div class="cal-topo">
-      {antes.ano >= primeiroAno ? <a class="cal-anda volta" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Seta /></a> : <span class="cal-anda volta" aria-hidden="true"><Seta /></span>}
-      <h1>{MESES[mes - 1]}<small>{ano}</small></h1>
-      {depois.ano <= ultimoAno ? <a class="cal-anda" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Seta /></a> : <span class="cal-anda" aria-hidden="true"><Seta /></span>}
-    </div>
+  <header class="cal-topo preto">
+    <h1 class="titulo-pagina">{MESES[mes - 1]} <small>{ano}</small></h1>
+    <nav class="cal-andar" aria-label="Trocar de mês">
+      {antes.ano >= primeiroAno ? <a class="contorno redondo" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Icone nome="seguir" class="volta" /></a> : <span class="contorno redondo" aria-hidden="true"><Icone nome="seguir" class="volta" /></span>}
+      {depois.ano <= ultimoAno ? <a class="contorno redondo" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Icone nome="seguir" /></a> : <span class="contorno redondo" aria-hidden="true"><Icone nome="seguir" /></span>}
+    </nav>
+  </header>
 
+  <section class="faixa papel calendario">
     <table class="cal">
       <caption class="so-leitor">Eventos de {MESES[mes - 1]} de {ano}</caption>
       <thead><tr>{SEMANA.map((s) => <th scope="col"><abbr title={s}>{s.slice(0, 3)}</abbr></th>)}</tr></thead>
@@ -65,9 +67,10 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
     </table>
 
     <nav class="cal-ano" aria-label={`Meses de ${ano}`}>
-      {ano > primeiroAno ? <a href={`/eventos/calendario?mes=${chave(ano - 1, mes)}`}>{ano - 1}</a> : <span></span>}
+      {ano > primeiroAno ? <a class="cal-outro" href={`/eventos/calendario?mes=${chave(ano - 1, mes)}`}><Icone nome="seguir" class="volta" />{ano - 1}</a> : <span></span>}
+      <b aria-hidden="true">{ano}</b>
       <ul>{anoTodo.map((m) => <li><a href={`/eventos/calendario?mes=${m.k}`} aria-current={m.k === base ? 'true' : undefined} class:list={{ tem: m.n }}>{m.nome}{m.n > 0 && <small>{m.n}</small>}</a></li>)}</ul>
-      {ano < ultimoAno ? <a href={`/eventos/calendario?mes=${chave(ano + 1, mes)}`}>{ano + 1}</a> : <span></span>}
+      {ano < ultimoAno ? <a class="cal-outro" href={`/eventos/calendario?mes=${chave(ano + 1, mes)}`}>{ano + 1}<Icone nome="seguir" /></a> : <span></span>}
     </nav>
   </section>
 
@@ -80,39 +83,36 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
 </Base>
 
 <style>
-  .calendario { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
-  .cal-topo { display: flex; align-items: center; gap: clamp(0.25rem, 3vw, 2.5rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  /* 5.95 é a largura de "novembro", o maior nome de mês; 7.5rem é o espaço das duas setas */
-  h1 { flex: 1; min-width: 0; overflow-wrap: normal; font-size: min(calc((100vw - 2 * var(--margem) - 7.5rem) / 5.95), clamp(2.75rem, 8.6vw, 8.5rem)); font-weight: 820; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.04em; }
-  h1 small { font-size: max(0.24em, 1.0625rem); font-weight: 520; font-stretch: 100%; letter-spacing: 0; color: var(--texto-2); margin-left: 0.8em; }
-  .cal-anda { flex: none; display: grid; place-items: center; width: clamp(2.75rem, 5vw, 4rem); aspect-ratio: 1; }
-  .cal-anda :global(.seta) { width: 55%; transition: transform 0.4s var(--suave); }
-  .cal-anda.volta { order: 1; }
-  .cal-anda:last-child { order: 2; }
-  .cal-anda.volta :global(.seta) { rotate: 180deg; }
-  a.cal-anda:hover :global(.seta) { transform: translateX(0.35rem); }
-  span.cal-anda { opacity: 0.18; }
+  .calendario { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
+  .cal-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); }
+  h1 { min-width: 0; overflow-wrap: normal; }
+  h1::first-letter { text-transform: uppercase; }
+  h1 small { font-size: 0.42em; font-weight: 520; letter-spacing: -0.03em; color: var(--ouro); margin-left: 0.25em; }
+  .cal-andar { flex: none; display: flex; gap: 0.625rem; }
+  .cal-andar span { opacity: 0.35; pointer-events: none; }
 
   .cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
   th { text-align: left; font-weight: 620; font-size: 0.9375rem; padding: 0.6rem 0.75rem; color: var(--texto-2); }
   th abbr { text-decoration: none; }
   td { height: 7.75rem; vertical-align: top; border: 1px solid var(--linha); padding: 0; background: var(--branco); }
   td.fora { background: none; }
-  .cal-dia { display: block; padding: 0.55rem 0.75rem 0.2rem; font-size: 1.375rem; font-weight: 640; font-stretch: 110%; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cal-dia { display: block; padding: 0.55rem 0.75rem 0.2rem; font-family: var(--sans); font-size: 1.375rem; font-weight: 640; letter-spacing: -0.05em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   td.cheio { background: var(--ouro); }
   td.hoje .cal-dia { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 5px; }
-  .cal-evento { display: block; padding: 0.3rem 0.75rem 0.55rem; font-weight: 640; font-size: 0.9688rem; line-height: 1.22; }
-  .cal-evento small { display: block; font-weight: 450; margin-top: 0.15rem; }
+  .cal-evento { display: block; padding: 0.3rem 0.75rem 0.55rem; font-weight: 640; font-size: 0.9688rem; letter-spacing: -0.02em; line-height: 1.22; }
+  .cal-evento small { display: block; font-weight: 400; letter-spacing: 0; margin-top: 0.15rem; }
   .cal-evento:hover { background: var(--preto); color: #fff; }
   .cal-evento.cancelado span { text-decoration: line-through; }
 
   .cal-ano { display: flex; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
   .cal-ano ul { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; justify-content: center; }
-  .cal-ano a { display: inline-block; padding: 0.6rem 0.85rem; font-weight: 520; color: var(--texto-2); }
-  .cal-ano a.tem { font-weight: 700; color: var(--preto); }
-  .cal-ano small { font-size: 0.8125rem; font-weight: 450; vertical-align: super; line-height: 0; margin-left: 0.2em; }
+  .cal-ano a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 5rem; font-weight: 520; letter-spacing: -0.02em; color: var(--texto-2); }
+  .cal-ano a.cal-outro { gap: 0.6rem; }
+  .cal-ano > b { display: none; }
+  .cal-ano a.tem { font-weight: 680; color: var(--preto); }
+  .cal-ano small { font-size: 0.8125rem; font-weight: 400; margin: -0.5em 0 0 0.25em; }
   .cal-ano a[aria-current] { background: var(--ouro); }
-  .cal-ano a:hover:not([aria-current]) { background: rgb(9 9 9 / 0.07); }
+  .cal-ano a:hover:not([aria-current]) { background: rgb(127 127 120 / 0.18); }
   .pe { margin-top: 2.5rem; }
 
   @media (max-width: 760px) {
@@ -123,9 +123,11 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
     .cal-evento span, .cal-evento small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     td { position: relative; }
     .cal-evento::after { content: ''; position: absolute; inset: -3rem 0 0; }
-    h1 small { display: block; margin: 0.5rem 0 0; }
-    .cal-topo { align-items: flex-start; }
-    .cal-ano ul { order: 3; flex: 1 0 100%; justify-content: flex-start; }
-    .cal-ano { justify-content: space-between; }
+    h1 small { display: block; margin: 0.35rem 0 0; }
+    .cal-ano ul { order: 1; grid-column: 1 / -1; justify-content: flex-start; }
+    .cal-ano { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .cal-ano > b { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
+    .cal-ano > .cal-outro { justify-self: start; }
+    .cal-ano > .cal-outro:last-child { justify-self: end; }
   }
 </style>

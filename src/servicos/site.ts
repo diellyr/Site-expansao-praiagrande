@@ -35,7 +35,9 @@ export class Site {
   }
 
   menu(): ItemArvore[] {
-    const visiveis = this.dados.menu.filter((i) => i.visivel).sort((a, b) => a.ordem - b.ordem);
+    const visiveis = this.dados.menu.filter((i) => i.visivel).sort((a, b) => a.ordem - b.ordem)
+      // A página de eventos se chama "Agenda" nos menus. Quem der outro nome a ela no painel fica com o nome que deu.
+      .map((i) => (i.url === '/eventos' && i.rotulo === 'Eventos' ? { ...i, rotulo: 'Agenda' } : i));
     return visiveis.filter((i) => !i.pai_id).map((i) => ({ ...i, filhos: visiveis.filter((f) => f.pai_id === i.id) }));
   }
 
@@ -47,6 +49,11 @@ export class Site {
 
   proximos(agora = Date.now()): Evento[] {
     return this.dados.eventos.filter((e) => this.fimDe(e) >= agora).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  }
+
+  /** O próximo encontro para mostrar em destaque. Continua aqui enquanto acontece; cancelado não entra. */
+  proximo(agora = Date.now()): Evento | undefined {
+    return this.proximos(agora).find((e) => !e.cancelado);
   }
 
   realizados(agora = Date.now()): Evento[] {
@@ -79,12 +86,24 @@ export class Site {
     return { nome, endereco, cidade, completo, lat: e.lat ?? c?.lat ?? null, lng: e.lng ?? c?.lng ?? null, congregacao: c };
   }
 
-  /** "Curva do S, Praia Grande" */
+  /** "Curva do S, Praia Grande". Sem nada cadastrado, avisa que o local ainda vai ser confirmado. */
   lugarCurto(e: Evento): string {
     const l = this.lugar(e);
-    if (e.online) return `On-line, ${l.nome}`;
+    if (e.online) return ['On-line', l.nome].filter(Boolean).join(', ');
     const nome = l.congregacao && !e.local_nome ? l.congregacao.nome : l.nome;
-    return nome === l.cidade || !l.cidade ? nome || l.cidade : `${nome}, ${l.cidade}`;
+    return [...new Set([nome, l.cidade])].filter(Boolean).join(', ') || 'Local a confirmar';
+  }
+
+  /**
+   * O título sem o nome do lugar no fim, para quando o lugar aparece logo ao lado:
+   * "Culto Expansão Curva do S" vira ["Culto Expansão", " Curva do S"].
+   */
+  tituloSemLugar(e: Evento): [string, string] {
+    const c = this.congregacao(e.congregacao_id);
+    const titulo = e.titulo.trim();
+    if (!c || e.local_nome || !titulo.toLowerCase().endsWith(` ${c.nome.toLowerCase()}`)) return [titulo, ''];
+    const curto = titulo.slice(0, -c.nome.length).replace(/[\s,:–—-]+(?:(?:em|na|no|da|do|de)\s+)?$/i, '');
+    return curto.length < 4 ? [titulo, ''] : [curto, titulo.slice(curto.length)];
   }
 
   // Pessoas e lugares

@@ -3,7 +3,7 @@ import { formatarVersiculo } from '../../dominio/texto';
 import { usarAcesso } from '../acesso';
 import { listar, rpc, usarDados, usarTabela } from '../dados';
 import { Elo } from '../rota';
-import { Cabecalho, Icone, Seta } from '../ui';
+import { Cabecalho, Icone } from '../ui';
 import { BlocoData } from './Lista';
 import { CartaoAviso, MinhaEscala, usarAvisos, usarMinhasEscalas } from './Mocidade';
 
@@ -50,12 +50,11 @@ export function Inicio() {
   return (
     <div className="inicio">
       <section className="saudacao ouro">
-        <Seta />
         <Cabecalho titulo={`A paz do Senhor, ${a.primeiroNome}.`} />
         {versiculo && <figure><blockquote className={versiculo.palavras_de_jesus ? 'escritura de-jesus' : 'escritura'}><p dangerouslySetInnerHTML={{ __html: formatarVersiculo(versiculo.texto) }} /></blockquote><figcaption className="referencia">{versiculo.referencia}</figcaption></figure>}
       </section>
 
-      {atencao.length > 0 && <ul className="atencao">{atencao.map((x) => <li key={x.para}><Elo para={x.para}><span>{x.texto}</span><Seta /></Elo></li>)}</ul>}
+      {atencao.length > 0 && <ul className="atencao">{atencao.map((x) => <li key={x.para}><Elo para={x.para}><span>{x.texto}</span><Icone nome="seguir" /></Elo></li>)}</ul>}
 
       {minhas.length > 0 && <section className="bloco-lista"><h2>{minhas.length === 1 ? 'A sua escala' : 'As suas escalas'}</h2>{minhas.map((i) => <MinhaEscala key={i.id} item={i} />)}</section>}
 
@@ -74,12 +73,12 @@ export function Inicio() {
         )}
         <section className="bloco-lista atalhos">
           <h2>{a.nivel('eventos') === 2 || a.admin ? 'Fazer agora' : 'Para você'}</h2>
-          <ul>{atalhos.map((x) => <li key={x.para}><Elo para={x.para}><Seta /><span>{x.nome}</span></Elo></li>)}<li><a href="/" target="_blank" rel="noopener"><Icone nome="abrir" /><span>Abrir o site</span></a></li></ul>
+          <ul>{atalhos.map((x) => <li key={x.para}><Elo para={x.para}><Icone nome="seguir" /><span>{x.nome}</span></Elo></li>)}<li><a href="/" target="_blank" rel="noopener"><Icone nome="abrir" /><span>Abrir o site</span></a></li></ul>
         </section>
       </div>
 
       {a.nivel('avisos') > 0 && avisos && avisos.length > 0 && (
-        <section className="bloco-lista"><h2>Avisos</h2><div className="avisos">{avisos.slice(0, 4).map((x) => <CartaoAviso key={x.id} aviso={x} departamento={departamentos?.find((d) => d.id === x.departamento_id)?.nome} />)}</div>{avisos.length > 4 && <Elo className="siga" para="avisos"><span>Ver todos os avisos</span><Seta /></Elo>}</section>
+        <section className="bloco-lista"><h2>Avisos</h2><div className="avisos">{avisos.slice(0, 4).map((x) => <CartaoAviso key={x.id} aviso={x} departamento={departamentos?.find((d) => d.id === x.departamento_id)?.nome} />)}</div>{avisos.length > 4 && <Elo className="siga" para="avisos"><span>Ver todos os avisos</span><Icone nome="seguir" /></Elo>}</section>
       )}
     </div>
   );

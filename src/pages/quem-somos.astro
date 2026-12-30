@@ -11,9 +11,9 @@ const c = p.conteudo;
 const versiculos = site.versiculos();
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} cor="ouro" />
+  <Entrada titulo={p.titulo} />
 
-  <section class="inicio preto">
+  <section class="inicio papel">
     <div class="inicio-foto"><Foto midia={site.midia(c.midia_1)} tamanhos="(max-width: 900px) 100vw, 50vw" largura={1600} prioridade /></div>
     <div class="inicio-texto">
       <h2>{c.chamada}</h2>
@@ -21,7 +21,7 @@ const versiculos = site.versiculos();
     </div>
   </section>
 
-  <section class="faixa ouro destaque"><p>{c.destaque}</p></section>
+  <section class="faixa preto noite destaque"><p>{c.destaque}</p></section>
 
   <section class="faixa branco pares">
     <div class="par">
@@ -55,38 +55,36 @@ const versiculos = site.versiculos();
 </Base>
 
 <style>
-  .inicio { display: grid; }
-  .inicio-foto { height: 62vw; }
-  .inicio-texto { padding: var(--secao) var(--margem); display: grid; gap: 2rem; align-content: center; }
-  .inicio h2 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.04; }
+  .inicio { display: grid; gap: 2.5rem; padding: var(--secao) var(--margem); }
+  .inicio-foto { aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; }
+  .inicio-texto { display: grid; gap: 2rem; align-content: center; }
+  .inicio h2 { font-size: clamp(1.9rem, 3.4vw, 3.25rem); line-height: 1.02; }
   /* Capitular, como na abertura dos livros da Bíblia */
-  .capitular :global(p:first-child)::first-letter { font-family: var(--biblia); font-size: 4.6em; line-height: 0.74; float: left; padding: 0.09em 0.1em 0 0; color: var(--ouro); font-weight: 400; }
+  .capitular :global(p:first-child)::first-letter { font-family: var(--biblia); font-size: 6.25em; line-height: 0.68; float: left; padding: 0.075em 0.08em 0 0; color: var(--marca); font-weight: 400; }
   @media (min-width: 900px) {
-    .inicio { grid-template-columns: 1fr 1fr; }
-    .inicio-foto { position: absolute; inset: 0 48% 0 0; height: auto; --b: 5rem; clip-path: polygon(0 0, calc(100% - var(--b)) 0, calc(100% - var(--b)) calc(50% - var(--b)), 100% 50%, calc(100% - var(--b)) calc(50% + var(--b)), calc(100% - var(--b)) 100%, 0 100%); }
-    .inicio-texto { grid-column: 2; padding-left: 5rem; }
+    .inicio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6.25vw, 5.625rem); }
+    .inicio-foto { aspect-ratio: auto; min-height: 34rem; }
   }
 
-  .destaque p { font-size: clamp(2.1rem, 5.6vw, 5.4rem); font-weight: 780; font-stretch: 116%; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; max-width: 17em; }
+  .destaque p { font-family: var(--sans); font-size: clamp(2.1rem, 5vw, 5.25rem); font-weight: 720; line-height: 1.02; letter-spacing: -0.05em; word-spacing: 0.07em; text-wrap: balance; max-width: 18em; }
 
   .pares { display: grid; gap: clamp(3.5rem, 8vw, 8rem); }
   .par { display: grid; gap: 2.5rem; align-items: center; }
   .par > div { display: grid; gap: 1.5rem; }
   .par h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
-  .par figure { aspect-ratio: 4 / 3; }
+  .par figure { aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; }
   @media (min-width: 900px) {
-    .par { grid-template-columns: 1fr 1fr; gap: 5rem; }
-    .par figure { margin-right: calc(-1 * var(--margem)); aspect-ratio: 5 / 4; }
+    .par { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6.25vw, 5.625rem); }
+    .par figure { aspect-ratio: 5 / 4; }
     .par.inverso > div { order: 2; }
-    .par.inverso figure { margin: 0 0 0 calc(-1 * var(--margem)); }
   }
 
   /* Uma página aberta da Bíblia: duas colunas, fio no meio e as palavras de Jesus em vermelho */
   .biblia h2 { text-align: center; }
   .biblia > .miudo { text-align: center; margin: 1rem 0 clamp(2.5rem, 5vw, 4rem); }
   .biblia-pagina { max-width: 68rem; margin: 0 auto; columns: 2; column-gap: clamp(2rem, 5vw, 4.5rem); column-rule: 1px solid var(--linha); }
-  .versiculo { display: block; width: 100%; text-align: left; break-inside: avoid; font-family: var(--biblia); font-size: clamp(1.1875rem, 1.55vw, 1.375rem); line-height: 1.5; padding: 0.55rem 0.7rem; margin: 0 -0.7rem; transition: background-color 0.2s; }
-  .versiculo:hover { background: rgb(254 199 45 / 0.42); }
+  .versiculo { display: block; width: 100%; text-align: left; break-inside: avoid; font-family: var(--biblia); font-size: clamp(1.1875rem, 1.55vw, 1.375rem); line-height: 1.5; padding: 0.55rem 0.7rem; margin: 0 -0.7rem; border-radius: 0.5rem; transition: background-color 0.2s; }
+  .versiculo:hover { background: rgb(255 202 52 / 0.38); }
   .versiculo b { font-family: var(--sans); font-size: 0.74em; font-weight: 680; color: var(--marca); margin-right: 0.35em; white-space: nowrap; }
   .versiculo[data-feito] { background: var(--ouro); }
   @media (max-width: 700px) { .biblia-pagina { columns: 1; } .biblia h2, .biblia > .miudo { text-align: left; } }

@@ -1,23 +1,25 @@
 ---
+import Icone from './Icone.astro';
 ---
 <dialog class="tela-video" aria-label="Vídeo" data-tela-video>
-  <div class="tela-topo"><p data-nome></p><button type="button" data-fechar-video>Fechar</button></div>
+  <div class="tela-topo"><p data-nome></p><button class="contorno" type="button" data-fechar-video>Fechar<Icone nome="fechar" /></button></div>
   <div class="tela-quadro"></div>
 </dialog>
 
 <style is:global>
-  .tela-video { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--margem) 1.5rem; border: 0; background: rgb(9 9 9 / 0.97); color: #fff; }
+  .tela-video { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--margem) 1.5rem; border: 0; background: rgb(12 12 11 / 0.98); color: #fff; }
   .tela-video[open] { display: grid; grid-template-rows: auto 1fr; }
   .tela-video::backdrop { background: transparent; }
-  .tela-topo { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: var(--topo); font-weight: 640; }
-  .tela-topo button { min-height: 2.75rem; }
+  .tela-topo { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: var(--topo-alto); font-weight: 640; letter-spacing: -0.025em; }
   .tela-video :focus-visible { outline-color: var(--ouro); }
   .tela-quadro { container-type: size; display: grid; place-items: center; }
-  .tela-quadro iframe { border: 0; width: min(100cqw, 177.7cqh); aspect-ratio: 16 / 9; background: #000; }
+  .tela-quadro iframe { border: 0; width: min(100cqw, 177.7cqh); aspect-ratio: 16 / 9; border-radius: var(--raio); background: #000; }
   .tela-video.em-pe iframe { width: min(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
 </style>
 
 <script>
+  import { calar } from '../scripts/midia';
+
   const tela = () => document.querySelector<HTMLDialogElement>('[data-tela-video]');
   document.addEventListener('click', (e) => {
     const alvo = e.target as Element;
@@ -25,7 +27,7 @@
     if (!t) return;
     const botao = alvo.closest<HTMLElement>('[data-video]');
     if (botao) {
-      document.querySelector<HTMLAudioElement>('[data-tocador] audio')?.pause();
+      calar();
       const quadro = document.createElement('iframe');
       quadro.src = `https://www.youtube-nocookie.com/embed/${botao.dataset.video}?autoplay=1&rel=0&playsinline=1`;
       quadro.title = botao.dataset.titulo ?? 'Vídeo';

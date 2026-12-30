@@ -11,7 +11,7 @@ const p = site.pagina('congregacoes')!;
 const igrejas = site.congregacoes();
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
 
   <section class="papel mapa-area"><Mapa congregacoes={igrejas} /></section>
 
@@ -42,12 +42,12 @@ const igrejas = site.congregacoes();
   .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 0 4rem; }
   .lista li { border-top: 1px solid var(--linha); }
   .lista a { display: grid; grid-template-columns: clamp(6.5rem, 14vw, 12rem) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 2rem); padding: 1.35rem 0; align-items: center; height: 100%; }
-  .fachada { aspect-ratio: 4 / 3; overflow: hidden; }
+  .fachada { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--raio); }
   .fachada :global(img) { transition: transform 0.6s var(--suave); }
   .lista a:hover .fachada :global(img) { transform: scale(1.05); }
   .dados { display: grid; line-height: 1.45; color: var(--texto-2); }
-  .dados h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-stretch: 112%; color: var(--preto); margin-bottom: 0.35rem; line-height: 1.05; }
-  .dados strong { color: var(--preto); font-weight: 640; margin-top: 0.35rem; }
+  .dados h2 { font-size: clamp(1.5rem, 2.15vw, 2rem); color: var(--preto); margin-bottom: 0.45rem; line-height: 1.05; }
+  .dados strong { color: var(--preto); font-weight: 620; letter-spacing: -0.015em; margin-top: 0.35rem; }
   .lista a:is(:hover, .ligado) h2 { text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 0.18em; text-underline-offset: 0.12em; }
   .nota { margin: 3rem 0 1rem; }
 </style>

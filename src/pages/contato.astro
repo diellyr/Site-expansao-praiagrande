@@ -15,7 +15,7 @@ const ASSUNTOS = [['geral', 'Quero falar com a Expansão'], ['oracao', 'Pedido d
 const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={c.texto} cor="preto" />
+  <Entrada titulo={p.titulo} texto={c.texto} />
   <section class="contato">
     <div class="ouro lado">
       <h2>{c.chamada}</h2>
@@ -49,5 +49,5 @@ const pedido = Astro.url.searchParams.get('assunto') ?? 'geral';
   .lado ul { display: grid; gap: 0.5rem; margin-top: 1rem; justify-items: start; }
   form { padding: clamp(3rem, 7vw, 6rem) var(--margem); align-content: start; }
   .miudo a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (min-width: 900px) { .contato { grid-template-columns: 5fr 7fr; } .lado h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); } form { padding-left: 5rem; } }
+  @media (min-width: 900px) { .contato { grid-template-columns: 5fr 7fr; } .lado h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); } form { padding-left: clamp(3rem, 5vw, 5rem); } .lado { padding-right: clamp(2.5rem, 4vw, 4rem); } }
 </style>

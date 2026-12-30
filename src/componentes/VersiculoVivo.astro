@@ -18,10 +18,10 @@ const html = palavras.reduce((s, x, i) => s + (i && !x.cola ? ' ' : '') + `<span
 
 <style is:global>
   .vivo { --a: 1; }
-  .vivo p { font-size: clamp(2.05rem, 5.9vw, 6rem); line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: 'wdth' 84, 'wght' 480; }
+  .vivo p { font-family: var(--sans); font-size: clamp(2.05rem, 5.35vw, 5.5rem); line-height: 1.06; letter-spacing: -0.045em; font-variation-settings: 'wdth' 92, 'wght' 440; }
   .vivo .linha { display: block; white-space: nowrap; }
-  .vivo .larga { font-variation-settings: 'wdth' calc(62 + 63 * var(--a)), 'wght' calc(480 + 370 * var(--a)); }
-  .vivo .firme { font-variation-settings: 'wdth' 92, 'wght' calc(400 + 500 * var(--a)); }
+  .vivo .larga { font-variation-settings: 'wdth' calc(66 + 46 * var(--a)), 'wght' calc(440 + 280 * var(--a)); }
+  .vivo .firme { font-variation-settings: 'wdth' 96, 'wght' calc(420 + 300 * var(--a)); }
   .vivo footer { margin-top: 2rem; font-size: 1.125rem; }
 </style>
 

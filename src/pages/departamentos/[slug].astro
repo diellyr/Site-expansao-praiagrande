@@ -24,7 +24,7 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
 <Base site={site} titulo={d ? d.nome : 'Departamento não encontrado'} descricao={d ? `${d.lema}. ${d.descricao}` : ''} imagem={d && site.midia(d.capa_id)} semIndice={!d} editar={d && `/painel/departamentos/${d.id}`}>
   {!d ? <NaoEncontrada titulo="Departamento não encontrado" href="/departamentos" botao="Ver os departamentos" /> : (
     <Fragment>
-      <header class="cabecalho ouro">
+      <header class="cabecalho preto">
         <h1><LogoDepartamento departamento={d} site={site} />{pai && <span class="sub-nome">{d.nome.replace(pai.nome, '').trim() || d.nome}</span>}</h1>
         <div>
           <p class="lema">{d.lema}</p>
@@ -35,7 +35,7 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
       </header>
 
       {d.versiculo_texto && (
-        <section class="faixa preto">
+        <section class="faixa papel">
           <figure class="palavra">
             <blockquote class:list={['escritura', { 'de-jesus': d.palavras_de_jesus }]}><p set:html={formatarVersiculo(d.versiculo_texto)} /></blockquote>
             <figcaption class="referencia">{d.versiculo_ref}</figcaption>
@@ -78,13 +78,12 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
 </Base>
 
 <style>
-  .cabecalho { display: grid; gap: 2.5rem 4rem; padding: clamp(3.5rem, 8vw, 7.5rem) var(--margem) clamp(3rem, 5vw, 4.5rem); align-items: end; }
+  .cabecalho { display: grid; gap: 2.5rem clamp(2.5rem, 6.25vw, 5.625rem); padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); align-items: end; }
   .cabecalho > div { display: grid; gap: 1.25rem; justify-items: start; }
   h1 { line-height: 1; }
-  h1 :global(:is(svg, img)) { width: 100%; max-width: 50rem; height: auto; max-height: 24rem; animation: logo-entra 0.8s var(--suave) backwards; }
-  @keyframes logo-entra { from { transform: translateX(-2.5rem); opacity: 0; } }
-  .sub-nome { display: block; font-size: clamp(3rem, 8vw, 7rem); font-stretch: 125%; font-weight: 820; line-height: 0.95; letter-spacing: -0.04em; }
-  .lema { font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 720; font-stretch: 110%; line-height: 1.12; letter-spacing: -0.02em; }
+  h1 :global(:is(svg, img)) { width: 100%; max-width: 42rem; height: auto; max-height: 19rem; }
+  .sub-nome { display: block; font-size: clamp(3rem, 6.4vw, 6rem); line-height: 0.98; }
+  .lema { font-family: var(--sans); font-size: clamp(1.4rem, 2.1vw, 1.95rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; word-spacing: 0.06em; }
   .cabecalho .acoes { margin-top: 0.75rem; }
   @media (min-width: 900px) { .cabecalho { grid-template-columns: 7fr 5fr; } }
   .palavra { max-width: 52rem; }
@@ -95,12 +94,12 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
   .equipe.casais :global(.retrato-foto) { aspect-ratio: 1; }
   .filho { display: grid; gap: 2rem 4rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--linha); }
   .filho > div { display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
-  .filho > div h3 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-stretch: 116%; }
+  .filho > div h3 { font-size: clamp(1.6rem, 2.6vw, 2.35rem); letter-spacing: -0.045em; }
   .filho p { color: var(--texto-2); }
   @media (min-width: 900px) { .filho { grid-template-columns: 4fr 8fr; } .filho .equipe { grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr)); } }
-  .outros h2 { font-size: 1.25rem; font-stretch: 104%; letter-spacing: -0.01em; color: var(--texto-2); font-weight: 560; }
+  .outros h2 { font-size: 1.25rem; letter-spacing: -0.03em; color: var(--texto-2); font-weight: 580; }
   .outros ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem clamp(2rem, 4vw, 4rem); margin-top: 1.75rem; }
-  .outros a { display: block; padding: 0.4rem 0; }
+  .outros a { display: flex; align-items: center; min-height: 2.75rem; }
   .outros :global(:is(svg, img)) { height: 2.4rem; width: auto; transition: color 0.2s; }
   .outros :global(svg[aria-label='Criative']) { height: 3.5rem; }
   .outros :global(:is(svg[aria-label='Simplifique'], svg[aria-label='Conselheiros'])) { height: 1.85rem; }

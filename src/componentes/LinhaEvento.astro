@@ -2,7 +2,7 @@
 import type { Evento } from '../dominio/tipos';
 import type { Site } from '../servicos/site';
 import { diaDaSemana, faixaDeHorario, local, MESES_CURTOS } from '../dominio/datas';
-import Seta from './Seta.astro';
+import Icone from './Icone.astro';
 
 interface Props { evento: Evento; site: Site; comAno?: boolean; nivel?: 'h3' | 'h4' }
 const { evento: e, site, comAno = false, nivel: Titulo = 'h3' } = Astro.props;
@@ -18,35 +18,31 @@ const d = local(e.inicio);
     <p>{diaDaSemana(e.inicio)}, {faixaDeHorario(e.inicio, e.fim)}{e.cancelado && <strong> (cancelado)</strong>}</p>
   </div>
   <p class="agenda-lugar">{site.lugarCurto(e)}</p>
-  <Seta />
+  <Icone nome="seguir" traco={1.6} />
 </a>
 
 <style is:global>
-  .agenda-linha { position: relative; z-index: 0; display: grid; grid-template-columns: 9.5rem minmax(0, 1.5fr) minmax(0, 1fr) 1.5rem; align-items: center; gap: 0 2rem; padding: 1.35rem 0; border-top: 1px solid var(--linha); overflow: hidden; transition: color 0.2s, padding 0.45s var(--suave); }
+  .agenda-linha { display: grid; grid-template-columns: 9.5rem minmax(0, 1.5fr) minmax(0, 1fr) 1.75rem; align-items: center; gap: 0 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linha); }
   .agenda-lista > :last-child .agenda-linha, .agenda-lista > .agenda-linha:last-child { border-bottom: 1px solid var(--linha); }
-  .agenda-linha::before { --bico: 3rem; content: ''; position: absolute; inset: 0 -3rem 0 0; z-index: -1; background: var(--realce, var(--ouro)); clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); transform: translateX(-102%); transition: transform 0.5s var(--varre); }
-  .agenda-data { display: flex; align-items: center; gap: 0.75rem; }
-  .agenda-data b { font-size: clamp(2.6rem, 4.6vw, 4rem); font-weight: 780; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.95; font-variant-numeric: tabular-nums; }
-  .agenda-data span { display: grid; font-weight: 640; line-height: 1.2; }
-  .agenda-data small { font-size: 0.875rem; font-weight: 450; color: var(--texto-2); }
-  .agenda-nome p, .agenda-lugar { color: var(--texto-2); line-height: 1.4; transition: color 0.2s; }
-  .agenda-nome p { margin-top: 0.3rem; }
-  .agenda-linha .seta { width: 1.05rem; color: var(--marca); transition: transform 0.45s var(--suave), color 0.2s; }
+  .agenda-data { display: flex; align-items: center; gap: 0.8rem; font-family: var(--sans); }
+  .agenda-data b { font-size: clamp(2.6rem, 4.1vw, 3.75rem); font-weight: 650; letter-spacing: -0.08em; line-height: 0.95; transition: color 0.2s; }
+  .agenda-data span { display: grid; font-size: 0.9375rem; font-weight: 680; line-height: 1.25; text-transform: uppercase; }
+  .agenda-data small { font-size: 0.875rem; font-weight: 540; letter-spacing: 0.02em; color: var(--texto-2); }
+  .agenda-nome p, .agenda-lugar { color: var(--texto-2); line-height: 1.4; }
+  .agenda-nome p { margin-top: 0.35rem; }
+  .agenda-linha .icone { width: 1.75rem; height: 1.75rem; transition: transform 0.45s var(--suave), color 0.2s; }
   .agenda-linha.cancelado h3 { text-decoration: line-through; text-decoration-thickness: 2px; }
-  @media (hover: hover) {
-    .agenda-linha:hover { color: var(--sobre-realce, var(--preto)); padding-left: 1.5rem; }
-    .agenda-linha:hover::before { transform: none; }
-    .agenda-linha:hover :is(p, small, .seta) { color: inherit; }
-    .agenda-linha:hover .seta { transform: translateX(-1.25rem); }
-  }
+  .agenda-linha:hover :is(b, .icone) { color: var(--marca); }
+  .agenda-linha:hover .icone { transform: translateX(0.4rem); }
   .agenda-linha:focus-visible { outline-offset: -3px; }
   @media (max-width: 760px) {
-    .agenda-linha { grid-template-columns: 5.4rem minmax(0, 1fr) 0.9rem; gap: 0 1rem; padding: 1.15rem 0; }
+    .agenda-linha { grid-template-columns: 4.4rem minmax(0, 1fr) 1.375rem; gap: 0 1rem; padding: 1.25rem 0; }
     .agenda-data { display: block; }
-    .agenda-data span { display: flex; gap: 0.4rem; align-items: baseline; margin-top: 0.15rem; }
+    .agenda-data span { display: flex; gap: 0.35rem; align-items: baseline; margin-top: 0.35rem; font-size: 0.8125rem; }
+    .agenda-data small { font-size: 0.8125rem; letter-spacing: 0; }
     .agenda-nome { grid-column: 2; }
     .agenda-lugar { grid-column: 2; grid-row: 2; }
-    .agenda-linha > .seta { grid-column: 3; grid-row: 1 / span 2; }
+    .agenda-linha > .icone { grid-column: 3; grid-row: 1 / span 2; width: 1.375rem; height: 1.375rem; }
     .agenda-data { grid-row: 1 / span 2; align-self: start; }
   }
 </style>

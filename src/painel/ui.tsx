@@ -13,6 +13,7 @@ const TRACOS: Record<string, string> = {
   subir: 'M4 12l6-6 6 6',
   descer: 'M4 8l6 6 6-6',
   voltar: 'M12 4l-6 6 6 6',
+  seguir: 'M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5',
   abrir: 'M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8',
   lixo: 'M3 5.5h14M8 5.5V3h4v2.5M5 5.5l1 11.5h8l1-11.5M8.2 8.5v5.5M11.8 8.5v5.5',
   lapis: 'M3 17l1-4L14 3l3 3L7 16zM12 5l3 3',
@@ -28,7 +29,7 @@ const TRACOS: Record<string, string> = {
 
 export function Icone({ nome, rotulo }: { nome: keyof typeof TRACOS | string; rotulo?: string }) {
   return (
-    <svg className="icone" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.1" role={rotulo ? 'img' : undefined} aria-label={rotulo} aria-hidden={rotulo ? undefined : true}>
+    <svg className="icone" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" role={rotulo ? 'img' : undefined} aria-label={rotulo} aria-hidden={rotulo ? undefined : true}>
       <path d={TRACOS[nome]} />
     </svg>
   );
@@ -187,7 +188,7 @@ export function Cabecalho({ titulo, texto, voltar, children }: { titulo: string;
 export const Marca = ({ children, tom }: { children: ReactNode; tom?: 'ouro' | 'preto' | 'vermelho' }) => <span className="marca" data-tom={tom}>{children}</span>;
 
 export function Vazio({ titulo, children }: { titulo: string; children?: ReactNode }) {
-  return <div className="nada"><Seta /><h2>{titulo}</h2>{children}</div>;
+  return <div className="nada"><h2>{titulo}</h2>{children}</div>;
 }
 
 export const Carregando = ({ linhas = 5 }: { linhas?: number }) => (

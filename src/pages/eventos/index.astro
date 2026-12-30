@@ -11,14 +11,14 @@ const site = await Astro.locals.site();
 const p = site.pagina('eventos')!;
 const c = p.conteudo;
 const proximos = site.proximos();
-const proximo = proximos.find((e) => !e.cancelado);
+const proximo = site.proximo();
 const quantos = (t: string) => proximos.filter((e) => e.tipo === t).length;
 const tipos = ORDEM_TIPOS.filter((t) => quantos(t) > 0);
 const explicados = ORDEM_TIPOS.filter((t) => t !== 'especial');
 const webcal = `webcal://${Astro.url.host}/agenda.ics`;
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={c.texto} cor="preto">
+  <Entrada titulo={p.titulo} texto={c.texto}>
     <div class="acoes">
       <Siga href="/eventos/calendario">Ver no calendário</Siga>
       <Siga href="/eventos/realizados">Eventos realizados</Siga>
@@ -76,7 +76,7 @@ const webcal = `webcal://${Astro.url.host}/agenda.ics`;
   @media (min-width: 900px) { .assinar { grid-template-columns: 7fr 5fr; } }
   .tipos > div { display: grid; gap: 0.75rem 3rem; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
   .tipos > div:last-child { border-bottom: 1px solid var(--linha); }
-  dt { font-size: clamp(1.6rem, 2.9vw, 2.6rem); font-weight: 760; font-stretch: 116%; letter-spacing: -0.025em; line-height: 1.05; }
+  dt { font-family: var(--sans); font-size: clamp(1.6rem, 2.6vw, 2.35rem); font-weight: 700; letter-spacing: -0.045em; word-spacing: 0.05em; line-height: 1.05; }
   .tipo-palavra p { font-family: var(--biblia); font-size: 1.25rem; line-height: 1.4; }
   .tipo-palavra .referencia { font-size: 0.9375rem; }
   @media (min-width: 900px) { .tipos > div { grid-template-columns: 4fr 4fr 4fr; } }

@@ -1,5 +1,6 @@
 import { contagem, dataPorExtenso, dataSimples, diaDaSemana, diasAte, hora } from '../../dominio/datas';
 import { ORDEM_TIPOS, TIPOS_EVENTO } from '../../dominio/eventos';
+import { comAbertura } from '../../dominio/inicio';
 import { textoPuro } from '../../dominio/texto';
 import type { TipoEstudo } from '../../dominio/tipos';
 import { idYoutube } from '../../dominio/youtube';
@@ -253,7 +254,8 @@ const paginas: Recurso = {
   busca: (l) => `${nomeDaPagina(l)} ${ler(l, 'descricao', 'slug')}`,
   linha: (l) => ({ titulo: nomeDaPagina(l), detalhe: l.slug === 'inicio' ? '/' : `/${l.slug}`, marcas: [...(l.tipo === 'livre' ? [{ texto: 'Criada no painel' }] : []), ...seFora(l)] }),
   grupos: gruposDaPagina,
-  padrao: () => ({ titulo: '', tipo: 'livre', conteudo: { texto: '', cor: 'ouro' }, blocos: [], descricao: '', capa_id: null, publicado: true, slug: '' }),
+  aoAbrir: (l) => (l.slug === 'inicio' ? { ...l, conteudo: comAbertura(l.conteudo) } : l),
+  padrao: () => ({ titulo: '', tipo: 'livre', conteudo: { texto: '', cor: 'preto' }, blocos: [], descricao: '', capa_id: null, publicado: true, slug: '' }),
   nomeDe: nomeDaPagina, site: (l) => (l.publicado ? (l.slug === 'inicio' ? '/' : `/${l.slug}`) : null),
   duplicar: (l) => (l.tipo === 'livre' ? { ...sem(l), titulo: `${l.titulo} (cópia)`, publicado: false } : {}),
   podeDuplicar: (l) => l.tipo === 'livre',

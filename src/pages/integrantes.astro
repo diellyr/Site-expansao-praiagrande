@@ -24,14 +24,14 @@ function detalhe(i: Integrante): string {
 const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamentos.filter((x) => x.ids.has(i.id)).map((x) => x.d.slug)].filter(Boolean).join(' ');
 ---
 <Base site={site} pagina={p} semIndice>
-  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
   <section class="faixa branco pessoas">
     <div class="filtro" role="group" aria-label="Filtrar por departamento" data-filtro-pessoas>
       <button type="button" aria-pressed="true" data-dep="">Todos<small>{pessoas.length}</small></button>
       {lideres.size > 0 && <button type="button" aria-pressed="false" data-dep="lideres">Líderes<small>{lideres.size}</small></button>}
       {departamentos.map(({ d, ids }) => <button type="button" aria-pressed="false" data-dep={d.slug}>{d.nome}<small>{ids.size}</small></button>)}
     </div>
-    <Dedo fichas rotulo="Ir para a letra" itens={letras.map((l) => ({ id: `letra-${l}`, curto: l, nome: `Letra ${l}` }))} />
+    <Dedo rotulo="Ir para a letra" itens={letras.map((l) => ({ id: `letra-${l}`, curto: l, nome: `Letra ${l}` }))} />
     <ul class="mosaico" data-mosaico>
       {letras.map((l) => (
         <Fragment>
@@ -44,17 +44,15 @@ const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamen
 </Base>
 
 <style>
-  .pessoas { padding-top: clamp(2.5rem, 5vw, 4rem); --fundo-fichas: var(--branco); }
-  .filtro { margin-bottom: 2rem; }
+  .pessoas { padding-top: clamp(2.5rem, 4.4vw, 4rem); --fundo-fichas: var(--branco); }
+  .filtro { margin-bottom: 1.25rem; }
   /* Como uma concordância: cada letra abre o próprio grupo dentro do mesmo mosaico */
-  .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12.5rem), 1fr)); gap: 1.75rem 0.75rem; }
-  .letra { scroll-margin-top: 4.5rem; container-type: inline-size; }
-  .pessoa { scroll-margin-top: 6rem; }
-  /* Quem chega por um link direto encontra a pessoa em cores, com o marcador amarelo */
-  .pessoa:target :global(.retrato-foto) { box-shadow: -0.375rem 0 0 var(--ouro); }
-  .pessoa:target :global(.retrato-foto img) { filter: none; }
-  .letra h2 { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 0 0 6cqw 7cqw; background: var(--ouro); font-size: 72cqw; font-weight: 840; font-stretch: 125%; line-height: 0.74; letter-spacing: -0.04em; }
-  @media (min-width: 900px) { .pessoas { padding-right: calc(var(--margem) + 3.5rem); } }
+  .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12.5rem), 1fr)); gap: 2rem 1rem; margin-top: 1.75rem; }
+  .letra { scroll-margin-top: 5rem; container-type: inline-size; }
+  .pessoa { scroll-margin-top: 5rem; }
+  /* Quem chega por um link direto encontra a pessoa com o contorno amarelo */
+  .pessoa:target :global(.retrato-foto) { box-shadow: 0 0 0 3px var(--branco), 0 0 0 7px var(--ouro); }
+  .letra h2 { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 0 0 9cqw 8cqw; border-radius: var(--raio); background: var(--noite); color: var(--ouro); font-size: 62cqw; font-weight: 650; line-height: 0.74; letter-spacing: -0.06em; }
 </style>
 
 <script>

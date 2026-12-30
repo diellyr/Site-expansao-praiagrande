@@ -24,7 +24,7 @@ const { midia: m, tamanhos = '100vw', alt, class: classe, prioridade = false, la
     alt={alt ?? m.alt}
     loading={prioridade ? 'eager' : 'lazy'}
     fetchpriority={prioridade ? 'high' : undefined}
-    decoding="async"
+    decoding={prioridade ? undefined : 'async'}
     style={`--cor:${m.cor};object-position:${focoMidia(m)}`}
   />
 )}

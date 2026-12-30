@@ -12,8 +12,8 @@ const ideias = [...site.dados.ideias].sort((a, b) => b.criado_em.localeCompare(a
 const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em an√°lise', aprovada: 'Aprovada', realizada: 'Realizada' };
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={c.texto} cor="ouro" />
-  <section class="enviar preto">
+  <Entrada titulo={p.titulo} texto={c.texto} />
+  <section class="enviar ouro">
     <h2>{c.chamada}</h2>
     <form method="post" class="formulario" data-envio="ideia">
       <div class="dupla">
@@ -43,11 +43,10 @@ const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em an√
 
 <style>
   .enviar { display: grid; gap: 2.5rem 5rem; padding: var(--secao) var(--margem); }
-  .enviar form { color: #fff; }
   @media (min-width: 900px) { .enviar { grid-template-columns: 5fr 7fr; } }
   .lista li { display: grid; gap: 1rem 3rem; padding: 1.75rem 0; border-top: 1px solid var(--linha); }
   .lista li:last-child { border-bottom: 1px solid var(--linha); }
-  .resposta { margin-top: 1.25rem; padding-left: 1.1rem; border-left: 4px solid var(--ouro); display: grid; gap: 0.35rem; }
-  .situacao { justify-self: start; background: var(--ouro); padding: 0.3rem 0.8rem; font-size: 0.9375rem; height: fit-content; }
+  .resposta { margin-top: 1.25rem; padding-left: 1.1rem; border-left: 3px solid var(--ouro); display: grid; gap: 0.35rem; }
+  .situacao { justify-self: start; background: var(--ouro); border-radius: 2rem; padding: 0.3rem 0.95rem; font-size: 0.9375rem; font-weight: 640; letter-spacing: -0.02em; height: fit-content; }
   @media (min-width: 900px) { .lista li { grid-template-columns: 4fr 6fr auto; } }
 </style>

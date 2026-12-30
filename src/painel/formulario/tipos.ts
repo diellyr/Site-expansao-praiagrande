@@ -7,7 +7,7 @@ export type Valores = Record<string, any>;
 export type Escolha = [valor: string, nome: string, explicacao?: string];
 
 interface Base {
-  /** Coluna da tabela. Com ponto, entra no JSON: "conteudo.hero_titulo". */
+  /** Coluna da tabela. Com ponto, entra no JSON: "conteudo.capa_titulo". */
   nome: string;
   rotulo: string;
   ajuda?: string;

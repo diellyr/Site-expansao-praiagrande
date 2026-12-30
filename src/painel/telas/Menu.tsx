@@ -61,7 +61,7 @@ export function Menu() {
   );
   return (
     <>
-      <Cabecalho titulo="Menu do site" texto="Arraste para mudar a ordem. Cada item pode ter outros dentro dele.">{podeEditar && <Botao estilo="forte" onClick={() => novo(null)}>Novo item</Botao>}</Cabecalho>
+      <Cabecalho titulo="Menu do site" texto="Arraste para mudar a ordem. No computador, os quatro primeiros itens ficam na barra do site e os demais entram em “Mais”. Cada item pode ter outros dentro dele.">{podeEditar && <Botao estilo="forte" onClick={() => novo(null)}>Novo item</Botao>}</Cabecalho>
       <Ordenavel className="linhas arvore" itens={filhosDe(null)} aoMudar={(n) => trocar(null, n)} aoSoltar={soltar} nome={(i) => i.rotulo}>
         {(i) => (
           <div className="ramo">

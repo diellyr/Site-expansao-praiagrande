@@ -10,7 +10,7 @@ const slug = (Astro.params.slug ?? '').replace(/\/$/, '');
 const p = site.pagina(slug);
 const pagina = p?.tipo === 'livre' ? p : undefined;
 if (!pagina) Astro.response.status = 404;
-const cor = ['ouro', 'preto', 'papel', 'branco'].includes(pagina?.conteudo.cor) ? pagina!.conteudo.cor : 'ouro';
+const cor = ['ouro', 'preto', 'papel', 'branco'].includes(pagina?.conteudo.cor) ? pagina!.conteudo.cor : 'preto';
 ---
 {pagina ? (
   <Base site={site} pagina={pagina} descricao={pagina.descricao || textoPuro(pagina.conteudo.texto, 160)}>

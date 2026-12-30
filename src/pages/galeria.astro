@@ -9,7 +9,7 @@ const p = site.pagina('galeria')!;
 const albuns = site.albuns().filter((a) => a.fotos.length);
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="preto" />
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
   {albuns.map((a) => (
     <section class="faixa preto album" id={a.slug}>
       <div class="cabeca lado">
@@ -24,7 +24,7 @@ const albuns = site.albuns().filter((a) => a.fotos.length);
 
 <style>
   .album { padding-top: clamp(2.5rem, 5vw, 4rem); }
-  .album h2 { font-size: clamp(2rem, 4.2vw, 4rem); }
+  .album h2 { font-size: clamp(2rem, 3.9vw, 3.75rem); }
   .album .cabeca { margin-bottom: 2rem; }
   .album .miudo { margin-top: 0.5rem; }
 </style>

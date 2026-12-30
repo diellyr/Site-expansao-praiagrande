@@ -37,18 +37,25 @@ const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((
   .pino { cursor: pointer; }
   .pino-area { fill: transparent; }
   .pino-seta { fill: var(--preto); stroke: none; transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s var(--suave), fill 0.2s; }
-  .pino-nome { font-size: 25px; font-weight: 720; font-stretch: 105%; fill: var(--preto); stroke: var(--mapa-terra, #fff); stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
-  .pino:is(:hover, :focus-visible, .atual, .ligado) .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; transform: scale(1.65); }
-  .pino:is(:hover, :focus-visible, .atual, .ligado) .pino-nome { opacity: 1; transform: translateY(-20px); }
+  .pino-nome { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; fill: var(--preto); stroke: var(--mapa-terra, #fff); stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .pino:is(:focus-visible, .atual, .ligado) .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; transform: scale(1.65); }
+  .pino:is(:focus-visible, .atual, .ligado) .pino-nome { opacity: 1; transform: translateY(-20px); }
+  @media (hover: hover) {
+    .pino:hover .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; transform: scale(1.65); }
+    .pino:hover .pino-nome { opacity: 1; transform: translateY(-20px); }
+  }
   .pino:focus-visible { outline: none; }
-  .mapa.unico .pino:not(.atual) .pino-seta { opacity: 0.28; }
+  @media (max-width: 700px) { .pino-nome { font-size: 40px; stroke-width: 14px; } .mapa-vizinhos text { font-size: 34px; } }
+  .pino.ligado .pino-nome { pointer-events: auto; }
+  .mapa.unico .pino:not(.atual, .ligado) .pino-seta { opacity: 0.28; }
+  .mapa:has(.ligado) .pino.atual:not(.ligado) .pino-nome { opacity: 0; }
 </style>
 
 <script>
   import { aoAbrirPagina } from '../scripts/pagina';
 
   aoAbrirPagina(() => {
-    const mapa = document.querySelector('[data-mapa]');
+    const mapa = document.querySelector<SVGSVGElement>('[data-mapa]');
     if (!mapa) return;
     const pares = [...document.querySelectorAll<HTMLElement>('[data-lugar]')];
     const pino = (s?: string) => mapa.querySelector(`[data-pino="${s}"]`);
@@ -69,6 +76,34 @@ const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((
       const lugar = pares.find((el) => el.dataset.lugar === p.dataset.pino);
       p.addEventListener('pointerenter', () => { lugar?.classList.add('ligado'); });
       p.addEventListener('pointerleave', () => lugar?.classList.remove('ligado'));
+    });
+
+    // No toque os pinos são pequenos e ficam juntos: o primeiro toque escolhe o mais próximo e mostra o nome, o segundo abre.
+    const ALCANCE = 44;
+    let toque = false;
+    let escolhido: Element | null = null;
+    const escolher = (p: Element | null) => {
+      if (escolhido) ligar((escolhido as SVGElement).dataset.pino, false);
+      escolhido = p;
+      if (p) ligar((p as SVGElement).dataset.pino, true);
+      for (const el of pares) el.classList.toggle('ligado', Boolean(p) && el.dataset.lugar === (p as SVGElement).dataset.pino);
+    };
+    mapa.addEventListener('pointerdown', (e) => { toque = e.pointerType === 'touch'; });
+    mapa.addEventListener('click', (e) => {
+      if (!toque || !e.detail) return;
+      toque = false;
+      const perto = [...mapa.querySelectorAll('a[data-pino]')].map((p) => {
+        const r = p.querySelector('.pino-seta')!.getBoundingClientRect();
+        return { p, d: Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) };
+      }).sort((a, b) => a.d - b.d)[0];
+      const noNome = (e.target as Element).closest('.pino-nome') && (e.target as Element).closest('[data-pino]') === escolhido;
+      const alvo = noNome ? escolhido : perto && perto.d <= ALCANCE ? perto.p : null;
+      if (alvo && alvo === escolhido) {
+        if (!alvo.contains(e.target as Node)) alvo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        return;
+      }
+      e.preventDefault();
+      escolher(alvo);
     });
   });
 </script>

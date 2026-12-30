@@ -1,183 +1,243 @@
 ---
-import type { Site } from '../servicos/site';
+import { partesDoInicio } from '../dominio/inicio';
+import type { ItemArvore, Site } from '../servicos/site';
+import Icone from './Icone.astro';
 import Logo from './Logo.astro';
-import Seta from './Seta.astro';
 
 interface Props { site: Site; caminho: string }
 const { site, caminho } = Astro.props;
 const menu = site.menu();
 
+// Os quatro primeiros itens do menu ficam na barra. Os outros, e o que há dentro dos quatro, entram em "Mais".
+const NA_BARRA = 4;
+const barra = menu.slice(0, NA_BARRA);
+const restantes = menu.slice(NA_BARRA);
+const dentro = (i: ItemArvore) => i.filhos.filter((f) => f.url !== i.url);
+const soltos = restantes.filter((i) => !dentro(i).length);
+const grupos = [...barra, ...restantes].filter((i) => dentro(i).length);
+const partes = partesDoInicio(site.pagina('inicio')?.conteudo ?? {});
+
 const ativo = (url: string) => (url === '/' ? caminho === '/' : caminho === url || caminho.startsWith(`${url}/`));
-
-// Como no índice da Bíblia, cada linha leva um número: aqui, quantos itens existem de verdade.
-const contagens: Record<string, number> = {
-  '/eventos': site.proximos().length,
-  '/congregacoes': site.congregacoes().length,
-  '/integrantes': site.integrantes().length,
-  '/departamentos': site.departamentos().length,
-  '/galeria': site.albuns().reduce((n, a) => n + a.fotos.length, 0),
-  '/videos': site.videos('mensagem').length,
-  '/aprendizado': site.dados.estudos.length,
-};
+const atual = (url: string) => (ativo(url) ? 'page' : undefined);
+const alvo = (novaAba: boolean) => (novaAba ? '_blank' : undefined);
 ---
-<header class="topo preto" transition:persist="topo" transition:animate="none">
-  <a class="topo-marca" href="/" aria-label={`${site.config.nome}, página inicial`}><Logo /></a>
+<header class="topo" transition:persist="topo" transition:animate="none">
+  <div class="topo-linha">
+    <a class="topo-marca" href="/" aria-label={`${site.config.nome}, página inicial`}><Logo /></a>
 
-  <nav class="topo-menu" aria-label="Principal">
-    <ul>
-      {menu.filter((i) => i.url !== '/').map((item) => (
-        <li class:list={{ tem: item.filhos.length }}>
-          <a href={item.url} data-rota={item.url} aria-current={ativo(item.url) ? 'page' : undefined} target={item.nova_aba ? '_blank' : undefined}>{item.rotulo}</a>
-          {item.filhos.length > 0 && (
-            <ul class="sub">
-              {item.filhos.map((f) => <li><a href={f.url} target={f.nova_aba ? '_blank' : undefined}>{f.rotulo}</a></li>)}
-            </ul>
-          )}
+    <nav class="topo-menu" aria-label="Principal">
+      <ul>
+        {barra.map((i) => <li><a href={i.url} data-rota={i.url} aria-current={atual(i.url)} target={alvo(i.nova_aba)}>{i.rotulo}</a></li>)}
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="topo-mais" data-mais>Mais<Icone nome="abaixo" traco={2} /></button>
+          <div class="topo-mais" id="topo-mais">
+            <div class="mais-grupos">
+              {soltos.length > 0 && <ul class="mais-soltos">{soltos.map((i) => <li><a class="mais-forte" href={i.url} data-rota={i.url} aria-current={atual(i.url)} target={alvo(i.nova_aba)}>{i.rotulo}</a></li>)}</ul>}
+              {grupos.map((i) => (
+                <div>
+                  <a class="mais-forte" href={i.url} data-rota={i.url} data-exata aria-current={caminho === i.url ? 'page' : undefined} target={alvo(i.nova_aba)}>{i.rotulo}</a>
+                  <ul>{dentro(i).map((f) => <li><a href={f.url} data-rota={f.url} aria-current={atual(f.url)} target={alvo(f.nova_aba)}>{f.rotulo}</a></li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <div class="mais-pe">
+              <p id="mais-partes">Na página inicial</p>
+              <ul aria-labelledby="mais-partes">{partes.map((p) => <li><a href={`/#${p.id}`}>{p.nome}</a></li>)}</ul>
+              <a class="mais-interna" href="/entrar" data-astro-reload data-entrar="Abrir o painel"><Icone nome="pessoa" /><span>Área interna</span></a>
+            </div>
+          </div>
         </li>
-      ))}
-    </ul>
-  </nav>
+      </ul>
+    </nav>
 
-  <a class="topo-entrar" href="/entrar" data-astro-reload data-entrar>Entrar</a>
-  <button class="topo-abrir" type="button" aria-haspopup="dialog" data-abrir-indice>
-    <span>Menu</span>
-    <svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><path d="M0 1.25h22M0 8h15M0 14.75h22" stroke="currentColor" stroke-width="2.5" /></svg>
-  </button>
+    <a class="topo-entrar" href="/entrar" data-astro-reload data-entrar="Painel"><Icone nome="pessoa" /><span>Entrar</span></a>
+    <button class="topo-abrir" type="button" aria-haspopup="dialog" data-abrir-indice>
+      <span>Menu</span>
+      <svg viewBox="0 0 21 11" width="21" height="11" aria-hidden="true"><path d="M.9 1.1h19.2M.9 9.8h19.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+    </button>
+  </div>
 
-  <dialog class="indice preto" aria-label="Índice do site" data-indice>
+  <dialog class="indice" aria-label="Menu do site" data-indice>
     <div class="indice-topo">
       <a href="/" aria-label="Página inicial"><Logo /></a>
-      <button type="button" data-fechar-indice aria-label="Fechar o índice">Fechar</button>
+      <button type="button" data-fechar-indice autofocus>Fechar<Icone nome="fechar" traco={1.8} /></button>
     </div>
-    <nav aria-label="Índice">
+    <nav aria-label="Menu">
       <ul class="indice-lista">
-        {menu.map((item) => (
+        {menu.map((i) => (
           <li>
-            <a class="indice-item" href={item.url} data-rota={item.url} aria-current={ativo(item.url) ? 'page' : undefined}>
-              <span>{item.rotulo}</span>
-              <i aria-hidden="true"></i>
-              {contagens[item.url] ? <b>{contagens[item.url]}</b> : <Seta />}
-            </a>
-            {item.filhos.filter((f) => f.url !== item.url).length > 0 && (
-              <ul class="indice-sub">
-                {item.filhos.filter((f) => f.url !== item.url).map((f) => <li><a href={f.url}>{f.rotulo}</a></li>)}
-              </ul>
-            )}
+            <a class="indice-item" href={i.url} data-rota={i.url} aria-current={atual(i.url)} target={alvo(i.nova_aba)}>{i.rotulo}</a>
+            {dentro(i).length > 0 && <ul class="indice-sub">{dentro(i).map((f) => <li><a href={f.url} data-rota={f.url} aria-current={atual(f.url)} target={alvo(f.nova_aba)}>{f.rotulo}</a></li>)}</ul>}
           </li>
         ))}
+        <li>
+          <p class="indice-titulo" id="indice-partes">Na página inicial</p>
+          <ul class="indice-sub" aria-labelledby="indice-partes">{partes.map((p) => <li><a href={`/#${p.id}`}>{p.nome}</a></li>)}</ul>
+        </li>
       </ul>
     </nav>
     <div class="indice-pe">
-      <a class="botao" href="/entrar" data-astro-reload data-entrar="Abrir a área interna">Entrar na área interna</a>
+      <a class="indice-entrar" href="/entrar" data-astro-reload data-entrar="Abrir o painel"><Icone nome="pessoa" /><span>Entrar</span></a>
       {site.config.instagram && <a class="indice-insta" href={`https://www.instagram.com/${site.config.instagram}`} rel="noopener" target="_blank">@{site.config.instagram}</a>}
     </div>
   </dialog>
 </header>
 
 <style is:global>
-  .topo { position: sticky; top: 0; z-index: 50; height: var(--topo); padding: 0 var(--margem); display: flex; align-items: center; gap: 1.5rem; view-transition-name: topo; }
-  .topo-marca { font-size: 0.95rem; flex: none; padding: 0.5rem 0; }
-  .topo-menu { margin-left: auto; height: 100%; min-width: 0; }
-  .topo-menu > ul { display: flex; height: 100%; }
-  .topo-menu > ul > li { position: relative; height: 100%; }
-  .topo-menu > ul > li > a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 clamp(0.42rem, 0.78vw, 0.95rem); font-size: clamp(0.875rem, 0.35rem + 0.65vw, 1rem); font-weight: 520; white-space: nowrap; color: #dcdcd7; transition: color 0.2s; }
-  .topo-menu > ul > li > a:hover, .topo-menu a[aria-current] { color: #fff; }
-  /* Fitilho: marca a página aberta, como na Bíblia */
-  .topo-menu > ul > li > a::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.7rem; height: 1.15rem; margin-left: -0.35rem; background: var(--ouro); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); transform: translateY(-101%); transition: transform 0.45s var(--suave); }
-  .topo-menu > ul > li > a:hover::before { transform: translateY(-45%); }
-  .topo-menu > ul > li > a[aria-current]::before { transform: none; }
+  /* Ao rolar, só a parte de baixo do cabeçalho fica presa: ele encolhe sem empurrar a página */
+  .topo { --linha: rgb(255 255 255 / 0.2); --foco: var(--ouro); position: sticky; top: calc(var(--topo) - var(--topo-alto)); z-index: 50; height: var(--topo-alto); color: #fff; view-transition-name: topo; }
+  .topo::before { content: ''; position: absolute; inset: 0; background: var(--preto); transition: opacity 0.3s; }
+  .topo::after { content: ''; position: absolute; inset: auto var(--margem) 0; height: 1px; background: var(--linha); }
+  /* Sobre a foto da abertura o fundo some; ao rolar ou abrir o "Mais", volta */
+  body:has(.abertura) .topo:not([data-rolou], [data-mais-aberto])::before { opacity: 0; }
 
-  .topo .sub { position: absolute; top: 100%; left: 0; min-width: 15.5rem; padding: 0.6rem 0; background: var(--grafite); visibility: hidden; opacity: 0; transform: translateY(-0.4rem); transition: opacity 0.18s, transform 0.25s var(--suave), visibility 0.18s; }
-  .topo li:nth-last-child(-n + 2) .sub { left: auto; right: 0; }
-  .topo li.tem:hover .sub, .topo li.tem:focus-within .sub { visibility: visible; opacity: 1; transform: none; }
-  .topo .sub a { display: block; padding: 0.6rem 1.25rem; font-size: 0.9688rem; color: #e6e6e1; }
-  .topo .sub a:hover, .topo .sub a:focus-visible { background: var(--ouro); color: var(--preto); outline: none; }
+  .topo-linha { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem; height: 100%; padding: 0 var(--margem); transition: transform 0.3s var(--suave); }
+  .topo[data-rolou] .topo-linha { transform: translateY(calc((var(--topo-alto) - var(--topo)) / 2)); }
+  .topo-marca { justify-self: start; display: flex; align-items: center; min-height: 2.75rem; }
+  .topo .logo { gap: 0.56em; font-size: 1.026rem; }
 
-  .topo-entrar { font-size: 0.9375rem; font-weight: 680; padding: 0.55rem 1.7rem 0.55rem 1.05rem; background: var(--ouro); color: var(--preto); --bico: 1.12rem; clip-path: polygon(0 0, calc(100% - var(--bico)) 0, 100% 50%, calc(100% - var(--bico)) 100%, 0 100%); flex: none; transition: padding 0.35s var(--suave); }
-  .topo-entrar:hover { padding-right: 2.2rem; }
-  .topo-entrar:focus-visible { background: #fff; }
-  .topo-abrir { display: none; align-items: center; gap: 0.75rem; font-weight: 640; min-height: 2.75rem; padding: 0 0.25rem; }
+  .topo-menu > ul > li { display: flex; align-items: center; }
+  .topo-menu > ul { display: flex; gap: clamp(1rem, 2.6vw, 2.6rem); }
+  .topo-menu > ul > li > :is(a, button) { position: relative; display: flex; align-items: center; min-height: 2.75rem; font-family: var(--sans); font-size: clamp(0.9375rem, 1.111vw, 1.0625rem); font-weight: 560; letter-spacing: -0.02em; white-space: nowrap; }
+  .topo-menu > ul > li > :is(a, button)::after { content: ''; position: absolute; inset: calc(50% + 0.97rem) 0 auto; height: 3px; background: var(--ouro); transform: scaleX(0); transform-origin: 0 0; transition: transform 0.35s var(--suave); }
+  .topo-menu > ul > li > :is(a[aria-current], a:hover, button[data-atual], button:hover, button[aria-expanded='true'])::after { transform: none; }
+  .topo-menu > ul > li > a[aria-current] { font-weight: 640; }
+  .topo-menu button .icone { width: 0.95rem; height: 0.95rem; margin-left: 0.4rem; transition: transform 0.3s var(--suave); }
+  .topo-menu button[aria-expanded='true'] .icone { transform: rotate(180deg); }
 
-  .indice { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--margem) 2.5rem; border: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .indice[open] { animation: abrir-indice 0.5s var(--varre); }
+  .topo-entrar, .indice-entrar { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1.4rem 2px 1.5rem; border-radius: 3rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45); font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; transition: background-color 0.2s, color 0.2s; }
+  /* O fundo leve garante a leitura quando a foto da capa é clara atrás do botão */
+  .topo-entrar { justify-self: end; background: rgb(8 8 8 / 0.14); }
+  @media (hover: hover) { :is(.topo-entrar, .indice-entrar):hover { background: #fff; color: var(--preto); } }
+  :is(.topo-entrar, .indice-entrar, .mais-interna) .icone { flex: none; width: 1.125rem; height: 1.125rem; }
+
+  .topo-abrir, .indice-topo button { justify-self: end; align-items: center; gap: 0.8125rem; min-height: 2.75rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 620; letter-spacing: -0.02em; }
+  .topo-abrir { display: none; }
+
+  /* Painel do "Mais" */
+  .topo-mais { position: absolute; inset: calc(100% - 1px) 0 auto; max-height: calc(100svh - var(--topo)); overflow-y: auto; overscroll-behavior: contain; padding: 2.5rem var(--margem) 1.75rem; background: var(--preto); border-block: 1px solid var(--linha); box-shadow: 0 2.5rem 3rem -1.5rem rgb(0 0 0 / 0.7); visibility: hidden; opacity: 0; transform: translateY(-0.5rem); transition: opacity 0.2s, transform 0.3s var(--suave), visibility 0.2s; }
+  .topo[data-mais-aberto] .topo-mais { visibility: visible; opacity: 1; transform: none; }
+  .mais-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 2rem; }
+  .topo-mais a { display: inline-block; padding: 0.34rem 0; font-size: 1rem; line-height: 1.4; color: #c4c4be; transition: color 0.15s; }
+  .topo-mais .mais-forte { padding: 0.25rem 0 0.5rem; font-family: var(--sans); font-size: 1.1875rem; font-weight: 660; letter-spacing: -0.03em; color: #fff; }
+  .topo-mais a:is(:hover, [aria-current]) { color: var(--ouro); }
+  .mais-pe { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.35rem 3rem; margin-top: 2rem; padding-top: 1.35rem; border-top: 1px solid var(--linha); }
+  .mais-pe p { grid-column: 1 / -1; font-family: var(--sans); font-weight: 640; letter-spacing: -0.025em; }
+  .mais-pe ul { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+  .mais-pe .mais-interna { display: inline-flex; align-items: center; gap: 0.6rem; color: #fff; font-family: var(--sans); font-weight: 620; letter-spacing: -0.025em; white-space: nowrap; }
+
+  /* Menu do celular */
+  .indice { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--margem); border: 0; background: var(--preto); color: #fff; overflow-y: auto; overscroll-behavior: contain; }
+  .indice[open] { display: flex; flex-direction: column; animation: abrir-indice 0.3s var(--suave); }
   .indice::backdrop { background: transparent; }
-  @keyframes abrir-indice {
-    from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 50%); }
-    to { clip-path: polygon(-50vh 0, 100% 0, 100% 100%, -50vh 100%, 0 50%); }
-  }
-  .indice-topo { display: flex; align-items: center; justify-content: space-between; height: var(--topo); position: sticky; top: 0; background: var(--preto); z-index: 1; }
-  .indice-topo button { font-weight: 640; min-height: 2.75rem; padding: 0 0.25rem; }
-  .indice-lista { padding: 1rem 0 2rem; max-width: 60rem; margin: 0 auto; }
-  .indice-item { display: flex; align-items: baseline; gap: 0.85rem; padding: 0.5rem 0; font-size: clamp(1.65rem, 6.6vw, 2.6rem); font-weight: 760; font-stretch: 116%; letter-spacing: -0.025em; line-height: 1.1; }
-  .indice-item[aria-current] { color: var(--ouro); }
-  .indice-item i { flex: 1; min-width: 1.5rem; height: 0.28em; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 100% / 0.42rem 0.42rem repeat-x; opacity: 0.45; }
-  .indice-item b { font-family: var(--biblia); font-weight: 400; font-size: 0.78em; letter-spacing: 0; color: var(--ouro); }
-  .indice-item .seta { width: 0.42em; color: var(--ouro); }
-  .indice-sub { display: flex; flex-wrap: wrap; gap: 0 1.35rem; padding: 0 0 0.75rem; }
-  .indice-sub a { display: inline-block; padding: 0.42rem 0; color: var(--prata); font-size: 1.0313rem; }
-  .indice-sub a:hover { color: #fff; }
-  .indice-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; max-width: 60rem; margin: 0 auto; }
-  .indice-insta { color: var(--prata); padding: 0.5rem 0; }
+  @keyframes abrir-indice { from { opacity: 0; transform: translateY(-0.75rem); } }
+  .indice-topo { position: sticky; top: 0; z-index: 1; flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--topo); background: var(--preto); }
+  .indice-topo a { display: flex; }
+  .indice-topo button { display: inline-flex; }
+  .indice-topo .icone { width: 1.3125rem; height: 1.3125rem; }
+  .indice nav { flex: 1; }
+  .indice-lista { padding: 0.5rem 0 1.5rem; }
+  .indice-lista > li { padding: 0.55rem 0; border-bottom: 1px solid var(--linha); }
+  .indice-lista > li:last-child { border-bottom: 0; }
+  .indice-item { display: flex; align-items: center; min-height: 2.75rem; font-family: var(--sans); font-size: clamp(1.5rem, 6.7vw, 2.1rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; }
+  .indice-titulo { padding: 0.7rem 0 0.2rem; font-family: var(--sans); font-weight: 640; letter-spacing: -0.02em; }
+  .indice-sub { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+  .indice-sub a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c4c4be; }
+  .indice a[aria-current], .indice-sub a:hover { color: var(--ouro); }
+  .indice-pe { position: sticky; bottom: 0; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 calc(-1 * var(--margem)); padding: 0.9rem var(--margem) max(0.9rem, env(safe-area-inset-bottom)); background: var(--noite); border-top: 1px solid var(--linha); }
+  .indice-insta { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c4c4be; overflow-wrap: anywhere; }
 
-  @media (max-width: 1199px) {
-    .topo-menu { display: none; }
-    .topo-entrar { margin-left: auto; }
+  @media (max-width: 899px) {
+    .topo::after { display: none; }
+    .topo[data-rolou]::after { display: block; inset-inline: 0; }
+    .topo-linha { grid-template-columns: 1fr auto; }
+    .topo .logo { font-size: 0.786rem; }
+    .topo-menu, .topo-entrar { display: none; }
     .topo-abrir { display: inline-flex; }
   }
-  /* O menu é editado no painel: se ganhar itens demais para a largura da tela, vira o índice */
+  /* O menu é editado no painel: se os nomes não couberem na barra, vale o mesmo menu do celular */
+  .topo[data-compacto] .topo-linha { grid-template-columns: 1fr auto auto; }
   .topo[data-compacto] .topo-menu { position: absolute; visibility: hidden; pointer-events: none; }
-  .topo[data-compacto] .topo-entrar { margin-left: auto; }
   .topo[data-compacto] .topo-abrir { display: inline-flex; }
-  @media (max-width: 480px) {
-    .topo-entrar { display: none; }
-    .topo-abrir { margin-left: auto; }
-  }
 </style>
 
 <script>
   import { aoAbrirPagina } from '../scripts/pagina';
 
+  const topo = () => document.querySelector<HTMLElement>('.topo');
+  const indice = () => document.querySelector<HTMLDialogElement>('[data-indice]');
+
+  function mostrarMais(sim: boolean, devolverFoco = false) {
+    const t = topo();
+    const botao = t?.querySelector<HTMLButtonElement>('[data-mais]');
+    if (!t || !botao || t.hasAttribute('data-mais-aberto') === sim) return;
+    t.toggleAttribute('data-mais-aberto', sim);
+    botao.setAttribute('aria-expanded', String(sim));
+    if (devolverFoco) botao.focus();
+  }
+
+  const rolar = () => topo()?.toggleAttribute('data-rolou', scrollY > 12);
+  addEventListener('scroll', rolar, { passive: true });
+  // O cabeçalho continua o mesmo na troca de página: precisa se acertar antes de a página nova aparecer.
+  document.addEventListener('astro:after-swap', rolar);
+
   aoAbrirPagina(() => {
-    const topo = document.querySelector<HTMLElement>('.topo');
-    const indice = document.querySelector<HTMLDialogElement>('[data-indice]');
-    if (!topo || !indice) return;
+    const t = topo();
+    const menu = indice();
+    if (!t || !menu) return;
+    mostrarMais(false);
+    if (menu.open) menu.close();
+    rolar();
 
     const aqui = decodeURI(location.pathname).replace(/\/$/, '') || '/';
-    topo.querySelectorAll<HTMLAnchorElement>('[data-rota]').forEach((a) => {
+    t.querySelectorAll<HTMLAnchorElement>('[data-rota]').forEach((a) => {
       const rota = a.dataset.rota!;
-      const atual = rota === '/' ? aqui === '/' : aqui === rota || aqui.startsWith(`${rota}/`);
-      if (atual) a.setAttribute('aria-current', 'page');
+      const nela = rota === '/' || a.dataset.exata !== undefined ? aqui === rota : aqui === rota || aqui.startsWith(`${rota}/`);
+      if (nela) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    const naBarra = t.querySelector('.topo-menu > ul > li > a[aria-current]');
+    t.querySelector('[data-mais]')?.toggleAttribute('data-atual', !naBarra && Boolean(t.querySelector('.topo-mais [aria-current]')));
+
     let conectado = false;
     try { conectado = Boolean(localStorage.getItem('expansao-acesso')); } catch { /* navegador sem armazenamento */ }
     if (conectado) {
-      topo.querySelectorAll<HTMLAnchorElement>('[data-entrar]').forEach((a) => {
+      t.querySelectorAll<HTMLAnchorElement>('[data-entrar]').forEach((a) => {
         a.href = '/painel';
-        a.textContent = a.dataset.entrar || 'Painel';
+        a.querySelector('span')!.textContent = a.dataset.entrar!;
       });
     }
+
+    const linha = t.querySelector<HTMLElement>('.topo-linha')!;
     const caber = () => {
-      topo.removeAttribute('data-compacto');
-      const menu = topo.querySelector('.topo-menu')!;
-      const ultimo = menu.querySelector(':scope > ul > li:last-child');
-      if (ultimo && ultimo.getBoundingClientRect().right > menu.getBoundingClientRect().right + 1) topo.setAttribute('data-compacto', '');
+      t.removeAttribute('data-compacto');
+      if (linha.scrollWidth > linha.clientWidth + 1) { mostrarMais(false); t.setAttribute('data-compacto', ''); }
     };
     caber();
     document.fonts?.ready.then(caber);
-    const { signal, abort } = (() => { const c = new AbortController(); return { signal: c.signal, abort: () => c.abort() }; })();
-    addEventListener('resize', caber, { signal });
-
-    if (indice.open) indice.close();
-    (document.activeElement as HTMLElement | null)?.closest('.sub')?.querySelector<HTMLElement>(':focus')?.blur();
-    return abort;
+    addEventListener('resize', caber);
+    return () => removeEventListener('resize', caber);
   });
 
   document.addEventListener('click', (e) => {
     const alvo = e.target as Element;
-    const indice = document.querySelector<HTMLDialogElement>('[data-indice]');
-    if (alvo.closest('[data-abrir-indice]')) indice?.showModal();
-    else if (alvo.closest('[data-fechar-indice]')) indice?.close();
-    else if (indice?.open && alvo.closest<HTMLAnchorElement>('.indice a')?.pathname === location.pathname) indice.close();
+    const menu = indice();
+    if (alvo.closest('[data-mais]')) { mostrarMais(!topo()?.hasAttribute('data-mais-aberto')); return; }
+    if (!alvo.closest('.topo-mais') || alvo.closest('.topo-mais a')) mostrarMais(false);
+
+    if (alvo.closest('[data-abrir-indice]')) menu?.showModal();
+    else if (alvo.closest('[data-fechar-indice]')) menu?.close();
+    else if (menu?.open && alvo.closest<HTMLAnchorElement>('.indice a')?.pathname === location.pathname) { menu.dataset.saindo = ''; menu.close(); }
   });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && topo()?.hasAttribute('data-mais-aberto')) mostrarMais(false, true); });
+  // Saiu do painel com o Tab: ele fecha sozinho.
+  document.addEventListener('focusin', (e) => { if (!(e.target as Element).closest('.topo-mais, [data-mais]')) mostrarMais(false); });
+  // Ao fechar o menu do celular, o foco volta para o botão que abriu, menos quando a pessoa escolheu um destino.
+  document.addEventListener('close', (e) => {
+    const menu = e.target as HTMLElement;
+    if (!menu.matches?.('[data-indice]')) return;
+    if (menu.dataset.saindo === undefined) document.querySelector<HTMLElement>('[data-abrir-indice]')?.focus();
+    delete menu.dataset.saindo;
+  }, true);
 </script>

@@ -1,5 +1,5 @@
 ---
-import Seta from '../Seta.astro';
+import Icone from '../Icone.astro';
 import { formatarLinha, formatarVersiculo } from '../../dominio/texto';
 import { maiorPalavra } from '../../dominio/titulo';
 
@@ -30,7 +30,7 @@ const COR: Record<Slide['tipo'], string> = {
     <article class:list={['slide', `tipo-${s.tipo}`, COR[s.tipo]]} data-slide aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} data-ativo={i === 0 ? '' : undefined} style={`--palavra:${maiorPalavra(s.titulo)}`}>
       <div class="slide-dentro">
         {s.tipo === 'capa' && (
-          <div class="sinal" aria-hidden="true"><Seta /><Seta /><Seta /><i></i></div>
+          <svg class="sinal" viewBox="0 0 240 184" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path d="M20.3 72.3a141 141 0 0 1 199.4 0" /><path d="M53.5 105.5a94 94 0 0 1 133 0" /><path d="M86.8 138.8a47 47 0 0 1 66.4 0" /><circle cx="120" cy="172" r="8" fill="currentColor" stroke="none" /></svg>
         )}
         {s.sobretitulo && <p class="sobre">{s.sobretitulo}</p>}
         {s.tipo === 'colunas' && s.texto && <p class="sobre">{s.texto}</p>}
@@ -74,7 +74,7 @@ const COR: Record<Slide['tipo'], string> = {
               <div class="campo"><label for="pergunta-anonima">Sua pergunta (ninguém vai saber quem enviou)</label><textarea id="pergunta-anonima" name="mensagem" required minlength="5" maxlength="1500" rows="3"></textarea></div>
               <slot name="enviar" />
             </form>
-            {s.botao && s.botao_url && <a class="siga" href={s.botao_url}><span>{s.botao}</span><Seta /></a>}
+            {s.botao && s.botao_url && <a class="siga" href={s.botao_url}><span>{s.botao}</span><Icone nome="seguir" /></a>}
           </>
         )}
       </div>
@@ -83,71 +83,65 @@ const COR: Record<Slide['tipo'], string> = {
 
   <div class="deck-pe" data-pe>
     <button type="button" class="tela" data-tela-cheia hidden>Tela cheia</button>
-    <ol class="passo" aria-hidden="true">{slides.map(() => <li><Seta /></li>)}</ol>
+    <ol class="passo" aria-hidden="true">{slides.map(() => <li></li>)}</ol>
     <div class="setas">
-      <button type="button" data-atras aria-label="Slide anterior"><Seta /></button>
-      <button type="button" data-adiante aria-label="Próximo slide"><Seta /></button>
+      <button type="button" data-atras aria-label="Slide anterior"><Icone nome="seguir" class="volta" /></button>
+      <button type="button" data-adiante aria-label="Próximo slide"><Icone nome="seguir" /></button>
     </div>
   </div>
   <p class="so-leitor" aria-live="polite" data-anuncio></p>
 </section>
 
 <style is:global>
+  /* Com a apresentação na página, o cabeçalho já começa baixo e o slide ocupa o resto da tela */
+  body:has(.deck) { --topo-alto: var(--topo); }
   .deck { height: calc(100svh - var(--topo)); min-height: 30rem; scroll-margin-top: -1.5rem; overflow: hidden; touch-action: pan-y; }
   .slide { position: absolute; inset: 0; display: grid; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
   .slide[data-ativo] { visibility: visible; z-index: 2; }
   .slide[data-saindo] { visibility: visible; z-index: 1; }
   .slide[data-entrando='adiante'] { animation: slide-adiante 0.7s var(--varre) both; }
   .slide[data-entrando='atras'] { animation: slide-atras 0.7s var(--varre) both; }
-  @keyframes slide-adiante {
-    from { clip-path: polygon(200% 0, 100% 0, calc(100% + 45vh) 50%, 100% 100%, 200% 100%); }
-    to { clip-path: polygon(200% 0, -45vh 0, 0 50%, -45vh 100%, 200% 100%); }
-  }
-  @keyframes slide-atras {
-    from { clip-path: polygon(-100% 0, 0 0, -45vh 50%, 0 100%, -100% 100%); }
-    to { clip-path: polygon(-100% 0, calc(100% + 45vh) 0, 100% 50%, calc(100% + 45vh) 100%, -100% 100%); }
-  }
+  @keyframes slide-adiante { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes slide-atras { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   .slide-dentro { padding: clamp(1.75rem, 5svh, 4rem) var(--margem) 6rem; display: grid; align-content: center; justify-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); min-height: 100%; }
-  .slide h1, .slide h2 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(2.4rem, 6.6vw, 7rem), 15svh); font-weight: 820; font-stretch: 122%; line-height: 0.94; letter-spacing: -0.035em; max-width: 13em; }
-  .slide .sobre { font-size: clamp(1.25rem, 2.3vw, 2.2rem); font-weight: 620; line-height: 1.2; color: var(--marca); }
+  .slide h1, .slide h2 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(2.4rem, 6.6vw, 7rem), 15svh); line-height: 0.98; max-width: 13em; }
+  .slide .sobre { font-family: var(--sans); font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 620; letter-spacing: -0.035em; word-spacing: 0.08em; line-height: 1.2; color: var(--marca); }
   .slide .fala { font-size: clamp(1.15rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 32em; color: var(--texto-2); }
   .slide .fala strong { color: var(--branco); font-weight: 700; }
   .slide.branco .fala strong, .slide.papel .fala strong { color: var(--preto); }
-  .slide h2.escritura { font-family: var(--biblia); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; }
+  .slide h2.escritura { font-family: var(--biblia); font-weight: 400; letter-spacing: -0.01em; word-spacing: 0; font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; }
   .slide .referencia { font-size: 1.25rem; }
   .slide .dica { font-size: 1.0625rem; color: var(--prata); }
 
-  /* Capa: o sinal do Wi-Fi feito com a seta da marca, caindo barra por barra */
-  .sinal { margin-left: 0.06em; display: grid; justify-items: center; font-size: clamp(4rem, 13svh, 8.5rem); margin-bottom: 0.5rem; }
-  .sinal .seta { grid-area: 1 / 1; transform: rotate(-90deg); color: var(--ouro); animation: sinal-cai 6s infinite; }
-  .sinal .seta:nth-child(1) { width: 1em; margin-bottom: 0; animation-delay: 0s; }
-  .sinal .seta:nth-child(2) { width: 0.62em; margin-top: 0.62em; animation-delay: 0.35s; }
-  .sinal .seta:nth-child(3) { width: 0.3em; margin-top: 1.08em; animation-delay: 0.7s; }
-  .sinal i { width: 0.17em; height: 0.17em; margin-top: 0.1em; background: #fff; transform: rotate(45deg); }
-  @keyframes sinal-cai { 0%, 22% { color: var(--ouro); } 30%, 92% { color: #2c2c29; } 100% { color: var(--ouro); } }
+  /* Capa: o sinal do Wi-Fi caindo arco por arco */
+  .sinal { width: auto; height: clamp(5.5rem, 19svh, 11.5rem); margin-left: -0.35rem; margin-bottom: 0.5rem; }
+  .sinal path { color: var(--ouro); animation: sinal-cai 6s infinite; }
+  .sinal path:nth-child(2) { animation-delay: 0.35s; }
+  .sinal path:nth-child(3) { animation-delay: 0.7s; }
+  @keyframes sinal-cai { 0%, 22% { color: var(--ouro); } 30%, 92% { color: #3a3a36; } 100% { color: var(--ouro); } }
 
   .rotulos { position: relative; display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; min-height: 5.5rem; align-items: center; }
-  .rotulos button { padding: 0.55rem 1.4rem; background: #fff; color: var(--preto); font-weight: 760; font-stretch: 112%; font-size: clamp(1.35rem, 3vw, 2.6rem); transform: rotate(-2deg); transition: transform 0.2s var(--suave); }
+  .rotulos button { padding: 0.55rem 1.4rem; border-radius: 0.5rem; background: #fff; color: var(--preto); font-weight: 700; letter-spacing: -0.045em; font-size: clamp(1.35rem, 3vw, 2.6rem); transform: rotate(-2deg); transition: transform 0.2s var(--suave); }
   .rotulos button:nth-child(even) { transform: rotate(1.8deg); }
   .rotulos button:hover { transform: rotate(-5deg) scale(1.03); transform-origin: 0 0; }
   .rotulos button[data-arrancado] { animation: arranca 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) forwards; pointer-events: none; }
   @keyframes arranca { 30% { transform: rotate(-9deg) translateY(-0.4rem); } 100% { transform: rotate(38deg) translateY(90vh); visibility: hidden; } }
-  .rotulos .revela { font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 760; font-stretch: 114%; line-height: 1.1; color: var(--ouro); animation: surge 0.6s var(--suave); }
+  .rotulos .revela { font-family: var(--sans); font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.045em; word-spacing: 0.08em; line-height: 1.08; color: var(--ouro); animation: surge 0.6s var(--suave); }
   @keyframes surge { from { opacity: 0; transform: translateX(-1rem); } }
 
   .colunas { display: grid; gap: 0.75rem; width: 100%; }
-  .coluna { --bico: 0rem; padding: clamp(1rem, 2.4svh, 1.75rem) 1.5rem; background: #fff; display: grid; gap: 0.6rem; align-content: start; }
+  .coluna { padding: clamp(1rem, 2.4svh, 1.75rem) 1.5rem; border-radius: var(--raio); background: #fff; display: grid; gap: 0.6rem; align-content: start; }
   .coluna h3 { font-size: clamp(1.3rem, 2.2vw, 2.1rem); }
   .coluna .sub { font-weight: 600; color: var(--bronze); }
   .coluna p, .coluna li { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.4; }
   .coluna ul { display: grid; gap: 0.6rem; }
   .coluna li { padding-left: 1.3rem; position: relative; }
-  .coluna li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 0.5em; height: 0.58em; background: currentColor; clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 55% 50%); }
+  .coluna li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 0.4em; height: 0.4em; border-radius: 50%; background: currentColor; }
   .coluna.destaque { background: var(--ouro); }
   .coluna.destaque .sub { color: #453200; }
   @media (min-width: 800px) { .colunas { grid-template-columns: repeat(var(--n), 1fr); } .coluna { min-height: 15rem; padding: 2rem; } }
 
-  .quadro { position: relative; width: min(100%, 52rem); height: clamp(9rem, 30svh, 18rem); background: var(--grafite); overflow: hidden; display: grid; place-items: center; }
+  .quadro { position: relative; width: min(100%, 52rem); height: clamp(9rem, 30svh, 18rem); border-radius: var(--raio); background: var(--grafite); overflow: hidden; display: grid; place-items: center; }
   .quadro svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
   .quadro path { fill: none; stroke: #8a8a82; stroke-width: 3; vector-effect: non-scaling-stroke; transition: stroke 0.5s; }
   .quadro:hover path { stroke: var(--ouro); }
@@ -159,7 +153,7 @@ const COR: Record<Slide['tipo'], string> = {
 
   .passos { counter-reset: p; display: grid; gap: 0; width: 100%; }
   .passos li { counter-increment: p; display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: clamp(0.6rem, 1.6svh, 1.1rem) 0; border-top: 1px solid var(--linha); font-size: clamp(1.125rem, 1.9vw, 1.6rem); font-weight: 560; line-height: 1.3; max-width: 46em; }
-  .passos li::before { content: counter(p); font-weight: 820; font-stretch: 120%; font-size: 1.5em; line-height: 1; }
+  .passos li::before { content: counter(p); font-family: var(--sans); font-weight: 650; letter-spacing: -0.06em; font-size: 1.6em; line-height: 1; }
   .slide.tipo-desafio .fala { color: var(--preto); font-weight: 700; }
 
   .slide .pergunta { width: min(100%, 40rem); gap: 1rem; }
@@ -170,16 +164,14 @@ const COR: Record<Slide['tipo'], string> = {
   .deck[data-tom='claro'] .deck-pe { color: var(--preto); }
   .deck-pe > * { pointer-events: auto; }
   .deck-pe .tela { min-height: 2.75rem; font-size: 0.9375rem; font-weight: 600; }
-  .deck-pe .passo { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-right: auto; }
-  .deck-pe .passo .seta { width: 0.6rem; opacity: 0.28; transition: opacity 0.3s; }
-  .deck-pe .passo li[data-feito] .seta { opacity: 1; }
-  .deck-pe .setas { display: flex; }
-  .deck-pe .setas button { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; }
-  .deck-pe .setas .seta { width: 1.35rem; transition: transform 0.3s var(--suave); }
-  .deck-pe .setas button:first-child .seta { transform: scaleX(-1); }
-  .deck-pe .setas button:hover:last-child .seta { transform: translateX(0.3rem); }
-  .deck-pe .setas button:hover:first-child .seta { transform: scaleX(-1) translateX(0.3rem); }
-  .deck-pe .setas button:disabled { opacity: 0.25; }
+  .deck-pe .passo { flex: 1; max-width: 22rem; display: flex; gap: 0.25rem; margin-right: auto; }
+  .deck-pe .passo li { flex: 1; height: 3px; border-radius: 2px; background: currentColor; opacity: 0.25; transition: opacity 0.3s; }
+  .deck-pe .passo li[data-feito] { opacity: 1; }
+  .deck-pe .setas { display: flex; gap: 0.625rem; }
+  .deck-pe .setas button { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(127 127 120 / 0.7); transition: background-color 0.2s, color 0.2s; }
+  .deck-pe .setas .icone { width: 1.35rem; height: 1.35rem; }
+  @media (hover: hover) { .deck-pe .setas button:enabled:hover { background: var(--preto); color: #fff; box-shadow: none; } .deck[data-tom='escuro'] .deck-pe .setas button:enabled:hover { background: #fff; color: var(--preto); } }
+  .deck-pe .setas button:disabled { opacity: 0.35; }
   .deck:fullscreen { height: 100vh; }
   @media (max-width: 600px) { .deck-pe .tela { display: none; } }
   @media (scripting: none) {
@@ -187,7 +179,7 @@ const COR: Record<Slide['tipo'], string> = {
     .slide { position: relative; visibility: visible; min-height: 70svh; }
     .deck-pe { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .slide[data-entrando] { animation: none; } .sinal .seta:nth-child(1) { color: #2c2c29; animation: none; } .rotulos button[data-arrancado] { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .slide[data-entrando] { animation: none; } .sinal path:nth-child(1) { color: #3a3a36; animation: none; } .rotulos button[data-arrancado] { visibility: hidden; } }
 </style>
 
 <script>

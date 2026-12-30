@@ -1,29 +1,32 @@
 ---
 import type { Config } from '../dominio/tipos';
+import Icone from './Icone.astro';
 interface Props { config: Config }
 const { config } = Astro.props;
 ---
 {config.musica_url && (
   <section class="tocador" aria-label="Música tema" data-tocador transition:persist="tocador" hidden>
     <button class="tocador-botao" type="button" data-tocar aria-label="Pausar">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path class="t-tocar" d="M4 2h4l8 8-8 8H4z"/><path class="t-pausar" d="M4 3h4.4v14H4zM11.6 3H16v14h-4.4z"/></svg>
+      <Icone nome="tocar" class="t-tocar" /><Icone nome="pausar" class="t-pausar" />
     </button>
     <div class="tocador-info">
       <span>{config.musica_titulo}</span>
       <input type="range" min="0" max="1000" value="0" step="1" aria-label="Posição da música" data-posicao />
     </div>
-    <button class="tocador-fechar" type="button" data-parar aria-label="Fechar a música"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <button class="tocador-fechar" type="button" data-parar aria-label="Fechar a música"><Icone nome="fechar" /></button>
     <audio src={config.musica_url} preload="none"></audio>
   </section>
 )}
 
 <style is:global>
-  .tocador { position: fixed; left: var(--margem); bottom: 1.25rem; z-index: 40; display: flex; align-items: center; gap: 1rem; width: min(23rem, calc(100vw - 2 * var(--margem))); padding: 0.6rem 0.75rem 0.6rem 0.6rem; background: var(--ouro); color: var(--preto); box-shadow: 0 0 0 1px rgb(9 9 9 / 0.2), 0 1.2rem 2.5rem -1rem rgb(0 0 0 / 0.55); view-transition-name: tocador; }
+  .tocador { position: fixed; left: var(--margem); bottom: 1.25rem; z-index: 40; display: flex; align-items: center; gap: 1rem; width: min(23rem, calc(100vw - 2 * var(--margem))); padding: 0.625rem 0.5rem 0.625rem 0.625rem; border-radius: 4rem; background: var(--noite); color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 1.2rem 2.5rem -1rem rgb(0 0 0 / 0.7); --foco: var(--ouro); view-transition-name: tocador; }
   .tocador button { display: grid; place-items: center; flex: none; }
-  .tocador-botao { width: 2.9rem; height: 2.9rem; background: var(--preto); color: var(--ouro); }
-  .tocador-fechar { width: 2.4rem; height: 2.4rem; }
-  .tocador-info { flex: 1; min-width: 0; display: grid; gap: 0.25rem; font-weight: 640; font-size: 0.9688rem; line-height: 1.2; }
-  .tocador input { width: 100%; accent-color: var(--preto); height: 1rem; margin: 0; }
+  .tocador-botao { width: 2.875rem; height: 2.875rem; border-radius: 50%; background: var(--ouro); color: var(--preto); }
+  .tocador-fechar { width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--prata); }
+  .tocador-fechar:hover { color: #fff; }
+  .tocador .icone { width: 1.25rem; height: 1.25rem; }
+  .tocador-info { flex: 1; min-width: 0; display: grid; gap: 0.25rem; font-family: var(--sans); font-weight: 620; font-size: 0.9375rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .tocador input { width: 100%; accent-color: var(--ouro); height: 1rem; margin: 0; }
   .tocador .t-tocar { display: none; }
   .tocador[data-pausado] .t-tocar { display: block; }
   .tocador[data-pausado] .t-pausar { display: none; }

@@ -92,6 +92,7 @@ export function Edicao({ recurso: r, id, busca }: { recurso: Recurso; id: string
   const [previa, setPrevia] = useState(() => localStorage.getItem('expansao-previa') === '1');
   const [versao, setVersao] = useState(0);
   const copia = busca.get('copia');
+  const abrirLinha = (l: Linha) => { const pronta = r.aoAbrir?.(l) ?? l; setOriginal(l); setBase(pronta); setValores(pronta); };
 
   const abrir = useCallback(async () => {
     setErro(null);
@@ -107,9 +108,7 @@ export function Edicao({ recurso: r, id, busca }: { recurso: Recurso; id: string
       }
       const l = await obter(r.tabela, id);
       if (!l) { setSumiu(true); return; }
-      setOriginal(l);
-      setBase(l);
-      setValores(l);
+      abrirLinha(l);
     } catch (e) { setErro(e as ErroDeDados); }
     // Só abre de novo quando troca o item.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -150,9 +149,7 @@ export function Edicao({ recurso: r, id, busca }: { recurso: Recurso; id: string
       }
       const l = await alterar(r.tabela, id, diferencas(base, pronto), forcar ? undefined : original!.atualizado_em);
       await r.depoisDeSalvar?.(l, original);
-      setOriginal(l);
-      setBase(l);
-      setValores(l);
+      abrirLinha(l);
       setVersao((v) => v + 1);
       avisar(r.salvo);
     } catch (e) {

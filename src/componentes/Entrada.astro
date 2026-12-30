@@ -1,15 +1,13 @@
 ---
 import { formatarTexto } from '../dominio/texto';
 import { maiorPalavra } from '../dominio/titulo';
-import Seta from './Seta.astro';
 
-/** Abertura das páginas internas: um campo de cor inteiro e o título que se expande. */
+/** Abertura das páginas internas: o título grande no campo escuro do cabeçalho e, ao lado, o texto da página. */
 interface Props { titulo: string; texto?: string; cor?: 'preto' | 'ouro' | 'papel' | 'branco'; class?: string }
-const { titulo, texto, cor = 'ouro', class: classe } = Astro.props;
+const { titulo, texto, cor = 'preto', class: classe } = Astro.props;
 ---
 <header class:list={['entrada', cor, classe]} style={`--palavra:${maiorPalavra(titulo, 5)}`}>
-  <Seta class="entrada-seta" />
-  <h1>{titulo}</h1>
+  <h1 class="titulo-pagina">{titulo}</h1>
   {(texto || Astro.slots.has('default')) && (
     <div class="entrada-lado">
       {texto && <div class="guia" set:html={formatarTexto(texto)} />}
@@ -19,13 +17,10 @@ const { titulo, texto, cor = 'ouro', class: classe } = Astro.props;
 </header>
 
 <style is:global>
-  .entrada { padding: clamp(3.75rem, 9vw, 8.5rem) var(--margem) clamp(2.75rem, 4.5vw, 4rem); overflow: hidden; }
-  .entrada > * { position: relative; }
-  .entrada h1 { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(3rem, 9.6vw, 9.75rem)); font-weight: 820; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; animation: titulo-expande 0.9s var(--suave) backwards; }
-  @keyframes titulo-expande { from { font-stretch: 70%; } }
-  .entrada .entrada-seta { position: absolute; right: -4rem; top: 50%; height: 165%; width: auto; max-width: none; transform: translateY(-50%); color: rgb(9 9 9 / 0.055); }
-  .entrada.preto .entrada-seta { color: rgb(255 255 255 / 0.055); }
-  .entrada-lado { display: grid; gap: 1.75rem; justify-items: start; margin-top: clamp(1.5rem, 3vw, 2.75rem); }
-  .entrada .guia { max-width: 33em; }
-  @media (min-width: 900px) { .entrada-lado { margin-left: 50%; } }
+  .entrada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem clamp(2.5rem, 6.25vw, 5.625rem); padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); }
+  .entrada-lado { display: grid; gap: 1.25rem; justify-items: start; }
+  @media (min-width: 900px) {
+    .entrada:has(.entrada-lado) { --parte: 0.54; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+    .entrada-lado { padding-bottom: 0.4rem; }
+  }
 </style>

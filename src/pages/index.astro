@@ -8,18 +8,17 @@ import LinhaEvento from '../componentes/LinhaEvento.astro';
 import Mapa from '../componentes/Mapa.astro';
 import CapaVideo from '../componentes/CapaVideo.astro';
 import LogoDepartamento from '../componentes/LogoDepartamento.astro';
-import Dedo from '../componentes/Dedo.astro';
 import Foto from '../componentes/Foto.astro';
 import Siga from '../componentes/Siga.astro';
-import Seta from '../componentes/Seta.astro';
+import Icone from '../componentes/Icone.astro';
 import { formatarTexto, formatarVersiculo } from '../dominio/texto';
 import { local } from '../dominio/datas';
+import { comAbertura } from '../dominio/inicio';
 
 const site = await Astro.locals.site();
 const p = site.pagina('inicio')!;
-const c = p.conteudo;
+const c = comAbertura(p.conteudo);
 const proximos = site.proximos();
-const [proximo] = proximos.filter((e) => !e.cancelado);
 const agenda = proximos.slice(0, 5);
 const anoAtual = local(new Date()).ano;
 const igrejas = site.congregacoes();
@@ -30,26 +29,16 @@ const testemunhos = site.pagina('testemunhos')?.conteudo ?? {};
 const { config } = site;
 ---
 <Base site={site} pagina={p} titulo="">
-  <Abertura titulo={c.hero_titulo} texto={c.hero_texto} foto={site.midia(c.hero_midia) ?? site.midia(p.capa_id)} botao={c.hero_botao} botaoUrl={c.hero_botao_url} botao2={c.hero_botao2} botao2Url={c.hero_botao2_url} />
-  {proximo && <ProximoEvento evento={proximo} site={site} />}
+  <div class="primeira-tela">
+    <Abertura nome={c.capa_nome} titulo={c.capa_titulo} texto={c.capa_texto} foto={site.midia(c.capa_foto)} botao={c.capa_botao} botaoUrl={c.capa_botao_url} filme={config.filme_url && c.capa_filme} />
+    <ProximoEvento evento={site.proximo()} site={site} />
+  </div>
   <Avisos site={site} />
-
-  <Dedo itens={[
-    { id: 'palavra', curto: 'Is', nome: 'Versículo' },
-    { id: 'quem-somos', curto: 'Nós', nome: c.quem_titulo },
-    { id: 'eventos', curto: 'Ag', nome: c.eventos_titulo },
-    { id: 'congregacoes', curto: 'Igr', nome: c.congregacoes_titulo },
-    { id: 'pessoas', curto: 'Dep', nome: c.pessoas_titulo },
-    { id: 'filme', curto: 'Som', nome: c.filme_titulo },
-    { id: 'videos', curto: 'Víd', nome: c.videos_titulo },
-    { id: 'aprendizado', curto: 'Apr', nome: c.aprendizado_titulo },
-    { id: 'participe', curto: 'Fale', nome: c.testemunhos_titulo },
-  ]} />
 
   <section class="faixa papel" id="palavra"><VersiculoVivo texto={c.versiculo_texto} referencia={c.versiculo_ref} /></section>
 
-  <section class="quem branco" id="quem-somos">
-    <div class="quem-foto"><Foto midia={site.midia(c.quem_midia)} tamanhos="(max-width: 900px) 100vw, 55vw" largura={1600} /></div>
+  <section class="quem papel" id="quem-somos">
+    <div class="quem-foto"><Foto midia={site.midia(c.quem_midia)} tamanhos="(max-width: 899px) 90vw, 52vw" largura={1600} /></div>
     <div class="quem-texto">
       <h2>{c.quem_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.quem_texto)} />
@@ -84,7 +73,7 @@ const { config } = site;
     <div class="igrejas-mapa"><Mapa congregacoes={igrejas} /></div>
   </section>
 
-  <section class="ouro pessoas" id="pessoas">
+  <section class="preto noite pessoas" id="pessoas">
     <div class="faixa">
       <div class="cabeca lado">
         <h2>{c.pessoas_titulo}</h2>
@@ -95,24 +84,24 @@ const { config } = site;
       </ul>
     </div>
     <a class="retratos" href="/integrantes" aria-label={`Conheça os ${site.integrantes().length} integrantes`}>
-      {retratos.map((foto) => <Foto midia={foto} tamanhos="180px" largura={320} alt="" />)}
+      {retratos.map((foto) => <Foto midia={foto} tamanhos="(max-width: 899px) 8rem, 13rem" largura={480} alt="" />)}
     </a>
-    <div class="pessoas-pe"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
+    <div class="acoes pessoas-pe"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
   </section>
 
   <section class="preto filme" id="filme">
     <div class="filme-tela" data-filme>
       <video src={config.filme_url} poster={config.filme_capa} preload="none" playsinline aria-label={`Filme da marca ${config.nome}`}></video>
-      <button class="botao" type="button">Assistir ao filme</button>
+      <button class="assistir" type="button"><span class="assistir-icone"><Icone nome="tocar" /></span>Assistir ao filme</button>
     </div>
     <div class="filme-texto">
       <h2>{c.filme_titulo}</h2>
       <p class="guia">{c.filme_texto}</p>
-      {config.musica_url && <button class="botao" type="button" data-tocar data-rotulo><span class="r-tocar">Ouvir o tema</span><span class="r-pausar">Pausar o tema</span></button>}
+      {config.musica_url && <button class="botao" type="button" data-tocar data-rotulo><span class="r-tocar"><Icone nome="tocar" />Ouvir o tema</span><span class="r-pausar"><Icone nome="pausar" />Pausar o tema</span></button>}
     </div>
   </section>
 
-  <section class="faixa branco" id="videos">
+  <section class="faixa papel" id="videos">
     <div class="cabeca lado">
       <h2>{c.videos_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.videos_texto)} />
@@ -123,20 +112,20 @@ const { config } = site;
     <div class="depois"><Siga href="/videos">Todos os vídeos</Siga></div>
   </section>
 
-  <section class="faixa papel" id="aprendizado">
+  <section class="faixa branco" id="aprendizado">
     <div class="cabeca lado">
       <h2>{c.aprendizado_titulo}</h2>
       <div class="guia" set:html={formatarTexto(c.aprendizado_texto)} />
     </div>
     <ul class="estudos">
       {[...site.dados.estudos].sort((a, b) => a.ordem - b.ordem).map((e) => (
-        <li><a href={`/aprendizado/${e.slug}`}><h3>{e.titulo}</h3><p>{e.resumo}</p><Seta /></a></li>
+        <li><a href={`/aprendizado/${e.slug}`}><h3>{e.titulo}</h3><p>{e.resumo}</p><Icone nome="seguir" traco={1.6} /></a></li>
       ))}
     </ul>
   </section>
 
   <section class="participe" id="participe">
-    <div class="participe-1 preto">
+    <div class="preto">
       <h2>{c.testemunhos_titulo}</h2>
       <p class="guia">{c.testemunhos_texto}</p>
       <figure>
@@ -145,14 +134,14 @@ const { config } = site;
       </figure>
       <a class="botao" href="/testemunhos">Contar o meu testemunho</a>
     </div>
-    <div class="participe-2 ouro">
+    <div class="ouro">
       <h2>{c.ideias_titulo}</h2>
       <p class="guia">{c.ideias_texto}</p>
       <a class="botao" href="/ideias">Enviar uma ideia</a>
     </div>
   </section>
 
-  <section class="faixa branco fale">
+  <section class="faixa papel fale">
     <h2>{c.contato_titulo}</h2>
     <div>
       <p class="guia">{c.contato_texto}</p>
@@ -167,83 +156,82 @@ const { config } = site;
 <style>
   .depois { margin-top: 2.75rem; }
 
-  .quem { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
-  .quem-texto { padding: var(--secao) var(--margem); display: grid; gap: 1.75rem; align-content: center; justify-items: start; }
-  .quem-foto { min-height: 22rem; height: 100%; }
+  /* Versículo e apresentação dividem o mesmo fundo claro */
+  #palavra { padding-bottom: clamp(3.5rem, 7vw, 6.5rem); }
+  .quem { display: grid; gap: 2.25rem; padding: 0 var(--margem) var(--secao); }
+  .quem-foto { aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; }
+  .quem-foto :global(img) { width: 100%; height: 100%; }
+  .quem-texto { display: grid; gap: 1.5rem; align-content: center; justify-items: start; }
   @media (min-width: 900px) {
-    .quem { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 44rem; }
-    .quem-foto { position: absolute; inset: 0 47% 0 0; clip-path: polygon(0 0, calc(100% - 22rem) 0, 100% 50%, calc(100% - 22rem) 100%, 0 100%); }
-    .quem-texto { grid-column: 2; padding-left: 5rem; }
+    .quem { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6.25vw, 5.625rem); }
+    .quem-foto { aspect-ratio: 5 / 4; }
   }
 
   .igrejas { display: grid; gap: 3rem; }
   .igrejas-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; justify-items: start; }
   .igrejas-lista { width: 100%; margin: 0.5rem 0; columns: 2; column-gap: 2rem; }
   .igrejas-lista li { break-inside: avoid; border-top: 1px solid var(--linha); }
-  .igrejas-lista a { display: block; padding: 0.7rem 0; transition: padding 0.35s var(--suave), background-color 0.2s; line-height: 1.3; }
-  .igrejas-lista span { display: block; font-weight: 700; font-stretch: 106%; font-size: 1.125rem; }
-  .igrejas-lista small { font-size: 0.9375rem; color: var(--texto-2); }
-  .igrejas-lista a:is(:hover, .ligado) { background: var(--ouro); padding-left: 0.75rem; }
-  .igrejas-lista a:is(:hover, .ligado) small { color: var(--preto); }
+  .igrejas-lista a { display: block; padding: 0.8rem 0; line-height: 1.35; }
+  .igrejas-lista span { display: block; font-family: var(--sans); font-weight: 660; font-size: 1.125rem; letter-spacing: -0.03em; background: linear-gradient(var(--ouro), var(--ouro)) 0 100% / 0 3px no-repeat; width: fit-content; transition: background-size 0.35s var(--suave); }
+  .igrejas-lista small { display: block; font-size: 0.9375rem; color: var(--texto-2); text-wrap: balance; }
+  .igrejas-lista a:is(:hover, .ligado) span { background-size: 100% 3px; }
   @media (min-width: 1000px) {
-    .igrejas { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+    .igrejas { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 4rem; }
     .igrejas-mapa { margin-right: calc(-0.4 * var(--margem)); }
   }
-  @media (max-width: 480px) { .igrejas-lista { columns: 1; } .igrejas-mapa { margin: 0 calc(-0.5 * var(--margem)); } }
+  @media (max-width: 480px) { .igrejas-lista { columns: 1; } }
 
-  .pessoas { overflow: hidden; }
-  .pessoas .faixa { padding-bottom: 3.5rem; }
-  .marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 3rem; }
-  .marcas a { display: grid; align-content: space-between; gap: 1.5rem; height: 100%; padding: 2.25rem 0 1.5rem; border-top: 1px solid var(--linha); }
-  .marcas :global(:is(svg, img)) { height: 3.9rem; width: auto; max-width: 100%; justify-self: start; transition: transform 0.45s var(--suave); }
-  .marcas li:nth-child(2) :global(svg) { height: 5.4rem; margin-top: -0.75rem; }
-  .marcas li:is(:nth-child(4), :nth-child(6)) :global(svg) { height: 2.9rem; }
-  .marcas a:hover :global(svg) { transform: translateX(0.6rem); }
-  .marcas span { color: var(--texto-2); font-weight: 520; }
+  .pessoas { overflow: hidden; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+  .pessoas .faixa { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4.5vw, 4.5rem); }
+  .marcas a { display: grid; align-content: space-between; gap: 1.5rem; height: 100%; padding: 2.25rem 0 1.75rem; border-top: 1px solid var(--linha); transition: color 0.2s; }
+  .marcas a:hover { color: var(--ouro); }
+  .marcas :global(:is(svg, img)) { height: 3.75rem; width: auto; max-width: 100%; justify-self: start; }
+  .marcas :global(svg[data-logo='criative']) { height: 5.2rem; margin-top: -0.75rem; }
+  .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'])) { height: 2.8rem; }
+  .marcas span { color: var(--texto-2); }
+  @media (min-width: 900px) { .marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 700px) {
-    .marcas { grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
     .marcas a { padding: 1.5rem 0 1.25rem; gap: 1rem; }
-    .marcas :global(svg) { height: 2.4rem !important; margin: 0 !important; }
-    .marcas li:nth-child(2) :global(svg) { height: 3.6rem !important; }
-    .marcas li:is(:nth-child(4), :nth-child(6)) :global(svg) { height: 1.55rem !important; margin-top: 0.4rem !important; }
+    .marcas :global(:is(svg, img)) { height: 2.4rem; }
+    .marcas :global(svg[data-logo='criative']) { height: 3.6rem; margin-top: 0; }
+    .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'])) { height: 1.55rem; margin-top: 0.4rem; }
     .marcas span { font-size: 0.9688rem; line-height: 1.35; }
   }
-  .retratos { display: flex; justify-content: center; }
-  .retratos :global(img) { flex: 0 0 clamp(6.6rem, 11.5vw, 14rem); width: auto; aspect-ratio: 4 / 5; height: auto; filter: grayscale(1) contrast(1.2) brightness(1.12); mix-blend-mode: multiply; background: none; transition: filter 0.4s, transform 0.5s var(--suave); }
-  .retratos :global(img:hover) { filter: none; mix-blend-mode: normal; }
-  .pessoas-pe { background: var(--preto); padding: 1.5rem var(--margem) 0; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; color: #fff; --marca: var(--ouro); --foco: var(--ouro); }
-  .pessoas-pe .botao { --fundo-botao: var(--ouro); --texto-botao: var(--preto); }
+  .retratos { --lado: clamp(7.25rem, 12.4vw, 13rem); display: flex; justify-content: center; gap: clamp(0.5rem, 0.85vw, 0.875rem); }
+  .retratos :global(img) { flex: 0 0 var(--lado); width: var(--lado); min-width: 0; height: auto; aspect-ratio: 4 / 5; border-radius: var(--raio); }
+  .pessoas-pe { padding: 2.25rem var(--margem) 0; }
 
   .filme { display: grid; gap: 2.5rem; padding: var(--secao) var(--margem); align-items: center; }
-  .filme-tela { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .filme-tela { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--linha); }
   .filme-tela video { width: 100%; height: 100%; }
-  .filme-tela button { position: absolute; left: 1.25rem; bottom: 1.25rem; }
-  @media (max-width: 700px) { .filme-tela button { position: static; margin-top: 1rem; } .filme-tela { aspect-ratio: auto; background: none; } }
+  .filme-tela .assistir { position: absolute; inset: 0; flex-wrap: wrap; align-content: flex-end; padding: clamp(0.875rem, 2.2vw, 2rem); text-align: left; }
   .filme-texto { display: grid; gap: 1.5rem; justify-items: start; }
+  .botao .r-tocar, .botao[data-tocando] .r-pausar { display: inline-flex; align-items: center; gap: 0.75rem; }
   .botao .r-pausar, .botao[data-tocando] .r-tocar { display: none; }
-  .botao[data-tocando] .r-pausar { display: inline; }
-  @media (min-width: 900px) { .filme { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 5rem; } }
+  .botao :global(.icone) { width: 1.15rem; height: 1.15rem; margin-left: -0.35rem; }
+  @media (min-width: 900px) { .filme { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(3rem, 6.25vw, 5.625rem); } }
 
-  .videos { display: grid; gap: 2rem 1.5rem; }
+  .videos { display: grid; gap: 2.25rem 1.5rem; }
   @media (min-width: 700px) { .videos { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
-  .videos h3 { margin-top: 1rem; max-width: 18em; }
-  .estudos a { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 1.25rem; gap: 0.5rem 3rem; align-items: center; padding: 1.75rem 0; border-top: 1px solid var(--linha); }
+  .videos h3 { margin-top: 1.1rem; max-width: 18em; }
+
+  .estudos a { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 1.75rem; gap: 0.5rem 3rem; align-items: center; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
   .estudos li:last-child a { border-bottom: 1px solid var(--linha); }
-  .estudos h3 { font-size: clamp(1.5rem, 2.9vw, 2.6rem); font-stretch: 116%; font-weight: 740; transition: font-stretch 0.45s var(--suave); }
-  .estudos p { color: var(--texto-2); max-width: 32em; }
-  .estudos :global(.seta) { width: 1.15rem; color: var(--marca); transition: transform 0.45s var(--suave); }
-  .estudos a:hover :global(.seta) { transform: translateX(0.5rem); }
-  .estudos a:hover h3 { font-stretch: 125%; }
-  @media (max-width: 760px) { .estudos a { grid-template-columns: minmax(0, 1fr) 1rem; gap: 0.5rem 1.25rem; } .estudos p { grid-row: 2; } .estudos :global(.seta) { grid-row: 1 / span 2; grid-column: 2; } }
+  .estudos h3 { font-size: clamp(1.5rem, 2.5vw, 2.35rem); letter-spacing: -0.045em; text-wrap: balance; }
+  .estudos p { color: var(--texto-2); max-width: 32em; line-height: 1.5; }
+  .estudos :global(.icone) { width: 1.75rem; height: 1.75rem; transition: transform 0.45s var(--suave); }
+  .estudos a:hover :global(.icone) { transform: translateX(0.5rem); }
+  @media (max-width: 760px) { .estudos a { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: 0.5rem 1.25rem; } .estudos p { grid-row: 2; } .estudos :global(.icone) { grid-row: 1 / span 2; grid-column: 2; width: 1.5rem; height: 1.5rem; } }
 
   .participe { display: grid; }
-  .participe > div { padding: var(--secao) var(--margem); display: grid; gap: 1.75rem; align-content: start; justify-items: start; }
+  .participe > div { padding: var(--secao) var(--margem); display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
   .participe figure { margin: 1rem 0; max-width: 34rem; }
   .participe figcaption { margin-top: 0.75rem; }
   @media (min-width: 900px) {
-    .participe { grid-template-columns: 1.25fr 1fr; background: var(--ouro); }
-    .participe-1 { --b: 4.5rem; padding-right: 9rem !important; margin-right: calc(-1 * var(--b)); clip-path: polygon(0 0, calc(100% - var(--b)) 0, calc(100% - var(--b)) calc(50% - var(--b)), 100% 50%, calc(100% - var(--b)) calc(50% + var(--b)), calc(100% - var(--b)) 100%, 0 100%); z-index: 1; }
-    .participe-2 { padding-left: 8rem !important; align-content: center !important; }
+    .participe { grid-template-columns: 7fr 5fr; }
+    .participe > div:first-child { padding-right: clamp(3rem, 6.25vw, 5.625rem); }
+    .participe > div:last-child { padding-left: clamp(3rem, 5vw, 4.5rem); }
   }
 
   .fale { display: grid; gap: 2rem 4rem; align-items: end; }
@@ -252,14 +240,25 @@ const { config } = site;
 </style>
 
 <script>
-  document.addEventListener('click', (e) => {
-    const botao = (e.target as Element).closest('[data-filme] button');
-    const video = botao?.parentElement?.querySelector('video');
-    if (!botao || !video) return;
-    document.querySelector<HTMLAudioElement>('[data-tocador] audio')?.pause();
-    botao.remove();
+  import { semMovimento } from '../scripts/pagina';
+
+  /** Troca a capa do filme pelo player e começa a tocar. Se o navegador não deixar, os controles ficam à mostra. */
+  function assistir() {
+    const tela = document.querySelector('[data-filme]');
+    const video = tela?.querySelector('video');
+    if (!tela || !video) return;
+    tela.querySelector('button')?.remove();
     video.controls = true;
-    video.play();
-    video.focus();
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {});
+  }
+
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as Element;
+    if (alvo.closest('[data-filme] button')) { assistir(); return; }
+    if (!alvo.closest('[data-assistir]') || !document.querySelector('[data-filme]')) return;
+    e.preventDefault();
+    document.querySelector('[data-filme]')!.scrollIntoView({ behavior: semMovimento() ? 'instant' : 'smooth', block: 'center' });
+    assistir();
   });
 </script>

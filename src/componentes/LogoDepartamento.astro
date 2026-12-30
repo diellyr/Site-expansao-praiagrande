@@ -16,5 +16,5 @@ const enviada = site.midia(d.logo_id);
 const Marca = MARCAS[d.logo];
 ---
 {enviada ? <img class={classe} src={urlMidia(enviada, 960)} alt={d.nome} loading="lazy" />
-  : Marca ? <Marca class={classe} role="img" aria-label={d.nome} />
+  : Marca ? <Marca class={classe} role="img" aria-label={d.nome} data-logo={d.logo} />
   : <span class:list={['logo-texto', classe]}>{d.nome}</span>}

@@ -23,6 +23,7 @@ O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, 
 | Para | Abra |
 | --- | --- |
 | Mudar textos e fotos de uma página | A própria página, já com o acesso aberto, e o botão **Editar esta página**. Ou **Páginas** no painel |
+| Mudar a capa do site (título, botões, foto) | **Páginas**, **Página inicial**, grupo **Abertura**. Sem outra foto escolhida, fica a do jovem em adoração |
 | Criar uma página nova | **Páginas**, depois **Menu do site** para ela aparecer no menu |
 | Colocar um evento | **Eventos** |
 | Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
@@ -104,6 +105,7 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local.
 | --- | --- |
 | `src/pages` | As páginas do site, a entrada e o painel |
 | `src/componentes`, `src/estilos` | As peças visuais e o estilo |
+| `public/midia/capa`, `public/fontes` | A foto da capa em vários tamanhos, com um recorte para o celular, e as letras do site |
 | `src/painel` | O painel. `catalogo.ts` é a lista única de módulos: monta o menu, protege as telas e alimenta as permissões |
 | `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
 | `src/dominio` | Regras de datas, eventos, links e textos |

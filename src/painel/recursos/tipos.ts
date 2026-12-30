@@ -44,6 +44,8 @@ export interface Recurso {
   nomeDe: (l: Valores) => string;
   /** Página do site onde o item aparece. */
   site?: (l: Linha) => string | null;
+  /** Completa o item que veio do banco com o que o site já mostra enquanto ninguém preencheu. */
+  aoAbrir?: (l: Linha) => Linha;
   /** Ajusta outros campos quando um muda. */
   derivar?: (depois: Valores, antes: Valores) => Valores;
   antesDeSalvar?: (v: Valores) => Valores;

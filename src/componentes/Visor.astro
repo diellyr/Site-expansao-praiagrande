@@ -1,26 +1,30 @@
 ---
+import Icone from './Icone.astro';
 ---
 <dialog class="visor preto" data-visor aria-label="Foto ampliada">
-  <div class="visor-topo"><p data-visor-legenda></p><span data-visor-conta></span><button type="button" data-visor-fechar>Fechar</button></div>
+  <div class="visor-topo"><p data-visor-legenda></p><span data-visor-conta></span><button class="contorno" type="button" data-visor-fechar>Fechar<Icone nome="fechar" /></button></div>
   <img alt="" data-visor-img />
-  <button class="visor-anda antes" type="button" data-visor-anda="-1" aria-label="Foto anterior"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M156 0H87L0 86.5 87 173h69L69.5 86.5z" /></svg></button>
-  <button class="visor-anda depois" type="button" data-visor-anda="1" aria-label="Próxima foto"><svg viewBox="0 0 156 173" fill="currentColor" aria-hidden="true"><path d="M0 0h69l87 86.5L69 173H0l86.5-86.5z" /></svg></button>
+  <button class="visor-anda contorno redondo antes" type="button" data-visor-anda="-1" aria-label="Foto anterior"><Icone nome="seguir" class="volta" /></button>
+  <button class="visor-anda contorno redondo depois" type="button" data-visor-anda="1" aria-label="Próxima foto"><Icone nome="seguir" /></button>
 </dialog>
 
 <style is:global>
-  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: #060606; }
+  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: var(--preto); }
   .visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .visor-topo { display: flex; align-items: center; gap: 1.5rem; padding: 0 var(--margem); min-height: 4rem; }
   .visor-topo p { flex: 1; min-width: 0; line-height: 1.35; }
   .visor-topo span { color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .visor-topo button { font-weight: 640; min-height: 2.75rem; }
   .visor img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
-  .visor-anda { position: absolute; top: 50%; width: 3.5rem; height: 5rem; margin-top: -2.5rem; display: grid; place-items: center; color: var(--ouro); }
+  /* No celular a legenda desce para uma linha só dela */
+  @media (max-width: 700px) {
+    .visor-topo { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.75rem; }
+    .visor-topo span { margin-right: auto; }
+    .visor-topo p { order: 1; flex: 1 0 100%; }
+  }
+  .visor-anda { position: absolute; top: calc(50% + 0.5rem); background: rgb(12 12 11 / 0.6); }
   .visor[data-unica] .visor-anda { display: none; }
-  .visor-anda svg { width: 1.35rem; filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.8)); transition: transform 0.35s var(--suave); }
-  .visor-anda.antes { left: 0.25rem; }
-  .visor-anda.depois { right: 0.25rem; }
-  .visor-anda:hover svg { transform: scale(1.25); }
+  .visor-anda.antes { left: max(0.75rem, calc(var(--margem) / 4)); }
+  .visor-anda.depois { right: max(0.75rem, calc(var(--margem) / 4)); }
 </style>
 
 <script>

@@ -14,13 +14,14 @@ const parte = (chave: string, titulo: string, ajuda?: string, mais: Campo[] = []
 const PROPRIOS: Record<string, Grupo[]> = {
   inicio: [
     {
-      titulo: 'Abertura', ajuda: 'A primeira coisa que a pessoa vê ao entrar no site.',
+      titulo: 'Abertura', ajuda: 'A primeira coisa que a pessoa vê ao entrar no site. O próximo encontro aparece logo abaixo e vem sozinho da agenda.',
       campos: [
-        texto('hero_titulo', 'Frase principal', { obrigatorio: true, max: 60, ajuda: 'De três a cinco palavras aparecem melhor.' } as Partial<Campo>),
-        { nome: c('hero_texto'), rotulo: 'Texto de apoio', tipo: 'paragrafo', linhas: 3 },
-        foto('hero_midia', 'Foto da abertura'),
-        texto('hero_botao', 'Primeiro botão', { largura: 'meia', max: 30 } as Partial<Campo>), { nome: c('hero_botao_url'), rotulo: 'Leva para', tipo: 'link', largura: 'meia' },
-        texto('hero_botao2', 'Segundo botão', { largura: 'meia', max: 30 } as Partial<Campo>), { nome: c('hero_botao2_url'), rotulo: 'Leva para', tipo: 'link', largura: 'meia' },
+        texto('capa_nome', 'Nome acima do título', { max: 60 } as Partial<Campo>),
+        { nome: c('capa_titulo'), rotulo: 'Título', tipo: 'paragrafo', linhas: 2, max: 80, obrigatorio: true, ajuda: 'Cada linha daqui é uma linha no site. Duas linhas curtas aparecem melhor. Escreva _assim_ o trecho em itálico amarelo.' },
+        { nome: c('capa_texto'), rotulo: 'Texto de apoio', tipo: 'paragrafo', linhas: 3, max: 240 },
+        foto('capa_foto', 'Trocar a foto da abertura', { ajuda: 'Sem nada aqui, fica a foto do jovem em adoração. Prefira fotos deitadas, escuras e com a pessoa do lado direito.' }),
+        texto('capa_botao', 'Botão amarelo', { largura: 'meia', max: 30 } as Partial<Campo>), { nome: c('capa_botao_url'), rotulo: 'Leva para', tipo: 'link', largura: 'meia' },
+        texto('capa_filme', 'Chamada para o filme', { largura: 'meia', max: 30, ajuda: 'Vazia, a chamada sai da abertura.' } as Partial<Campo>),
       ],
     },
     {

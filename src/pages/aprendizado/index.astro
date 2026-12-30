@@ -1,19 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Entrada from '../../componentes/Entrada.astro';
-import Seta from '../../componentes/Seta.astro';
+import Icone from '../../componentes/Icone.astro';
 
 const site = await Astro.locals.site();
 const p = site.pagina('aprendizado')!;
 const estudos = [...site.dados.estudos].sort((a, b) => a.ordem - b.ordem);
-const COR: Record<string, string> = { quiz: 'ouro', slides: 'preto', avaliacao: 'papel', texto: 'branco' };
+const COR: Record<string, string> = { quiz: 'ouro', slides: 'preto noite', avaliacao: 'papel', texto: 'branco' };
 const VERBO: Record<string, string> = { quiz: 'Jogar', slides: 'Abrir o estudo', avaliacao: 'Fazer a avaliação', texto: 'Ler' };
-const RESERVA: Record<string, string> = { ouro: 'branco', preto: 'ouro', papel: 'ouro', branco: 'papel' };
-// Painéis vizinhos (ao lado ou em cima) nunca repetem a cor.
+// Só um painel fica amarelo, e os vizinhos (ao lado ou em cima) nunca repetem a cor.
 const cores: string[] = [];
 const lista = estudos.map((e, i) => {
-  let cor = COR[e.tipo] ?? 'branco';
-  if (cor === cores[i - 1] || cor === cores[i - 2]) cor = RESERVA[cor];
+  const livre = (c: string) => c !== cores[i - 1] && c !== cores[i - 2] && !(c === 'ouro' && cores.includes(c));
+  const cor = [COR[e.tipo] ?? 'branco', 'branco', 'papel', 'preto noite'].find(livre)!;
   cores.push(cor);
   return { ...e, cor };
 });
@@ -21,20 +20,20 @@ const lista = estudos.map((e, i) => {
 const dificil = (n: number, estudo: number) => (Math.imul(n + estudo * 131, 0x9e3779b1) >>> 0) % 100 < 42;
 ---
 <Base site={site} pagina={p}>
-  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="preto" />
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
   <div class="estudos">
     {lista.map((e, n) => (
       <a class:list={['painel', e.cor, e.tipo]} href={`/aprendizado/${e.slug}`}>
         <div class="desenho" aria-hidden="true">
           {e.tipo === 'quiz' && <div class="numeros">{Array.from({ length: Math.min(e.total_perguntas || 50, 100) }, (_, i) => <i class:list={{ d: dificil(i + 1, n) }}>{i + 1}</i>)}</div>}
-          {e.tipo === 'slides' && <div class="ondas"><Seta /><Seta /><Seta /></div>}
+          {e.tipo === 'slides' && <svg class="ondas" viewBox="0 0 240 184" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M20.3 72.3a141 141 0 0 1 199.4 0" /><path d="M53.5 105.5a94 94 0 0 1 133 0" /><path d="M86.8 138.8a47 47 0 0 1 66.4 0" /><circle cx="120" cy="172" r="8" fill="currentColor" stroke="none" /></svg>}
           {e.tipo === 'avaliacao' && <ol class="numerais">{['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'].map((n) => <li>{n}</li>)}</ol>}
           {e.tipo === 'texto' && <p class="linhas">{e.versiculo_texto || e.resumo}</p>}
         </div>
         <div class="fala">
           <h2>{e.titulo}</h2>
           <p>{e.resumo}</p>
-          <span class="siga"><span>{VERBO[e.tipo] ?? 'Abrir'}</span><Seta /></span>
+          <span class="siga"><span>{VERBO[e.tipo] ?? 'Abrir'}</span><Icone nome="seguir" /></span>
         </div>
       </a>
     ))}
@@ -44,28 +43,25 @@ const dificil = (n: number, estudo: number) => (Math.imul(n + estudo * 131, 0x9e
 <style>
   .estudos { display: grid; }
   .painel { display: grid; grid-template-rows: 1fr auto; min-height: 34rem; overflow: hidden; }
-  .fala { padding: 1.5rem var(--margem) 2.75rem; display: grid; gap: 0.9rem; justify-items: start; position: relative; }
-  .painel h2 { font-size: clamp(2rem, 3.7vw, 3.6rem); max-width: 11em; }
-  .fala p { color: var(--texto-2); font-size: 1.125rem; max-width: 30em; }
-  .painel:hover .siga :global(.seta) { transform: translateX(0.45em); }
+  .fala { padding: 2.25rem var(--margem) 2.75rem; display: grid; gap: 0.9rem; justify-items: start; position: relative; }
+  .painel h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); max-width: 12em; }
+  .fala p { color: var(--texto-2); font-size: 1.125rem; line-height: 1.5; max-width: 30em; }
+  .painel:hover .siga :global(.icone) { transform: translateX(0.3em); }
   .painel:focus-visible { outline-offset: -6px; }
   .desenho { padding: clamp(1.5rem, 3vw, 2.5rem) var(--margem) 0; display: grid; align-items: center; min-height: 15rem; }
   /* Quiz: o próprio tabuleiro de números */
-  .numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; font-weight: 720; font-stretch: 110%; font-size: clamp(0.7rem, 1.1vw, 1rem); font-variant-numeric: tabular-nums; }
-  .numeros i { font-style: normal; display: grid; place-items: center; height: clamp(1.45rem, 2.1vw, 1.9rem); transition: background-color 0.25s, color 0.25s; }
-  .numeros .d { background: var(--preto); color: var(--ouro); }
-  .branco .numeros .d { background: var(--ouro); color: var(--preto); }
-  .painel:hover .numeros i { background: rgb(9 9 9 / 0.09); }
+  .numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; font-family: var(--sans); font-weight: 640; font-size: clamp(0.7rem, 1vw, 0.9375rem); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .numeros i { font-style: normal; display: grid; place-items: center; height: clamp(1.45rem, 2.05vw, 1.9rem); border-radius: 0.5rem; transition: background-color 0.25s, color 0.25s; }
+  .numeros .d { background: var(--ouro); color: var(--preto); }
+  .ouro .numeros .d { background: var(--preto); color: var(--ouro); }
+  .painel:hover .numeros i { background: rgb(127 127 120 / 0.2); }
   .painel:hover .numeros .d { background: transparent; color: inherit; }
-  /* Slides: o sinal do Wi-Fi com a seta da marca */
-  .ondas { margin-left: 0.06em; display: grid; justify-items: center; justify-self: start; font-size: clamp(9rem, 17vw, 15rem); }
-  .ondas :global(.seta) { grid-area: 1 / 1; transform: rotate(-90deg); color: #2f2f2b; transition: color 0.3s; }
-  .ondas :global(.seta:nth-child(1)) { width: 1em; }
-  .ondas :global(.seta:nth-child(2)) { width: 0.62em; margin-top: 0.62em; }
-  .ondas :global(.seta:nth-child(3)) { width: 0.3em; margin-top: 1.08em; color: var(--ouro); }
-  .painel:hover .ondas :global(.seta) { color: var(--ouro); }
-  .painel:hover .ondas :global(.seta:nth-child(2)) { transition-delay: 0.1s; }
-  .painel:hover .ondas :global(.seta:nth-child(1)) { transition-delay: 0.2s; }
+  /* Slides: o Wi-Fi quase sem sinal, que volta quando o cursor passa */
+  .ondas { width: clamp(11rem, 19vw, 17.5rem); height: auto; margin-left: -0.35rem; color: rgb(127 127 120 / 0.4); }
+  .ondas > * { transition: color 0.3s; }
+  .ondas circle, .painel:hover .ondas path { color: var(--marca); }
+  .painel:hover .ondas path:nth-child(2) { transition-delay: 0.1s; }
+  .painel:hover .ondas path:nth-child(1) { transition-delay: 0.2s; }
   /* Avaliação: as dez seções em algarismos romanos */
   .numerais { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 0.08em 0.6em; font-family: var(--biblia); font-size: clamp(2.2rem, 5vw, 5rem); line-height: 1.02; color: #8a8a82; }
   .numerais li { transition: color 0.25s; }

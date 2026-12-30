@@ -4,7 +4,7 @@ import Entrada from '../../componentes/Entrada.astro';
 import Enviar from '../../componentes/Enviar.astro';
 import Foto from '../../componentes/Foto.astro';
 import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
-import Seta from '../../componentes/Seta.astro';
+import Icone from '../../componentes/Icone.astro';
 import Slides from '../../componentes/estudos/Slides.astro';
 import Quiz from '../../componentes/estudos/Quiz';
 import Avaliacao from '../../componentes/estudos/Avaliacao';
@@ -31,7 +31,7 @@ const c = estudo?.conteudo ?? {};
 
   {estudo && estudo.tipo !== 'slides' && (
     <>
-      <Entrada titulo={estudo.titulo} cor={estudo.tipo === 'quiz' ? 'ouro' : estudo.tipo === 'avaliacao' ? 'preto' : 'papel'} class="estudo">
+      <Entrada titulo={estudo.titulo} class="estudo">
         {estudo.versiculo_texto && (
           <figure class="abre">
             <blockquote class="escritura"><p set:html={formatarVersiculo(estudo.versiculo_texto)} /></blockquote>
@@ -54,7 +54,7 @@ const c = estudo?.conteudo ?? {};
 
   {estudo && outros.length > 0 && (
     <nav class="outros papel" aria-label="Outros estudos">
-      {outros.map((e) => <a href={`/aprendizado/${e.slug}`}><span>{e.titulo}</span><Seta /></a>)}
+      {outros.map((e) => <a href={`/aprendizado/${e.slug}`}><span>{e.titulo}</span><Icone nome="seguir" traco={1.6} /></a>)}
     </nav>
   )}
 </Base>
@@ -62,12 +62,12 @@ const c = estudo?.conteudo ?? {};
 <style>
   .abre { max-width: 40rem; }
   .abre figcaption { margin-top: 0.6rem; }
-  :global(.entrada.estudo h1) { font-size: min(calc((100vw - 2 * var(--margem)) / var(--palavra)), clamp(2.8rem, 7.4vw, 7.5rem)); max-width: 11em; }
+  :global(.entrada.estudo h1) { font-size: min(calc((100vw - 2 * var(--margem)) * var(--parte, 1) / var(--palavra)), clamp(2.8rem, 5.6vw, 6.25rem)); }
+  @media (min-width: 900px) { :global(.entrada.estudo:has(.entrada-lado)) { align-items: start; } }
   .leitura { display: grid; gap: 3rem; justify-items: center; }
-  .leitura-foto { width: 100%; max-height: 70svh; aspect-ratio: 16 / 9; }
+  .leitura-foto { width: 100%; max-height: 70svh; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; }
   .outros { display: grid; }
-  .outros a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem var(--margem); font-weight: 680; font-stretch: 108%; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.2; border-top: 1px solid var(--linha); transition: background-color 0.2s; }
-  .outros a:hover { background: var(--ouro); }
-  .outros :global(.seta) { width: 0.8em; flex: none; color: var(--marca); }
-  .outros a:hover :global(.seta) { color: var(--preto); transform: translateX(0.4em); transition: transform 0.3s var(--suave); }
+  .outros a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem var(--margem); font-weight: 680; letter-spacing: -0.035em; word-spacing: 0.05em; font-size: clamp(1.125rem, 1.7vw, 1.4375rem); line-height: 1.2; border-top: 1px solid var(--linha); transition: background-color 0.2s; }
+  .outros :global(.icone) { width: 1.75rem; height: 1.75rem; flex: none; transition: transform 0.45s var(--suave); }
+  .outros a:hover :global(.icone) { transform: translateX(0.4rem); }
 </style>

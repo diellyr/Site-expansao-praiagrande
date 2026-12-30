@@ -11,8 +11,8 @@ const mensagens = site.videos('mensagem');
 const repertorio = site.videos('repertorio');
 ---
 <Base site={site} pagina={p} imagem={site.midia(p.capa_id) ?? site.midia(mensagens[0]?.capa_id)}>
-  <Entrada titulo={p.titulo} texto={p.conteudo.texto} cor="ouro" />
-  <section class="faixa branco">
+  <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
+  <section class="faixa papel">
     <div class="grade">
       {mensagens.map((v) => (
         <article>
@@ -35,8 +35,8 @@ const repertorio = site.videos('repertorio');
 
 <style>
   .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 1.5rem; }
-  .grade h2 { font-size: clamp(1.35rem, 2.2vw, 2rem); font-stretch: 112%; line-height: 1.1; margin-top: 1.1rem; max-width: 16em; }
+  .grade h2 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); letter-spacing: -0.045em; line-height: 1.1; margin-top: 1.1rem; max-width: 18em; }
   .grade p { color: var(--texto-2); margin-top: 0.5rem; }
-  @media (min-width: 1000px) { .grade article:first-child:nth-last-child(3) { grid-column: 1 / -1; } .grade article:first-child:nth-last-child(3) :global(.video) { aspect-ratio: 21 / 9; } }
+  @media (min-width: 1000px) { .grade article:first-child:nth-last-child(3) { grid-column: 1 / -1; } .grade article:first-child:nth-last-child(3) :global(.video) { aspect-ratio: 2 / 1; } .grade article:first-child:nth-last-child(3) :global(.video img) { object-position: 50% 25%; } }
   .pe { margin-top: 2.5rem; }
 </style>

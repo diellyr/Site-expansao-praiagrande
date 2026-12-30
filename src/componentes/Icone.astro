@@ -1,0 +1,17 @@
+---
+/** Ícones de traço fino, todos no mesmo desenho de 24 por 24. */
+const TRACOS = {
+  seguir: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  sair: '<path d="M7 17 17 7M7 7h10v10" stroke-linecap="butt" stroke-linejoin="miter"/>',
+  abaixo: '<path d="m6 9 6 6 6-6"/>',
+  fechar: '<path d="M5 5l14 14M19 5 5 19"/>',
+  relogio: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  lugar: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  pessoa: '<circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>',
+  tocar: '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+  pausar: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/>',
+} as const;
+interface Props { nome: keyof typeof TRACOS; class?: string; traco?: number }
+const { nome, class: classe, traco = 1.9 } = Astro.props;
+---
+<svg class:list={['icone', classe]} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width={traco} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><Fragment set:html={TRACOS[nome]} /></svg>
