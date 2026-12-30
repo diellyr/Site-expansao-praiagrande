@@ -18,6 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.5.1 | 30/12/2026 | As 12 vigílias de Santos de 2027 entraram na agenda, e o lugar dos eventos não repete mais a cidade |
 | 2.5.0 | 30/12/2026 | Aniversariantes do dia na página inicial, página com os aniversariantes de cada mês e a tela Aniversariantes no painel |
 | 2.4.0 | 30/12/2026 | Botão "Baixar o calendário" no alto de Eventos e do Calendário, para Google Agenda, iPhone e arquivo |
 | 2.3.0 | 30/12/2026 | Número da versão no painel e este arquivo |

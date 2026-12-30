@@ -89,12 +89,13 @@ export class Site {
     return { nome, endereco, cidade, completo, lat: e.lat ?? c?.lat ?? null, lng: e.lng ?? c?.lng ?? null, congregacao: c };
   }
 
-  /** "Curva do S, Praia Grande". Sem nada cadastrado, avisa que o local ainda vai ser confirmado. */
+  /** "Curva do S, Praia Grande". A cidade não se repete em nomes como "IPDA Santos". Sem nada cadastrado, avisa que o local ainda vai ser confirmado. */
   lugarCurto(e: Evento): string {
     const l = this.lugar(e);
     if (e.online) return ['On-line', l.nome].filter(Boolean).join(', ');
     const nome = l.congregacao && !e.local_nome ? l.congregacao.nome : l.nome;
-    return [...new Set([nome, l.cidade])].filter(Boolean).join(', ') || 'Local a confirmar';
+    const cidade = nome.toLowerCase().endsWith(l.cidade.toLowerCase()) ? '' : l.cidade;
+    return [nome, cidade].filter(Boolean).join(', ') || 'Local a confirmar';
   }
 
   /**
