@@ -1,5 +1,8 @@
 /// <reference types="astro/client" />
 
+/** Versão publicada, lida de version.md em astro.config.mjs. */
+declare const __VERSAO__: string;
+
 declare namespace App {
   interface Locals {
     /** Conteúdo publicado do site, lido uma vez por requisição. */

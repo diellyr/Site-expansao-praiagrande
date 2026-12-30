@@ -20,6 +20,9 @@ import { Botao, BotaoIcone, Cabecalho, Confirmacao, Icone, Recados, Vazio } from
 
 const Marca = () => <span className="palavra" role="img" aria-label="Expansão Praia Grande" dangerouslySetInnerHTML={{ __html: palavra }} />;
 
+/** Logotipo com a versão no ar embaixo, no canto superior esquerdo do painel. */
+const Identidade = ({ children }: { children: ReactNode }) => <div className="identidade">{children}<small>Versão {__VERSAO__}</small></div>;
+
 const cookieDeEdicao = (ligar: boolean) => {
   document.cookie = `expansao-editando=${ligar ? '1' : ''}; path=/; max-age=${ligar ? 31_536_000 : 0}; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
 };
@@ -141,15 +144,15 @@ function Casca() {
   return (
     <div className="casca">
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
-      <aside className="lateral preto"><a href="/" className="lateral-marca" title="Ver o site"><Marca /></a><Navegacao /></aside>
-      <header className="alto preto"><Elo para=""><Marca /></Elo><a href="/" target="_blank" rel="noopener">Ver o site</a></header>
+      <aside className="lateral preto"><Identidade><a href="/" title="Ver o site"><Marca /></a></Identidade><Navegacao /></aside>
+      <header className="alto preto"><Identidade><Elo para=""><Marca /></Elo></Identidade><a href="/" target="_blank" rel="noopener">Ver o site</a></header>
       <main id="conteudo" className="conteudo papel" ref={principal} tabIndex={-1}><Protecao key={chave}><Tela /></Protecao></main>
       <nav className="baixo preto" aria-label="Atalhos">
         <Elo para="" aria-current={!partes[0] ? 'page' : undefined}>Início</Elo>
         {atalhos.map((m) => <Elo key={m.chave} para={m.chave} aria-current={partes[0] === m.chave ? 'page' : undefined}>{m.nome}</Elo>)}
         <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog"><Icone nome="menu" />Menu</button>
       </nav>
-      <dialog ref={gaveta} className="gaveta preto" aria-label="Menu do painel" onClose={() => setMenu(false)}><div className="gaveta-topo"><Marca /><BotaoIcone icone="fechar" rotulo="Fechar o menu" onClick={() => setMenu(false)} /></div>{menu && <Navegacao aoIr={() => setMenu(false)} />}</dialog>
+      <dialog ref={gaveta} className="gaveta preto" aria-label="Menu do painel" onClose={() => setMenu(false)}><div className="gaveta-topo"><Identidade><Marca /></Identidade><BotaoIcone icone="fechar" rotulo="Fechar o menu" onClick={() => setMenu(false)} /></div>{menu && <Navegacao aoIr={() => setMenu(false)} />}</dialog>
     </div>
   );
 }

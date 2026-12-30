@@ -15,7 +15,10 @@
 .casca { min-height: 100svh; }
 .lateral, .baixo, .alto { z-index: 20; }
 .lateral { position: fixed; inset: 0 auto 0 0; width: var(--lateral); display: none; flex-direction: column; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555 transparent; }
-.lateral-marca { display: block; width: 9.25rem; margin: 1.65rem 1.5rem 1.35rem; }
+.identidade :is(a, .palavra) { display: block; }
+.identidade small { display: block; margin-top: 0.3rem; color: var(--prata); font-size: 0.8125rem; line-height: 1.2; font-weight: 500; }
+.lateral .identidade { padding: 1.65rem 1.5rem 0.75rem; }
+.lateral .identidade a { width: 9.25rem; }
 :is(.lateral, .gaveta) nav { flex: 1; padding-bottom: 1rem; }
 :is(.lateral, .gaveta) nav h2 { font-size: 0.875rem; font-weight: 550; letter-spacing: 0; color: var(--prata); padding: 1rem 1.5rem 0.2rem; word-spacing: 0; }
 :is(.lateral, .gaveta) nav a { position: relative; z-index: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.1rem; padding: 0.2rem 1.5rem; font-weight: 560; letter-spacing: -0.02em; line-height: 1.2; scroll-margin-block: 1rem 5.5rem; }
@@ -32,8 +35,9 @@
 .quem-sou :is(a, button):hover, .quem-sou a[aria-current] b { color: var(--ouro); }
 
 .alto { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding: 0 1.25rem; font-weight: 600; font-size: 0.9688rem; }
-.alto .palavra { display: block; width: 7rem; }
-.alto > a:first-child { padding: 0.6rem 0; }
+.alto .palavra { width: 7rem; }
+.alto .identidade { position: relative; padding-top: 0.3rem; }
+.alto .identidade a::after { content: ''; position: absolute; inset: 0; }
 .alto > a:last-child { padding: 0.8rem 0 0.8rem 1rem; }
 .baixo { position: fixed; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom); font-size: 0.875rem; font-weight: 620; }
 .baixo > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 3.6rem; padding: 0.5rem 0.25rem 0.25rem; text-align: center; line-height: 1.15; }

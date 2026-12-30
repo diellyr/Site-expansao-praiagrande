@@ -1,0 +1,28 @@
+# Versões do site
+
+O número da versão no ar aparece no painel, no canto superior esquerdo, embaixo do logotipo. Ele vem da primeira linha do histórico abaixo.
+
+## A cada alteração
+
+Acrescente uma linha no topo do histórico, com o número novo, a data e o que mudou, e publique o site. O painel passa a mostrar o número novo.
+
+| Número que sobe | Quando | Exemplo |
+| --- | --- | --- |
+| Primeiro | Mudança grande, como um visual novo no site inteiro | de 2.3.0 para 3.0.0 |
+| Segundo | Novidade, como uma tela, um recurso ou um álbum | de 2.3.0 para 2.4.0 |
+| Terceiro | Ajuste ou correção | de 2.3.0 para 2.3.1 |
+
+Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na tela **Histórico** do painel.
+
+## Histórico
+
+| Versão | Data | O que mudou |
+| --- | --- | --- |
+| 2.3.0 | 30/12/2026 | Número da versão no painel e este arquivo |
+| 2.2.0 | 30/12/2026 | Álbum "Imersão 2025" na galeria, com as 10 fotos que estavam em "Geração Eleita" |
+| 2.1.0 | 30/12/2026 | Álbum "Imersão 2026" na galeria, com 28 fotos, e fotos novas em Início, Quem somos e na página do evento |
+| 2.0.1 | 30/12/2026 | Foto da capa sem a barbicha |
+| 2.0.0 | 30/12/2026 | Visual novo no site inteiro, com a capa aprovada e o próximo encontro na primeira tela |
+| 1.0.2 | 29/12/2026 | Quem abre o site logo depois de uma mudança já recebe o conteúdo novo |
+| 1.0.1 | 29/12/2026 | O que se salva no painel aparece para todos os visitantes em até 3 segundos |
+| 1.0.0 | 29/12/2026 | Site novo e painel no ar |

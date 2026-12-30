@@ -1,7 +1,6 @@
 {
   "name": "site-expansao-praia-grande",
   "type": "module",
-  "version": "1.0.0",
   "private": true,
   "description": "Site e painel (CMS) do Ministério Expansão Jovem de Praia Grande",
   "engines": {

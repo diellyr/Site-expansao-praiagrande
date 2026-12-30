@@ -39,7 +39,9 @@ O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue 
 
 O site está no ar no Worker `site-expansao-praiagrande`: https://site-expansao-praiagrande.diellyr.workers.dev
 
-O que se muda no painel aparece sozinho. Só mudanças no código precisam de uma nova publicação. Para a Cloudflare publicar sozinha a cada envio para a branch `main`, ligue o Worker a este repositório uma única vez:
+O que se muda no painel aparece sozinho. Só mudanças no código precisam de uma nova publicação, e cada uma ganha um número: acrescente uma linha no topo do histórico em [version.md](version.md). O painel mostra esse número embaixo do logotipo.
+
+Para a Cloudflare publicar sozinha a cada envio para a branch `main`, ligue o Worker a este repositório uma única vez:
 
 1. Em **Workers & Pages**, abra `site-expansao-praiagrande` e vá em **Settings > Builds > Connect**.
 2. Escolha **GitHub**, este repositório e a branch `main`. O comando de build é `npm run build` e o de publicação é `npx wrangler deploy`.
@@ -111,3 +113,4 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local.
 | `src/dominio` | Regras de datas, eventos, links e textos |
 | `seed` | O conteúdo inicial do site |
 | `supabase` | Banco, regras de acesso, função de usuários e testes |
+| `version.md` | O número da versão e o que mudou em cada uma |
