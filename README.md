@@ -18,7 +18,7 @@ O painel fica em `/entrar`. No primeiro acesso, cada pessoa troca a senha provis
 | Líder | Eventos, galeria, vídeos, versículos, avisos, escalas, grupos, materiais, testemunhos e ideias. Edita também a página do departamento que lidera |
 | Integrante | Avisos, escalas (confirma a sua), grupos, materiais e banco de ideias |
 
-O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, módulo por módulo.
+O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, módulo por módulo. **Aniversariantes** começa só com os administradores.
 
 | Para | Abra |
 | --- | --- |
@@ -26,6 +26,7 @@ O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, 
 | Mudar a capa do site (título, botões, foto) | **Páginas**, **Página inicial**, grupo **Abertura**. Sem outra foto escolhida, fica a do jovem em adoração |
 | Criar uma página nova | **Páginas**, depois **Menu do site** para ela aparecer no menu |
 | Colocar um evento | **Eventos** |
+| Incluir ou corrigir um aniversariante | **Aniversariantes**. Basta o nome, o dia e o mês: a lista vale para todos os anos |
 | Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
 | Colocar um vídeo | **Vídeos**, com o link do YouTube ou um arquivo |
 | Dar acesso a alguém | **Usuários**, botão **Dar acesso a alguém**. O painel cria a senha provisória e a mensagem pronta para enviar |
@@ -33,7 +34,7 @@ O que líderes e integrantes podem ver ou mudar é ajustado em **Permissões**, 
 | Recuperar algo apagado | **Histórico**, botão **Desfazer** |
 | Mudar contato, redes sociais, música e aparência no Google | **Configurações** |
 
-O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue **Deixar o Google mostrar o site** em Configurações. A página de integrantes fica sempre de fora, para proteger os menores de idade.
+O site começa fora do Google. Quando estiver pronto para ser encontrado, ligue **Deixar o Google mostrar o site** em Configurações. As páginas de integrantes e de aniversariantes ficam sempre de fora, para proteger os menores de idade.
 
 ## Publicar na Cloudflare
 
@@ -77,7 +78,7 @@ Depois das migrações, faltam três passos em um projeto novo:
 
 Recomendado: em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**. Quem se cadastrasse por fora já nasceria sem nenhum acesso, mas assim nem a conta é criada. O painel continua criando acessos normalmente.
 
-Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
+Se o banco estiver fora do ar, o site continua aberto com o conteúdo de `seed/`. Os aniversariantes ficam só no banco, sem cópia no código. No plano gratuito, o Supabase pausa o projeto depois de uma semana sem uso. As visitas ao site contam como uso.
 
 ## Rodar no computador
 

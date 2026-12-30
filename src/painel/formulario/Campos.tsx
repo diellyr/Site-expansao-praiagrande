@@ -97,7 +97,7 @@ function usarPaginasDoSite() {
     const [paginas, departamentos, congregacoes, estudos] = partes;
     return [
       ...paginas.map((p) => [p.slug === 'inicio' ? '/' : `/${p.slug}`, p.titulo]),
-      ['/eventos/calendario', 'Calendário de eventos'], ['/eventos/realizados', 'Eventos realizados'], ['/entrar', 'Área interna'],
+      ['/eventos/calendario', 'Calendário de eventos'], ['/eventos/realizados', 'Eventos realizados'], ['/aniversariantes', 'Aniversariantes do mês'], ['/entrar', 'Área interna'],
       ...departamentos.map((d) => [`/departamentos/${d.slug}`, `Departamento ${d.nome}`]),
       ...congregacoes.map((c) => [`/congregacoes/${c.slug}`, `Congregação ${c.nome}`]),
       ...estudos.map((e) => [`/aprendizado/${e.slug}`, e.titulo]),

@@ -22,6 +22,7 @@ export const MODULOS: Modulo[] = [
   { chave: 'congregacoes', nome: 'Congregações', secao: 'Site', ver: 'Consulta a lista', editar: 'Muda endereços, dias e fotos' },
   { chave: 'departamentos', nome: 'Departamentos', secao: 'Site', ver: 'Consulta todos e edita só o que lidera', editar: 'Edita todos os departamentos e equipes' },
   { chave: 'integrantes', nome: 'Integrantes', secao: 'Site', ver: 'Consulta a lista', editar: 'Muda nomes, fotos e funções' },
+  { chave: 'aniversariantes', nome: 'Aniversariantes', secao: 'Site', ver: 'Consulta a lista', editar: 'Inclui, muda e exclui nomes e datas' },
   { chave: 'galeria', nome: 'Galeria', secao: 'Site', ver: 'Consulta os álbuns', editar: 'Cria álbuns e envia fotos' },
   { chave: 'videos', nome: 'Vídeos', secao: 'Site', ver: 'Consulta os vídeos', editar: 'Adiciona e muda vídeos' },
   { chave: 'versiculos', nome: 'Versículos', secao: 'Site', ver: 'Consulta os versículos', editar: 'Escolhe os versículos do dia' },
@@ -47,7 +48,7 @@ export const moduloDe = (chave: string) => MODULOS.find((m) => m.chave === chave
 /** Nome de cada tabela no histórico. */
 export const NOME_DA_TABELA: Record<string, string> = {
   midias: 'Biblioteca de mídia', configuracoes: 'Configurações', paginas: 'Páginas', menu_itens: 'Menu do site', versiculos: 'Versículos',
-  congregacoes: 'Congregações', integrantes: 'Integrantes', departamentos: 'Departamentos', departamento_equipe: 'Equipe do departamento',
+  congregacoes: 'Congregações', integrantes: 'Integrantes', aniversariantes: 'Aniversariantes', departamentos: 'Departamentos', departamento_equipe: 'Equipe do departamento',
   eventos: 'Eventos', albuns: 'Galeria', album_fotos: 'Fotos do álbum', videos: 'Vídeos', estudos: 'Aprendizado', quiz_perguntas: 'Perguntas do quiz',
   perfis: 'Usuários', permissoes: 'Permissões', testemunhos: 'Testemunhos', ideias: 'Banco de ideias', mensagens: 'Mensagens', avisos: 'Avisos',
   escalas: 'Escalas', escala_itens: 'Pessoas da escala', grupos: 'Grupos', materiais: 'Materiais', solicitacoes_acesso: 'Pedidos de acesso',

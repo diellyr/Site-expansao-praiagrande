@@ -22,6 +22,7 @@ const POR_CODIGO: Record<string, string> = {
 };
 const POR_REGRA: [RegExp, string][] = [
   [/fim_depois_do_inicio/, 'O horário de término precisa ser depois do começo.'],
+  [/dia_do_mes/, 'Este dia não existe no mês escolhido.'],
   [/correta_existe/, 'Marque qual alternativa é a certa.'],
   [/opcoes_check/, 'A pergunta precisa ter de 2 a 6 alternativas.'],
   [/youtube_id/, 'Cole o endereço do vídeo no YouTube.'],

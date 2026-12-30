@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Abertura from '../componentes/Abertura.astro';
 import ProximoEvento from '../componentes/ProximoEvento.astro';
+import Aniversario from '../componentes/Aniversario.astro';
 import Avisos from '../componentes/Avisos.astro';
 import VersiculoVivo from '../componentes/VersiculoVivo.astro';
 import LinhaEvento from '../componentes/LinhaEvento.astro';
@@ -33,6 +34,7 @@ const { config } = site;
     <Abertura nome={c.capa_nome} titulo={c.capa_titulo} texto={c.capa_texto} foto={site.midia(c.capa_foto)} botao={c.capa_botao} botaoUrl={c.capa_botao_url} filme={config.filme_url && c.capa_filme} />
     <ProximoEvento evento={site.proximo()} site={site} />
   </div>
+  <Aniversario site={site} />
   <Avisos site={site} />
 
   <section class="faixa papel" id="palavra"><VersiculoVivo texto={c.versiculo_texto} referencia={c.versiculo_ref} /></section>

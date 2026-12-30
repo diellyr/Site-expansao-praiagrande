@@ -3,6 +3,9 @@ import type { Acesso } from '../acesso';
 import type { Linha } from '../dados';
 import type { Grupo, Valores } from '../formulario/tipos';
 
+/** Uma data que se repete todo ano. */
+export interface DiaDoAno { dia: number; mes: number }
+
 export interface ResumoDeLinha {
   titulo: string;
   detalhe?: string;
@@ -11,7 +14,7 @@ export interface ResumoDeLinha {
   /** Endereço de uma imagem de fora, quando não há foto na biblioteca. */
   imagem?: string;
   /** Mostra dia e mês no lugar da foto. */
-  data?: string;
+  data?: string | DiaDoAno;
   marcas?: { texto: string; tom?: 'ouro' | 'preto' | 'vermelho' }[];
 }
 
@@ -32,6 +35,8 @@ export interface Recurso {
   primeiro?: (l: Linha) => boolean;
   /** O que a pessoa faz depois de criar, quando ainda falta uma parte (fotos, equipe, perguntas). */
   proximo?: string | ((v: Valores) => string);
+  /** Divide a lista em partes com título (o mês, por exemplo). A lista já vem na ordem das partes. */
+  parte?: (l: Linha) => string;
   /** Permite arrastar para mudar a ordem. */
   ordenavel?: boolean;
   retrato?: boolean;

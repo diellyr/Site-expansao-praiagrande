@@ -60,6 +60,20 @@ export function dataSimples(data: string): string {
 
 const dois = (n: number) => String(n).padStart(2, '0');
 
+/** O dia da semana de uma data simples (AAAA-MM-DD). */
+export const diaDaSemanaSimples = (data: string) => diaDaSemana(`${data}T12:00:00-03:00`);
+
+export const diasNoMes = (ano: number, mes: number) => new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+
+/** A data de um aniversário em um ano (AAAA-MM-DD). Quem é de 29 de fevereiro comemora no dia 28 quando o ano não tem o 29. */
+export const aniversarioEm = (ano: number, mes: number, dia: number) => `${ano}-${dois(mes)}-${dois(Math.min(dia, diasNoMes(ano, mes)))}`;
+
+/** Hoje em Brasília, no formato AAAA-MM-DD. */
+export function hojeSimples(agora = new Date()): string {
+  const d = local(agora);
+  return `${d.ano}-${dois(d.mes)}-${dois(d.dia)}`;
+}
+
 /** "2027-02-06T19:30" no horário de Brasília, como os campos de data e hora do navegador usam. */
 export function paraCampoLocal(instante: string | null | undefined): string {
   if (!instante) return '';

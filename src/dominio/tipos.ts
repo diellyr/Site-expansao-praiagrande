@@ -105,6 +105,17 @@ export interface Integrante {
   publicado: boolean;
 }
 
+/** Só dia e mês: o site não guarda nem mostra a idade de ninguém. */
+export interface Aniversariante {
+  id: string;
+  nome: string;
+  dia: number;
+  mes: number;
+  congregacao_id: string | null;
+  outra_congregacao: string;
+  publicado: boolean;
+}
+
 export interface Departamento {
   id: string;
   slug: string;
@@ -263,6 +274,8 @@ export interface Conteudo {
   midias: Midia[];
   congregacoes: Congregacao[];
   integrantes: Integrante[];
+  /** Fica só no banco: a cópia embutida no site não leva nomes nem datas. */
+  aniversariantes?: Aniversariante[];
   departamentos: Departamento[];
   equipe: MembroEquipe[];
   eventos: Evento[];

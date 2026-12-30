@@ -1,4 +1,4 @@
-import { contagem, dataPorExtenso, dataSimples, diaDaSemana, diasAte, hora } from '../../dominio/datas';
+import { contagem, dataPorExtenso, dataSimples, diaDaSemana, diasAte, diasNoMes, hora, local, MESES } from '../../dominio/datas';
 import { ORDEM_TIPOS, TIPOS_EVENTO } from '../../dominio/eventos';
 import { comAbertura } from '../../dominio/inicio';
 import { textoPuro } from '../../dominio/texto';
@@ -169,6 +169,46 @@ const integrantes: Recurso = {
     const equipes = await listar('departamento_equipe', { campos: 'id', filtro: (q) => q.eq('integrante_id', l.id) });
     return equipes.length ? 'A pessoa também sai das equipes dos departamentos e das escalas.' : 'A pessoa também sai das escalas.';
   },
+};
+
+const nomeDoMes = (mes: number) => MESES[mes - 1][0].toUpperCase() + MESES[mes - 1].slice(1);
+/** Fevereiro vai até 29: a lista vale para todos os anos. */
+const ultimoDia = (mes: number) => diasNoMes(2028, mes);
+const esteMes = () => local(new Date()).mes;
+
+const aniversariantes: Recurso = {
+  modulo: 'aniversariantes', tabela: 'aniversariantes', um: 'este aniversariante', novo: 'Novo aniversariante', salvo: 'Aniversariante salvo.',
+  texto: 'No dia, o nome aparece na página inicial. O mês inteiro fica na página Aniversariantes. Basta o dia e o mês: a lista vale para todos os anos.',
+  vazio: 'Cadastre o primeiro aniversariante.',
+  ordem: [['mes', true], ['dia', true], ['nome', true]], refs: ['congregacoes'],
+  parte: (l) => nomeDoMes(l.mes),
+  busca: (l) => `${ler(l, 'nome', 'outra_congregacao')} ${MESES[l.mes - 1]}`,
+  linha: (l, nome) => ({ titulo: l.nome, data: { dia: l.dia, mes: l.mes }, detalhe: nome('congregacoes', l.congregacao_id) || l.outra_congregacao, marcas: l.publicado ? [] : [{ texto: 'Fora do site', tom: 'preto' as const }] }),
+  filtros: [
+    { nome: 'Todos', teste: () => true }, { nome: 'Deste mês', teste: (l) => l.mes === esteMes() },
+    { nome: 'Sem congregação', teste: (l) => !l.congregacao_id && !l.outra_congregacao }, { nome: 'Fora do site', teste: (l) => !l.publicado },
+  ],
+  grupos: (v) => [
+    {
+      titulo: 'A pessoa',
+      campos: [
+        { nome: 'nome', rotulo: 'Nome', tipo: 'texto', max: 120, obrigatorio: true, ajuda: 'Para menores de idade, prefira só o primeiro nome.' },
+        { nome: 'dia', rotulo: 'Dia', tipo: 'escolha', obrigatorio: true, largura: 'terco', opcoes: [['', 'Escolha o dia'], ...Array.from({ length: v.mes ? ultimoDia(v.mes) : 31 }, (_, i): [string, string] => [String(i + 1), String(i + 1)])] },
+        { nome: 'mes', rotulo: 'Mês', tipo: 'escolha', obrigatorio: true, largura: 'terco', opcoes: [['', 'Escolha o mês'], ...MESES.map((_, i): [string, string] => [String(i + 1), nomeDoMes(i + 1)])] },
+        { nome: 'congregacao_id', rotulo: 'Congregação', tipo: 'relacao', tabela: 'congregacoes', vazio: 'Outra, ou não informada' },
+        { nome: 'outra_congregacao', rotulo: 'Nome da outra congregação', tipo: 'texto', max: 80, quando: (x) => !x.congregacao_id, ajuda: 'Pode ficar vazio.' },
+      ],
+    },
+    { titulo: 'No site', campos: [{ nome: 'publicado', rotulo: 'Aparece no site', tipo: 'sim_nao' }] },
+  ],
+  padrao: () => ({ nome: '', dia: '', mes: '', congregacao_id: null, outra_congregacao: '', publicado: true }),
+  nomeDe: (l) => l.nome, site: (l) => (l.publicado ? `/aniversariantes?mes=${l.mes}` : null),
+  // As listas de escolha devolvem texto. Dia que não existe no mês novo fica em branco, para a pessoa escolher de novo.
+  derivar: (depois) => {
+    const [dia, mes] = [Number(depois.dia), Number(depois.mes)];
+    return { ...depois, mes: mes || '', dia: dia && (!mes || dia <= ultimoDia(mes)) ? dia : '' };
+  },
+  antesDeSalvar: (v) => ({ ...v, nome: v.nome.trim(), outra_congregacao: v.congregacao_id ? '' : (v.outra_congregacao ?? '').trim() }),
 };
 
 const galeria: Recurso = {
@@ -400,4 +440,4 @@ const grupos: Recurso = {
   antesDeExcluir: async () => 'Os recados do mural vão junto e não dá para recuperar.',
 };
 
-export const RECURSOS: Record<string, Recurso> = { eventos, congregacoes, departamentos, integrantes, galeria, videos, versiculos, aprendizado, paginas, avisos, materiais, testemunhos, ideias, escalas, grupos };
+export const RECURSOS: Record<string, Recurso> = { eventos, congregacoes, departamentos, integrantes, aniversariantes, galeria, videos, versiculos, aprendizado, paginas, avisos, materiais, testemunhos, ideias, escalas, grupos };

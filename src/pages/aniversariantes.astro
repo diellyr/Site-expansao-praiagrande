@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../componentes/Icone.astro';
+import { aniversarioEm, diaDaSemanaSimples, hojeSimples, MESES, MESES_CURTOS } from '../dominio/datas';
+
+const site = await Astro.locals.site();
+const hoje = hojeSimples();
+const [anoAtual, mesAtual] = hoje.split('-').map(Number);
+const pedido = Number(Astro.url.searchParams.get('mes'));
+const mes = Number.isInteger(pedido) && pedido >= 1 && pedido <= 12 ? pedido : mesAtual;
+// A lista vale para todos os anos. O dia da semana é o do próximo: neste ano ou, se o mês já passou, no que vem.
+const ano = mes >= mesAtual ? anoAtual : anoAtual + 1;
+const pessoas = site.aniversariantesDoMes(mes).map((p) => {
+  const data = aniversarioEm(ano, p.mes, p.dia);
+  return { ...p, data, semana: Number(data.slice(8)) === p.dia ? diaDaSemanaSimples(data) : '', hoje: data === hoje, onde: site.congregacaoDe(p) };
+});
+const antes = mes === 1 ? 12 : mes - 1;
+const depois = mes === 12 ? 1 : mes + 1;
+const meses = MESES.map((nome, i) => ({ mes: i + 1, nome, curto: MESES_CURTOS[i], n: site.aniversariantesDoMes(i + 1).length }));
+const endereco = (m: number) => `/aniversariantes?mes=${m}`;
+---
+<Base site={site} titulo={`Aniversariantes de ${MESES[mes - 1]}`} descricao="Quem faz aniversário na Expansão Praia Grande, mês a mês." semIndice editar="/painel/aniversariantes">
+  <header class="topo-mes preto">
+    <h1 class="titulo-pagina">Aniversariantes <span>de {MESES[mes - 1]}</span></h1>
+    <nav class="andar" aria-label="Trocar de mês">
+      <a class="contorno" href={endereco(antes)}><Icone nome="seguir" class="volta" /><span class="so-leitor">Mês anterior: </span>{MESES[antes - 1]}</a>
+      <a class="contorno" href={endereco(depois)}><span class="so-leitor">Próximo mês: </span>{MESES[depois - 1]}<Icone nome="seguir" /></a>
+    </nav>
+  </header>
+
+  <section class="lista faixa papel">
+    {pessoas.length ? (
+      <ul class="nomes">
+        {pessoas.map((p) => (
+          <li class:list={{ hoje: p.hoje }}>
+            <time datetime={p.data}><b>{String(p.dia).padStart(2, '0')}</b><span>{MESES_CURTOS[mes - 1]}</span></time>
+            <div>
+              <h2>{p.nome}</h2>
+              {(p.semana || p.hoje) && <p>{p.semana}{p.hoje && <strong>Hoje</strong>}</p>}
+            </div>
+            <p class="onde">{p.onde}</p>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="vazio">Ninguém da nossa lista faz aniversário em {MESES[mes - 1]}.</p>}
+
+    <nav class="meses" aria-label="Todos os meses">
+      <ul>
+        {meses.map((m) => (
+          <li>
+            <a href={endereco(m.mes)} aria-current={m.mes === mes ? 'true' : undefined}>
+              <span aria-hidden="true">{m.curto}</span>{m.n > 0 && <small aria-hidden="true">{m.n}</small>}
+              <span class="so-leitor">{m.nome}, {m.n === 1 ? '1 aniversariante' : `${m.n} aniversariantes`}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .topo-mes { display: grid; gap: 2rem; padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); --palavra: 7.7; }
+  h1 span { display: block; color: var(--ouro); }
+  .andar { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .andar .contorno { min-height: 3.25rem; }
+  .andar .contorno, .meses a { text-transform: capitalize; }
+
+  .lista { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
+  .nomes li { display: grid; grid-template-columns: 9.5rem minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 0 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linha); }
+  .nomes li:last-child { border-bottom: 1px solid var(--linha); }
+  .nomes time { display: flex; align-items: center; gap: 0.8rem; font-family: var(--sans); }
+  .nomes time b { font-size: clamp(2.6rem, 4.1vw, 3.75rem); font-weight: 650; letter-spacing: -0.08em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .nomes time span { font-size: 0.9375rem; font-weight: 680; text-transform: uppercase; }
+  h2 { font-size: clamp(1.35rem, 1.8vw, 1.6875rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.035em; word-spacing: 0.05em; }
+  .nomes p { color: var(--texto-2); line-height: 1.4; }
+  .nomes div p { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
+  .nomes strong { padding: 0.15rem 0.7rem; border-radius: 5rem; background: var(--ouro); color: var(--preto); font-size: 0.875rem; font-weight: 680; }
+
+  .meses { margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+  .meses ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .meses a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 5rem; font-weight: 680; letter-spacing: -0.02em; }
+  .meses small { font-size: 0.8125rem; font-weight: 400; margin: -0.5em 0 0 0.25em; }
+  .meses a[aria-current] { background: var(--ouro); }
+  .meses a:hover:not([aria-current]) { background: rgb(127 127 120 / 0.18); }
+
+  @media (min-width: 900px) {
+    .topo-mes { grid-template-columns: minmax(0, 1fr) auto; align-items: end; --parte: 0.68; }
+    .andar { padding-bottom: 0.6rem; }
+  }
+  @media (max-width: 760px) {
+    .nomes li { grid-template-columns: 4.4rem minmax(0, 1fr); align-items: start; gap: 0 1rem; padding: 1.25rem 0; }
+    .nomes time { grid-row: 1 / span 2; display: block; }
+    .nomes time span { display: block; margin-top: 0.35rem; font-size: 0.8125rem; }
+    .onde { grid-column: 2; }
+  }
+  /* Os doze meses numa linha só quando cabem; senão, 6 ou 4 por linha */
+  @media (max-width: 1100px) {
+    .meses ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .meses a { display: flex; justify-content: center; padding: 0; }
+  }
+  @media (max-width: 480px) {
+    .meses ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

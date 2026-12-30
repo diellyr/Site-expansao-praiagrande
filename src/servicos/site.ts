@@ -1,11 +1,14 @@
 import type {
-  Album, Aviso, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
+  Album, Aniversariante, Aviso, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
 } from '../dominio/tipos';
-import { local, MESES } from '../dominio/datas';
+import { aniversarioEm, hojeSimples, local, MESES } from '../dominio/datas';
 
 export interface ItemArvore extends ItemMenu { filhos: ItemMenu[] }
 
 export interface PessoaDaEquipe { id: string; nome: string; funcao: string; lider: boolean; foto?: Midia; slug?: string }
+
+/** Um dia com aniversário. A data é AAAA-MM-DD. */
+export interface DiaDeAniversario { data: string; hoje: boolean; pessoas: Aniversariante[] }
 
 export interface GrupoDeMes { chave: string; ano: number; mes: number; nome: string; eventos: Evento[] }
 
@@ -152,6 +155,31 @@ export class Site {
 
   integrantes(): Integrante[] {
     return [...this.dados.integrantes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR') || a.ordem - b.ordem);
+  }
+
+  // Aniversariantes
+
+  /** Quem faz aniversário no mês (1 a 12), na ordem dos dias. */
+  aniversariantesDoMes(mes: number): Aniversariante[] {
+    return (this.dados.aniversariantes ?? []).filter((a) => a.mes === mes).sort((a, b) => a.dia - b.dia || a.nome.localeCompare(b.nome, 'pt-BR'));
+  }
+
+  /** Quem faz aniversário hoje. Sem ninguém hoje, o próximo dia que tem alguém. */
+  proximoAniversario(agora = new Date()): DiaDeAniversario | undefined {
+    const hoje = hojeSimples(agora);
+    const ano = Number(hoje.slice(0, 4));
+    const dias = new Map<string, Aniversariante[]>();
+    for (const a of this.dados.aniversariantes ?? []) {
+      const neste = aniversarioEm(ano, a.mes, a.dia);
+      const data = neste >= hoje ? neste : aniversarioEm(ano + 1, a.mes, a.dia);
+      dias.set(data, [...(dias.get(data) ?? []), a]);
+    }
+    const [data] = [...dias.keys()].sort();
+    return data ? { data, hoje: data === hoje, pessoas: dias.get(data)!.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) } : undefined;
+  }
+
+  congregacaoDe(a: Aniversariante): string {
+    return this.congregacao(a.congregacao_id)?.nome ?? a.outra_congregacao;
   }
 
   // Mídia e Palavra

@@ -72,7 +72,7 @@ const anonimo = null;
 
 for (const p of [anonimo, pendente, bloqueado, provisoria]) {
   const quem = p?.nome ?? 'visitante';
-  for (const t of ['midias', 'paginas', 'menu_itens', 'eventos', 'integrantes', 'testemunhos', 'ideias', 'mensagens', 'avisos', 'escalas', 'grupos', 'grupo_posts', 'materiais', 'auditoria', 'solicitacoes_acesso', 'configuracoes', 'evento_presencas', 'permissoes', 'quiz_perguntas'])
+  for (const t of ['midias', 'paginas', 'menu_itens', 'eventos', 'integrantes', 'aniversariantes', 'testemunhos', 'ideias', 'mensagens', 'avisos', 'escalas', 'grupos', 'grupo_posts', 'materiais', 'auditoria', 'solicitacoes_acesso', 'configuracoes', 'evento_presencas', 'permissoes', 'quiz_perguntas'])
     conferir(`${quem} não lê ${t}`, (await quantos(p, `${t}?limit=1`)) <= 0);
   conferir(`${quem} não cria evento`, barrou(await criar(p, 'eventos', { slug: 'invasao', titulo: 'x', inicio: '2030-01-01T00:00:00Z' })));
   conferir(`${quem} não muda configurações`, barrou(await mudar(p, 'configuracoes?id=eq.1', { dados: {} })));
@@ -91,7 +91,7 @@ conferir('integrante não vira admin', barrou(await mudar(membro, `perfis?id=eq.
 conferir('integrante não troca o vínculo', barrou(await mudar(membro, `perfis?id=eq.${membro.id}`, { integrante_id: null })));
 conferir('integrante muda o próprio telefone', deu(await mudar(membro, `perfis?id=eq.${membro.id}`, { telefone: '13 90000-0000' })));
 conferir('integrante não mexe no perfil dos outros', barrou(await mudar(membro, `perfis?id=eq.${admin.id}`, { nome: 'x' })));
-for (const [t, corpo] of [['eventos', { slug: 'ev-x', titulo: 'x', inicio: '2030-01-01T00:00:00Z' }], ['paginas', { slug: 'pg-x', titulo: 'x' }], ['midias', { caminho: 'x' }], ['avisos', { titulo: 'x' }], ['versiculos', { texto: 'x', referencia: 'y' }], ['albuns', { slug: 'al-x', titulo: 'x' }], ['materiais', { titulo: 'x' }], ['escalas', { titulo: 'x', inicio: '2030-01-01T00:00:00Z' }], ['grupos', { nome: 'x' }], ['integrantes', { slug: 'in-x', nome: 'x' }], ['departamentos', { slug: 'de-x', nome: 'x' }], ['estudos', { slug: 'es-x', titulo: 'x' }], ['menu_itens', { rotulo: 'x', url: '/' }], ['ideias', { titulo: 'x' }], ['testemunhos', { nome: 'x', texto: 'y' }]])
+for (const [t, corpo] of [['eventos', { slug: 'ev-x', titulo: 'x', inicio: '2030-01-01T00:00:00Z' }], ['paginas', { slug: 'pg-x', titulo: 'x' }], ['midias', { caminho: 'x' }], ['avisos', { titulo: 'x' }], ['versiculos', { texto: 'x', referencia: 'y' }], ['albuns', { slug: 'al-x', titulo: 'x' }], ['materiais', { titulo: 'x' }], ['escalas', { titulo: 'x', inicio: '2030-01-01T00:00:00Z' }], ['grupos', { nome: 'x' }], ['integrantes', { slug: 'in-x', nome: 'x' }], ['aniversariantes', { nome: 'x', dia: 1, mes: 1 }], ['departamentos', { slug: 'de-x', nome: 'x' }], ['estudos', { slug: 'es-x', titulo: 'x' }], ['menu_itens', { rotulo: 'x', url: '/' }], ['ideias', { titulo: 'x' }], ['testemunhos', { nome: 'x', texto: 'y' }]])
   conferir(`integrante não cria em ${t}`, barrou(await criar(membro, t, corpo)));
 conferir('integrante não lê mensagens', (await quantos(membro, 'mensagens')) === 0);
 conferir('integrante não lê testemunhos com contato', (await quantos(membro, 'testemunhos')) === 0);
@@ -254,6 +254,21 @@ await rpc(admin, 'desfazer', { p_id: edicao.id });
 const depois = (await lista(admin, `congregacoes?id=eq.${antes.id}`))[0];
 conferir('desfazer devolve os valores de antes', depois.nome === antes.nome && depois.lat === antes.lat, JSON.stringify(depois));
 
+// Aniversariantes
+const aniversario = await criar(admin, 'aniversariantes', { nome: 'Regras Aniversário', dia: 29, mes: 2, congregacao_id: antes.id });
+const doAniversario = `aniversariantes?id=eq.${aniversario.dados[0]?.id}`;
+const aniversariosNoSite = async () => (await rpc(null, 'conteudo_do_site')).dados.aniversariantes.filter((x) => x.nome === 'Regras Aniversário').length;
+conferir('admin cria aniversariante, até de 29 de fevereiro', deu(aniversario), JSON.stringify(aniversario));
+for (const [dia, mes] of [[30, 2], [31, 4], [0, 1], [32, 1], [1, 13]]) conferir(`${dia}/${mes} não entra como aniversário`, barrou(await criar(admin, 'aniversariantes', { nome: 'x', dia, mes })));
+conferir('aniversariante sai no site', (await aniversariosNoSite()) === 1);
+for (const p of [lider, membro]) conferir(`${p.nome} não muda nem exclui aniversariante`, barrou(await mudar(p, doAniversario, { dia: 1 })) && barrou(await apagar(p, doAniversario)));
+await mudar(admin, doAniversario, { publicado: false });
+conferir('aniversariante escondido não sai no site nem para quem não edita', (await aniversariosNoSite()) === 0 && (await quantos(lider, doAniversario)) === 0 && (await quantos(admin, doAniversario)) === 1);
+await servico('PATCH', '/rest/v1/permissoes?papel=eq.lider&modulo=eq.aniversariantes', { nivel: 2 });
+conferir('líder com permissão edita os aniversariantes', deu(await mudar(lider, doAniversario, { dia: 28, publicado: true })) && (await aniversariosNoSite()) === 1);
+await servico('PATCH', '/rest/v1/permissoes?papel=eq.lider&modulo=eq.aniversariantes', { nivel: 0 });
+conferir('o endereço dos aniversariantes não vira outra página', barrou(await criar(admin, 'paginas', { slug: 'aniversariantes', titulo: 'x' })));
+
 // Arrastar para mudar a ordem
 const fila = async () => (await servico('GET', '/rest/v1/versiculos?select=id&order=ordem,criado_em')).dados.map((v) => v.id);
 const original = await fila();
@@ -283,7 +298,7 @@ conferir('trocar a senha provisória libera o acesso', (await rpc(provisoria, 'm
 
 // ------------------------------------------------------------------ limpeza
 
-for (const [t, f] of [['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste%20Regras%3F'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=eq.teste-lider']])
+for (const [t, f] of [['aniversariantes', 'nome=eq.Regras Aniversário'], ['mensagens', 'nome=eq.Teste Regras'], ['mensagens', 'mensagem=eq.Teste%20Regras%3F'], ['testemunhos', 'nome=eq.Teste Regras'], ['ideias', 'titulo=in.("Uma ideia","Ideia do Ivo")'], ['evento_presencas', 'nome=eq.Teste Regras'], ['solicitacoes_acesso', 'email=like.*regras.local'], ['avisos', 'titulo=like.Regras*'], ['escalas', 'titulo=eq.Regras'], ['materiais', 'titulo=like.Regras*'], ['eventos', 'slug=eq.teste-lider']])
   await servico('DELETE', `/rest/v1/${t}?${f}`);
 for (const p of [admin, lider, membro, outro, pendente, bloqueado, provisoria]) await servico('DELETE', `/auth/v1/admin/users/${p.id}`);
 
