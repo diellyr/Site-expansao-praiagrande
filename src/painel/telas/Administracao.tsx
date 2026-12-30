@@ -253,7 +253,7 @@ const CONFIG: Grupo[] = [
     campos: [
       { nome: 'email', rotulo: 'E-mail', tipo: 'texto', modo: 'email', max: 160, obrigatorio: true, largura: 'meia' }, { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'texto', modo: 'tel', max: 20, largura: 'meia', exemplo: '13 99999-9999', ajuda: 'Com DDD. Vazio, o site não mostra o botão.' },
       { nome: 'instagram', rotulo: 'Instagram', tipo: 'texto', max: 80, largura: 'meia', exemplo: 'expansao.praiagrande' }, { nome: 'youtube', rotulo: 'YouTube', tipo: 'texto', max: 160, largura: 'meia', exemplo: 'https://youtube.com/@…' },
-      { nome: 'agenda_google', rotulo: 'Google Agenda', tipo: 'link', externo: true },
+      { nome: 'agenda_google', rotulo: 'Google Agenda', tipo: 'link', externo: true, ajuda: 'Abre pelo botão “Baixar o calendário”. Evento cadastrado aqui no painel não entra nele sozinho.' },
     ],
   },
   { titulo: 'Faixa de aviso', ajuda: 'Uma linha amarela no alto de todas as páginas. Boa para mudança de horário e recado urgente.', campos: [{ nome: 'aviso_topo', rotulo: 'Texto', tipo: 'texto', max: 140, exemplo: 'Hoje o culto começa às 19h' }, { nome: 'aviso_topo_url', rotulo: 'Leva para', tipo: 'link', quando: (v) => Boolean(v.aviso_topo) }] },

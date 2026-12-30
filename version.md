@@ -18,6 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.4.0 | 30/12/2026 | Botão "Baixar o calendário" no alto de Eventos e do Calendário, para Google Agenda, iPhone e arquivo |
 | 2.3.0 | 30/12/2026 | Número da versão no painel e este arquivo |
 | 2.2.0 | 30/12/2026 | Álbum "Imersão 2025" na galeria, com as 10 fotos que estavam em "Geração Eleita" |
 | 2.1.0 | 30/12/2026 | Álbum "Imersão 2026" na galeria, com 28 fotos, e fotos novas em Início, Quem somos e na página do evento |

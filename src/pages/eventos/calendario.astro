@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import BaixarCalendario from '../../componentes/BaixarCalendario.astro';
 import Icone from '../../componentes/Icone.astro';
 import LinhaEvento from '../../componentes/LinhaEvento.astro';
 import Siga from '../../componentes/Siga.astro';
@@ -38,6 +39,7 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
 <Base site={site} titulo={`Calendário de ${MESES[mes - 1]} de ${ano}`} descricao="O calendário de eventos da Expansão Praia Grande, mês a mês." editar="/painel/eventos">
   <header class="cal-topo preto">
     <h1 class="titulo-pagina">{MESES[mes - 1]} <small>{ano}</small></h1>
+    <BaixarCalendario site={site} />
     <nav class="cal-andar" aria-label="Trocar de mês">
       {antes.ano >= primeiroAno ? <a class="contorno redondo" href={`/eventos/calendario?mes=${chave(antes.ano, antes.mes)}`} aria-label={`Mês anterior: ${MESES[antes.mes - 1]}`}><Icone nome="seguir" class="volta" /></a> : <span class="contorno redondo" aria-hidden="true"><Icone nome="seguir" class="volta" /></span>}
       {depois.ano <= ultimoAno ? <a class="contorno redondo" href={`/eventos/calendario?mes=${chave(depois.ano, depois.mes)}`} aria-label={`Próximo mês: ${MESES[depois.mes - 1]}`}><Icone nome="seguir" /></a> : <span class="contorno redondo" aria-hidden="true"><Icone nome="seguir" /></span>}
@@ -84,11 +86,11 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
 
 <style>
   .calendario { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
-  .cal-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); }
+  .cal-topo { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 1.5rem; padding: clamp(3rem, 6.6vw, 6.5rem) var(--margem) clamp(2.75rem, 5.2vw, 5rem); }
   h1 { min-width: 0; overflow-wrap: normal; }
   h1::first-letter { text-transform: uppercase; }
   h1 small { font-size: 0.42em; font-weight: 520; letter-spacing: -0.03em; color: var(--ouro); margin-left: 0.25em; }
-  .cal-andar { flex: none; display: flex; gap: 0.625rem; }
+  .cal-andar { display: flex; gap: 0.625rem; }
   .cal-andar span { opacity: 0.35; pointer-events: none; }
 
   .cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
@@ -115,6 +117,12 @@ const anoTodo = Array.from({ length: 12 }, (_, i) => ({ k: chave(ano, i + 1), no
   .cal-ano a:hover:not([aria-current]) { background: rgb(127 127 120 / 0.18); }
   .pe { margin-top: 2.5rem; }
 
+  /* Sem largura para os três na mesma linha, o botão desce e o nome do mês encolhe até caber ao lado das setas. O mais comprido, "novembro", mede 4,65 vezes o tamanho da letra. */
+  @media (max-width: 899px) {
+    .cal-topo { grid-template-columns: minmax(0, 1fr) auto; }
+    h1 { font-size: min(calc((100vw - 2 * var(--margem) - 8.625rem) / 4.65), 3.25rem); }
+    .cal-topo :global(.botao) { grid-area: 2 / 1 / auto / -1; justify-self: start; }
+  }
   @media (max-width: 760px) {
     td { height: 3.6rem; }
     th { padding: 0.4rem 0; text-align: center; font-size: 0.8125rem; }

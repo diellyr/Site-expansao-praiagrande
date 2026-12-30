@@ -1,0 +1,64 @@
+---
+import type { Site } from '../servicos/site';
+import Icone from './Icone.astro';
+
+/**
+ * Botão que abre as formas de levar o calendário: Google Agenda, iPhone e arquivo.
+ * Qualquer outro botão da página com data-abrir-calendario abre a mesma janela.
+ * O link webcal só vale para iPhone, iPad e Mac: o Android não o abre sem um aplicativo extra.
+ */
+interface Props { site: Site }
+const google = Astro.props.site.config.agenda_google;
+---
+<button class="botao" type="button" aria-haspopup="dialog" data-abrir-calendario>Baixar o calendário<Icone nome="baixar" /></button>
+
+<dialog class="baixar branco" aria-labelledby="baixar-titulo" data-baixar-calendario>
+  <div class="baixar-dentro">
+    <div class="baixar-topo">
+      <h2 id="baixar-titulo">Baixar o calendário</h2>
+      <button type="button" aria-label="Fechar" data-fechar-calendario><Icone nome="fechar" /></button>
+    </div>
+    <ul>
+      {google && <li><a href={google} target="_blank" rel="noopener"><span><strong>Google Agenda</strong> Android e computador</span><Icone nome="sair" /></a></li>}
+      <li><a href={`webcal://${Astro.url.host}/agenda.ics`}><span><strong>iPhone e iPad</strong> Calendário do próprio aparelho</span><Icone nome="seguir" /></a></li>
+      <li><a href="/agenda.ics?arquivo" download><span><strong>Arquivo do calendário</strong> Outlook e outros aplicativos</span><Icone nome="baixar" /></a></li>
+    </ul>
+    <p class="miudo">{google ? 'No Google Agenda e no iPhone' : 'No iPhone'}, os eventos novos aparecem sozinhos. O arquivo leva só os que já estão marcados.</p>
+  </div>
+</dialog>
+
+<style>
+  :global([data-abrir-calendario] .icone) { flex: none; width: 1.2em; height: 1.2em; color: var(--seta-botao, currentColor); }
+  .baixar { position: fixed; width: min(32rem, 100vw - 2 * var(--margem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--raio); overflow-y: auto; overscroll-behavior: contain; }
+  .baixar[open] { animation: baixar-abrir 0.32s var(--suave); }
+  .baixar::backdrop { background: rgb(12 12 11 / 0.72); }
+  @keyframes baixar-abrir { from { opacity: 0; transform: translateY(1.5rem); } }
+  .baixar-dentro { padding: clamp(1.5rem, 2.4vw, 2rem) min(var(--margem), 2.25rem) clamp(1.75rem, 2.4vw, 2.25rem); }
+  .baixar-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+  h2 { font-size: clamp(1.625rem, 2.2vw, 2rem); }
+  .baixar-topo button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; border-radius: 50%; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.05rem 0; border-top: 1px solid var(--linha); line-height: 1.4; color: var(--texto-2); }
+  li:last-child a { border-bottom: 1px solid var(--linha); }
+  strong { display: block; font-family: var(--sans); font-size: 1.3125rem; font-weight: 680; letter-spacing: -0.035em; line-height: 1.25; color: var(--preto); }
+  a :global(.icone) { flex: none; width: 1.4rem; height: 1.4rem; color: var(--marca); transition: transform 0.35s var(--suave); }
+  @media (hover: hover) {
+    .baixar-topo button:hover { background: var(--papel); }
+    a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  }
+  .miudo { margin-top: 1.1rem; }
+  /* No celular a janela sobe da base da tela, ao alcance do dedo */
+  @media (max-width: 640px) {
+    .baixar { width: 100%; margin-bottom: 0; border-radius: 1.25rem 1.25rem 0 0; }
+    :global(html:has(.baixar[open])) { overflow: hidden; }
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as Element;
+    const janela = document.querySelector<HTMLDialogElement>('[data-baixar-calendario]');
+    if (!janela) return;
+    if (alvo.closest('[data-abrir-calendario]')) janela.showModal();
+    else if (alvo === janela || alvo.closest('[data-fechar-calendario]')) janela.close();
+  });
+</script>

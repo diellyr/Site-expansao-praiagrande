@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import BaixarCalendario from '../../componentes/BaixarCalendario.astro';
 import Entrada from '../../componentes/Entrada.astro';
+import Icone from '../../componentes/Icone.astro';
 import ListaPorMes from '../../componentes/ListaPorMes.astro';
 import ProximoEvento from '../../componentes/ProximoEvento.astro';
 import Siga from '../../componentes/Siga.astro';
@@ -15,10 +17,10 @@ const proximo = site.proximo();
 const quantos = (t: string) => proximos.filter((e) => e.tipo === t).length;
 const tipos = ORDEM_TIPOS.filter((t) => quantos(t) > 0);
 const explicados = ORDEM_TIPOS.filter((t) => t !== 'especial');
-const webcal = `webcal://${Astro.url.host}/agenda.ics`;
 ---
 <Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={c.texto}>
+    <BaixarCalendario site={site} />
     <div class="acoes">
       <Siga href="/eventos/calendario">Ver no calendário</Siga>
       <Siga href="/eventos/realizados">Eventos realizados</Siga>
@@ -43,11 +45,8 @@ const webcal = `webcal://${Astro.url.host}/agenda.ics`;
   <section class="faixa ouro assinar">
     <h2>Leve a agenda no seu celular</h2>
     <div>
-      <p class="guia">Assine uma vez e cada evento novo aparece sozinho no seu calendário.</p>
-      <div class="acoes">
-        <a class="botao" href={webcal}>Assinar no celular</a>
-        {site.config.agenda_google && <Siga href={site.config.agenda_google}>Abrir no Google Agenda</Siga>}
-      </div>
+      <p class="guia">Os eventos da Expansão no calendário que você já usa, no Android, no iPhone ou no computador.</p>
+      <button class="botao" type="button" aria-haspopup="dialog" data-abrir-calendario>Baixar o calendário<Icone nome="baixar" /></button>
     </div>
   </section>
 
@@ -72,7 +71,7 @@ const webcal = `webcal://${Astro.url.host}/agenda.ics`;
   .agenda { padding-top: clamp(3rem, 6vw, 5rem); }
   .agenda .filtro { margin-bottom: 2.5rem; }
   .assinar { display: grid; gap: 2rem 4rem; align-items: end; }
-  .assinar .acoes { margin-top: 1.75rem; }
+  .assinar .botao { margin-top: 1.75rem; }
   @media (min-width: 900px) { .assinar { grid-template-columns: 7fr 5fr; } }
   .tipos > div { display: grid; gap: 0.75rem 3rem; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
   .tipos > div:last-child { border-bottom: 1px solid var(--linha); }
