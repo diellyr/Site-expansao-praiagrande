@@ -16,6 +16,7 @@ const maior = Math.max(4, ...linhas.map((l) => l.reduce((n, t) => n + larguraDoT
 const colado = texto.replace(/(^|\s)(a|o|e|é|as|os|da|de|do|das|dos|em|na|no|um|uma) /gi, '$1$2\u00a0').replace(/Praia Grande/g, 'Praia\u00a0Grande');
 
 // Foto da capa sem outra escolhida no painel. O celular recebe um recorte da mesma foto.
+// O navegador guarda estes arquivos por um ano: ao trocar a foto, troque também o nome (v2, v3…).
 const versoes = (arquivo: string, larguras: number[], ext: string) => larguras.map((w) => `/midia/capa/${arquivo}-${w}.${ext} ${w}w`).join(', ');
 const CELULAR = '(max-width: 479px)';
 const LARGA = 'max(100vw, 172vh)';
@@ -24,10 +25,10 @@ const LARGA = 'max(100vw, 172vh)';
   <div class="abertura-foto">
     {foto ? <Foto midia={foto} tamanhos="100vw" largura={1400} prioridade /> : (
       <picture>
-        <source media={CELULAR} type="image/avif" srcset={versoes('adoracao-celular', [720, 1080], 'avif')} sizes="68vh" width="1080" height="866" />
-        <source media={CELULAR} type="image/webp" srcset={versoes('adoracao-celular', [720, 1080], 'webp')} sizes="68vh" width="1080" height="866" />
-        <source type="image/avif" srcset={versoes('adoracao', [1280, 1817], 'avif')} sizes={LARGA} />
-        <img src="/midia/capa/adoracao-1817.webp" srcset={versoes('adoracao', [1280, 1817], 'webp')} sizes={LARGA} width="1817" height="866" alt="Jovem de camiseta dourada em adoração, com a mão erguida e o rosto voltado para a luz" fetchpriority="high" />
+        <source media={CELULAR} type="image/avif" srcset={versoes('adoracao-v2-celular', [720, 1080], 'avif')} sizes="68vh" width="1080" height="866" />
+        <source media={CELULAR} type="image/webp" srcset={versoes('adoracao-v2-celular', [720, 1080], 'webp')} sizes="68vh" width="1080" height="866" />
+        <source type="image/avif" srcset={versoes('adoracao-v2', [1280, 1817], 'avif')} sizes={LARGA} />
+        <img src="/midia/capa/adoracao-v2-1817.webp" srcset={versoes('adoracao-v2', [1280, 1817], 'webp')} sizes={LARGA} width="1817" height="866" alt="Jovem de camiseta dourada em adoração, com a mão erguida e o rosto voltado para a luz" fetchpriority="high" />
       </picture>
     )}
   </div>
