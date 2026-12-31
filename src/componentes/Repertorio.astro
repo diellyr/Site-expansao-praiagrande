@@ -9,10 +9,10 @@ for (const v of videos) grupos.set(v.grupo, [...(grupos.get(v.grupo) ?? []), v])
 <div class="repertorio">
   {[...grupos].map(([grupo, lista]) => (
     <section>
-      {grupo && <h3>{grupo}</h3>}
+      {grupo && <h3 data-entra="texto">{grupo}</h3>}
       <ul>
         {lista.map((v) => (
-          <li>
+          <li data-entra="lista">
             <button type="button" data-video={v.youtube_id} data-titulo={`${v.titulo}, ${v.canal}`} data-em-pe={v.vertical ? '' : undefined}>
               <img src={`https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />
               <span><strong>{v.titulo}</strong><small>{v.canal}</small></span>

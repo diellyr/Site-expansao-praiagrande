@@ -32,6 +32,8 @@ export interface Config {
   filme_url: string;
   filme_capa: string;
   imagem_compartilhar: string;
+  /** Escolhas da tela Fotos e transições. Quem lê é dominio/movimento.ts. */
+  movimento?: unknown;
 }
 
 export interface ItemMenu {

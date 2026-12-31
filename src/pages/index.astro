@@ -7,7 +7,7 @@ import Avisos from '../componentes/Avisos.astro';
 import VersiculoVivo from '../componentes/VersiculoVivo.astro';
 import LinhaEvento from '../componentes/LinhaEvento.astro';
 import Mapa from '../componentes/Mapa.astro';
-import CapaVideo from '../componentes/CapaVideo.astro';
+import GradeVideos from '../componentes/GradeVideos.astro';
 import LogoDepartamento from '../componentes/LogoDepartamento.astro';
 import Foto from '../componentes/Foto.astro';
 import Siga from '../componentes/Siga.astro';
@@ -40,24 +40,24 @@ const { config } = site;
   <section class="faixa papel" id="palavra" data-secao="palavra"><VersiculoVivo texto={c.versiculo_texto} referencia={c.versiculo_ref} /></section>
 
   <section class="quem papel" id="quem-somos" data-secao="quem-somos">
-    <div class="quem-foto"><Foto midia={site.midia(c.quem_midia)} tamanhos="(max-width: 899px) 90vw, 52vw" largura={1600} /></div>
+    <div class="quem-foto" data-entra="foto" data-fundo><Foto midia={site.midia(c.quem_midia)} tamanhos="(max-width: 899px) 90vw, 52vw" largura={1600} /></div>
     <div class="quem-texto">
-      <h2>{c.quem_titulo}</h2>
-      <div class="guia" set:html={formatarTexto(c.quem_texto)} />
+      <h2 data-entra="titulo">{c.quem_titulo}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.quem_texto)} />
       <Siga href="/quem-somos">Leia mais sobre nós</Siga>
     </div>
   </section>
 
   <section class="faixa preto" id="eventos" data-secao="eventos">
     <div class="cabeca lado">
-      <h2>{c.eventos_titulo}</h2>
-      <div class="guia" set:html={formatarTexto(c.eventos_texto)} />
+      <h2 data-entra="titulo">{c.eventos_titulo}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.eventos_texto)} />
     </div>
     <div class="agenda-lista">
       {agenda.map((e) => <LinhaEvento evento={e} site={site} comAno={local(e.inicio).ano !== anoAtual} />)}
       {!agenda.length && <p class="guia">{site.pagina('eventos')?.conteudo.vazio}</p>}
     </div>
-    <div class="acoes depois">
+    <div class="acoes depois" data-entra="texto">
       <a class="botao" href="/eventos">Ver a agenda completa</a>
       <Siga href="/eventos/calendario">Abrir o calendário</Siga>
     </div>
@@ -65,10 +65,10 @@ const { config } = site;
 
   <section class="faixa papel igrejas" id="congregacoes" data-secao="congregacoes">
     <div class="igrejas-texto">
-      <h2>{c.congregacoes_titulo}</h2>
-      <div class="guia" set:html={formatarTexto(c.congregacoes_texto)} />
+      <h2 data-entra="titulo">{c.congregacoes_titulo}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.congregacoes_texto)} />
       <ul class="igrejas-lista">
-        {igrejas.map((i) => <li><a href={`/congregacoes/${i.slug}`} data-lugar={i.slug}><span>{i.nome}</span><small>{i.dia_mocidade ? `Mocidade: ${i.dia_mocidade.toLowerCase()}` : i.bairro}</small></a></li>)}
+        {igrejas.map((i) => <li data-entra="lista"><a href={`/congregacoes/${i.slug}`} data-lugar={i.slug}><span>{i.nome}</span><small>{i.dia_mocidade ? `Mocidade: ${i.dia_mocidade.toLowerCase()}` : i.bairro}</small></a></li>)}
       </ul>
       <Siga href="/congregacoes">Endereços e dias de culto</Siga>
     </div>
@@ -78,65 +78,63 @@ const { config } = site;
   <section class="preto noite pessoas" id="pessoas" data-secao="pessoas">
     <div class="faixa">
       <div class="cabeca lado">
-        <h2>{c.pessoas_titulo}</h2>
-        <div class="guia" set:html={formatarTexto(c.pessoas_texto)} />
+        <h2 data-entra="titulo">{c.pessoas_titulo}</h2>
+        <div class="guia" data-entra="texto" set:html={formatarTexto(c.pessoas_texto)} />
       </div>
       <ul class="marcas">
-        {departamentos.map((d) => <li><a href={`/departamentos/${d.slug}`}><LogoDepartamento departamento={d} site={site} /><span>{d.lema}</span></a></li>)}
+        {departamentos.map((d) => <li data-entra="lista"><a href={`/departamentos/${d.slug}`} data-par={`logo-${d.slug}`}><LogoDepartamento departamento={d} site={site} /><span>{d.lema}</span></a></li>)}
       </ul>
     </div>
-    <a class="retratos" href="/integrantes" aria-label={`Conheça os ${site.integrantes().length} integrantes`}>
+    <a class="retratos" data-entra="fila" data-corre href="/integrantes" aria-label={`Conheça os ${site.integrantes().length} integrantes`}>
       {retratos.map((foto) => <Foto midia={foto} tamanhos="(max-width: 899px) 8rem, 13rem" largura={480} alt="" />)}
     </a>
-    <div class="acoes pessoas-pe"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
+    <div class="acoes pessoas-pe" data-entra="texto"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
   </section>
 
   <section class="preto filme" id="filme" data-secao="filme">
-    <div class="filme-tela" data-filme>
+    <div class="filme-tela" data-filme data-cresce>
       <video src={config.filme_url} poster={config.filme_capa} preload="none" playsinline aria-label={`Filme da marca ${config.nome}`}></video>
       <button class="assistir" type="button"><span class="assistir-icone"><Icone nome="tocar" /></span>Assistir ao filme</button>
     </div>
     <div class="filme-texto">
-      <h2>{c.filme_titulo}</h2>
-      <p class="guia">{c.filme_texto}</p>
+      <h2 data-entra="titulo">{c.filme_titulo}</h2>
+      <p class="guia" data-entra="texto">{c.filme_texto}</p>
       {config.musica_url && <button class="botao" type="button" data-tocar data-rotulo><span class="r-tocar"><Icone nome="tocar" />Ouvir o tema</span><span class="r-pausar"><Icone nome="pausar" />Pausar o tema</span></button>}
     </div>
   </section>
 
   <section class="faixa papel" id="videos" data-secao="videos">
     <div class="cabeca lado">
-      <h2>{c.videos_titulo}</h2>
-      <div class="guia" set:html={formatarTexto(c.videos_texto)} />
+      <h2 data-entra="titulo">{c.videos_titulo}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.videos_texto)} />
     </div>
-    <div class="videos">
-      {videos.map((v) => <article><CapaVideo video={v} site={site} /><h3>{v.titulo}</h3></article>)}
-    </div>
+    <GradeVideos videos={videos} site={site} pagina="inicio" />
     <div class="depois"><Siga href="/videos">Todos os vídeos</Siga></div>
   </section>
 
   <section class="faixa branco" id="aprendizado" data-secao="aprendizado">
     <div class="cabeca lado">
-      <h2>{c.aprendizado_titulo}</h2>
-      <div class="guia" set:html={formatarTexto(c.aprendizado_texto)} />
+      <h2 data-entra="titulo">{c.aprendizado_titulo}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.aprendizado_texto)} />
     </div>
     <ul class="estudos">
       {[...site.dados.estudos].sort((a, b) => a.ordem - b.ordem).map((e) => (
-        <li><a href={`/aprendizado/${e.slug}`}><h3>{e.titulo}</h3><p>{e.resumo}</p><Icone nome="seguir" traco={1.6} /></a></li>
+        <li data-entra="lista"><a href={`/aprendizado/${e.slug}`}><h3>{e.titulo}</h3><p>{e.resumo}</p><Icone nome="seguir" traco={1.6} /></a></li>
       ))}
     </ul>
   </section>
 
   <section class="participe" id="participe" data-secao="participe">
     <div class="preto">
-      <h2>{c.testemunhos_titulo}</h2>
-      <p class="guia">{c.testemunhos_texto}</p>
-      <figure>
+      <h2 data-entra="titulo">{c.testemunhos_titulo}</h2>
+      <p class="guia" data-entra="texto">{c.testemunhos_texto}</p>
+      <figure data-entra="texto">
         <blockquote class="escritura"><p set:html={formatarVersiculo(testemunhos.versiculo_texto ?? '')} /></blockquote>
         <figcaption class="referencia">{testemunhos.versiculo_ref}</figcaption>
       </figure>
       <a class="botao" href="/testemunhos">Contar o meu testemunho</a>
     </div>
-    <div class="ouro">
+    <div class="ouro" data-entra="campo">
       <h2>{c.ideias_titulo}</h2>
       <p class="guia">{c.ideias_texto}</p>
       <a class="botao" href="/ideias">Enviar uma ideia</a>
@@ -144,8 +142,8 @@ const { config } = site;
   </section>
 
   <section class="faixa papel fale" data-secao="fale">
-    <h2>{c.contato_titulo}</h2>
-    <div>
+    <h2 data-entra="titulo">{c.contato_titulo}</h2>
+    <div data-entra="texto">
       <p class="guia">{c.contato_texto}</p>
       <div class="acoes">
         <a class="botao" href="/contato">Escrever para a Expansão</a>
@@ -183,7 +181,7 @@ const { config } = site;
   }
   @media (max-width: 480px) { .igrejas-lista { columns: 1; } }
 
-  .pessoas { overflow: hidden; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+  .pessoas { overflow: hidden; overflow: clip; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
   .pessoas .faixa { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
   .marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4.5vw, 4.5rem); }
   .marcas a { display: grid; align-content: space-between; gap: 1.5rem; height: 100%; padding: 2.25rem 0 1.75rem; border-top: 1px solid var(--linha); transition: color 0.2s; }
@@ -214,9 +212,6 @@ const { config } = site;
   .botao :global(.icone) { width: 1.15rem; height: 1.15rem; margin-left: -0.35rem; }
   @media (min-width: 900px) { .filme { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(3rem, 6.25vw, 5.625rem); } }
 
-  .videos { display: grid; gap: 2.25rem 1.5rem; }
-  @media (min-width: 700px) { .videos { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
-  .videos h3 { margin-top: 1.1rem; max-width: 18em; }
 
   .estudos a { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 1.75rem; gap: 0.5rem 3rem; align-items: center; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
   .estudos li:last-child a { border-bottom: 1px solid var(--linha); }

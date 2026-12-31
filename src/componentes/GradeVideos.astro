@@ -1,0 +1,81 @@
+---
+import '../estilos/galeria.css';
+import type { Video } from '../dominio/tipos';
+import type { Site } from '../servicos/site';
+import { emDestaque } from '../dominio/galeria';
+import CapaVideo from './CapaVideo.astro';
+import Controles from './Controles.astro';
+import Foto from './Foto.astro';
+
+/**
+ * Os vídeos, no jeito escolhido no painel (Fotos e transições). Em "grade", cada página mostra do seu modo:
+ * três colunas no Início e o primeiro vídeo grande na página Vídeos. Os outros jeitos usam o mesmo motor das fotos.
+ */
+interface Props { videos: Video[]; site: Site; pagina: 'inicio' | 'videos' }
+const { videos, site, pagina } = Astro.props;
+const { videos: { modo, linha }, sozinho } = site.movimento;
+const Nome = pagina === 'inicio' ? 'h3' : 'h2';
+
+const umPorVez = modo === 'carrossel' || modo === 'destaque';
+const proporcoes = videos.map((v) => { const m = site.midia(v.capa_id); return m?.w && m.h ? m.w / m.h : 16 / 9; });
+const casas = modo === 'linhas' ? emDestaque(proporcoes, linha) : undefined;
+const n = (x: number) => String(Math.round(x * 1e5) / 1e5);
+const estilo = (i: number) => (casas ? casas.map((t, k) => `--p${k + 1}:${n(t[i].parte)};--v${k + 1}:${t[i].vaos};--r${k + 1}:${n(t[i].r)}`).join(';') : `--r:${n(proporcoes[i])};--rm:0.8`);
+const tamanhos = modo === 'faixa' ? `(max-width: 699px) 150vw, (max-width: 1099px) ${Math.ceil(100 / Math.min(linha, 3))}vw, ${Math.ceil(100 / linha)}vw` : '(max-width: 699px) 150vw, 80vw';
+const media = proporcoes.reduce((a, b) => a + b, 0) / (proporcoes.length || 1);
+---
+{modo === 'grade' ? (
+  <div class:list={['grade-videos', pagina]}>
+    {videos.map((v) => (
+      <article>
+        <CapaVideo video={v} site={site} tamanhos={pagina === 'videos' ? '(max-width: 760px) 100vw, 45vw' : undefined} />
+        <div data-entra="texto" data-junto><Nome>{v.titulo}</Nome>{pagina === 'videos' && v.descricao && <p>{v.descricao}</p>}</div>
+      </article>
+    ))}
+  </div>
+) : (
+  <div class="galeria" data-modo={modo} data-galeria style={`--n1:1;--n2:${Math.min(linha, 3)};--n3:${linha};--media:${n(media)}`} data-sozinho={umPorVez && sozinho && videos.length > 1 ? '' : undefined}>
+    <div class:list={['fotos', { palco: umPorVez }]} data-itens data-entra={umPorVez ? 'foto' : modo === 'faixa' ? 'fila' : undefined}>
+      {videos.map((v, i) => {
+        const Caixa = umPorVez ? 'div' : Fragment;
+        return (
+          <Caixa {...(umPorVez ? { class: 'lamina', 'data-item': '' } : {})}>
+            <CapaVideo video={v} site={site} tamanhos={tamanhos} style={estilo(i)} r={n(proporcoes[i])} item={!umPorVez} entra={modo === 'linhas'} comNome />
+          </Caixa>
+        );
+      })}
+    </div>
+    {(umPorVez || modo === 'faixa') && videos.length > 1 && <Controles total={videos.length} conta={umPorVez} pausa={umPorVez && sozinho} video />}
+    {modo === 'destaque' && videos.length > 1 && (
+      <div class="miniaturas" data-miniaturas>
+        {videos.map((v, i) => {
+          const capa = site.midia(v.capa_id);
+          return (
+            <button type="button" style={`--r:${n(proporcoes[i])}`} data-ir={i} aria-current={i === 0 ? 'true' : undefined} aria-label={`Mostrar: ${v.titulo}`}>
+              {capa ? <Foto midia={capa} tamanhos="9rem" largura={320} alt="" /> : <img src={`https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />}
+            </button>
+          );
+        })}
+      </div>
+    )}
+  </div>
+)}
+
+<style is:global>
+  .grade-videos { display: grid; }
+  .grade-videos.inicio { gap: 2.25rem 1.5rem; }
+  @media (min-width: 700px) { .grade-videos.inicio { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+  .grade-videos h3 { margin-top: 1.1rem; max-width: 18em; }
+  .grade-videos.videos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 1.5rem; }
+  .grade-videos h2 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); letter-spacing: -0.045em; line-height: 1.1; margin-top: 1.1rem; max-width: 18em; }
+  .grade-videos p { color: var(--texto-2); margin-top: 0.5rem; }
+  @media (min-width: 1000px) {
+    .grade-videos.videos article:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+    .grade-videos.videos article:first-child:nth-last-child(3) .video { aspect-ratio: 2 / 1; }
+    .grade-videos.videos article:first-child:nth-last-child(3) .video img { object-position: 50% 25%; }
+  }
+</style>
+
+<script>
+  import '../scripts/galeria';
+</script>

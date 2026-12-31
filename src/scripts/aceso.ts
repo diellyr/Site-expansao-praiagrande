@@ -7,8 +7,9 @@ import { aoAbrirPagina, semMovimento } from './pagina';
  */
 const SEM_MOUSE = '(hover: none), (pointer: coarse)';
 
-// Linhas de lista, fotos e cartões: acende só o que passa pela altura dos olhos. Lado a lado, acendem juntos.
-const UM_POR_VEZ = '.agenda-linha, .estudos a, .igrejas-lista a, .marcas a, .lista a, .deps a, .outros a, .vizinhas a, .fotos button, .retrato, .video, .repertorio button';
+// Linhas de lista e cartões: acende só o que passa pela altura dos olhos. Lado a lado, acendem juntos.
+// As fotos da galeria têm um cuidado próprio, em scripts/galeria.ts: ali cada uma tem a sua vez.
+const UM_POR_VEZ = '.agenda-linha, .estudos a, .igrejas-lista a, .marcas a, .lista a, .deps a, .outros a, .vizinhas a, .retrato, .video:not(.galeria .video), .repertorio button';
 // Botões e links soltos são baixos demais para isso: ficam acesos enquanto estão na parte central da tela.
 const SOLTOS = 'a.botao, a.siga, .proximo-ir, .rodape-marca';
 

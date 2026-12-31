@@ -2,6 +2,7 @@ import type {
   Album, Aniversariante, Aviso, Congregacao, Conteudo, Departamento, Evento, Integrante, ItemMenu, MembroEquipe, Midia, Pagina, Testemunho, Versiculo, Video,
 } from '../dominio/tipos';
 import { aniversarioEm, hojeSimples, local, MESES } from '../dominio/datas';
+import { lerMovimento, type Movimento } from '../dominio/movimento';
 
 export interface ItemArvore extends ItemMenu { filhos: ItemMenu[] }
 
@@ -20,14 +21,22 @@ export class Site {
   private midias: Map<string, Midia>;
   private igrejas: Map<string, Congregacao>;
   private pessoas: Map<string, Integrante>;
+  /** Como o site se mexe e mostra fotos e vídeos, escolhido no painel. */
+  readonly movimento: Movimento;
 
   constructor(readonly dados: Conteudo) {
+    this.movimento = lerMovimento(dados.config.movimento);
     this.midias = porId(dados.midias);
     this.igrejas = porId(dados.congregacoes);
     this.pessoas = porId(dados.integrantes);
   }
 
   get config() { return this.dados.config; }
+
+  /** O mesmo site com outras escolhas de movimento, para a prévia do painel. */
+  experimentar(movimento: unknown): Site {
+    return new Site({ ...this.dados, config: { ...this.config, movimento } });
+  }
 
   midia(id: string | null | undefined): Midia | undefined {
     return id ? this.midias.get(id) : undefined;

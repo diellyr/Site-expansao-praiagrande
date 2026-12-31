@@ -1,5 +1,6 @@
 ---
 import '../estilos/base.css';
+import '../estilos/movimento.css';
 import { ClientRouter } from 'astro:transitions';
 import type { Site } from '../servicos/site';
 import type { Midia, Pagina } from '../dominio/tipos';
@@ -28,7 +29,7 @@ interface Props {
   dadosEstruturados?: Record<string, unknown>;
 }
 const { site, pagina, titulo = pagina?.titulo, descricao = pagina?.descricao, imagem = site.midia(pagina?.capa_id), semIndice = false, semRodape = false, editar = pagina ? `/painel/paginas/${pagina.id}` : '/painel', tipo = 'website', dadosEstruturados } = Astro.props;
-const { config } = site;
+const { config, movimento } = site;
 const caminho = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/';
 const nomeCompleto = !titulo || titulo === config.nome ? `${config.nome}: ${config.slogan}` : `${titulo} | ${config.nome}`;
 const resumo = descricao || config.descricao;
@@ -40,10 +41,18 @@ const festa = caminho !== '/entrar' && (previaDaFesta || site.proximoAniversario
 const contaVisita = caminho !== '/entrar' && !Astro.locals.editando && !Astro.url.searchParams.has('previa');
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-mov={movimento.forca} data-entrada={movimento.entrada} data-troca={movimento.troca}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Liga as entradas antes da primeira pintura. Se os scripts não chegarem em 3 segundos, a página inteira aparece. */}
+    <script is:inline>
+      (function (h) {
+        if (h.dataset.mov === 'parado' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.dataset.anima = '';
+        window.semScript = setTimeout(function () { delete h.dataset.anima; }, 3000);
+      })(document.documentElement);
+    </script>
     <title>{nomeCompleto}</title>
     <meta name="description" content={resumo} />
     {(semIndice || !config.aparecer_no_google) && <meta name="robots" content="noindex, nofollow" />}
@@ -93,6 +102,8 @@ const contaVisita = caminho !== '/entrar' && !Astro.locals.editando && !Astro.ur
 <script>
   import '../scripts/toque';
   import '../scripts/aceso';
+  import '../scripts/entradas';
+  import '../scripts/par';
 </script>
 
 <style is:global>

@@ -618,4 +618,208 @@ button.linha[disabled] { cursor: default; }
 .novo-horario .b { min-height: 2.85rem; }
 @media (forced-colors: active) { :is(.barras s, .medidor i, .semana i, .tons i, .legenda i, .dica i) { forced-color-adjust: none; } }
 
+/* ---------------------------------------------------------------- fotos e transições */
+.transicoes .grupo { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.transicoes .cabecalho + .grupo { padding-top: 0.5rem; }
+.escolhas { display: grid; gap: 1.25rem; min-width: 0; }
+.escolhas > .ajuda { max-width: 40rem; }
+.escolhas > .chave + .ajuda { margin-top: -0.75rem; }
+.album-jeito { flex-wrap: wrap; }
+.album-jeito .linha-texto { min-width: 9rem; }
+.album-jeito select { flex: 0 1 auto; min-height: 2.75rem; max-width: 100%; padding: 0.4rem 2rem 0.4rem 0.75rem; border: 1.5px solid rgb(12 12 11 / 0.42); border-radius: var(--canto); background: var(--branco); }
+.album-jeito select:focus { outline: 3px solid var(--ouro); border-color: var(--preto); }
+@media (max-width: 599px) { .album-jeito .linha-texto { flex-basis: calc(100% - 6rem); } .album-jeito select { flex: 1 1 8rem; } }
+
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 46%), 1fr)); gap: 0.6rem; }
+@media (min-width: 700px) { .cartoes { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.75rem; } }
+.cartao { position: relative; display: block; cursor: pointer; }
+.cartao input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cartao-dentro { display: flex; flex-direction: column; height: 100%; border-radius: var(--canto); background: var(--branco); overflow: hidden; transition: background-color 0.2s, color 0.2s; }
+.cartao-texto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; padding: 0.7rem 0.85rem 0.9rem; }
+.cartao-texto small { grid-column: 1 / -1; }
+.painel .cartao-texto .icone { width: 1.35rem; height: 1.35rem; padding: 0.2rem; border-radius: 50%; background: var(--ouro); color: var(--preto); stroke-width: 2.6; }
+.cartao-texto b { font-weight: 660; letter-spacing: -0.02em; line-height: 1.25; }
+.cartao-texto small { font-size: 0.9375rem; line-height: 1.35; color: var(--texto-2); text-wrap: pretty; }
+.cartao-texto em { font-style: normal; font-weight: 640; }
+.cartao input:checked + .cartao-dentro { background: var(--preto); color: var(--branco); }
+.cartao input:checked + .cartao-dentro b { color: var(--ouro); }
+.cartao input:checked + .cartao-dentro small { color: var(--prata); }
+.cartao input:focus-visible + .cartao-dentro { outline: 3px solid var(--bronze); outline-offset: 2px; }
+
+/*
+  Os exemplos. A cena é medida pelo cartão (cqw e cqh), as fotos são do próprio site e as curvas são as mesmas das páginas
+  (estilos/movimento.css). Sem data-toca, a cena fica parada no meio do movimento, que é o que melhor explica cada escolha.
+*/
+.cena { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; container-type: size; overflow: hidden; background: #e4e4dc; }
+.cartao input:checked + .cartao-dentro .cena { background: #2b2b28; }
+.cena > span:first-child { position: absolute; inset: 7cqh 5cqw; }
+.cena i { position: relative; display: block; min-width: 0; min-height: 0; border-radius: 1.8cqw; background: #bdbdb3; overflow: hidden; }
+.cena i::before { content: ''; position: absolute; inset: 0; background: var(--foco, 50% 50%) / cover no-repeat var(--foto, none); }
+.cena b { display: flex; gap: 1.8cqw; min-height: 0; }
+.cena u { position: absolute; z-index: 2; left: -8cqw; top: -8cqw; width: 16cqw; height: 16cqw; border-radius: 50%; background: var(--ouro); opacity: 0; }
+/* As capas de vídeo levam o círculo de tocar */
+[data-video] i::after { content: ''; position: absolute; left: 6%; bottom: 8%; width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--ouro); }
+
+/* Jeitos de mostrar */
+:is([data-cena='mosaico'], [data-cena='linhas']) { display: grid; grid-template-rows: 1fr 1fr; gap: 1.8cqw; }
+:is([data-cena='mosaico'], [data-cena='linhas']) i { flex: var(--g) 1 0; }
+[data-cena='editorial'] { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr 1fr; gap: 1.8cqw; }
+[data-cena='editorial'] i:nth-child(1) { grid-area: 1 / 1 / 3 / 3; }
+[data-cena='editorial'] i:nth-child(5) { grid-column: 2 / 4; }
+:is([data-cena='quadrados'], [data-cena='retratos']) { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 1.8cqw; }
+[data-cena='quadrados'] i { aspect-ratio: 1; }
+[data-cena='retratos'] i { aspect-ratio: 3 / 4; }
+:is([data-cena='editorial'], [data-cena='quadrados'], [data-cena='retratos']) i::before { inset: -8% 0; }
+.cena > span[data-cena='carrossel'] { inset: 10cqh auto 10cqh 0; display: flex; gap: 2.5cqw; translate: -42.5cqw 0; }
+[data-cena='carrossel'] i { flex: none; width: 60cqw; opacity: 0.42; }
+[data-cena='carrossel'] i:nth-child(2) { opacity: 1; }
+.cena > span[data-cena='faixa'] { inset: 14cqh auto 14cqh 5cqw; display: flex; gap: 2cqw; }
+[data-cena='faixa'] i { flex: none; width: 66cqw; }
+[data-cena='faixa'] i:nth-child(even) { width: 30cqw; }
+[data-cena='destaque'] { display: grid; grid-template-rows: minmax(0, 1fr) 19cqh; gap: 4cqh; }
+[data-cena='destaque'] b:first-child { position: relative; }
+[data-cena='destaque'] b:first-child i { position: absolute; inset: 0; }
+[data-cena='destaque'] b:first-child i:nth-child(2) { opacity: 0; }
+[data-cena='destaque'] b:nth-child(2) i { flex: 1; opacity: 0.5; }
+[data-cena='destaque'] b:nth-child(2) i::after { content: none; }
+[data-cena='destaque'] b:nth-child(2) i:nth-child(1) { opacity: 1; box-shadow: 0 0 0 1.1cqw var(--ouro); }
+[data-cena='grade'] { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3cqw; }
+
+@keyframes cena-abre { 22%, 48% { flex-grow: calc(var(--g) * 1.8); } }
+@keyframes cena-fecha-linha { 22%, 62% { flex-grow: 0.19; } }
+@keyframes cena-abre-linha { 22%, 62% { flex-grow: 0.62; } }
+@keyframes cena-deriva { from { translate: 0 -6%; } to { translate: 0 0; } }
+@keyframes cena-perto { 25%, 60% { scale: 1.1; } }
+@keyframes cena-passa { 34%, 58% { translate: -105cqw 0; } }
+@keyframes cena-sai { 34%, 58% { opacity: 0.42; } }
+@keyframes cena-chega { 34%, 58% { opacity: 1; } }
+@keyframes cena-corre { 42%, 58% { translate: -57cqw 0; } }
+@keyframes cena-outra { 26%, 62% { opacity: 1; } }
+@keyframes cena-mini-sai { 26%, 62% { opacity: 0.5; box-shadow: 0 0 0 0 var(--ouro); } }
+@keyframes cena-mini-chega { 26%, 62% { opacity: 1; box-shadow: 0 0 0 1.1cqw var(--ouro); } }
+@keyframes cena-tocar { 25%, 60% { translate: 14cqw -13cqh; scale: 1.7; } }
+/* O círculo dourado das galerias: surge em uma foto, vai até a outra e sai */
+@keyframes cena-circulo {
+  0% { opacity: 0; scale: 0.3; translate: var(--a); }
+  14% { opacity: 1; scale: 1; translate: var(--a); }
+  30%, 48% { translate: var(--b); }
+  66%, 84% { opacity: 1; scale: 1; translate: var(--c); }
+  100% { opacity: 0; scale: 0.3; translate: var(--c); }
+}
+.cena u { --a: 22cqw 30cqh; --b: 60cqw 32cqh; --c: 48cqw 74cqh; }
+[data-cena='editorial'] u { --a: 20cqw 60cqh; --b: 32cqw 30cqh; --c: 76cqw 46cqh; }
+[data-cena='quadrados'] u { --a: 11cqw 68cqh; --b: 34cqw 68cqh; --c: 56cqw 20cqh; }
+[data-cena='retratos'] u { --a: 11cqw 48cqh; --b: 34cqw 28cqh; --c: 79cqw 40cqh; }
+[data-toca][data-grupo='galeria'] u { animation: cena-circulo 2.8s var(--suave) both; }
+:is([data-cena='carrossel'], [data-cena='faixa'], [data-cena='destaque']) u { display: none; }
+[data-toca][data-cena='mosaico'] b:first-child i:nth-child(2) { animation: cena-abre 2.2s var(--suave) 0.45s both; }
+[data-toca][data-cena='mosaico'] b:nth-child(2) i:nth-child(2) { animation: cena-abre 2.2s var(--suave) 1.25s both; }
+[data-toca][data-cena='linhas'] b:first-child i:nth-child(1), [data-toca][data-cena='linhas'] b:nth-child(2) i:nth-child(2) { animation: cena-fecha-linha 2.4s var(--suave) 0.35s both; }
+[data-toca][data-cena='linhas'] b:first-child i:nth-child(2), [data-toca][data-cena='linhas'] b:nth-child(2) i:nth-child(3) { animation: cena-abre-linha 2.4s var(--suave) 0.35s both; }
+[data-toca][data-cena='linhas'] b:nth-child(2) i { animation-delay: 0.9s; }
+[data-toca]:is([data-cena='editorial'], [data-cena='quadrados'], [data-cena='retratos']) i::before { animation: cena-deriva 2.4s var(--suave) both; }
+[data-toca][data-cena='carrossel'] { animation: cena-passa 2.8s var(--varre) both; }
+[data-toca][data-cena='carrossel'] i:nth-child(2) { animation: cena-sai 2.8s var(--varre) both; }
+[data-toca][data-cena='carrossel'] i:nth-child(3) { animation: cena-chega 2.8s var(--varre) both; }
+[data-toca][data-cena='faixa'] { animation: cena-corre 3s var(--varre) both; }
+[data-toca][data-cena='destaque'] b:first-child i:nth-child(2) { animation: cena-outra 2.6s ease-in-out both; }
+[data-toca][data-cena='destaque'] b:nth-child(2) i:nth-child(1) { animation: cena-mini-sai 2.6s ease-in-out both; }
+[data-toca][data-cena='destaque'] b:nth-child(2) i:nth-child(2) { animation: cena-mini-chega 2.6s ease-in-out both; }
+[data-toca][data-cena='grade'] i:nth-child(1)::before { animation: cena-perto 2.2s var(--suave) both; }
+[data-toca][data-cena='grade'] i:nth-child(1)::after { animation: cena-tocar 2.2s var(--suave) both; }
+
+/* Como aparecem: três fotos, uma depois da outra */
+[data-grupo='entrada'] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5cqw; }
+[data-grupo='entrada'] i:nth-child(2) { --falta: 0.45; animation-delay: 0.14s; }
+[data-grupo='entrada'] i:nth-child(3) { --falta: 0.85; animation-delay: 0.28s; }
+[data-cena='cortina']:not([data-toca]) i:nth-child(n + 2) { clip-path: inset(0 0 calc(var(--falta) * 90%) 0 round 1.8cqw); }
+[data-grupo='entrada'][data-cena='aproximar']:not([data-toca]) i:nth-child(n + 2) { scale: calc(1 - 0.24 * var(--falta)); opacity: calc(1 - 0.8 * var(--falta)); }
+[data-cena='subir']:not([data-toca]) i:nth-child(n + 2) { translate: 0 calc(var(--falta) * 32%); opacity: calc(1 - 0.8 * var(--falta)); }
+[data-grupo='entrada'][data-cena='dissolver']:not([data-toca]) i:nth-child(n + 2) { opacity: calc(1 - 0.85 * var(--falta)); }
+@keyframes cena-cortina { from { clip-path: inset(0 0 100% 0 round 1.8cqw); } to { clip-path: inset(0 0 0 0 round 1.8cqw); } }
+@keyframes cena-assenta { from { scale: 1.25; } }
+@keyframes cena-aproxima { from { opacity: 0; scale: 0.76; } }
+@keyframes cena-sobe { from { opacity: 0; translate: 0 32%; } }
+@keyframes cena-surge { from { opacity: 0; } }
+[data-toca][data-grupo='entrada'] i { animation: 1.1s var(--suave) backwards; }
+[data-toca][data-grupo='entrada'][data-cena='cortina'] i { animation-name: cena-cortina; animation-timing-function: var(--varre); }
+[data-toca][data-grupo='entrada'][data-cena='cortina'] i::before { animation: cena-assenta 1.5s var(--suave) backwards; }
+[data-toca][data-grupo='entrada'][data-cena='aproximar'] i { animation-name: cena-aproxima; }
+[data-toca][data-grupo='entrada'][data-cena='subir'] i { animation-name: cena-sobe; }
+[data-toca][data-grupo='entrada'][data-cena='dissolver'] i { animation: cena-surge 1.4s ease-out backwards; }
+[data-toca][data-grupo='entrada'] i:nth-child(2) { animation-delay: 0.16s; }
+[data-toca][data-grupo='entrada'] i:nth-child(3) { animation-delay: 0.32s; }
+
+/* Como se trocam: a segunda foto entra no lugar da primeira. Com data-volta, a primeira volta. */
+.cena > span[data-grupo='troca'] { inset: 0; }
+[data-grupo='troca'] i { position: absolute; inset: 0; border-radius: 0; animation: 1.15s var(--varre) 0.15s both; }
+[data-grupo='troca'] i:nth-child(2) { z-index: 1; }
+[data-grupo='troca'][data-cena='deslizar']:not([data-toca]) i:nth-child(1) { translate: -46% 0; }
+[data-grupo='troca'][data-cena='deslizar']:not([data-toca]) i:nth-child(2) { translate: 57% 0; }
+[data-grupo='troca'][data-cena='dissolver']:not([data-toca]) i:nth-child(2) { opacity: 0.5; }
+[data-grupo='troca'][data-cena='aproximar']:not([data-toca]) i:nth-child(1) { z-index: 2; opacity: 0.45; scale: 1.3; }
+[data-grupo='troca'][data-cena='cortina']:not([data-toca]) i:nth-child(2) { clip-path: inset(0 0 0 52%); }
+[data-grupo='troca'][data-cena='nenhuma']:not([data-toca]) i:nth-child(2) { visibility: hidden; }
+@keyframes troca-sai-deslizar { to { translate: -103% 0; } }
+@keyframes troca-chega-deslizar { from { translate: 103% 0; } }
+@keyframes troca-chega-dissolver { from { opacity: 0; scale: 1.06; } }
+@keyframes troca-sai-aproximar { from { z-index: 2; } to { z-index: 2; opacity: 0; scale: 1.55; } }
+@keyframes troca-chega-aproximar { from { opacity: 0; scale: 0.72; } }
+@keyframes troca-chega-cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes troca-anda-sai { to { translate: -16% 0; } }
+@keyframes troca-anda-chega { from { translate: 16% 0; } }
+@keyframes troca-na-hora { from, 49% { visibility: hidden; } 50%, to { visibility: visible; } }
+[data-toca][data-grupo='troca']:not([data-volta]) i:nth-child(1), [data-toca][data-grupo='troca'][data-volta] i:nth-child(2) { z-index: 0; }
+[data-toca][data-grupo='troca']:not([data-volta]) i:nth-child(2), [data-toca][data-grupo='troca'][data-volta] i:nth-child(1) { z-index: 1; }
+[data-toca][data-cena='deslizar']:not([data-volta]) i:nth-child(1), [data-toca][data-cena='deslizar'][data-volta] i:nth-child(2) { animation-name: troca-sai-deslizar; }
+[data-toca][data-cena='deslizar']:not([data-volta]) i:nth-child(2), [data-toca][data-cena='deslizar'][data-volta] i:nth-child(1) { animation-name: troca-chega-deslizar; }
+[data-toca][data-grupo='troca'][data-cena='dissolver']:not([data-volta]) i:nth-child(2), [data-toca][data-grupo='troca'][data-cena='dissolver'][data-volta] i:nth-child(1) { animation-name: troca-chega-dissolver; animation-timing-function: ease-in-out; }
+[data-toca][data-grupo='troca'][data-cena='aproximar']:not([data-volta]) i:nth-child(1), [data-toca][data-grupo='troca'][data-cena='aproximar'][data-volta] i:nth-child(2) { animation-name: troca-sai-aproximar; }
+[data-toca][data-grupo='troca'][data-cena='aproximar']:not([data-volta]) i:nth-child(2), [data-toca][data-grupo='troca'][data-cena='aproximar'][data-volta] i:nth-child(1) { animation-name: troca-chega-aproximar; }
+[data-toca][data-grupo='troca'][data-cena='cortina']:not([data-volta]) i:nth-child(2), [data-toca][data-grupo='troca'][data-cena='cortina'][data-volta] i:nth-child(1) { animation-name: troca-chega-cortina; }
+[data-toca][data-grupo='troca'][data-cena='cortina']:not([data-volta]) i:nth-child(1)::before, [data-toca][data-grupo='troca'][data-cena='cortina'][data-volta] i:nth-child(2)::before { animation: troca-anda-sai 1.15s var(--varre) 0.15s both; }
+[data-toca][data-grupo='troca'][data-cena='cortina']:not([data-volta]) i:nth-child(2)::before, [data-toca][data-grupo='troca'][data-cena='cortina'][data-volta] i:nth-child(1)::before { animation: troca-anda-chega 1.15s var(--varre) 0.15s both; }
+[data-toca][data-grupo='troca'][data-cena='nenhuma']:not([data-volta]) i:nth-child(2), [data-toca][data-grupo='troca'][data-cena='nenhuma'][data-volta] i:nth-child(1) { animation-name: troca-na-hora; animation-timing-function: linear; }
+
+/* Movimento do site: um título e uma foto chegando */
+[data-grupo='forca'] { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7cqw; color: var(--preto); }
+.cartao input:checked + .cartao-dentro [data-grupo='forca'] { color: var(--branco); }
+[data-grupo='forca'] b { display: grid; gap: 4cqh; overflow: hidden; }
+[data-grupo='forca'] s { display: block; height: 11cqh; border-radius: 1cqw; background: currentColor; }
+[data-grupo='forca'] s:nth-child(2) { width: 72%; }
+[data-grupo='forca'] s:nth-child(3) { width: 88%; height: 4cqh; margin-top: 3cqh; opacity: 0.4; }
+[data-grupo='forca'] i { height: 100%; }
+@keyframes cena-ergue { from { translate: 0 130%; clip-path: inset(0 0 130% 0); } to { translate: 0 0; clip-path: inset(0); } }
+@keyframes cena-de-leve { from { opacity: 0; translate: 0 7cqh; } }
+[data-toca][data-cena='marcante'] s { animation: cena-ergue 1.05s var(--suave) backwards; }
+[data-toca][data-cena='marcante'] s:nth-child(2) { animation-delay: 0.12s; } [data-toca][data-cena='marcante'] s:nth-child(3) { animation-delay: 0.26s; }
+[data-toca][data-cena='marcante'] i { animation: cena-cortina 1.15s var(--varre) 0.15s backwards; }
+[data-toca][data-cena='marcante'] i::before { animation: cena-assenta 1.9s var(--suave) 0.15s backwards; }
+[data-toca][data-cena='discreto'] :is(s, i) { animation: cena-de-leve 0.7s var(--suave) backwards; }
+[data-toca][data-cena='discreto'] s:nth-child(2) { animation-delay: 0.05s; } [data-toca][data-cena='discreto'] :is(s:nth-child(3), i) { animation-delay: 0.1s; }
+
+/* Prévia: ao lado das escolhas ou, sem espaço, por cima */
+.transicoes[data-previa] { display: grid; grid-template-columns: minmax(0, 1fr) 24.4rem; gap: 2.5rem; align-items: start; }
+.transicoes[data-previa] .barra { margin-right: 0; padding-right: 0; }
+.transicoes[data-previa] .previa { display: grid; gap: 0.6rem; position: sticky; top: 1.5rem; }
+.transicoes .previa-topo { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.transicoes[data-previa] .previa-tela { --alta: calc(100svh - 13.5rem); --escala: 0.2868; width: 24.4rem; height: var(--alta); overflow: hidden; border-radius: 1rem; background: var(--branco); }
+.previa-quadro { position: relative; width: 100%; height: 100%; }
+.previa-quadro iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+.previa-quadro iframe:not(:first-child) { visibility: hidden; }
+.transicoes[data-previa] .previa-quadro iframe { width: 1360px; height: calc(var(--alta) / var(--escala)); transform: scale(var(--escala)); }
+@media (min-width: 1700px) {
+  .transicoes[data-previa] { grid-template-columns: minmax(0, 1fr) 34rem; }
+  .transicoes[data-previa] .previa-tela { --escala: 0.4; width: 34rem; }
+  .transicoes[data-previa] .previa-tela[data-celular] { width: 24.4rem; margin-inline: auto; }
+}
+.transicoes[data-previa] .previa-tela[data-celular] iframe, .previa-cheia iframe { width: 100%; height: 100%; transform: none; }
+.janela:has(.previa-cheia) { width: min(30rem, 100vw); }
+.janela:has(.previa-cheia) .janela-corpo { display: grid; padding: 0.25rem 0.75rem 0.75rem; overflow: hidden; }
+.previa-cheia { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.6rem; min-height: 0; }
+.previa-cheia .previa-tela { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 1rem; background: var(--papel); }
+.previa-cheia > .miudo { text-align: center; text-wrap: balance; }
+@media (max-width: 639px) { .janela:has(.previa-cheia) .janela-dentro { height: 96svh; max-height: 96svh; } }
+@media (forced-colors: active) { .cena { forced-color-adjust: none; } .cartao input:checked + .cartao-dentro { outline: 3px solid Highlight; } }
+
 @media print { .lateral, .alto, .baixo, .barra, .recados { display: none !important; } .conteudo { margin: 0; padding: 0; } }

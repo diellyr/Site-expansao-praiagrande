@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Entrada from '../componentes/Entrada.astro';
-import CapaVideo from '../componentes/CapaVideo.astro';
+import GradeVideos from '../componentes/GradeVideos.astro';
 import Repertorio from '../componentes/Repertorio.astro';
 import Siga from '../componentes/Siga.astro';
 
@@ -13,20 +13,11 @@ const repertorio = site.videos('repertorio');
 <Base site={site} pagina={p} imagem={site.midia(p.capa_id) ?? site.midia(mensagens[0]?.capa_id)}>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
   <section class="faixa papel">
-    <div class="grade">
-      {mensagens.map((v) => (
-        <article>
-          <CapaVideo video={v} site={site} tamanhos="(max-width: 760px) 100vw, 45vw" />
-          <h2>{v.titulo}</h2>
-          {v.descricao && <p>{v.descricao}</p>}
-        </article>
-      ))}
-    </div>
-    {!mensagens.length && <p class="vazio">Os vídeos da Expansão aparecem aqui.</p>}
+    {mensagens.length > 0 ? <GradeVideos videos={mensagens} site={site} pagina="videos" /> : <p class="vazio">Os vídeos da Expansão aparecem aqui.</p>}
   </section>
   {repertorio.length > 0 && (
     <section class="faixa preto" id="repertorio">
-      <div class="cabeca lado"><h2>O que a gente canta</h2><p class="guia">O repertório do Adore em cada encontro. Ouça antes e chegue cantando.</p></div>
+      <div class="cabeca lado"><h2 data-entra="titulo">O que a gente canta</h2><p class="guia" data-entra="texto">O repertório do Adore em cada encontro. Ouça antes e chegue cantando.</p></div>
       <Repertorio videos={repertorio} />
       <div class="acoes pe"><Siga href="/departamentos/adore">Conhecer o Adore</Siga></div>
     </section>
@@ -34,9 +25,5 @@ const repertorio = site.videos('repertorio');
 </Base>
 
 <style>
-  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 1.5rem; }
-  .grade h2 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); letter-spacing: -0.045em; line-height: 1.1; margin-top: 1.1rem; max-width: 18em; }
-  .grade p { color: var(--texto-2); margin-top: 0.5rem; }
-  @media (min-width: 1000px) { .grade article:first-child:nth-last-child(3) { grid-column: 1 / -1; } .grade article:first-child:nth-last-child(3) :global(.video) { aspect-ratio: 2 / 1; } .grade article:first-child:nth-last-child(3) :global(.video img) { object-position: 50% 25%; } }
   .pe { margin-top: 2.5rem; }
 </style>

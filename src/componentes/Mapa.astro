@@ -5,10 +5,12 @@ import { ALTURA, CONTORNO, LARGURA, LITORAL, projetar } from '../dados/mapa';
 interface Props { congregacoes: Congregacao[]; destaque?: string; links?: boolean }
 const { congregacoes, destaque, links = true } = Astro.props;
 const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((c) => ({ c, p: projetar(c.lat!, c.lng!) }));
+/** Ordem de chegada na entrada do mapa: de uma ponta da praia à outra. */
+const chegada = new Map([...pinos].sort((a, b) => a.p[0] - b.p[0]).map(({ c }, i) => [c.id, i]));
 ---
-<svg class:list={['mapa', { unico: destaque }]} viewBox={`0 0 ${LARGURA} ${ALTURA + 40}`} role={links ? 'group' : 'img'} aria-label="Mapa de Praia Grande com as congregações" data-mapa>
+<svg class:list={['mapa', { unico: destaque }]} viewBox={`0 0 ${LARGURA} ${ALTURA + 40}`} role={links ? 'group' : 'img'} aria-label="Mapa de Praia Grande com as congregações" data-mapa data-entra="mapa">
   <g class="mapa-mar" aria-hidden="true">
-    {[14, 30, 48, 68].map((n, i) => <path d={LITORAL} transform={`translate(${n * 0.36} ${n * 0.93})`} style={`opacity:${0.75 - i * 0.17}`} />)}
+    {[14, 30, 48, 68].map((n, i) => <path d={LITORAL} pathLength="1" transform={`translate(${n * 0.36} ${n * 0.93})`} style={`opacity:${0.75 - i * 0.17}`} />)}
   </g>
   <path class="mapa-terra" d={CONTORNO} />
   {!destaque && (
@@ -20,7 +22,7 @@ const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((
   {pinos.map(({ c, p }) => {
     const Tag = links ? 'a' : 'g';
     return (
-      <Tag class:list={['pino', { atual: destaque === c.slug }]} href={links ? `/congregacoes/${c.slug}` : undefined} data-pino={c.slug} aria-label={links ? `Congregação ${c.nome}` : undefined} transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`}>
+      <Tag class:list={['pino', { atual: destaque === c.slug }]} href={links ? `/congregacoes/${c.slug}` : undefined} data-pino={c.slug} aria-label={links ? `Congregação ${c.nome}` : undefined} transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`} style={`--n:${chegada.get(c.id)}`}>
         <circle class="pino-area" r="22" cy="-14" />
         <path class="pino-seta" d="M-15 -31.8V-18.4L0 0L15 -18.4V-31.8L0 -16.6Z" />
         <text class="pino-nome" y="-42" text-anchor="middle" aria-hidden="true">{c.nome}</text>

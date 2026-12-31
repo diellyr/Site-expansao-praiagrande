@@ -1,0 +1,137 @@
+/*
+  Galerias de fotos e de vídeos: os jeitos de mostrar escolhidos no painel, em Fotos e transições (dominio/movimento.ts).
+  O servidor entrega cada item já no lugar dele (dominio/galeria.ts). O movimento é de scripts/galeria.ts.
+*/
+.galeria { position: relative; margin: 0 calc(-0.5 * var(--margem)); }
+.fotos { --vao: 0.5rem; --canto: calc(0.6 * var(--raio)); position: relative; }
+.fotos button { overflow: hidden; border-radius: var(--canto); }
+.fotos img { transition: transform 0.8s var(--suave), opacity 0.5s; }
+@media (hover: hover) { .galeria:not([data-modo='mosaico'], [data-modo='linhas'], [data-modo='faixa']) .fotos button:hover img { transform: scale(1.05); } }
+.galeria:is([data-modo='mosaico'], [data-modo='linhas'], [data-modo='faixa']) .fotos button { --perto: 1.025; }
+@media (hover: hover) { .galeria:is([data-modo='mosaico'], [data-modo='linhas'], [data-modo='faixa']) .fotos button:hover img { transform: scale(var(--perto)); } }
+/* No celular as fotos são menores: para o mesmo movimento aparecer, elas aproximam mais */
+.fotos button:is([data-toque], [data-aceso]) img { transform: scale(1.06); }
+/* As vizinhas da foto apontada ficam um passo atrás */
+.fotos button[data-atras] img { opacity: 0.6; }
+@media (hover: none), (pointer: coarse) { .fotos button[data-atras] img { opacity: 0.72; } }
+
+/* Mosaico e linhas em destaque: toda linha fecha a largura da página. --f é quanto a foto está aberta (scripts/galeria.ts). */
+.galeria:is([data-modo='mosaico'], [data-modo='linhas']) .fotos { display: flex; flex-wrap: wrap; gap: var(--vao); }
+/* O desconto mínimo evita que um arredondamento jogue a última foto para a linha de baixo */
+.galeria:is([data-modo='mosaico'], [data-modo='linhas']) .fotos button { --parte: var(--p1); --vaos: var(--v1); --forma: var(--r1, var(--r)); flex: none; width: calc(((100% - var(--vaos) * var(--vao)) * var(--parte) - 0.05px) * var(--f, 1)); aspect-ratio: calc(var(--forma) * var(--f, 1)) / 1; }
+@media (min-width: 700px) { .galeria:is([data-modo='mosaico'], [data-modo='linhas']) .fotos button { --parte: var(--p2); --vaos: var(--v2); --forma: var(--r2, var(--r)); } }
+@media (min-width: 1100px) { .galeria:is([data-modo='mosaico'], [data-modo='linhas']) .fotos button { --parte: var(--p3); --vaos: var(--v3); --forma: var(--r3, var(--r)); } }
+@media (min-width: 1700px) { .galeria:is([data-modo='mosaico'], [data-modo='linhas']) .fotos button { --parte: var(--p4); --vaos: var(--v4); --forma: var(--r4, var(--r)); } }
+
+/* Quadrados e retratos: quadros iguais */
+.galeria:is([data-modo='quadrados'], [data-modo='retratos']) .fotos { display: grid; grid-template-columns: repeat(var(--n1), minmax(0, 1fr)); gap: var(--vao); }
+.galeria:is([data-modo='quadrados'], [data-modo='retratos']) .fotos button { aspect-ratio: var(--quadro); }
+@media (min-width: 700px) { .galeria:is([data-modo='quadrados'], [data-modo='retratos']) .fotos { grid-template-columns: repeat(var(--n2), minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .galeria:is([data-modo='quadrados'], [data-modo='retratos']) .fotos { grid-template-columns: repeat(var(--n3), minmax(0, 1fr)); } }
+
+/* Editorial: o tamanho de cada foto segue a forma dela (dominio/galeria.ts) */
+.galeria[data-modo='editorial'] { container-type: inline-size; }
+.galeria[data-modo='editorial'] .fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vao); }
+.galeria[data-modo='editorial'] .fotos button { grid-column: span var(--cm); aspect-ratio: var(--r); }
+@media (min-width: 700px) {
+  .galeria[data-modo='editorial'] .fotos { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 19cqw; }
+  .galeria[data-modo='editorial'] .fotos button { grid-column: var(--i, auto) / span var(--c); grid-row: span var(--l); aspect-ratio: auto; }
+}
+
+/* Faixa rolável: corre de lado, de uma borda da tela à outra. No computador ninguém é cortado; no celular os quadros são iguais. */
+.galeria[data-modo='faixa'] { container-type: inline-size; margin: 0 calc(-1 * var(--margem)); }
+.galeria[data-modo='faixa'] .fotos { display: flex; gap: 0.625rem; padding-inline: var(--margem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--margem); scrollbar-width: none; overscroll-behavior-x: contain; outline-offset: -3px; }
+.galeria[data-modo='faixa'] .fotos::-webkit-scrollbar { display: none; }
+.galeria[data-modo='faixa'] .fotos button { flex: none; width: 74cqw; aspect-ratio: 4 / 5; scroll-snap-align: center; }
+@media (min-width: 700px) { .galeria[data-modo='faixa'] .fotos button { width: auto; max-width: calc(100cqw - 2 * var(--margem)); height: min(78svh, calc((100cqw - 2 * var(--margem)) / (var(--n2) * var(--media)))); aspect-ratio: var(--r); scroll-snap-align: start; } }
+@media (min-width: 1100px) { .galeria[data-modo='faixa'] .fotos button { height: min(78svh, calc((100cqw - 2 * var(--margem)) / (var(--n3) * var(--media)))); } }
+.galeria[data-modo='faixa'] .galeria-pe { padding-inline: var(--margem); }
+.galeria[data-puxando] .fotos { scroll-snap-type: none; cursor: grabbing; }
+
+/* Uma por vez: sem os scripts, as fotos ficam lado a lado e o dedo passa; com eles, dividem o mesmo palco (scripts/palco.ts) */
+.galeria:is([data-modo='carrossel'], [data-modo='destaque']) { margin: 0 calc(-1 * var(--margem)); }
+.galeria:is([data-modo='carrossel'], [data-modo='destaque']) .galeria-pe { padding-inline: var(--margem); }
+.palco { container-type: size; width: 100%; aspect-ratio: 4 / 5; max-height: 78svh; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-y pinch-zoom; --canto: 0; }
+@media (min-width: 700px) { .palco { aspect-ratio: 16 / 8.6; } .galeria[data-modo='destaque'] .palco { max-height: 60svh; } }
+.lamina { position: relative; flex: 0 0 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; }
+.galeria[data-ligada] .palco { display: block; overflow: hidden; overflow: clip; user-select: none; }
+.galeria[data-ligada] .lamina { position: absolute; inset: 0; will-change: transform, opacity; pointer-events: none; }
+.galeria[data-ligada] .lamina:not([inert]) > * { pointer-events: auto; }
+.lamina[data-longe] { display: none; }
+.palco.fotos .lamina button { --forma: var(--rm, var(--r)); width: min(100cqw - 2 * var(--margem), 100cqh * var(--forma)); aspect-ratio: var(--forma); border-radius: calc(0.6 * var(--raio)); }
+@media (min-width: 700px) { .palco.fotos .lamina button { --forma: var(--r); } }
+.palco.fotos .lamina img { object-fit: cover; -webkit-user-drag: none; }
+
+.miniaturas { display: flex; gap: 0.5rem; margin-top: 1.25rem; padding: 4px var(--margem); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--margem); }
+.miniaturas::-webkit-scrollbar { display: none; }
+.miniaturas button { flex: none; height: clamp(3.75rem, 6.2vw, 5.5rem); aspect-ratio: var(--r); min-width: 2.75rem; border-radius: calc(0.45 * var(--raio)); overflow: hidden; opacity: 0.5; transition: opacity 0.35s, box-shadow 0.35s; }
+@media (hover: hover) { .miniaturas button:hover { opacity: 0.85; } }
+.miniaturas button:is([aria-current], [data-toque]) { opacity: 1; }
+.miniaturas button[aria-current] { box-shadow: 0 0 0 3px var(--marca); }
+.galeria:not([data-ligada]) .miniaturas { visibility: hidden; }
+
+.bloco .galeria:not([data-modo='faixa'], [data-modo='carrossel'], [data-modo='destaque']) { margin: 0; }
+
+/* O círculo que convida a ampliar. No computador ele acompanha o mouse; no celular, vai de foto em foto com a rolagem. */
+.ampliar { position: absolute; z-index: 5; left: 0; top: 0; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; margin: -2.375rem 0 0 -2.375rem; border-radius: 50%; background: var(--ouro); color: var(--preto); pointer-events: none; opacity: 0; scale: 0.3; transition: opacity 0.25s, scale 0.45s var(--suave); }
+.ampliar[data-aqui] { opacity: 1; scale: 1; }
+.ampliar[data-apertado] { scale: 0.86; transition-duration: 0.12s; }
+.ampliar .icone { width: 1.6rem; height: 1.6rem; }
+@media (hover: none), (pointer: coarse) {
+  .ampliar { width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; }
+  .ampliar .icone { width: 1.1rem; height: 1.1rem; }
+  /* Três por linha: a foto é pequena, e o círculo também */
+  [data-modo='quadrados'] .ampliar { width: 2.125rem; height: 2.125rem; margin: -1.0625rem 0 0 -1.0625rem; }
+  [data-modo='quadrados'] .ampliar .icone { width: 0.95rem; height: 0.95rem; }
+}
+@media (hover: hover) and (pointer: fine) { .fotos:has(> .ampliar[data-aqui]) button { cursor: none; } }
+@media print { .ampliar, .galeria-pe { display: none; } }
+
+/* Vídeos: o nome vai sobre a capa e tem sempre a medida da capa aberta, para as palavras não mudarem de linha enquanto ela se alarga */
+@property --cheia { syntax: '<length>'; inherits: true; initial-value: 640px; }
+.galeria[data-modo='linhas'] { container-type: inline-size; }
+.galeria[data-modo='linhas'] .fotos { --cheia: 100cqw; }
+.galeria[data-modo='linhas'] .video-nome { width: calc(min(0.46 * var(--cheia), 34rem) - 2 * var(--borda) - 3.75rem); }
+/* Na capa fechada só fica o círculo */
+@container (max-aspect-ratio: 8 / 10) { .galeria[data-modo='linhas'] .video-nome { opacity: 0; } }
+@media (max-width: 699px) {
+  .galeria[data-modo='linhas'] .video-nome { width: calc(0.62 * var(--cheia) - 2 * var(--borda) - 3.25rem); }
+  .galeria[data-modo='linhas'] .video { --borda: 0.75rem; }
+  .galeria[data-modo='linhas'] .video-nome strong { font-size: 1.0625rem; }
+  .galeria[data-modo='faixa'] .fotos .video { width: 80cqw; }
+}
+
+/* Profundidade: dentro do quadro, a foto anda um pouco menos que a página (ou que a faixa, de lado) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes ao-lado { from { translate: 5.5% 0; } to { translate: -5.5% 0; } }
+    [data-mov='marcante'] .galeria:is([data-modo='quadrados'], [data-modo='retratos'], [data-modo='editorial']) .fotos button { view-timeline: --quadro; }
+    [data-mov='marcante'] .galeria:is([data-modo='quadrados'], [data-modo='retratos'], [data-modo='editorial']) .fotos img { --folga: 1.12; scale: var(--folga); animation: ao-fundo linear both; animation-timeline: --quadro; }
+    [data-mov='marcante']:is([data-entrada='cortina'], [data-entrada='aproximar']) .galeria:is([data-modo='quadrados'], [data-modo='retratos'], [data-modo='editorial']) .fotos [data-entrou='agora'] > img { animation: ao-fundo linear both, assentar calc(1.6s * var(--tempo)) var(--suave) var(--espera) backwards; animation-timeline: --quadro, auto; }
+    [data-mov='marcante'] .galeria[data-modo='faixa'] .fotos button { view-timeline: --quadro inline; }
+    [data-mov='marcante'] .galeria[data-modo='faixa'] .fotos img { scale: 1.12; animation: ao-lado linear both; animation-timeline: --quadro; }
+  }
+}
+
+/* ---------------------------------------------------------------- pé: onde está, pausar, voltar e seguir */
+.galeria-pe { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); margin-top: 1.25rem; }
+/* Os botões só fazem sentido com os scripts ligados. O lugar deles já fica guardado, para a página não pular. */
+.galeria:not([data-ligada]) .galeria-pe { visibility: hidden; }
+/* Poucas fotos, todas à vista: a faixa não tem para onde correr */
+.galeria[data-cabe] .galeria-pe { visibility: hidden; }
+.galeria-conta { min-width: 5.5em; color: var(--texto-2); font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+.galeria-conta b { font-family: var(--sans); font-size: 1.75rem; font-weight: 650; letter-spacing: -0.05em; color: var(--marca); }
+.galeria-trilho { flex: 1; height: 2px; background: var(--linha); overflow: hidden; }
+.galeria-trilho i { display: block; height: 100%; background: var(--marca); transform-origin: 0 50%; transform: scaleX(var(--ate, 0)); transition: transform 0.6s var(--suave); }
+.galeria[data-modo='faixa'] .galeria-trilho i { transition: none; }
+.galeria-botoes { display: flex; gap: 0.625rem; }
+.galeria-botao { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--linha); transition: background-color 0.2s, color 0.2s, opacity 0.2s, scale 0.35s var(--suave); }
+.galeria-botao .icone { width: 1.25rem; height: 1.25rem; }
+@media (hover: hover) { .galeria-botao:hover:not([disabled]) { background: var(--marca); color: var(--fundo-galeria, var(--preto)); box-shadow: none; } }
+.galeria-botao[data-toque]:not([disabled]) { background: var(--marca); color: var(--fundo-galeria, var(--preto)); box-shadow: none; transition-duration: 0.05s; }
+.galeria-botao[disabled] { opacity: 0.35; cursor: default; }
+:is(.papel, .branco, .ouro) { --fundo-galeria: #fff; }
+.preto { --fundo-galeria: var(--preto); }
+[data-pausa] .e-tocar, [data-pausa][data-parado] .e-pausar { display: none; }
+[data-pausa][data-parado] .e-tocar { display: block; }
+@media (prefers-reduced-motion: no-preference) { @media (hover: none), (pointer: coarse) { .galeria-botao[data-toque]:not([disabled]) { scale: 0.94; } } }

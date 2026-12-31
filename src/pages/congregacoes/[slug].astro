@@ -35,18 +35,18 @@ const anoAtual = local(new Date()).ano;
 
       <section class="corpo branco">
         <div class="coluna">
-          {c.capa_id && <figure><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>}
-          <dl>
+          {c.capa_id && <figure data-entra="foto" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>}
+          <dl data-entra="texto">
             {c.horarios && <div><dt>Cultos</dt><dd>{c.horarios.replace(/^Cultos\s+/i, '').replace(/^./, (l) => l.toUpperCase())}</dd></div>}
             <div><dt>Culto de mocidade</dt><dd>{c.dia_mocidade || 'Consulte a liderança da congregação'}</dd></div>
           </dl>
-          {c.descricao && <div class="texto" set:html={formatarTexto(c.descricao)} />}
+          {c.descricao && <div class="texto" data-entra="texto" set:html={formatarTexto(c.descricao)} />}
         </div>
         <div class="coluna-mapa papel"><Mapa congregacoes={igrejas} destaque={c.slug} /></div>
       </section>
 
       <section class="faixa preto">
-        <div class="cabeca"><h2>Expansão aqui</h2></div>
+        <div class="cabeca"><h2 data-entra="titulo">Expansão aqui</h2></div>
         {eventos.length > 0
           ? <div class="agenda-lista">{eventos.map((e) => <LinhaEvento evento={e} site={site} comAno={local(e.inicio).ano !== anoAtual} />)}</div>
           : <p class="vazio">Nenhum evento da Expansão marcado nesta congregação por enquanto.</p>}

@@ -1,0 +1,16 @@
+---
+import Icone from './Icone.astro';
+
+/** Pé das galerias que mostram uma foto por vez ou correm de lado: onde está, pausar, voltar e seguir. */
+interface Props { total: number; video?: boolean; conta?: boolean; pausa?: boolean }
+const { total, video = false, conta = false, pausa = false } = Astro.props;
+---
+<div class="galeria-pe" data-controles>
+  {conta && <p class="galeria-conta" aria-live="polite"><span class="so-leitor">{video ? 'Vídeo' : 'Foto'} </span><b data-conta>1</b> de {total}</p>}
+  <div class="galeria-trilho" aria-hidden="true"><i></i></div>
+  <div class="galeria-botoes">
+    {pausa && <button type="button" class="galeria-botao" data-pausa aria-label="Pausar"><Icone nome="pausar" class="e-pausar" /><Icone nome="tocar" class="e-tocar" /></button>}
+    <button type="button" class="galeria-botao" data-anda="-1" aria-label={video ? 'Vídeo anterior' : 'Foto anterior'}><Icone nome="seguir" class="volta" /></button>
+    <button type="button" class="galeria-botao" data-anda="1" aria-label={video ? 'Próximo vídeo' : 'Próxima foto'}><Icone nome="seguir" /></button>
+  </div>
+</div>

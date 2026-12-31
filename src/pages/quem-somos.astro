@@ -14,37 +14,37 @@ const versiculos = site.versiculos();
   <Entrada titulo={p.titulo} />
 
   <section class="inicio papel">
-    <div class="inicio-foto"><Foto midia={site.midia(c.midia_1)} tamanhos="(max-width: 900px) 100vw, 50vw" largura={1600} prioridade /></div>
+    <div class="inicio-foto" data-entra="foto" data-fundo><Foto midia={site.midia(c.midia_1)} tamanhos="(max-width: 900px) 100vw, 50vw" largura={1600} prioridade /></div>
     <div class="inicio-texto">
-      <h2>{c.chamada}</h2>
-      <div class="texto capitular" set:html={formatarTexto(c.texto, 'h3')} />
+      <h2 data-entra="titulo">{c.chamada}</h2>
+      <div class="texto capitular" data-entra="texto" set:html={formatarTexto(c.texto, 'h3')} />
     </div>
   </section>
 
-  <section class="faixa preto noite destaque"><p>{c.destaque}</p></section>
+  <section class="faixa preto noite destaque"><p data-entra="titulo">{c.destaque}</p></section>
 
   <section class="faixa branco pares">
     <div class="par">
-      <div><h2>{c.fazemos_titulo}</h2><div class="texto" set:html={formatarTexto(c.fazemos_texto, 'h3')} /></div>
-      <figure><Foto midia={site.midia(c.midia_2)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
+      <div><h2 data-entra="titulo">{c.fazemos_titulo}</h2><div class="texto" data-entra="texto" set:html={formatarTexto(c.fazemos_texto, 'h3')} /></div>
+      <figure data-entra="foto" data-fundo><Foto midia={site.midia(c.midia_2)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
     </div>
     <div class="par inverso">
       <div>
-        <h2>{c.encontra_titulo}</h2>
-        <div class="texto" set:html={formatarTexto(c.encontra_texto, 'h3')} />
-        <div class="acoes"><Siga href="/departamentos">Departamentos</Siga><Siga href="/eventos">Eventos</Siga><Siga href="/aprendizado">Estudos</Siga></div>
+        <h2 data-entra="titulo">{c.encontra_titulo}</h2>
+        <div class="texto" data-entra="texto" set:html={formatarTexto(c.encontra_texto, 'h3')} />
+        <div class="acoes" data-entra="texto"><Siga href="/departamentos">Departamentos</Siga><Siga href="/eventos">Eventos</Siga><Siga href="/aprendizado">Estudos</Siga></div>
       </div>
-      <figure><Foto midia={site.midia(c.midia_3)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
+      <figure data-entra="foto" data-fundo><Foto midia={site.midia(c.midia_3)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>
     </div>
   </section>
 
   {versiculos.length > 0 && (
     <section class="faixa papel biblia" id="palavra">
-      <h2>{c.versiculos_titulo}</h2>
-      <p class="miudo">Toque em um versículo para compartilhar com um amigo.</p>
+      <h2 data-entra="titulo">{c.versiculos_titulo}</h2>
+      <p class="miudo" data-entra="texto">Toque em um versículo para compartilhar com um amigo.</p>
       <div class="biblia-pagina">
         {versiculos.map((v) => (
-          <button type="button" class="versiculo" data-compartilhar={`“${textoPuro(v.texto)}” ${v.referencia}`}>
+          <button type="button" class="versiculo" data-entra="texto" data-compartilhar={`“${textoPuro(v.texto)}” ${v.referencia}`}>
             <b>{v.referencia}</b>{' '}<span class:list={{ 'de-jesus': v.palavras_de_jesus }} set:html={formatarVersiculo(v.texto)} />
           </button>
         ))}

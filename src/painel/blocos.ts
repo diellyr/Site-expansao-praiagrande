@@ -1,5 +1,6 @@
 import type { TipoBloco } from '../dominio/tipos';
 import type { Campo, Valores } from './formulario/tipos';
+import { FOTOS } from './movimento';
 
 const COR: Campo = { nome: 'cor', rotulo: 'Fundo', tipo: 'cor' };
 const TITULO: Campo = { nome: 'titulo', rotulo: 'Título', tipo: 'texto', max: 120 };
@@ -15,7 +16,7 @@ export const BLOCOS: Record<TipoBloco, { nome: string; explicacao: string; campo
     nome: 'Foto', explicacao: 'Uma foto grande, com ou sem legenda', padrao: { midia_id: null, legenda: '', largura: 'normal', cor: 'branco' },
     campos: [{ nome: 'midia_id', rotulo: 'Foto', tipo: 'imagem', obrigatorio: true }, { nome: 'legenda', rotulo: 'Legenda', tipo: 'texto', max: 200 }, { nome: 'largura', rotulo: 'Tamanho', tipo: 'escolha', opcoes: [['normal', 'Com margem'], ['cheia', 'De ponta a ponta']], largura: 'meia' }, COR],
   },
-  galeria: { nome: 'Galeria', explicacao: 'Várias fotos que abrem em tela cheia', padrao: { titulo: '', midias: [], cor: 'branco' }, campos: [TITULO, { nome: 'midias', rotulo: 'Fotos', tipo: 'imagens', obrigatorio: true }, COR] },
+  galeria: { nome: 'Galeria', explicacao: 'Várias fotos que abrem em tela cheia', padrao: { titulo: '', midias: [], modo: '', cor: 'branco' }, campos: [TITULO, { nome: 'midias', rotulo: 'Fotos', tipo: 'imagens', obrigatorio: true }, { nome: 'modo', rotulo: 'Jeito de mostrar', tipo: 'escolha', opcoes: [['', 'O mesmo da galeria do site'], ...FOTOS.map(([chave, nome]): [string, string] => [chave, nome])], largura: 'meia' }, COR] },
   video: {
     nome: 'Vídeo', explicacao: 'Um vídeo do YouTube', padrao: { youtube: '', titulo: '', texto: '', midia_id: null, vertical: false, cor: 'preto' },
     campos: [{ nome: 'youtube', rotulo: 'Endereço no YouTube', tipo: 'youtube', obrigatorio: true }, TITULO, { nome: 'texto', rotulo: 'Texto ao lado', tipo: 'rico', linhas: 3 }, { nome: 'midia_id', rotulo: 'Capa', tipo: 'imagem', ajuda: 'Sem capa, entra a imagem do próprio YouTube.' }, { nome: 'vertical', rotulo: 'Vídeo em pé, gravado no celular', tipo: 'sim_nao' }, COR],

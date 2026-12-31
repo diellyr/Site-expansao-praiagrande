@@ -1,75 +1,225 @@
 ---
 import Icone from './Icone.astro';
+
+/** Foto ampliada: cresce do lugar dela na página, passa de uma para outra do jeito escolhido no painel e volta para o lugar ao fechar. */
 ---
-<dialog class="visor preto" data-visor aria-label="Foto ampliada">
-  <div class="visor-topo"><p data-visor-legenda></p><span data-visor-conta></span><button class="contorno" type="button" data-visor-fechar>Fechar<Icone nome="fechar" /></button></div>
-  <img alt="" data-visor-img />
-  <button class="visor-anda contorno redondo antes" type="button" data-visor-anda="-1" aria-label="Foto anterior"><Icone nome="seguir" class="volta" /></button>
-  <button class="visor-anda contorno redondo depois" type="button" data-visor-anda="1" aria-label="Próxima foto"><Icone nome="seguir" /></button>
+<dialog class="visor janela preto" data-visor aria-label="Foto ampliada">
+  <div class="janela-fundo"></div>
+  <div class="visor-topo janela-peca"><p data-visor-legenda aria-live="polite"></p><span data-visor-conta></span><button class="contorno" type="button" data-visor-fechar>Fechar<Icone nome="fechar" /></button></div>
+  <div class="visor-palco" data-visor-palco></div>
+  <button class="visor-anda contorno redondo antes janela-peca" type="button" data-visor-anda="-1" aria-label="Foto anterior"><Icone nome="seguir" class="volta" /></button>
+  <button class="visor-anda contorno redondo depois janela-peca" type="button" data-visor-anda="1" aria-label="Próxima foto"><Icone nome="seguir" /></button>
 </dialog>
 
 <style is:global>
-  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: var(--preto); }
   .visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .visor-topo { display: flex; align-items: center; gap: 1.5rem; padding: 0 var(--margem); min-height: 4rem; }
+  .visor-topo { position: relative; z-index: 4; display: flex; align-items: center; gap: 1.5rem; padding: 0 var(--margem); min-height: 4rem; }
   .visor-topo p { flex: 1; min-width: 0; line-height: 1.35; }
   .visor-topo span { color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .visor img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
+  .visor-palco { position: relative; container-type: size; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; }
+  .visor-palco[data-solto] { transition: transform 0.4s var(--suave); }
+  /* Com a foto aumentada nos dedos, ou já voltando para a página, o navegador cuida do arrasto */
+  .visor:is([data-aumentada], :not([data-aberta])) .visor-palco { touch-action: auto; }
+  .visor .lamina { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity; }
+  .visor .lamina[data-longe] { display: none; }
+  .visor .lamina img { width: min(100cqw, 100cqh * var(--r)); height: auto; aspect-ratio: var(--r); background: var(--cor, #1a1a18) center / 100% 100% no-repeat; -webkit-user-drag: none; }
+  @media (min-width: 700px) { .visor .lamina img { border-radius: calc(0.5 * var(--raio)); } .visor-palco { margin-bottom: 1rem; } }
   /* No celular a legenda desce para uma linha só dela */
   @media (max-width: 700px) {
     .visor-topo { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.75rem; }
     .visor-topo span { margin-right: auto; }
-    .visor-topo p { order: 1; flex: 1 0 100%; }
+    .visor-topo p { order: 1; flex: 1 0 100%; min-height: 2.7em; }
   }
-  .visor-anda { position: absolute; top: calc(50% + 0.5rem); background: rgb(12 12 11 / 0.6); }
+  .visor-anda { position: absolute; z-index: 4; top: calc(50% + 0.5rem); background: rgb(12 12 11 / 0.6); }
   .visor[data-unica] .visor-anda { display: none; }
   .visor-anda.antes { left: max(0.75rem, calc(var(--margem) / 4)); }
   .visor-anda.depois { right: max(0.75rem, calc(var(--margem) / 4)); }
 </style>
 
 <script>
-  import { aoAbrirPagina } from '../scripts/pagina';
+  import { aoAbrirPagina, forca, trocaEscolhida } from '../scripts/pagina';
+  import { comODedo, Palco } from '../scripts/palco';
+  import { deixarPassar, noRecorte, Voo } from '../scripts/voo';
 
   aoAbrirPagina(() => {
     const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
     if (!visor || !document.querySelector('[data-foto]')) return;
-    const img = visor.querySelector<HTMLImageElement>('[data-visor-img]')!;
+    const quadro = visor.querySelector<HTMLElement>('[data-visor-palco]')!;
     const legenda = visor.querySelector('[data-visor-legenda]')!;
     const conta = visor.querySelector('[data-visor-conta]')!;
-    const { signal, abort } = (() => { const c = new AbortController(); return { signal: c.signal, abort: () => c.abort() }; })();
+    const pagina = new AbortController();
+    const { signal } = pagina;
+    const f = forca();
+    const rigidez = f === 'marcante' ? 10.5 : 15;
     let lista: HTMLElement[] = [];
-    let atual = 0;
-    const mostrar = (n: number) => {
-      atual = (n + lista.length) % lista.length;
-      const b = lista[atual];
-      img.src = b.dataset.foto!;
-      img.alt = b.dataset.legenda ?? '';
+    let fotos: HTMLImageElement[] = [];
+    let palco: Palco | undefined;
+    let voo: Voo | undefined;
+    let inicial = 0;
+    let saindo = false;
+    let desta = new AbortController();
+
+    const miniatura = (i: number) => lista[i]?.querySelector('img') ?? undefined;
+    const podeVoar = (img?: HTMLImageElement): img is HTMLImageElement => f !== 'parado' && Boolean(img?.complete && img.naturalWidth);
+
+    const aoMudar = (i: number) => {
+      const b = lista[i];
       legenda.textContent = b.dataset.legenda ?? '';
-      conta.textContent = lista.length > 1 ? `${atual + 1} de ${lista.length}` : '';
-      if (lista.length > 1) new Image().src = lista[(atual + 1) % lista.length].dataset.foto!;
+      conta.textContent = lista.length > 1 ? `${i + 1} de ${lista.length}` : '';
     };
+
+    const montar = () => {
+      const laminas = lista.map((b) => {
+        const div = document.createElement('div');
+        div.className = 'lamina';
+        const img = new Image();
+        const pequena = b.querySelector('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = b.dataset.legenda ?? '';
+        img.style.setProperty('--r', b.dataset.r ?? '1.5');
+        // A miniatura, que já está no aparelho, fica por baixo até a foto grande chegar
+        if (pequena?.complete && pequena.currentSrc) img.style.backgroundImage = `url("${pequena.currentSrc}")`;
+        img.src = b.dataset.foto!;
+        div.dataset.longe = '';
+        div.append(img);
+        return div;
+      });
+      fotos = laminas.map((l) => l.firstElementChild as HTMLImageElement);
+      quadro.replaceChildren(...laminas);
+      palco = new Palco(quadro, laminas, { troca: trocaEscolhida(), aoMudar, rigidez: 8.5, largura: (i) => Math.min(quadro.clientWidth, quadro.clientHeight * Number(lista[i].dataset.r ?? 1.5)) });
+    };
+
+    const abrir = (b: HTMLElement) => {
+      desta.abort();
+      desta = new AbortController();
+      lista = [...b.closest('[data-album]')!.querySelectorAll<HTMLElement>('[data-foto]')];
+      inicial = lista.indexOf(b);
+      saindo = false;
+      visor.toggleAttribute('data-unica', lista.length < 2);
+      visor.showModal();
+      montar();
+      palco!.ir(inicial, true);
+      aoMudar(inicial);
+      const regua = new ResizeObserver(() => palco?.medir());
+      regua.observe(quadro);
+      desta.signal.addEventListener('abort', () => regua.disconnect());
+      if (lista.length > 1 || f !== 'parado') comODedo(palco!, quadro, desta.signal, { pode, vertical: puxar });
+      const img = miniatura(inicial);
+      if (podeVoar(img)) voar(img, inicial, 0, 1); else visor.dataset.aberta = '';
+    };
+
+    // Ninguém espera a foto terminar de crescer: quem já quer a próxima, ou já arrasta, é atendido na hora
+    const pode = () => {
+      if (saindo || aumentada()) return false;
+      if (voo?.quase) voo.chegar();
+      return !voo;
+    };
+    const passar = (passo: number) => {
+      if (saindo || lista.length < 2) return;
+      voo?.chegar();
+      palco!.andar(passo);
+    };
+
+    /** Leva a foto `i` entre o lugar dela na página (0) e o da tela cheia (1). */
+    const voar = (img: HTMLImageElement, i: number, de: 0 | 1, ate: 0 | 1, aoChegar?: () => void) => {
+      const grande = fotos[i];
+      const raio = parseFloat(getComputedStyle(grande).borderTopLeftRadius) || 0;
+      const lugar = () => { const r = grande.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, janela: [r.left, r.top, r.right, r.bottom, raio] as const }; };
+      voo = new Voo(visor, img, noRecorte(img, lista[i]), lugar, de, rigidez);
+      quadro.classList.add('escondida-no-voo');
+      visor.dataset.voando = '';
+      img.style.visibility = 'hidden';
+      // Lê a posição para o navegador perceber que o fundo começa transparente
+      void visor.offsetWidth;
+      visor.toggleAttribute('data-aberta', ate === 1);
+      voo.ir(ate, () => {
+        delete visor.dataset.voando;
+        img.style.visibility = '';
+        voo?.sumir();
+        voo = undefined;
+        aoChegar?.();
+      });
+    };
+
+    /** Deixa à vista, na página, a foto que está sendo vista aqui. */
+    const trazer = async (i: number) => {
+      const b = lista[i];
+      lista.forEach((x) => { x.dataset.entrou ??= 'antes'; });
+      b.closest('[data-itens]')?.dispatchEvent(new CustomEvent('trazer', { detail: i }));
+      const r = b.getBoundingClientRect();
+      const topo = document.querySelector('.topo')?.getBoundingClientRect().bottom ?? 0;
+      if (r.top < topo || r.bottom > innerHeight) scrollTo({ top: scrollY + r.top - topo - Math.max(12, (innerHeight - topo - r.height) / 2), behavior: 'instant' });
+      await new Promise(requestAnimationFrame);
+    };
+
+    const fechar = async () => {
+      if (saindo || !visor.open) return;
+      saindo = true;
+      const i = palco!.atual;
+      const sair = () => { visor.close(); arrumar(); lista[i]?.focus({ preventScroll: true }); };
+      // Mudou de ideia com a foto ainda crescendo: ela volta de onde está
+      if (voo) { delete visor.dataset.aberta; voo.ir(0, sair); return; }
+      if (i !== inicial) await trazer(i);
+      const img = miniatura(i);
+      if (podeVoar(img)) voar(img, i, 1, 0, sair); else sair();
+    };
+
+    // Puxar a foto para baixo (ou para cima) também fecha
+    const puxar = {
+      mover: (dx: number, dy: number) => {
+        const quanto = Math.min(1, Math.abs(dy) / (innerHeight * 0.6));
+        delete quadro.dataset.solto;
+        visor.dataset.puxada = '';
+        visor.style.setProperty('--puxada', (quanto * 0.9).toFixed(3));
+        quadro.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${(1 - 0.28 * quanto).toFixed(4)})`;
+      },
+      soltar: (dy: number, v: number) => {
+        delete visor.dataset.puxada;
+        const vai = Math.abs(dy) > 110 || (Math.abs(v) > 0.45 && Math.abs(dy) > 24 && Math.sign(v) === Math.sign(dy));
+        if (vai) { fechar(); return; }
+        visor.style.removeProperty('--puxada');
+        quadro.dataset.solto = '';
+        quadro.style.transform = '';
+      },
+    };
+
+    const aumentada = () => (window.visualViewport?.scale ?? 1) > 1.01;
+    window.visualViewport?.addEventListener('resize', () => visor.toggleAttribute('data-aumentada', aumentada()), { signal });
+
+    /** Deixa tudo pronto para a próxima foto. Não espera o aviso `close`: ele só chega no quadro seguinte, quando outra já pode estar abrindo. */
+    const arrumar = () => {
+      desta.abort();
+      voo?.sumir();
+      voo = undefined;
+      palco?.desfazer();
+      lista.forEach((b) => { const img = b.querySelector('img'); if (img) img.style.visibility = ''; });
+      for (const nome of ['aberta', 'voando', 'puxada'] as const) delete visor.dataset[nome];
+      visor.style.removeProperty('--puxada');
+      quadro.style.transform = '';
+      delete quadro.dataset.solto;
+      quadro.replaceChildren();
+      fotos = [];
+    };
+    visor.addEventListener('close', () => { if (!visor.open) arrumar(); }, { signal });
+    visor.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); }, { signal });
+
     document.addEventListener('click', (e) => {
       const b = (e.target as Element).closest<HTMLElement>('[data-album] [data-foto]');
-      if (!b) return;
-      lista = [...b.closest('[data-album]')!.querySelectorAll<HTMLElement>('[data-foto]')];
-      visor.toggleAttribute('data-unica', lista.length < 2);
-      mostrar(lista.indexOf(b));
-      visor.showModal();
+      if (b && !visor.open) abrir(b);
     }, { signal });
     visor.addEventListener('click', (e) => {
       const alvo = e.target as Element;
       const anda = alvo.closest<HTMLElement>('[data-visor-anda]');
-      if (anda) mostrar(atual + Number(anda.dataset.visorAnda));
-      else if (alvo.closest('[data-visor-fechar]')) visor.close();
+      if (saindo) { if (voo) { voo.chegar(); deixarPassar(e); } }
+      else if (anda) passar(Number(anda.dataset.visorAnda));
+      // Fora da foto também fecha. Num toque duplo, o segundo chega com a foto ainda crescendo e não conta.
+      else if (alvo.closest('[data-visor-fechar]') || (!voo && alvo.closest('[data-visor-palco]') && !alvo.closest('img'))) fechar();
     }, { signal });
     visor.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') mostrar(atual + 1);
-      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (passo) passar(passo);
     }, { signal });
-    let x0 = 0;
-    img.addEventListener('pointerdown', (e) => { x0 = e.clientX; }, { signal });
-    img.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 45) mostrar(atual + (dx < 0 ? 1 : -1)); }, { signal });
-    img.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
-    return abort;
+    return () => { desta.abort(); pagina.abort(); if (visor.open) visor.close(); };
   });
 </script>

@@ -1,41 +1,85 @@
 ---
+import '../estilos/galeria.css';
 import type { Midia } from '../dominio/tipos';
-import { repartirEmLinhas } from '../dominio/linhas';
+import { editorial, emDestaque, linhaNoCelular, mosaico, QUADRO, type Casa } from '../dominio/galeria';
 import { urlMidia } from '../dominio/midia';
+import type { ModoDeFotos, Mostra } from '../dominio/movimento';
+import Controles from './Controles.astro';
 import Foto from './Foto.astro';
+import Icone from './Icone.astro';
 
-/** Linhas justificadas: cada foto aparece inteira, e toda linha fecha a largura da página. */
-interface Props { fotos: { midia: Midia; legenda?: string }[] }
-const { fotos } = Astro.props;
+/**
+ * As fotos de um álbum, no jeito escolhido no painel (Fotos e transições). O servidor entrega cada foto já no lugar certo;
+ * scripts/galeria.ts acrescenta o movimento: a foto que se alarga, a faixa que corre e a passagem de uma para outra.
+ */
+interface Props { fotos: { midia: Midia; legenda?: string }[]; mostra: Mostra<ModoDeFotos>; sozinho?: boolean }
+const { fotos, mostra, sozinho = false } = Astro.props;
+const { modo, linha } = mostra;
 const proporcoes = fotos.map(({ midia: m }) => (m.w && m.h ? m.w / m.h : 1.5));
-/** Soma das proporções por linha em cada tamanho de tela: celular, tablet, computador e tela larga. */
-const telas = [1.7, 3, 3.9, 5].map((alvo) => repartirEmLinhas(proporcoes, alvo));
-const estilo = (i: number) => `--r:${proporcoes[i].toFixed(4)};${telas.map((t, k) => `--p${k + 1}:${t[i].parte.toFixed(5)};--v${k + 1}:${t[i].vaos}`).join(';')}`;
-const tamanhos = (i: number) => {
-  const [a, b, c, d] = telas.map((t) => `${Math.ceil(t[i].parte * 100)}vw`);
-  return `(max-width: 699px) ${a}, (max-width: 1099px) ${b}, (max-width: 1699px) ${c}, ${d}`;
+const media = proporcoes.reduce((a, b) => a + b, 0) / (proporcoes.length || 1);
+
+const umPorVez = modo === 'carrossel' || modo === 'destaque';
+const casas: Casa[][] | undefined = modo === 'mosaico' ? mosaico(proporcoes, linha) : modo === 'linhas' ? emDestaque(proporcoes, linha) : undefined;
+const revista = modo === 'editorial' ? editorial(proporcoes) : undefined;
+const quadro = QUADRO[modo];
+const porTela = [linhaNoCelular(mostra), Math.min(linha, 3), linha];
+
+const n = (x: number) => String(Math.round(x * 1e5) / 1e5);
+const estilo = (i: number): string => {
+  if (casas) return `--r:${n(casas[0][i].r)};${casas.map((t, k) => `--p${k + 1}:${n(t[i].parte)};--v${k + 1}:${t[i].vaos}${modo === 'linhas' ? `;--r${k + 1}:${n(t[i].r)}` : ''}`).join(';')}`;
+  if (revista) {
+    const { colunas, linhas, inicio } = revista.larga[i];
+    const cheia = revista.estreita[i].colunas === 2;
+    return `--c:${colunas};--l:${linhas};${inicio ? `--i:${inicio};` : ''}--cm:${cheia ? 2 : 1};--r:${n(cheia ? Math.max(proporcoes[i], 0.9) : 0.72)}`;
+  }
+  // Uma por vez, no celular: a foto deitada perde um pouco dos lados para não ficar pequena. Ampliada, aparece inteira.
+  return quadro ? '' : `--r:${n(proporcoes[i])}${umPorVez ? `;--rm:${n(Math.min(1, Math.max(0.72, proporcoes[i])))}` : ''}`;
 };
+
+/** Largura para o navegador escolher o arquivo. Num quadro mais em pé que a foto, só uma parte dela aparece, e a imagem precisa sobrar. */
+const vw = (parte: number, r: number, forma: number) => `${Math.min(100, Math.ceil(parte * 100 * Math.max(1, r / forma)))}vw`;
+const tamanhos = (i: number): string => {
+  const r = proporcoes[i];
+  const cortes = (a: string, b: string, c: string, d = c) => `(max-width: 699px) ${a}, (max-width: 1099px) ${b}, (max-width: 1699px) ${c}, ${d}`;
+  // A foto apontada se alarga: pede um pouco mais do que ocupa parada
+  if (casas) return cortes(...(casas.map((t) => vw(t[i].parte * (modo === 'linhas' ? 1.6 : 1.2), r, t[i].r * (modo === 'linhas' ? 1.6 : 1.2))) as [string, string, string, string]));
+  if (revista) {
+    const { colunas, linhas } = revista.larga[i];
+    const larga = vw(colunas / 12, r, colunas / linhas / 2.28);
+    return cortes(vw(revista.estreita[i].colunas / 2, r, revista.estreita[i].colunas === 2 ? r : 0.72), larga, larga);
+  }
+  if (quadro) return cortes(...(porTela.map((k) => vw(1 / k, r, quadro)) as [string, string, string]));
+  if (modo === 'faixa') return cortes(vw(0.78, r, 0.8), vw(r / (Math.min(linha, 3) * media), r, r), vw(r / (linha * media), r, r));
+  return '(max-width: 699px) 130vw, 90vw';
+};
+const quantas = [`--n1:${porTela[0]}`, `--n2:${porTela[1]}`, `--n3:${porTela[2]}`, quadro && `--quadro:${n(quadro)}`, modo === 'faixa' && `--media:${n(media)}`].filter(Boolean).join(';');
+const entra = umPorVez ? 'foto' : modo === 'faixa' ? 'fila' : undefined;
 ---
-<div class="fotos" data-album>
-  {fotos.map(({ midia: m, legenda }, i) => {
-    const texto = legenda || m.alt;
-    return (
-      <button type="button" style={estilo(i)} data-foto={urlMidia(m, 1600)} data-legenda={texto} aria-label={texto ? `Ampliar: ${texto}` : 'Ampliar a foto'}>
-        <Foto midia={m} tamanhos={tamanhos(i)} largura={960} />
-      </button>
-    );
-  })}
+<div class="galeria" data-modo={modo} data-galeria style={quantas} data-sozinho={umPorVez && sozinho && fotos.length > 1 ? '' : undefined}>
+  <div class:list={['fotos', { palco: umPorVez }]} data-album data-itens data-entra={entra}>
+    {fotos.map(({ midia: m, legenda }, i) => {
+      const texto = legenda || m.alt;
+      const Caixa = umPorVez ? 'div' : Fragment;
+      return (
+        <Caixa {...(umPorVez ? { class: 'lamina', 'data-item': '' } : {})}>
+          <button type="button" style={estilo(i)} data-item={umPorVez ? undefined : ''} data-entra={entra ? undefined : 'foto'} data-foto={urlMidia(m, 1600)} data-r={n(proporcoes[i])} data-legenda={texto} aria-label={texto ? `Ampliar: ${texto}` : 'Ampliar a foto'}>
+            <Foto midia={m} tamanhos={tamanhos(i)} largura={960} />
+          </button>
+        </Caixa>
+      );
+    })}
+    <span class="ampliar" data-ampliar aria-hidden="true"><Icone nome="ampliar" /></span>
+  </div>
+  {(umPorVez || modo === 'faixa') && fotos.length > 1 && <Controles total={fotos.length} conta={umPorVez} pausa={umPorVez && sozinho} />}
+  {modo === 'destaque' && fotos.length > 1 && (
+    <div class="miniaturas" data-miniaturas>
+      {fotos.map(({ midia: m, legenda }, i) => (
+        <button type="button" style={`--r:${n(proporcoes[i])}`} data-ir={i} aria-current={i === 0 ? 'true' : undefined} aria-label={`Mostrar: ${legenda || m.alt || `foto ${i + 1}`}`}><Foto midia={m} tamanhos="9rem" largura={320} alt="" /></button>
+      ))}
+    </div>
+  )}
 </div>
 
-<style is:global>
-  .fotos { --vao: 0.5rem; display: flex; flex-wrap: wrap; gap: var(--vao); margin: 0 calc(-0.5 * var(--margem)); }
-  /* O desconto mínimo evita que um arredondamento jogue a última foto para a linha de baixo */
-  .fotos button { --parte: var(--p1); --vaos: var(--v1); flex: none; width: calc((100% - var(--vaos) * var(--vao)) * var(--parte) - 0.05px); aspect-ratio: var(--r); overflow: hidden; border-radius: calc(0.6 * var(--raio)); }
-  @media (min-width: 700px) { .fotos button { --parte: var(--p2); --vaos: var(--v2); } }
-  @media (min-width: 1100px) { .fotos button { --parte: var(--p3); --vaos: var(--v3); } }
-  @media (min-width: 1700px) { .fotos button { --parte: var(--p4); --vaos: var(--v4); } }
-  .fotos img { transition: transform 0.8s var(--suave); }
-  @media (hover: hover) { .fotos button:hover img { transform: scale(1.025); } }
-  /* No celular as fotos são menores: para o mesmo movimento aparecer, elas aproximam mais */
-  .fotos button:is([data-toque], [data-aceso]) img { transform: scale(1.06); }
-</style>
+<script>
+  import '../scripts/galeria';
+</script>

@@ -28,6 +28,7 @@ export const MODULOS: Modulo[] = [
   { chave: 'aniversariantes', nome: 'Aniversariantes', secao: 'Site', ver: 'Consulta a lista', editar: 'Inclui, muda e exclui nomes e datas' },
   { chave: 'galeria', nome: 'Galeria', secao: 'Site', ver: 'Consulta os álbuns', editar: 'Cria álbuns e envia fotos' },
   { chave: 'videos', nome: 'Vídeos', secao: 'Site', ver: 'Consulta os vídeos', editar: 'Adiciona e muda vídeos' },
+  { chave: 'transicoes', nome: 'Fotos e transições', secao: 'Site', soAdmin: true },
   { chave: 'versiculos', nome: 'Versículos', secao: 'Site', ver: 'Consulta os versículos', editar: 'Escolhe os versículos do dia' },
   { chave: 'aprendizado', nome: 'Aprendizado', secao: 'Site', ver: 'Consulta os estudos', editar: 'Cria estudos, quizzes e perguntas' },
   { chave: 'avisos', nome: 'Avisos', secao: 'Mocidade', ver: 'Recebe os avisos', editar: 'Escreve avisos para o site e para a mocidade' },

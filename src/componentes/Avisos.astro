@@ -9,10 +9,10 @@ const avisos = site.avisos().slice(0, 4);
 ---
 {avisos.length > 0 && (
   <section class="faixa branco avisos" id="avisos" data-secao="avisos">
-    <h2>{avisos.length > 1 ? 'Avisos' : 'Aviso'}</h2>
+    <h2 data-entra="titulo">{avisos.length > 1 ? 'Avisos' : 'Aviso'}</h2>
     <ul>
       {avisos.map((a) => (
-        <li>
+        <li data-entra="lista">
           <h3>{a.titulo}</h3>
           <div class="texto" set:html={formatarTexto(a.texto, 'h4')} />
         </li>

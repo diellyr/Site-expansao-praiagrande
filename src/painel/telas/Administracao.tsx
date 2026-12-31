@@ -8,6 +8,7 @@ import { alterar, contas, desfazer, excluir, listar, mudou, obter, rpc, usarDado
 import { Campos } from '../formulario/Campos';
 import { validar, type Campo, type Escolha, type Grupo, type Valores } from '../formulario/tipos';
 import { Miniatura } from '../midias';
+import { porEscrito } from '../movimento';
 import { Elo, irPara } from '../rota';
 import { avisar, avisarErro, Botao, Busca, Cabecalho, Carregando, combina, confirmar, copiar, Dialogo, Falha, Filtros, Marca, Vazio } from '../ui';
 import { BarraDeSalvar, Grupos } from './Edicao';
@@ -373,7 +374,7 @@ const ACAO: Record<string, string> = { criou: 'criou', alterou: 'mudou', excluiu
 const FORA = new Set(['id', 'criado_em', 'atualizado_em', 'ordem', 'bytes']);
 const PASSO = 150;
 
-/** Nome dos departamentos pelo id, que é também o id da função de cada um. */
+/** Nome dos departamentos e dos álbuns pelo id. O do departamento é também o id da função dele. */
 type Nomes = Map<unknown, string>;
 
 function valorLegivel(v: unknown, nomes: Nomes): string {
@@ -393,10 +394,17 @@ function mudancas(antes: Valores | null, depois: Valores | null, nomes: Nomes, p
   return Object.keys(depois ?? {}).filter((k) => !FORA.has(k)).flatMap((k) => {
     const [a, d] = [antes?.[k], depois![k]];
     if (JSON.stringify(a) === JSON.stringify(d)) return [];
+    if (k === 'movimento') {
+      const [de, para] = [porEscrito(a, nomes), porEscrito(d, nomes)];
+      return [...new Set([...Object.keys(de), ...Object.keys(para)])].filter((c) => de[c] !== para[c]).map((c) => ({ campo: c, de: de[c] ?? 'igual aos outros', para: para[c] ?? 'igual aos outros' }));
+    }
     if (a && d && typeof a === 'object' && typeof d === 'object' && !Array.isArray(a) && !Array.isArray(d)) return mudancas(a, d, nomes, `${prefixo}`);
     return [{ campo: prefixo + nomeDoCampo(k), de: valorLegivel(a, nomes), para: valorLegivel(d, nomes) }];
   });
 }
+
+/** Fotos e transições grava na mesma linha das Configurações. Pelo que mudou dá para dizer em qual das telas foi. */
+const soMovimento = (i: Linha) => i.tabela === 'configuracoes' && Object.keys(i.depois?.dados ?? {}).every((k) => (k === 'movimento') !== (JSON.stringify(i.antes?.dados?.[k]) === JSON.stringify(i.depois!.dados[k])));
 
 const LIGADAS = ['album_fotos', 'quiz_perguntas', 'departamento_equipe', 'escala_itens', 'permissoes'];
 const oNivel = (v: Valores | null) => v && 'nivel' in v ? { ...v, nivel: NIVEIS[v.nivel as Nivel][1] } : v;
@@ -407,6 +415,7 @@ function Lote({ itens, nomes, desfazer }: { itens: Linha[]; nomes: Nomes; desfaz
   const proprios = itens.filter((i) => !LIGADAS.includes(i.tabela));
   const principal = proprios.find((i) => i.acao === 'excluiu') ?? proprios[0] ?? itens[0];
   const resumo = (i: Linha) => {
+    if (soMovimento(i)) return moduloDe('transicoes')!.nome;
     if (i.tabela !== 'permissoes') return i.resumo;
     const [papel, modulo] = i.registro_id.split(':');
     return `${nomes.get(papel) ?? 'Função excluída'}: ${moduloDe(modulo)?.nome ?? modulo}`;
@@ -435,7 +444,8 @@ export function Historico() {
   const [tabela, setTabela] = useState('');
   const { dados, erro, recarregar } = usarDados(`auditoria:${tabela}:${limite}`, () => listar('auditoria', { filtro: tabela ? (q) => q.eq('tabela', tabela) : undefined, ordem: [['id', false]], limite }));
   const departamentos = usarTabela('departamentos');
-  const nomes = useMemo<Nomes>(() => new Map([...Object.entries(FUNCOES_FIXAS), ...(dados ?? []).filter((i) => i.tabela === 'departamentos' && i.antes?.nome).map((i) => [i.registro_id, i.antes.nome]), ...(departamentos ?? []).map((d) => [d.id, d.nome])] as [string, string][]), [dados, departamentos]);
+  const albuns = usarTabela('albuns');
+  const nomes = useMemo<Nomes>(() => new Map([...Object.entries(FUNCOES_FIXAS), ...(dados ?? []).filter((i) => i.tabela === 'departamentos' && i.antes?.nome).map((i) => [i.registro_id, i.antes.nome]), ...(departamentos ?? []).map((d) => [d.id, d.nome]), ...(albuns ?? []).map((a) => [a.id, a.titulo])] as [string, string][]), [dados, departamentos, albuns]);
   const lotes = useMemo(() => {
     const m = new Map<number, Linha[]>();
     for (const i of dados ?? []) m.set(i.lote, [...(m.get(i.lote) ?? []), i]);

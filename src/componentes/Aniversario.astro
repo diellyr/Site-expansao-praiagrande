@@ -17,7 +17,7 @@ const varios = (a?.pessoas.length ?? 0) > 1;
 const rotulo = hoje ? (varios ? 'Aniversariantes do dia' : 'Aniversariante do dia') : varios ? 'Próximos aniversários' : 'Próximo aniversário';
 ---
 {a && (
-  <section class:list={['aniversario', hoje ? 'ouro festa' : 'preto noite', { varios }]} aria-labelledby="aniversario-titulo" data-secao="aniversario" data-nosnippet>
+  <section class:list={['aniversario', hoje ? 'ouro festa' : 'preto noite', { varios }]} aria-labelledby="aniversario-titulo" data-secao="aniversario" data-nosnippet data-entra="texto">
     <time class="aniversario-data" datetime={a.data}>
       <span class="so-leitor">{dia} de {MESES[mes - 1]}</span>
       <b aria-hidden="true">{dia}</b>

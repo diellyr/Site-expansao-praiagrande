@@ -33,7 +33,7 @@ const endereco = (m: number) => `/aniversariantes?mes=${m}`;
     {pessoas.length ? (
       <ul class="nomes">
         {pessoas.map((p) => (
-          <li class:list={{ hoje: p.hoje }}>
+          <li class:list={{ hoje: p.hoje }} data-entra="lista">
             <time datetime={p.data}><b>{String(p.dia).padStart(2, '0')}</b><span>{MESES_CURTOS[mes - 1]}</span></time>
             <div class:list={{ festejado: p.hoje }}>
               {p.hoje && <Bexigas />}

@@ -5,10 +5,10 @@ interface Props { nome: string; detalhe?: string; foto?: Midia; tamanhos?: strin
 const { nome, detalhe, foto, tamanhos = '(max-width: 600px) 45vw, 220px', largura = 480, nivel: Titulo = 'h3' } = Astro.props;
 ---
 <figure class="retrato">
-  <div class="retrato-foto">
+  <div class="retrato-foto" data-entra="foto">
     {foto ? <Foto midia={foto} tamanhos={tamanhos} largura={largura} alt={nome ? `Foto de ${nome}` : foto.alt} /> : <span aria-hidden="true">{nome.charAt(0)}</span>}
   </div>
-  <figcaption>{nome && <Titulo>{nome}</Titulo>}{detalhe && <p>{detalhe}</p>}</figcaption>
+  <figcaption data-entra="texto" data-junto>{nome && <Titulo>{nome}</Titulo>}{detalhe && <p>{detalhe}</p>}</figcaption>
 </figure>
 
 <style is:global>

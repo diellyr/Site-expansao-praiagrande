@@ -14,7 +14,7 @@ const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em an√
 <Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={c.texto} />
   <section class="enviar ouro">
-    <h2>{c.chamada}</h2>
+    <h2 data-entra="titulo">{c.chamada}</h2>
     <form method="post" class="formulario" data-envio="ideia">
       <div class="dupla">
         <div class="campo"><label for="i-nome">Nome</label><input id="i-nome" name="nome" required maxlength="80" autocomplete="name" /></div>
@@ -26,7 +26,7 @@ const SITUACAO: Record<string, string> = { nova: 'Recebida', em_analise: 'Em an√
     </form>
   </section>
   <section class="faixa branco">
-    <div class="cabeca"><h2>Ideias em andamento</h2></div>
+    <div class="cabeca"><h2 data-entra="titulo">Ideias em andamento</h2></div>
     {ideias.length ? (
       <ul class="lista">
         {ideias.map((i) => (

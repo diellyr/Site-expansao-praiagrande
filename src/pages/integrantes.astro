@@ -35,7 +35,7 @@ const marcas = (i: Integrante) => [lideres.has(i.id) && 'lideres', ...departamen
     <ul class="mosaico" data-mosaico>
       {letras.map((l) => (
         <Fragment>
-          <li class="letra" id={`letra-${l}`} data-letra={l}><h2 aria-label={`Letra ${l}`}>{l}</h2></li>
+          <li class="letra" id={`letra-${l}`} data-letra={l}><h2 data-entra="foto" aria-label={`Letra ${l}`}>{l}</h2></li>
           {grupos.get(l)!.map((i) => <li id={i.slug} class="pessoa" data-deps={marcas(i)} data-da-letra={l}><Retrato nome={i.nome} detalhe={detalhe(i)} foto={site.midia(i.foto_id)} /></li>)}
         </Fragment>
       ))}

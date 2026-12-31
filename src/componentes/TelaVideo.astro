@@ -1,45 +1,122 @@
 ---
 import Icone from './Icone.astro';
+
+/** O vídeo em tela cheia: a capa cresce do lugar dela até o quadro, o vídeo começa ali e, ao fechar, ela volta para a página. */
 ---
-<dialog class="tela-video" aria-label="Vídeo" data-tela-video>
-  <div class="tela-topo"><p data-nome></p><button class="contorno" type="button" data-fechar-video>Fechar<Icone nome="fechar" /></button></div>
-  <div class="tela-quadro"></div>
+<dialog class="tela-video janela" aria-label="Vídeo" data-tela-video>
+  <div class="janela-fundo"></div>
+  <div class="tela-topo janela-peca"><p data-nome></p><button class="contorno" type="button" data-fechar-video>Fechar<Icone nome="fechar" /></button></div>
+  <div class="tela-quadro"><div class="tela-moldura" data-moldura></div></div>
 </dialog>
 
 <style is:global>
-  .tela-video { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--margem) 1.5rem; border: 0; background: rgb(12 12 11 / 0.98); color: #fff; }
+  .tela-video { padding: 0 var(--margem) 1.5rem; color: #fff; }
   .tela-video[open] { display: grid; grid-template-rows: auto 1fr; }
-  .tela-video::backdrop { background: transparent; }
-  .tela-topo { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: var(--topo-alto); font-weight: 640; letter-spacing: -0.025em; }
+  .tela-topo { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: var(--topo-alto); font-weight: 640; letter-spacing: -0.025em; }
   .tela-video :focus-visible { outline-color: var(--ouro); }
-  .tela-quadro { container-type: size; display: grid; place-items: center; }
-  .tela-quadro iframe { border: 0; width: min(100cqw, 177.7cqh); aspect-ratio: 16 / 9; border-radius: var(--raio); background: #000; }
-  .tela-video.em-pe iframe { width: min(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
+  .tela-quadro { position: relative; container-type: size; display: grid; place-items: center; }
+  .tela-moldura { position: relative; width: min(100cqw, 177.7cqh); aspect-ratio: 16 / 9; border-radius: var(--raio); background: #000; overflow: hidden; }
+  .tela-video.em-pe .tela-moldura { width: min(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
+  .tela-moldura > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* A capa fica por cima até o vídeo chegar */
+  .tela-capa { object-fit: cover; pointer-events: none; transition: opacity 0.5s; }
+  .tela-capa[data-saiu] { opacity: 0; }
+  .tela-video:not([data-aberta]) .tela-quadro:not(.escondida-no-voo) { opacity: 0; }
 </style>
 
 <script>
   import { calar } from '../scripts/midia';
+  import { forca } from '../scripts/pagina';
+  import { deixarPassar, naMoldura, noRecorte, Voo } from '../scripts/voo';
 
   const tela = () => document.querySelector<HTMLDialogElement>('[data-tela-video]');
+  /** O que está aberto agora: a capa na página, a imagem em movimento e a capa dentro da tela. */
+  let aberto: { capa: HTMLImageElement; voo?: Voo; dentro: HTMLImageElement } | undefined;
+  let saindo = false;
+
+  function voar(t: HTMLDialogElement, de: 0 | 1, ate: 0 | 1, aoChegar: () => void) {
+    const este = aberto!;
+    const { capa } = este;
+    const botao = capa.closest('.video');
+    const moldura = t.querySelector('[data-moldura]')!;
+    t.querySelector('.tela-quadro')!.classList.add('escondida-no-voo');
+    t.dataset.voando = '';
+    const voo = (este.voo = new Voo(t, capa, noRecorte(capa, botao ?? capa), naMoldura(moldura, capa.naturalWidth / capa.naturalHeight), de, forca() === 'marcante' ? 9.5 : 15));
+    esconder(capa, true);
+    void t.offsetWidth;
+    t.toggleAttribute('data-aberta', ate === 1);
+    voo.ir(ate, () => {
+      delete t.dataset.voando;
+      esconder(capa, false);
+      voo.sumir();
+      este.voo = undefined;
+      aoChegar();
+    });
+  }
+
+  /** A capa sai do lugar dela na página enquanto está em movimento. */
+  function esconder(capa: HTMLImageElement, sim: boolean) {
+    capa.style.visibility = sim ? 'hidden' : '';
+    capa.closest('.video')?.toggleAttribute('data-fora', sim);
+  }
+
+  function abrir(t: HTMLDialogElement, botao: HTMLElement) {
+    calar();
+    saindo = false;
+    const video = document.createElement('iframe');
+    video.src = `https://www.youtube-nocookie.com/embed/${botao.dataset.video}?autoplay=1&rel=0&playsinline=1`;
+    video.title = botao.dataset.titulo ?? 'Vídeo';
+    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    const moldura = t.querySelector('[data-moldura]')!;
+    moldura.replaceChildren(video);
+    t.querySelector('[data-nome]')!.textContent = botao.dataset.titulo ?? '';
+    t.classList.toggle('em-pe', botao.dataset.emPe !== undefined);
+    if (!t.dataset.pronto) { t.dataset.pronto = '1'; preparar(t); }
+    t.showModal();
+    const capa = botao.querySelector('img');
+    if (forca() === 'parado' || !capa?.complete || !capa.naturalWidth) { t.dataset.aberta = ''; return; }
+    const dentro = new Image();
+    dentro.className = 'tela-capa';
+    dentro.alt = '';
+    dentro.src = capa.currentSrc || capa.src;
+    moldura.append(dentro);
+    // O tocador do YouTube leva um instante para desenhar o vídeo depois de carregar
+    const chegou = new Promise((ok) => { video.addEventListener('load', () => setTimeout(ok, 350), { once: true }); setTimeout(ok, 2500); });
+    aberto = { capa, dentro };
+    const este = aberto;
+    voar(t, 0, 1, () => chegou.then(() => { if (aberto === este && !saindo) dentro.dataset.saiu = ''; }));
+  }
+
+  function fechar(t: HTMLDialogElement) {
+    if (saindo || !t.open) return;
+    saindo = true;
+    t.querySelector('iframe')?.remove();
+    const sair = () => { t.close(); arrumar(t); };
+    if (aberto?.voo) { delete t.dataset.aberta; aberto.voo.ir(0, sair); } else if (aberto) voar(t, 1, 0, sair); else sair();
+  }
+
+  /** Não espera o aviso `close`: ele só chega no quadro seguinte, quando outro vídeo já pode estar abrindo. */
+  function arrumar(t: HTMLDialogElement) {
+    if (aberto) { aberto.voo?.sumir(); esconder(aberto.capa, false); aberto = undefined; }
+    delete t.dataset.aberta;
+    delete t.dataset.voando;
+    t.querySelector('[data-moldura]')!.replaceChildren();
+  }
+
+  function preparar(t: HTMLDialogElement) {
+    t.addEventListener('cancel', (e) => { e.preventDefault(); fechar(t); });
+    t.addEventListener('close', () => { if (!t.open) arrumar(t); });
+  }
+
   document.addEventListener('click', (e) => {
     const alvo = e.target as Element;
     const t = tela();
     if (!t) return;
     const botao = alvo.closest<HTMLElement>('[data-video]');
-    if (botao) {
-      calar();
-      const quadro = document.createElement('iframe');
-      quadro.src = `https://www.youtube-nocookie.com/embed/${botao.dataset.video}?autoplay=1&rel=0&playsinline=1`;
-      quadro.title = botao.dataset.titulo ?? 'Vídeo';
-      quadro.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      t.querySelector('[data-nome]')!.textContent = botao.dataset.titulo ?? '';
-      t.querySelector('.tela-quadro')!.replaceChildren(quadro);
-      t.classList.toggle('em-pe', botao.dataset.emPe !== undefined);
-      if (!t.dataset.pronto) {
-        t.dataset.pronto = '1';
-        t.addEventListener('close', () => t.querySelector('.tela-quadro')!.replaceChildren());
-      }
-      t.showModal();
-    } else if (alvo.closest('[data-fechar-video]') || alvo.classList.contains('tela-quadro')) t.close();
+    if (botao) { if (!t.open) abrir(t, botao); return; }
+    if (!t.contains(alvo)) return;
+    if (saindo) { aberto?.voo?.chegar(); deixarPassar(e); return; }
+    // Num toque duplo, o segundo chega com a capa ainda crescendo e não conta
+    if (alvo.closest('[data-fechar-video]') || (!aberto?.voo && alvo.classList.contains('tela-quadro'))) fechar(t);
   });
 </script>

@@ -3,21 +3,34 @@ import type { Video } from '../dominio/tipos';
 import type { Site } from '../servicos/site';
 import Foto from './Foto.astro';
 import Icone from './Icone.astro';
-interface Props { video: Video; site: Site; tamanhos?: string }
-const { video: v, site, tamanhos = '(max-width: 760px) 80vw, 33vw' } = Astro.props;
+
+interface Props {
+  video: Video;
+  site: Site;
+  tamanhos?: string;
+  /** Escreve o nome do vídeo sobre a capa. */
+  comNome?: boolean;
+  /** Capa que faz parte de uma galeria (scripts/galeria.ts). */
+  item?: boolean;
+  entra?: boolean;
+  style?: string;
+  r?: string;
+}
+const { video: v, site, tamanhos = '(max-width: 760px) 80vw, 33vw', comNome = false, item = false, entra = true, style, r } = Astro.props;
 const capa = site.midia(v.capa_id);
 ---
-<button class:list={['video', { propria: capa }]} type="button" data-video={v.youtube_id} data-titulo={v.titulo} data-em-pe={v.vertical ? '' : undefined} aria-label={`Assistir: ${v.titulo}`}>
+<button class:list={['video', { propria: capa, 'com-nome': comNome }]} type="button" style={style} data-item={item ? '' : undefined} data-entra={entra ? 'foto' : undefined} data-r={r} data-video={v.youtube_id} data-titulo={v.titulo} data-em-pe={v.vertical ? '' : undefined} aria-label={`Assistir: ${v.titulo}`}>
   {capa ? <Foto midia={capa} tamanhos={tamanhos} alt="" /> : <img src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />}
+  {comNome && <span class="video-nome"><strong>{v.titulo}</strong>{v.descricao && <small>{v.descricao}</small>}</span>}
   <span class="video-tocar"><Icone nome="tocar" /></span>
 </button>
 
 <style is:global>
-  .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--raio); background: #000; overflow: hidden; }
-  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--suave); }
+  .video { --borda: 1.125rem; container-type: size; position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--raio); background: #000; overflow: hidden; }
+  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--suave), opacity 0.5s; }
   .video:not(.propria) { aspect-ratio: 16 / 9; }
   .video::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(8 8 8 / 0.55)); pointer-events: none; }
-  .video-tocar { position: absolute; z-index: 1; left: 1.125rem; bottom: 1.125rem; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--ouro); color: var(--preto); transition: transform 0.45s var(--suave); }
+  .video-tocar { position: absolute; z-index: 1; left: var(--borda); bottom: var(--borda); display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--ouro); color: var(--preto); transition: transform 0.45s var(--suave), scale 0.45s var(--suave); }
   .video-tocar .icone { width: 1.35rem; height: 1.35rem; }
   @media (hover: hover) {
     .video:hover .video-tocar { transform: scale(1.08); }
@@ -25,4 +38,37 @@ const capa = site.midia(v.capa_id);
   }
   .video:is([data-toque], [data-aceso]) .video-tocar { transform: scale(1.12); }
   .video:is([data-toque], [data-aceso]) img { transform: scale(1.06); }
+
+  /* Com o nome sobre a capa, o círculo de tocar vai para a direita */
+  .video.com-nome::after { inset: 30% 0 0; background: linear-gradient(transparent, rgb(8 8 8 / 0.78)); }
+  .com-nome .video-tocar { left: auto; right: var(--borda); }
+  .video-nome { position: absolute; z-index: 1; left: var(--borda); bottom: var(--borda); display: grid; gap: 0.35rem; width: calc(min(100cqw, 34rem) - 2 * var(--borda) - 4.25rem); min-height: 3.25rem; align-content: end; text-align: left; color: #fff; transition: opacity 0.35s; }
+  .video-nome strong { font-family: var(--sans); font-weight: 660; font-size: clamp(1.1875rem, 1.9vw, 1.875rem); line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }
+  .video-nome small { font-size: 1rem; line-height: 1.35; color: rgb(255 255 255 / 0.8); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+  /* Enquanto o vídeo está aberto, a capa saiu daqui (componentes/TelaVideo.astro) */
+  .video::after { transition: opacity 0.4s; }
+  .video[data-fora] { background: none; }
+  .video[data-fora]::after { opacity: 0; transition: none; }
+  .video[data-fora] :is(.video-tocar, .video-nome) { opacity: 0; scale: 0.4; transition: none; }
+
+  /*
+    O círculo de tocar acompanha quem vê. No computador, segue o mouse (scripts/tocar.ts). No celular, segue a altura dos olhos:
+    enquanto a capa passa, ele desce pela lateral dela no mesmo passo da rolagem, sem cobrir o rosto de ninguém.
+  */
+  @media (hover: hover) and (pointer: fine) { .video[data-segue] { cursor: none; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @media (hover: none), (pointer: coarse) {
+        @keyframes acompanhar { from { translate: 0 calc(3.25rem + 2 * var(--borda) - 100cqh); } to { translate: 0 0; } }
+        [data-mov='marcante'] .video { view-timeline: --capa; }
+        [data-mov='marcante'] .video-tocar { animation: acompanhar linear both; animation-timeline: --capa; animation-range: cover 55svh cover calc(100% - 45svh); }
+        [data-mov='marcante'] .video[data-aceso] .video-tocar { transform: scale(1.25); }
+      }
+    }
+  }
 </style>
+
+<script>
+  import '../scripts/tocar';
+</script>

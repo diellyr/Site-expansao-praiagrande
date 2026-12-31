@@ -31,8 +31,8 @@ const dificil = (n: number, estudo: number) => (Math.imul(n + estudo * 131, 0x9e
           {e.tipo === 'texto' && <p class="linhas">{e.versiculo_texto || e.resumo}</p>}
         </div>
         <div class="fala">
-          <h2>{e.titulo}</h2>
-          <p>{e.resumo}</p>
+          <h2 data-entra="titulo">{e.titulo}</h2>
+          <p data-entra="texto">{e.resumo}</p>
           <span class="siga"><span>{VERBO[e.tipo] ?? 'Abrir'}</span><Icone nome="seguir" /></span>
         </div>
       </a>

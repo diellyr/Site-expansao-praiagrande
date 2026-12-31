@@ -8,7 +8,7 @@ interface Props { evento: Evento; site: Site; comAno?: boolean; nivel?: 'h3' | '
 const { evento: e, site, comAno = false, nivel: Titulo = 'h3' } = Astro.props;
 const d = local(e.inicio);
 ---
-<a class:list={['agenda-linha', { cancelado: e.cancelado }]} href={`/eventos/${e.slug}`} data-tipo={e.tipo}>
+<a class:list={['agenda-linha', { cancelado: e.cancelado }]} href={`/eventos/${e.slug}`} data-tipo={e.tipo} data-entra="lista">
   <time class="agenda-data" datetime={e.inicio}>
     <b>{String(d.dia).padStart(2, '0')}</b>
     <span>{MESES_CURTOS[d.mes - 1]}{comAno && <small>{d.ano}</small>}</span>

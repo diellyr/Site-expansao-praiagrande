@@ -17,9 +17,9 @@ const principais = todos.filter((d) => !d.pai_id);
       const filhos = todos.filter((x) => x.pai_id === d.id);
       const rostos = [d, ...filhos].flatMap((x) => site.equipe(x.id)).filter((x, i, l) => x.foto && l.findIndex((y) => y.foto?.id === x.foto!.id) === i).slice(0, 5);
       return (
-        <li>
+        <li data-entra="lista">
           <a href={`/departamentos/${d.slug}`}>
-            <h2><LogoDepartamento departamento={d} site={site} /></h2>
+            <h2 data-par={`logo-${d.slug}`}><LogoDepartamento departamento={d} site={site} /></h2>
             <div class="sobre"><strong>{d.lema}</strong><p>{d.descricao}</p></div>
             <Icone nome="seguir" traco={1.6} />
           </a>

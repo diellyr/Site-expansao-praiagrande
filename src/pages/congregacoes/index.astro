@@ -18,9 +18,9 @@ const igrejas = site.congregacoes();
   <section class="faixa branco">
     <ul class="lista">
       {igrejas.map((c) => (
-        <li>
+        <li data-entra="lista">
           <a href={`/congregacoes/${c.slug}`} data-lugar={c.slug}>
-            <span class="fachada"><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 700px) 110px, 200px" largura={480} alt="" /></span>
+            <span class="fachada" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 700px) 110px, 200px" largura={480} alt="" /></span>
             <span class="dados">
               <h2>{c.nome}</h2>
               <span>{c.endereco}</span>

@@ -18,7 +18,7 @@ const comFilhos = menu.filter((i) => i.filhos.length);
 ---
 <footer class="rodape preto">
   {v && (
-    <figure class="rodape-palavra">
+    <figure class="rodape-palavra" data-entra="texto">
       <blockquote class:list={['escritura', { 'de-jesus': v.palavras_de_jesus }]}><p set:html={formatarVersiculo(v.texto)} /></blockquote>
       <figcaption class="referencia">{v.referencia}</figcaption>
     </figure>
@@ -47,7 +47,7 @@ const comFilhos = menu.filter((i) => i.filhos.length);
     </div>
   </nav>
 
-  <a class="rodape-marca" href="/" aria-label={`${config.nome}, página inicial`}>
+  <a class="rodape-marca" data-entra="marca" href="/" aria-label={`${config.nome}, página inicial`}>
     <Seta /><Palavra aria-hidden="true" />
   </a>
   <div class="rodape-fim">

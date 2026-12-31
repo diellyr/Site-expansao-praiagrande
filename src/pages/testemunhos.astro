@@ -22,7 +22,7 @@ const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: strin
   {lista.length > 0 && (
     <section class="faixa branco lista">
       {lista.map((t) => (
-        <article id={t.id}>
+        <article id={t.id} data-entra="texto">
           {t.foto_id && <div class="foto-area"><Foto midia={site.midia(t.foto_id)} tamanhos="200px" largura={480} /></div>}
           <div>
             {t.titulo && <h2>{t.titulo}</h2>}
@@ -36,8 +36,8 @@ const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: strin
 
   <section class="contar ouro" id="contar">
     <div>
-      <h2>{c.chamada}</h2>
-      <div class="guia" set:html={formatarTexto(c.texto)} />
+      <h2 data-entra="titulo">{c.chamada}</h2>
+      <div class="guia" data-entra="texto" set:html={formatarTexto(c.texto)} />
       {!lista.length && <p class="guia"><strong>{c.vazio}</strong></p>}
     </div>
     <form method="post" class="formulario" data-envio="testemunho">
@@ -55,10 +55,10 @@ const exemplos = (c.exemplos ?? []) as { nome: string; texto: string; ref: strin
 
   {exemplos.length > 0 && (
     <section class="faixa papel">
-      <div class="cabeca"><h2>{c.exemplos_titulo}</h2></div>
+      <div class="cabeca"><h2 data-entra="titulo">{c.exemplos_titulo}</h2></div>
       <ul class="exemplos">
         {exemplos.map((e) => (
-          <li>
+          <li data-entra="lista">
             <h3>{e.nome}</h3>
             <p class="nota">{e.nota}</p>
             <blockquote><p set:html={formatarVersiculo(e.texto)} /><cite class="referencia">{e.ref}</cite></blockquote>

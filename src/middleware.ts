@@ -3,16 +3,24 @@ import { obterSite } from './servicos/conteudo';
 import { destinoAntigo } from './dados/enderecos-antigos';
 import type { Site } from './servicos/site';
 
+/** As escolhas ainda não salvas da tela Fotos e transições, que a prévia do painel manda no endereço. */
+function experiencia(url: URL): unknown {
+  const pedido = url.searchParams.get('movimento');
+  if (!pedido || pedido.length > 8_000) return undefined;
+  try { return JSON.parse(pedido); } catch { return undefined; }
+}
+
 export const onRequest = defineMiddleware(async (contexto, seguir) => {
   const { url, cookies, locals } = contexto;
   const interno = /^\/(painel|entrar)(\/|$)/.test(url.pathname);
 
   locals.editando = cookies.get('expansao-editando')?.value === '1';
   locals.previaDaFesta = locals.editando && url.searchParams.has('festa');
+  const teste = locals.editando ? experiencia(url) : undefined;
   let site: Promise<Site> | undefined;
   locals.site = () => {
     const ctx = (locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;
-    return (site ??= obterSite({ agora: locals.editando, depois: ctx ? (t) => ctx.waitUntil(t) : undefined }));
+    return (site ??= obterSite({ agora: locals.editando, depois: ctx ? (t) => ctx.waitUntil(t) : undefined }).then((s) => (teste ? s.experimentar(teste) : s)));
   };
 
   const antigo = destinoAntigo(url.pathname);

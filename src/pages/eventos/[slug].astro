@@ -49,10 +49,10 @@ const dadosEstruturados = e && {
 
         <div class="corpo branco">
           <div class="corpo-texto">
-            {capa && <figure class="cartaz"><Foto midia={capa} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>}
-            {e.descricao ? <div class="texto" set:html={formatarTexto(e.descricao)} /> : <p class="guia">{tipo.resumo}</p>}
+            {capa && <figure class="cartaz" data-entra="foto"><Foto midia={capa} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} /></figure>}
+            {e.descricao ? <div class="texto" data-entra="texto" set:html={formatarTexto(e.descricao)} /> : <p class="guia" data-entra="texto">{tipo.resumo}</p>}
             {e.preletor && <p class="preletor"><span>Preletor</span><strong>{e.preletor}</strong></p>}
-            <figure class="palavra">
+            <figure class="palavra" data-entra="texto">
               <blockquote class:list={['escritura', { 'de-jesus': e.tipo === 'vigilia' }]}><p set:html={formatarVersiculo(tipo.versiculo)} /></blockquote>
               <figcaption class="referencia">{tipo.referencia}</figcaption>
             </figure>
@@ -66,8 +66,8 @@ const dadosEstruturados = e && {
           </div>
 
           <aside class="onde papel">
-            <h2>{e.online ? 'On-line' : 'Onde vai ser'}</h2>
-            <address>
+            <h2 data-entra="titulo">{e.online ? 'On-line' : 'Onde vai ser'}</h2>
+            <address data-entra="texto">
               {lugar.nome && <strong>{lugar.nome}</strong>}
               {lugar.completo && lugar.completo !== lugar.nome && <span>{lugar.completo}</span>}
               {!e.online && !lugar.nome && !lugar.completo && <span>{site.lugarCurto(e)}</span>}
@@ -86,8 +86,8 @@ const dadosEstruturados = e && {
       {!passou && !e.cancelado && (
         <section class="faixa ouro presenca" id="presenca">
           <div>
-            <h2>Você vai?</h2>
-            <p class="guia">Avise que você vem. Isso ajuda a equipe a preparar tudo para receber a mocidade.</p>
+            <h2 data-entra="titulo">Você vai?</h2>
+            <p class="guia" data-entra="texto">Avise que você vem. Isso ajuda a equipe a preparar tudo para receber a mocidade.</p>
           </div>
           <form method="post" class="formulario" data-envio="presenca">
             <input type="hidden" name="evento_id" value={e.id} />
@@ -105,7 +105,7 @@ const dadosEstruturados = e && {
 
       {outros.length > 0 && (
         <section class="faixa preto">
-          <div class="cabeca"><h2>Depois desse, tem mais</h2></div>
+          <div class="cabeca"><h2 data-entra="titulo">Depois desse, tem mais</h2></div>
           <div class="agenda-lista">{outros.map((x) => <LinhaEvento evento={x} site={site} comAno={local(x.inicio).ano !== local(new Date()).ano} />)}</div>
           <div class="acoes pe"><Siga href="/eventos">Agenda completa</Siga></div>
         </section>

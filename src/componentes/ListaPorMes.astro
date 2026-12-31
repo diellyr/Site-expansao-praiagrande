@@ -8,7 +8,7 @@ const { grupos, site, comAno = true } = Astro.props;
 <div class="meses" data-meses>
   {grupos.map((g) => (
     <section class="mes" id={`m-${g.chave}`} data-mes>
-      <h2>{g.nome}{comAno && <small>{g.ano}</small>}</h2>
+      <h2 data-entra="texto">{g.nome}{comAno && <small>{g.ano}</small>}</h2>
       <div class="agenda-lista">{g.eventos.map((e) => <LinhaEvento evento={e} site={site} />)}</div>
     </section>
   ))}

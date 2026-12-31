@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Entrada from '../componentes/Entrada.astro';
 import GradeFotos from '../componentes/GradeFotos.astro';
 import { dataSimples } from '../dominio/datas';
+import { mostraDeFotos } from '../dominio/movimento';
 
 const site = await Astro.locals.site();
 const p = site.pagina('galeria')!;
@@ -13,10 +14,10 @@ const albuns = site.albuns().filter((a) => a.fotos.length);
   {albuns.map((a) => (
     <section class="faixa preto album" id={a.slug}>
       <div class="cabeca lado">
-        <h2>{a.titulo}</h2>
-        <div>{a.descricao && <p class="guia">{a.descricao}</p>}<p class="miudo">{[a.data && dataSimples(a.data), `${a.fotos.length} fotos`].filter(Boolean).join(', ')}</p></div>
+        <h2 data-entra="titulo">{a.titulo}</h2>
+        <div data-entra="texto">{a.descricao && <p class="guia">{a.descricao}</p>}<p class="miudo">{[a.data && dataSimples(a.data), `${a.fotos.length} fotos`].filter(Boolean).join(', ')}</p></div>
       </div>
-      <GradeFotos fotos={[...a.fotos].sort((x, y) => x.ordem - y.ordem).flatMap((f) => { const midia = site.midia(f.midia_id); return midia ? [{ midia, legenda: f.legenda }] : []; })} />
+      <GradeFotos mostra={mostraDeFotos(site.movimento, { album: a.id })} sozinho={site.movimento.sozinho} fotos={[...a.fotos].sort((x, y) => x.ordem - y.ordem).flatMap((f) => { const midia = site.midia(f.midia_id); return midia ? [{ midia, legenda: f.legenda }] : []; })} />
     </section>
   ))}
   {!albuns.length && <section class="faixa preto"><p class="vazio">As fotos dos próximos encontros aparecem aqui.</p></section>}

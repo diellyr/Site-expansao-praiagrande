@@ -3,6 +3,7 @@ import type { Bloco, Midia, Video } from '../dominio/tipos';
 import type { Site } from '../servicos/site';
 import { formatarTexto, formatarVersiculo } from '../dominio/texto';
 import { idYoutube } from '../dominio/youtube';
+import { mostraDeFotos } from '../dominio/movimento';
 import CapaVideo from './CapaVideo.astro';
 import Foto from './Foto.astro';
 import GradeFotos from './GradeFotos.astro';
@@ -39,6 +40,7 @@ const lista = blocos.map((b) => {
     largura: t('largura'),
     legenda: t('legenda'),
     deJesus: b.palavras_de_jesus === true,
+    modo: b.modo,
     midia: site.midia(b.midia_id as string),
     fotos: ((b.midias ?? []) as string[]).map((id) => site.midia(id)).filter((m): m is Midia => Boolean(m)).map((midia) => ({ midia })),
     video: youtube ? ({ id: b.id, youtube_id: youtube, titulo: t('titulo') || 'Vídeo', capa_id: (b.midia_id as string) ?? null, vertical: b.vertical === true } as Video) : null,
@@ -49,37 +51,37 @@ const lista = blocos.map((b) => {
   <section class:list={['bloco', 'faixa', b.cor, { cheio: b.largura === 'cheia', inverso: b.lado === 'direita' }]} data-tipo={b.tipo}>
     {b.tipo === 'texto' && (
       <div class="bloco-texto">
-        {b.titulo && <h2>{b.titulo}</h2>}
-        <div class="texto" set:html={formatarTexto(b.texto, 'h3')} />
+        {b.titulo && <h2 data-entra="titulo">{b.titulo}</h2>}
+        <div class="texto" data-entra="texto" set:html={formatarTexto(b.texto, 'h3')} />
       </div>
     )}
     {b.tipo === 'texto_imagem' && (
       <div class="bloco-par">
-        <div>{b.titulo && <h2>{b.titulo}</h2>}<div class="texto" set:html={formatarTexto(b.texto, 'h3')} /></div>
-        {b.midia && <figure><Foto midia={b.midia} tamanhos="(max-width: 900px) 100vw, 50vw" largura={960} /></figure>}
+        <div>{b.titulo && <h2 data-entra="titulo">{b.titulo}</h2>}<div class="texto" data-entra="texto" set:html={formatarTexto(b.texto, 'h3')} /></div>
+        {b.midia && <figure data-entra="foto" data-fundo><Foto midia={b.midia} tamanhos="(max-width: 900px) 100vw, 50vw" largura={960} /></figure>}
       </div>
     )}
     {b.tipo === 'imagem' && b.midia && (
-      <figure class="bloco-imagem"><Foto midia={b.midia} tamanhos="100vw" largura={1600} />{b.legenda && <figcaption class="miudo">{b.legenda}</figcaption>}</figure>
+      <figure class="bloco-imagem" data-entra="foto"><Foto midia={b.midia} tamanhos="100vw" largura={1600} />{b.legenda && <figcaption class="miudo">{b.legenda}</figcaption>}</figure>
     )}
     {b.tipo === 'galeria' && (
-      <>{b.titulo && <h2>{b.titulo}</h2>}<GradeFotos fotos={b.fotos} /></>
+      <>{b.titulo && <h2 data-entra="titulo">{b.titulo}</h2>}<GradeFotos fotos={b.fotos} mostra={mostraDeFotos(site.movimento, { modo: b.modo })} sozinho={site.movimento.sozinho} /></>
     )}
     {b.tipo === 'video' && b.video && (
       <div class="bloco-video">
-        <div>{b.titulo && <h2>{b.titulo}</h2>}{b.texto && <div class="texto" set:html={formatarTexto(b.texto, 'h3')} />}</div>
+        <div>{b.titulo && <h2 data-entra="titulo">{b.titulo}</h2>}{b.texto && <div class="texto" data-entra="texto" set:html={formatarTexto(b.texto, 'h3')} />}</div>
         <CapaVideo video={b.video} site={site} tamanhos="(max-width: 900px) 100vw, 60vw" />
       </div>
     )}
     {b.tipo === 'versiculo' && (
-      <figure>
+      <figure data-entra="texto">
         <blockquote class:list={['escritura', { 'de-jesus': b.deJesus }]}><p set:html={formatarVersiculo(b.texto)} /></blockquote>
         {b.referencia && <figcaption class="referencia">{b.referencia}</figcaption>}
       </figure>
     )}
-    {b.tipo === 'destaque' && <p class="bloco-destaque">{b.texto}</p>}
+    {b.tipo === 'destaque' && <p class="bloco-destaque" data-entra="titulo">{b.texto}</p>}
     {b.tipo === 'botao' && b.url && (
-      <div class="bloco-botao">
+      <div class="bloco-botao" data-entra="texto">
         {b.texto && <p class="guia">{b.texto}</p>}
         <a class="botao" href={b.url} target={/^https?:/.test(b.url) ? '_blank' : undefined} rel={/^https?:/.test(b.url) ? 'noopener' : undefined}>{b.rotulo || 'Abrir'}</a>
       </div>
@@ -104,7 +106,6 @@ const lista = blocos.map((b) => {
   .bloco.cheio { padding: 0; }
   .bloco.cheio figcaption { padding: 0 var(--margem) 1rem; }
   .bloco[data-tipo='galeria'] h2 { margin-bottom: 2rem; }
-  .bloco .fotos { margin: 0; }
   .bloco-video { display: grid; gap: 2rem; }
   .bloco-destaque { font-family: var(--sans); font-size: clamp(2.1rem, 5vw, 5.25rem); font-weight: 720; line-height: 1.02; letter-spacing: -0.05em; word-spacing: 0.07em; text-wrap: balance; max-width: 18em; }
   .bloco-botao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }

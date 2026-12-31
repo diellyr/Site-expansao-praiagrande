@@ -43,20 +43,20 @@ const explicados = ORDEM_TIPOS.filter((t) => t !== 'especial');
   </section>
 
   <section class="faixa ouro assinar">
-    <h2>Leve a agenda no seu celular</h2>
-    <div>
+    <h2 data-entra="titulo">Leve a agenda no seu celular</h2>
+    <div data-entra="texto">
       <p class="guia">Os eventos da Expansão no calendário que você já usa, no Android, no iPhone ou no computador.</p>
       <button class="botao" type="button" aria-haspopup="dialog" data-abrir-calendario>Baixar o calendário<Icone nome="baixar" /></button>
     </div>
   </section>
 
   <section class="faixa papel">
-    <div class="cabeca"><h2>Os nossos encontros</h2></div>
+    <div class="cabeca"><h2 data-entra="titulo">Os nossos encontros</h2></div>
     <dl class="tipos">
       {explicados.map((t) => {
         const i = TIPOS_EVENTO[t];
         return (
-          <div>
+          <div data-entra="lista">
             <dt>{i.nome}</dt>
             <dd><p>{i.resumo}</p></dd>
             <dd class="tipo-palavra"><p class:list={{ 'de-jesus': t === 'vigilia' }} set:html={formatarVersiculo(i.versiculo)} /><span class="referencia">{i.referencia}</span></dd>
