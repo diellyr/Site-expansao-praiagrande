@@ -5,7 +5,7 @@
 export const ABERTURA = {
   capa_nome: 'Expansão Praia Grande',
   capa_titulo: 'Uma geração\nem _movimento._',
-  capa_texto: 'Somos a mocidade da Igreja Pentecostal Deus é Amor. Dez congregações de Praia Grande unidas em Cristo.',
+  capa_texto: 'Somos a mocidade da Igreja Pentecostal Deus é Amor. Doze congregações de Praia Grande e Mongaguá unidas em Cristo.',
   capa_botao: 'Ver agenda',
   capa_botao_url: '/eventos',
   capa_filme: 'Assistir ao filme',

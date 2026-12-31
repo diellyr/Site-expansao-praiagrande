@@ -12,8 +12,8 @@ const linhas = linhasDoTitulo(titulo);
 // A maior linha do título, em múltiplos do tamanho da letra: título mais comprido diminui sozinho até caber.
 // O trecho em itálico usa uma letra mais estreita.
 const maior = Math.max(4, ...linhas.map((l) => l.reduce((n, t) => n + larguraDoTitulo(t.texto) * (t.realce ? 0.88 : 1), 0))).toFixed(2);
-/** Preposições e artigos ficam na mesma linha da palavra seguinte, e o nome da cidade não se parte em duas. */
-const colado = texto.replace(/(^|\s)(a|o|e|é|as|os|da|de|do|das|dos|em|na|no|um|uma) /gi, '$1$2\u00a0').replace(/Praia Grande/g, 'Praia\u00a0Grande');
+/** Preposições, artigos e a primeira palavra de uma frase ficam na mesma linha da palavra seguinte, e o nome da cidade não se parte em duas. */
+const colado = texto.replace(/(^|\s)(a|o|e|é|as|os|da|de|do|das|dos|em|na|no|um|uma) /gi, '$1$2\u00a0').replace(/([.!?]) (\S+) /g, '$1 $2\u00a0').replace(/Praia Grande/g, 'Praia\u00a0Grande');
 
 // Foto da capa sem outra escolhida no painel. O celular recebe um recorte da mesma foto.
 // O navegador guarda estes arquivos por um ano: ao trocar a foto, troque também o nome (v2, v3…).
@@ -76,16 +76,16 @@ const LARGA = 'max(100vw, 172vh)';
     .abertura-foto::after { background: linear-gradient(180deg, rgb(8 8 8 / 0.72) 0, rgb(8 8 8 / 0.45) 12.4%, rgb(8 8 8 / 0.14) 25%, rgb(8 8 8 / 0.05) 36%, rgb(var(--fundo) / 0.02) 45%, rgb(var(--fundo) / 0.13) 51%, rgb(var(--fundo) / 0.31) 60%, rgb(var(--fundo) / 0.58) 69.5%, rgb(var(--fundo) / 0.78) 78.5%, rgb(var(--fundo) / 0.92) 88%, rgb(var(--fundo)) 97%); }
     .abertura-texto { grid-area: 2 / 1; margin-top: calc(-1.96 * var(--corpo) - 1.7rem); padding: 0 var(--margem) 2.3125rem; }
     .abertura h1 { margin-top: 0.98rem; line-height: 1; }
-    .abertura-sobre { max-width: 18.1em; margin-top: 1.06rem; font-size: 1rem; line-height: 1.375; }
+    .abertura-sobre { max-width: 22em; margin-top: 1.06rem; font-size: clamp(0.95rem, 4.25vw, 1rem); line-height: 1.375; }
     .abertura-acoes { gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
     .assistir { gap: 0.5625rem; font-size: 0.875rem; }
     .assistir-icone { width: 2.125rem; height: 2.125rem; }
     .assistir-icone .icone { width: 0.95rem; height: 0.95rem; }
   }
-  @media (max-width: 599px) { .abertura-sobre { text-wrap: wrap; } }
+  @media (max-width: 599px) { .abertura-sobre { text-wrap: balance; } }
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
     .abertura-nome { font-size: 0.8125rem; }
-    .abertura-sobre { max-width: 25em; font-size: 1.1875rem; line-height: 1.435; }
+    .abertura-sobre { max-width: 30em; font-size: 1.1875rem; line-height: 1.435; }
   }
 
   /* Computador e celular deitado: a foto ocupa toda a largura e o texto fica sobre o lado escuro dela */
@@ -107,6 +107,8 @@ const LARGA = 'max(100vw, 172vh)';
     .assistir-icone { width: 2.6875rem; height: 2.6875rem; }
     .assistir-icone .icone { width: 1.2rem; height: 1.2rem; }
   }
+  /* Só aqui sobra lado escuro na foto para uma linha mais comprida. Nas telas menores ela passaria por cima da camisa. */
+  @media (min-width: 1240px) and (min-aspect-ratio: 3/2) { .abertura-sobre { max-width: 30em; } }
   /* Celular deitado: o cabeçalho cobre uma parte maior da foto e precisa do próprio escurecimento */
   @media (min-width: 600px) and (max-width: 1099px) and (max-height: 560px) {
     .abertura-foto::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--topo-alto) * 1.7); background: linear-gradient(rgb(8 8 8 / 0.42) 0 45%, rgb(8 8 8 / 0)); }

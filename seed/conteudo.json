@@ -287,7 +287,7 @@
     "eventos_titulo": "Nossos eventos",
     "eventos_texto": "Estamos sempre organizando eventos e atividades para a mocidade. Confira nossa escala de eventos e participe das nossas reuniões!",
     "congregacoes_titulo": "Nossas congregações",
-    "congregacoes_texto": "Cultos todos os dias, a partir das 19h30. Cada congregação tem seus cultos de mocidade em dias diferentes.",
+    "congregacoes_texto": "Cultos todos os dias, a partir das 19h. Cada congregação tem seus cultos de mocidade em dias diferentes.",
     "pessoas_titulo": "Integrantes e departamentos",
     "pessoas_texto": "Conheça nossos líderes, as equipes que estão à frente dos departamentos de jovens e cada integrante. Juntos, trabalhamos para expandir a mocidade em nossa cidade.",
     "filme_titulo": "Aumente o som",
@@ -351,7 +351,7 @@
    "descricao": "Endereços e dias de culto de mocidade das congregações de Praia Grande e Mongaguá.",
    "tipo": "sistema",
    "conteudo": {
-    "texto": "Cultos todos os dias, a partir das 19h30. Cada congregação tem cultos locais de mocidade em dias diferentes, conforme a lista abaixo.",
+    "texto": "Cultos todos os dias, a partir das 19h. Cada congregação tem cultos locais de mocidade em dias diferentes, conforme a lista abaixo.",
     "nota": "Para ver os dias de evento da Expansão, abra a página de *Eventos*."
    },
    "blocos": [],
