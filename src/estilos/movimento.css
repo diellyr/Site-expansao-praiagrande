@@ -115,6 +115,13 @@
 ::view-transition-group(par) { animation-duration: 0.55s; animation-timing-function: var(--varre); z-index: 2; }
 ::view-transition-old(par), ::view-transition-new(par) { width: 100%; height: 100%; object-fit: cover; animation-duration: 0.4s; }
 
+/* ---------------------------------------------------------------- o dedo (scripts/toque.ts)
+   Sai o retângulo azul que o navegador pinta sobre o que se toca: cada peça já responde do seu jeito, e todo link baixa a luz.
+   Sem JavaScript ele continua, porque é a única resposta. */
+@media (scripting: enabled) { :root { -webkit-tap-highlight-color: transparent; } }
+a[data-toque]:not(.botao, .contorno), .senha button[data-toque] { opacity: 0.65; }
+a:is(.painel, .retratos)[data-toque] { opacity: 0.85; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-anima] [data-entra]:not([data-entrou]) { opacity: 1; }
   ::view-transition-group(par), ::view-transition-old(par), ::view-transition-new(par) { animation: none; }

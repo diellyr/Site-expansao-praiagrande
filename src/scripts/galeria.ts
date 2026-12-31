@@ -1,6 +1,7 @@
 import { animar, Mola, parar } from './mola';
 import { aoAbrirPagina, comMouse, forca, semMovimento, trocaEscolhida } from './pagina';
 import { comODedo, Palco } from './palco';
+import { Rastro } from './rastro';
 
 /**
  * O movimento das galerias de fotos e de vídeos. O mesmo efeito existe no computador e no celular; muda só quem comanda:
@@ -41,7 +42,8 @@ class Circulo {
     let { x } = this.x;
     let { x: y } = this.y;
     if (this.naTela) { const r = this.caixa.getBoundingClientRect(); x += this.caixa.scrollLeft - r.left; y -= r.top; }
-    this.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    // translate, e não transform: assim o círculo cresce e some no lugar, em vez de escorregar para o canto da galeria
+    this.el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   };
   private readonly passo = (dt: number) => { const a = this.x.andar(dt); const b = this.y.andar(dt); this.pintar(); return a || b; };
   desfazer() { parar(this.passo); }
@@ -100,10 +102,12 @@ function emLinhas(g: HTMLElement): Desfazer | undefined {
   };
 
   const andar = (l: Linha, dt: number) => {
-    let segue = false;
-    l.abertura.forEach((m, i) => {
-      if (m.andar(dt)) segue = true;
-      if (m.x === 1) l.itens[i].style.removeProperty('--f'); else l.itens[i].style.setProperty('--f', m.x.toFixed(5));
+    const segue = l.abertura.map((m) => m.andar(dt)).includes(true);
+    // Uma mola encaixa no fim um instante antes das outras. Sem fechar a conta, a soma passa da largura por um fio e a última foto cai para a linha de baixo.
+    const acerto = soma(l.partes) / soma(l.partes.map((p, i) => p * l.abertura[i].x));
+    l.itens.forEach((el, i) => {
+      const aberta = l.abertura[i].x * acerto;
+      if (aberta === 1) el.style.removeProperty('--f'); else el.style.setProperty('--f', aberta.toFixed(5));
     });
     if (daVez?.linha === l) noCanto();
     return segue;
@@ -243,23 +247,21 @@ function emFaixa(g: HTMLElement): Desfazer {
 
   let x0 = 0;
   let s0 = 0;
-  let v = 0;
-  let ultimo = { x: 0, t: 0 };
+  const rastro = new Rastro();
   let quem = -1;
   let puxou = false;
-  caixa.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; parar(assentar); quem = e.pointerId; x0 = e.clientX; s0 = caixa.scrollLeft; puxou = false; v = 0; ultimo = { x: x0, t: e.timeStamp }; }, { signal });
+  caixa.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; parar(assentar); quem = e.pointerId; x0 = e.clientX; s0 = caixa.scrollLeft; puxou = false; rastro.comecar(e); }, { signal });
   addEventListener('pointermove', (e) => {
     if (e.pointerId !== quem) return;
     if (!puxou) { if (Math.abs(e.clientX - x0) < 6) return; puxou = true; g.dataset.puxando = ''; caixa.setPointerCapture(quem); }
-    if (e.timeStamp > ultimo.t) { v = 0.7 * v + 0.3 * ((e.clientX - ultimo.x) / (e.timeStamp - ultimo.t)); ultimo = { x: e.clientX, t: e.timeStamp }; }
+    rastro.seguir(e);
     caixa.scrollLeft = s0 - (e.clientX - x0);
     circulo?.ir(e.clientX, e.clientY, true);
   }, { signal });
   const solta = (e: PointerEvent) => {
     if (e.pointerId !== quem) return;
     quem = -1;
-    // Parou a mão antes de soltar: não há embalo
-    if (g.dataset.puxando !== undefined) soltar(e.timeStamp - ultimo.t < 80 ? v : 0);
+    if (g.dataset.puxando !== undefined) soltar(rastro.soltar(e).x);
   };
   addEventListener('pointerup', solta, { signal });
   addEventListener('pointercancel', solta, { signal });

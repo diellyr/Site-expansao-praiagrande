@@ -73,7 +73,7 @@
 .bloco .galeria:not([data-modo='faixa'], [data-modo='carrossel'], [data-modo='destaque']) { margin: 0; }
 
 /* O círculo que convida a ampliar. No computador ele acompanha o mouse; no celular, vai de foto em foto com a rolagem. */
-.ampliar { position: absolute; z-index: 5; left: 0; top: 0; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; margin: -2.375rem 0 0 -2.375rem; border-radius: 50%; background: var(--ouro); color: var(--preto); pointer-events: none; opacity: 0; scale: 0.3; transition: opacity 0.25s, scale 0.45s var(--suave); }
+.ampliar { position: absolute; z-index: 5; left: 0; top: 0; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; margin: -2.375rem 0 0 -2.375rem; border-radius: 50%; background: var(--ouro); color: var(--preto); pointer-events: none; opacity: 0; scale: 0.3; transition: opacity 0.25s, scale 0.45s var(--suave); will-change: translate; }
 .ampliar[data-aqui] { opacity: 1; scale: 1; }
 .ampliar[data-apertado] { scale: 0.86; transition-duration: 0.12s; }
 .ampliar .icone { width: 1.6rem; height: 1.6rem; }

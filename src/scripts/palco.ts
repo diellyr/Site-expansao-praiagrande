@@ -1,4 +1,5 @@
 import { animar, Mola, parar } from './mola';
+import { Rastro } from './rastro';
 import type { Troca } from '../dominio/movimento';
 
 /**
@@ -204,13 +205,13 @@ export function comODedo(palco: Palco, alvo: HTMLElement, signal: AbortSignal, {
   let quem = -1;
   let puxando: '' | 'lado' | 'alto' = '';
   let arrastou = false;
-  let rastro: { x: number; y: number; t: number }[] = [];
+  const rastro = new Rastro();
   alvo.addEventListener('pointerdown', (e) => {
     arrastou = false;
     // Um segundo dedo é a pinça de aumentar: o arrasto termina ali
     if (quem >= 0) { terminar(0, 0, 0, 0); return; }
     if (e.button || pode?.() === false) return;
-    quem = e.pointerId; x0 = e.clientX; y0 = e.clientY; puxando = ''; rastro = [{ x: x0, y: y0, t: e.timeStamp }];
+    quem = e.pointerId; x0 = e.clientX; y0 = e.clientY; puxando = ''; rastro.comecar(e);
   }, { signal });
   alvo.addEventListener('pointermove', (e) => {
     if (e.pointerId !== quem) return;
@@ -223,7 +224,7 @@ export function comODedo(palco: Palco, alvo: HTMLElement, signal: AbortSignal, {
       arrastou = true;
       alvo.setPointerCapture(quem);
     }
-    rastro = [...rastro.filter((r) => e.timeStamp - r.t < 90), { x: e.clientX, y: e.clientY, t: e.timeStamp }];
+    rastro.seguir(e);
     if (puxando === 'lado') palco.arrastar(dx); else vertical!.mover(dx, dy);
   }, { signal });
   const terminar = (dx: number, dy: number, vx: number, vy: number) => {
@@ -234,10 +235,9 @@ export function comODedo(palco: Palco, alvo: HTMLElement, signal: AbortSignal, {
   };
   const fim = (e: PointerEvent) => {
     if (e.pointerId !== quem) return;
-    const [a] = rastro;
-    const t = e.timeStamp - a.t;
+    const v = rastro.soltar(e);
     if (e.type === 'pointercancel') terminar(0, 0, 0, 0);
-    else terminar(e.clientX - x0, e.clientY - y0, t > 0 ? (e.clientX - a.x) / t : 0, t > 0 ? (e.clientY - a.y) / t : 0);
+    else terminar(e.clientX - x0, e.clientY - y0, v.x, v.y);
   };
   alvo.addEventListener('pointerup', fim, { signal });
   alvo.addEventListener('pointercancel', fim, { signal });
