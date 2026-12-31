@@ -54,7 +54,8 @@ function emLinhas(titulo: HTMLElement) {
   }));
   titulo.dataset.emLinhas = '';
   const ultima = titulo.lastElementChild!;
-  ultima.addEventListener('animationend', () => { titulo.textContent = texto; delete titulo.dataset.emLinhas; }, { once: true });
+  // Fica como quem já entrou. Sem isso, o texto devolvido subiria outra vez, inteiro.
+  ultima.addEventListener('animationend', () => { titulo.textContent = texto; titulo.dataset.entrou = 'antes'; delete titulo.dataset.emLinhas; }, { once: true });
 }
 
 /** Rostos lado a lado: entram da esquerda para a direita, só os que cabem na tela. */

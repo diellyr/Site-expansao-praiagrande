@@ -108,8 +108,12 @@ const chegada = new Map([...pinos].sort((a, b) => a.p[0] - b.p[0]).map(({ c }, i
     const ligar = (s: string | undefined, sim: boolean) => {
       const p = pino(s);
       if (!p) return;
+      if (sim && p !== p.parentNode!.lastElementChild) {
+        // Por cima dos vizinhos. Mudar de lugar recomeça a chegada do pino, que sumiria para pousar outra vez.
+        p.parentNode!.appendChild(p);
+        p.getAnimations().forEach((a) => a.finish());
+      }
       p.classList.toggle('ligado', sim);
-      if (sim) p.parentNode!.appendChild(p);
     };
     for (const el of pares) {
       const s = el.dataset.lugar;
