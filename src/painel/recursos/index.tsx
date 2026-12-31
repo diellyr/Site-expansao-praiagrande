@@ -106,6 +106,7 @@ const congregacoes: Recurso = {
         { nome: 'nome', rotulo: 'Nome', tipo: 'texto', max: 80, obrigatorio: true }, { nome: 'dia_mocidade', rotulo: 'Culto de mocidade', tipo: 'texto', max: 80, exemplo: 'Sábado', largura: 'meia' },
         { nome: 'horarios', rotulo: 'Cultos', tipo: 'texto', max: 160, exemplo: 'Cultos todos os dias, a partir das 19h30', largura: 'meia' }, { nome: 'descricao', rotulo: 'Sobre a congregação', tipo: 'rico', linhas: 5 },
         { nome: 'capa_id', rotulo: 'Foto da fachada', tipo: 'imagem' },
+        { nome: 'vista_rua', rotulo: 'Frente da igreja no Street View', tipo: 'vista', quando: (v) => !v.capa_id, ajuda: 'Aparece no site enquanto não houver foto da fachada. No computador, abra o Google Maps, entre no Street View de frente para a igreja, copie o endereço da página e cole aqui.' },
       ],
     },
     {
@@ -118,7 +119,7 @@ const congregacoes: Recurso = {
     },
     publicacao('Congregação no site', '/congregacoes/', 'nome'),
   ],
-  padrao: () => ({ nome: '', dia_mocidade: '', horarios: 'Cultos todos os dias, a partir das 19h30', descricao: '', capa_id: null, endereco: '', bairro: '', cidade: 'Praia Grande', uf: 'SP', cep: '', lat: null, lng: null, publicado: true, slug: '' }),
+  padrao: () => ({ nome: '', dia_mocidade: '', horarios: 'Cultos todos os dias, a partir das 19h30', descricao: '', capa_id: null, vista_rua: '', endereco: '', bairro: '', cidade: 'Praia Grande', uf: 'SP', cep: '', lat: null, lng: null, publicado: true, slug: '' }),
   nomeDe: (l) => l.nome, site: (l) => (l.publicado ? `/congregacoes/${l.slug}` : null),
 };
 

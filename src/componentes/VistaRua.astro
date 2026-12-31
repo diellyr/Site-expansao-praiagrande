@@ -1,0 +1,73 @@
+---
+import Icone from './Icone.astro';
+import { vistaDaRua } from '../dominio/vista';
+
+/**
+ * A frente da igreja no Google Street View, na janela do próprio Google, com o crédito dele. Parada, ela se comporta como uma foto e a
+ * página rola por cima. "Olhar em volta" solta a janela, para girar com o dedo, o mouse ou as setas do teclado.
+ */
+interface Props {
+  vista: string;
+  nome: string;
+  /** Miniatura da lista: a janela inteira, reduzida, e sempre parada. */
+  mini?: boolean;
+}
+const { vista, nome, mini = false } = Astro.props;
+const endereco = vistaDaRua(vista);
+const janela = { src: endereco, title: `Frente da congregação ${nome} no Google Street View`, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' } as const;
+---
+{endereco && (mini
+  ? <span class="mini" aria-hidden="true"><iframe {...janela} inert tabindex="-1" /></span>
+  : (
+    <figure data-vista data-entra="foto">
+      <div class="rua"><iframe {...janela} /></div>
+      <figcaption><span>Frente da igreja no Google Street View</span><button type="button" class="siga" hidden><span>Olhar em volta</span><Icone nome="girar" /></button></figcaption>
+    </figure>
+  ))}
+
+<style>
+  iframe { display: block; border: 0; }
+  figure { max-width: 44rem; }
+  .rua { aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; background: var(--papel); }
+  .rua iframe { width: 100%; height: 100%; }
+  /* Parada, o dedo e a roda do mouse passam direto para a página */
+  [data-vista='parada'] iframe { pointer-events: none; }
+  [data-vista='parada'] .rua { cursor: pointer; }
+  [data-vista='solta'] .rua { box-shadow: 0 0 0 3px var(--ouro); }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 2.75rem; margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.4; color: var(--texto-2); }
+  /* O botão guarda o lugar do texto maior, para nada se mexer quando ele troca */
+  button { flex: none; justify-content: flex-end; min-width: 7.75rem; color: var(--preto); }
+  button:is(:hover, [data-toque], [data-aceso]) :global(.icone) { transform: rotateY(180deg); }
+  @media (max-width: 700px) { .rua { aspect-ratio: 1; } }
+
+  .mini { display: block; width: 100%; height: 100%; overflow: hidden; }
+  .mini iframe { width: 300%; height: 300%; transform: scale(calc(1 / 3)); transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 700px) { .mini iframe { width: 500%; height: 500%; transform: scale(0.2); } }
+</style>
+
+<script>
+  import { aoAbrirPagina } from '../scripts/pagina';
+
+  aoAbrirPagina(() => {
+    const vistas = [...document.querySelectorAll<HTMLElement>('[data-vista]')].map((vista) => {
+      const rua = vista.querySelector<HTMLElement>('.rua')!;
+      const quadro = vista.querySelector('iframe')!;
+      const botao = vista.querySelector('button')!;
+      const parar = (parada: boolean) => {
+        quadro.inert = parada;
+        vista.dataset.vista = parada ? 'parada' : 'solta';
+        botao.querySelector('span')!.textContent = parada ? 'Olhar em volta' : 'Pronto';
+        if (!parada) quadro.focus({ preventScroll: true });
+      };
+      parar(true);
+      botao.hidden = false;
+      botao.addEventListener('click', () => parar(!quadro.inert));
+      rua.addEventListener('click', () => { if (quadro.inert) parar(false); });
+      // Quem rolou para longe já terminou de olhar
+      const longe = new IntersectionObserver(([e]) => { if (!e.isIntersecting && !quadro.inert) parar(true); });
+      longe.observe(rua);
+      return longe;
+    });
+    return () => vistas.forEach((v) => v.disconnect());
+  });
+</script>

@@ -347,6 +347,12 @@ await rpc(admin, 'desfazer', { p_id: edicao.id });
 const depois = (await lista(admin, `congregacoes?id=eq.${antes.id}`))[0];
 conferir('desfazer devolve os valores de antes', depois.nome === antes.nome && depois.lat === antes.lat, JSON.stringify(depois));
 
+// Frente da igreja no Street View: só a janela do Google
+const frente = (vista_rua) => mudar(admin, `congregacoes?id=eq.${antes.id}`, { vista_rua });
+const janela = 'https://www.google.com/maps/embed?pb=!6m8!1m7!1sabc!2m2!1d-24.1!2d-46.6!3f24!4f6!5f1.35';
+for (const [caso, endereco] of [['código', 'javascript:alert(1)'], ['endereço de outro site', janela.replace('google.com', 'google.com.exemplo.com')], ['endereço com código no fim', `${janela}" onload="alert(1)`]]) conferir(`a frente da igreja não aceita ${caso}`, barrou(await frente(endereco)));
+conferir('a frente da igreja aceita a janela do Google e pode ficar vazia', deu(await frente(janela)) && deu(await frente('')));
+
 // Aniversariantes
 const aniversario = await criar(admin, 'aniversariantes', { nome: 'Regras Aniversário', dia: 29, mes: 2, congregacao_id: antes.id });
 const doAniversario = `aniversariantes?id=eq.${aniversario.dados[0]?.id}`;

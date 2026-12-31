@@ -92,6 +92,8 @@ export interface Congregacao {
   lat: number | null;
   lng: number | null;
   capa_id: string | null;
+  /** A frente da igreja no Google Street View, para quando não há foto da fachada. */
+  vista_rua: string;
   ordem: number;
   publicado: boolean;
 }

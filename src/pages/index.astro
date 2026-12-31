@@ -68,7 +68,7 @@ const { config } = site;
       <h2 data-entra="titulo">{c.congregacoes_titulo}</h2>
       <div class="guia" data-entra="texto" set:html={formatarTexto(c.congregacoes_texto)} />
       <ul class="igrejas-lista">
-        {igrejas.map((i) => <li data-entra="lista"><a href={`/congregacoes/${i.slug}`} data-lugar={i.slug}><span>{i.nome}</span><small>{i.dia_mocidade ? `Mocidade: ${i.dia_mocidade.toLowerCase()}` : i.bairro}</small></a></li>)}
+        {igrejas.map((i) => <li data-entra="lista"><a href={`/congregacoes/${i.slug}`} data-lugar={i.slug}><span>{i.nome}</span><small>{i.dia_mocidade ? `Mocidade: ${i.dia_mocidade.toLowerCase()}` : i.cidade === 'Praia Grande' ? i.bairro : i.cidade}</small></a></li>)}
       </ul>
       <Siga href="/congregacoes">Endereços e dias de culto</Siga>
     </div>

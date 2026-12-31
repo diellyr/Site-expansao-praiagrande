@@ -11,7 +11,7 @@ const SEM_MOUSE = '(hover: none), (pointer: coarse)';
 // As fotos da galeria têm um cuidado próprio, em scripts/galeria.ts: ali cada uma tem a sua vez.
 const UM_POR_VEZ = '.agenda-linha, .estudos a, .igrejas-lista a, .marcas a, .lista a, .deps a, .outros a, .vizinhas a, .retrato, .video:not(.galeria .video), .repertorio button';
 // Botões e links soltos são baixos demais para isso: ficam acesos enquanto estão na parte central da tela.
-const SOLTOS = 'a.botao, a.siga, .proximo-ir, .rodape-marca';
+const SOLTOS = 'a.botao, a.siga, button.siga, .proximo-ir, .rodape-marca';
 
 aoAbrirPagina(() => {
   if (semMovimento() || !matchMedia(SEM_MOUSE).matches) return;

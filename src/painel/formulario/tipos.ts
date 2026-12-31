@@ -2,6 +2,7 @@ import type { Bloco } from '../../dominio/tipos';
 import { BLOCOS } from '../blocos';
 import type { Linha } from '../dados';
 import { idYoutube } from '../../dominio/youtube';
+import { faltaNaVista } from '../../dominio/vista';
 
 export type Valores = Record<string, any>;
 export type Escolha = [valor: string, nome: string, explicacao?: string];
@@ -34,6 +35,7 @@ export type Campo = Base & (
   | { tipo: 'endereco'; prefixo: string; de: (v: Valores) => string }
   | { tipo: 'link'; exemplo?: string; externo?: boolean }
   | { tipo: 'youtube' }
+  | { tipo: 'vista' }
   | { tipo: 'mapa'; lat: string; lng: string }
   | { tipo: 'lista'; campos: Campo[] | ((item: Valores) => Campo[]); criar: () => Valores; resumo: (item: Valores) => string; um: string }
   | { tipo: 'textos'; um: string; minimo?: number; maximo?: number }
@@ -63,6 +65,7 @@ export function validar(campos: Campo[], valores: Valores): Record<string, strin
       continue;
     }
     if (c.tipo === 'youtube' && !idYoutube(v)) erros[c.nome] = 'Cole o endereço do vídeo no YouTube.';
+    else if (c.tipo === 'vista' && faltaNaVista(v)) erros[c.nome] = faltaNaVista(v);
     else if (c.tipo === 'link' && c.externo && !/^https?:\/\//i.test(v)) erros[c.nome] = 'Cole o endereço completo, começando com https://';
     else if (c.tipo === 'link' && !LINK.test(v)) erros[c.nome] = 'Comece com / para páginas do site ou https:// para outros sites.';
     else if (c.tipo === 'endereco' && !ENDERECO.test(v)) erros[c.nome] = 'Use só letras minúsculas sem acento, números e hífen.';

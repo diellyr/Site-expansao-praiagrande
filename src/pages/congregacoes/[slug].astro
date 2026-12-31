@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Entrada from '../../componentes/Entrada.astro';
 import Mapa from '../../componentes/Mapa.astro';
 import Foto from '../../componentes/Foto.astro';
+import VistaRua from '../../componentes/VistaRua.astro';
 import Siga from '../../componentes/Siga.astro';
 import Icone from '../../componentes/Icone.astro';
 import LinhaEvento from '../../componentes/LinhaEvento.astro';
@@ -35,7 +36,9 @@ const anoAtual = local(new Date()).ano;
 
       <section class="corpo branco">
         <div class="coluna">
-          {c.capa_id && <figure data-entra="foto" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>}
+          {c.capa_id
+            ? <figure class="fachada" data-entra="foto" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>
+            : <VistaRua vista={c.vista_rua} nome={c.nome} />}
           <dl data-entra="texto">
             {c.horarios && <div><dt>Cultos</dt><dd>{c.horarios.replace(/^Cultos\s+/i, '').replace(/^./, (l) => l.toUpperCase())}</dd></div>}
             <div><dt>Culto de mocidade</dt><dd>{c.dia_mocidade || 'Consulte a liderança da congregação'}</dd></div>
@@ -68,11 +71,11 @@ const anoAtual = local(new Date()).ano;
   @media (max-width: 700px) { .cep { display: block; margin: 0.2rem 0 0; } }
   .corpo { display: grid; }
   .coluna { padding: clamp(2.5rem, 6vw, 5rem) var(--margem); display: grid; gap: 2.25rem; align-content: start; }
-  figure { max-width: 44rem; border-radius: var(--raio); overflow: hidden; }
-  figure :global(img) { height: auto; }
+  .fachada { max-width: 44rem; border-radius: var(--raio); overflow: hidden; }
+  .fachada :global(img) { height: auto; }
   dl { display: grid; gap: 1.25rem; }
   dt { color: var(--texto-2); }
-  dd { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 660; letter-spacing: -0.03em; line-height: 1.25; }
+  dd { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 660; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; }
   .coluna-mapa { padding: clamp(2.5rem, 6vw, 5rem) var(--margem); display: grid; align-items: center; }
   @media (min-width: 900px) { .corpo { grid-template-columns: 1fr 1fr; } }
   .pe { margin-top: 2.5rem; }

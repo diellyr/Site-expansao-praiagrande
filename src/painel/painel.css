@@ -231,6 +231,8 @@ button.linha[disabled] { cursor: default; }
 .rico-previa { padding: 0.9rem 1rem; min-height: 6rem; font-size: 1.0625rem; }
 .youtube { display: grid; gap: 0.75rem; }
 .youtube img { width: 10rem; height: auto; }
+.vista-rua { display: grid; gap: 0.75rem; }
+.vista-rua iframe { display: block; width: 100%; max-width: 30rem; aspect-ratio: 4 / 3; border: 0; border-radius: var(--canto); background: var(--papel); }
 
 .imagem { display: grid; gap: 0.9rem; }
 .imagem[data-sobre] { outline: 4px solid var(--ouro); outline-offset: 6px; }

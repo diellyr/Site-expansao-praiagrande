@@ -348,7 +348,7 @@
    "id": "3adb14e0-2ab3-5bbe-9da1-e991c8f0ef81",
    "slug": "congregacoes",
    "titulo": "Congregações",
-   "descricao": "Endereços e dias de culto de mocidade das congregações de Praia Grande.",
+   "descricao": "Endereços e dias de culto de mocidade das congregações de Praia Grande e Mongaguá.",
    "tipo": "sistema",
    "conteudo": {
     "texto": "Cultos todos os dias, a partir das 19h30. Cada congregação tem cultos locais de mocidade em dias diferentes, conforme a lista abaixo.",
@@ -516,7 +516,7 @@
    "descricao": "Como cuidamos dos seus dados neste site.",
    "tipo": "sistema",
    "conteudo": {
-    "texto": "# O que coletamos\nO que você escreve nos formulários: nome, e-mail e a mensagem, o testemunho ou a ideia que você envia. Quem cria uma conta na área interna informa nome, e-mail e WhatsApp e, se quiser, a congregação e o departamento em que serve.\n\n# Contagem de visitas\nContamos as visitas para saber o que ajuda quem entra no site: as páginas abertas, os botões tocados, o tempo no site, de onde a pessoa veio, o tipo de aparelho e de navegador e a região, pelo fuso horário. Para não contar a mesma pessoa duas vezes, o site guarda no navegador um código sorteado. Ele não diz quem é a pessoa e não serve em nenhum outro site. Não usamos cookies para isso e não guardamos o endereço de internet (IP). Tudo se apaga depois de 13 meses. Se a opção “Não rastrear” do seu navegador estiver ligada, a sua visita não é contada.\n\n# Para que usamos\nPara responder ao seu contato, publicar testemunhos e ideias que você autorizou, conferir e aprovar as contas e organizar as atividades da mocidade. Não vendemos nem compartilhamos dados com terceiros para publicidade.\n\n# Quem vê\nApenas a administração do site e quem ela autorizar. O e-mail e o WhatsApp das contas só os administradores veem. Seu e-mail e seu telefone nunca são publicados.\n\n# Fotos\nAs fotos mostram cultos, eventos e integrantes da mocidade. Se você ou seu filho aparece em alguma imagem e prefere que ela seja retirada, escreva para expansaopraiagrande@gmail.com que nós removemos.\n\n# Seus direitos\nVocê pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, como garante a Lei Geral de Proteção de Dados (Lei 13.709/2018). Basta escrever para expansaopraiagrande@gmail.com."
+    "texto": "# O que coletamos\nO que você escreve nos formulários: nome, e-mail e a mensagem, o testemunho ou a ideia que você envia. Quem cria uma conta na área interna informa nome, e-mail e WhatsApp e, se quiser, a congregação e o departamento em que serve.\n\n# Contagem de visitas\nContamos as visitas para saber o que ajuda quem entra no site: as páginas abertas, os botões tocados, o tempo no site, de onde a pessoa veio, o tipo de aparelho e de navegador e a região, pelo fuso horário. Para não contar a mesma pessoa duas vezes, o site guarda no navegador um código sorteado. Ele não diz quem é a pessoa e não serve em nenhum outro site. Não usamos cookies para isso e não guardamos o endereço de internet (IP). Tudo se apaga depois de 13 meses. Se a opção “Não rastrear” do seu navegador estiver ligada, a sua visita não é contada.\n\n# Para que usamos\nPara responder ao seu contato, publicar testemunhos e ideias que você autorizou, conferir e aprovar as contas e organizar as atividades da mocidade. Não vendemos nem compartilhamos dados com terceiros para publicidade.\n\n# Quem vê\nApenas a administração do site e quem ela autorizar. O e-mail e o WhatsApp das contas só os administradores veem. Seu e-mail e seu telefone nunca são publicados.\n\n# Google e YouTube\nA frente de algumas congregações aparece pelo Google Street View e os vídeos tocam pelo YouTube, dentro das páginas. Para mostrar a imagem ou o vídeo, o seu navegador fala direto com o Google, que recebe o seu endereço de internet (IP) e pode guardar cookies dele. Valem as regras de privacidade do Google.\n\n# Fotos\nAs fotos mostram cultos, eventos e integrantes da mocidade. Se você ou seu filho aparece em alguma imagem e prefere que ela seja retirada, escreva para expansaopraiagrande@gmail.com que nós removemos.\n\n# Seus direitos\nVocê pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, como garante a Lei Geral de Proteção de Dados (Lei 13.709/2018). Basta escrever para expansaopraiagrande@gmail.com."
    },
    "blocos": [],
    "capa_id": null,
@@ -3079,6 +3079,7 @@
    "lat": -24.0027027,
    "lng": -46.4249057,
    "capa_id": "e654081f-7148-55b6-8697-3391db8c8660",
+   "vista_rua": "",
    "ordem": 1,
    "publicado": true
   },
@@ -3097,6 +3098,7 @@
    "lat": -23.9947999,
    "lng": -46.4204227,
    "capa_id": "144677b6-8f26-5e63-9762-63143258471b",
+   "vista_rua": "",
    "ordem": 2,
    "publicado": true
   },
@@ -3115,6 +3117,7 @@
    "lat": -23.9984625,
    "lng": -46.4539272,
    "capa_id": "5eed9863-5cb9-5346-80d5-26ace829cea5",
+   "vista_rua": "",
    "ordem": 3,
    "publicado": true
   },
@@ -3133,6 +3136,7 @@
    "lat": -24.0104701,
    "lng": -46.4712702,
    "capa_id": "c224a59c-c423-5668-a251-e44da1dff9cf",
+   "vista_rua": "",
    "ordem": 4,
    "publicado": true
   },
@@ -3151,6 +3155,7 @@
    "lat": -24.020321,
    "lng": -46.4852526,
    "capa_id": "e8b8a7f7-75b2-5602-84ef-4ff214bf8927",
+   "vista_rua": "",
    "ordem": 5,
    "publicado": true
   },
@@ -3169,6 +3174,7 @@
    "lat": -24.0151713,
    "lng": -46.4782824,
    "capa_id": "6d80036a-f921-52ae-9738-777c2e1fd7a3",
+   "vista_rua": "",
    "ordem": 6,
    "publicado": true
   },
@@ -3187,6 +3193,7 @@
    "lat": -24.0285383,
    "lng": -46.5113362,
    "capa_id": "da08d95a-4dd3-593e-ba34-b8c39d5f2358",
+   "vista_rua": "",
    "ordem": 7,
    "publicado": true
   },
@@ -3205,6 +3212,7 @@
    "lat": -24.0336505,
    "lng": -46.5139358,
    "capa_id": "6a794dbc-eb2e-50a7-bb5a-468a4a0c4860",
+   "vista_rua": "",
    "ordem": 8,
    "publicado": true
   },
@@ -3223,6 +3231,7 @@
    "lat": -24.0333496,
    "lng": -46.5243412,
    "capa_id": "3a03d197-3ab6-54d4-82c3-12401a9cdfc5",
+   "vista_rua": "",
    "ordem": 9,
    "publicado": true
   },
@@ -3241,7 +3250,46 @@
    "lat": -24.0575,
    "lng": -46.56,
    "capa_id": "400c96e5-dbd0-5753-8fa0-a3ddc489503c",
+   "vista_rua": "",
    "ordem": 10,
+   "publicado": true
+  },
+  {
+   "id": "6106d54a-24ee-51d5-a88d-e58b5dc11e51",
+   "slug": "agenor-de-campos",
+   "nome": "Agenor de Campos",
+   "endereco": "Av. Nossa Senhora de Fátima, 1270",
+   "bairro": "Agenor de Campos",
+   "cidade": "Mongaguá",
+   "uf": "SP",
+   "cep": "11735-566",
+   "dia_mocidade": "",
+   "horarios": "Igreja aberta todos os dias, das 7h às 23h",
+   "descricao": "",
+   "lat": -24.1233088,
+   "lng": -46.69669,
+   "capa_id": null,
+   "vista_rua": "https://www.google.com/maps/embed?pb=!6m8!1m7!1s6mZsfHgNccV5u8c1C0_hFw!2m2!1d-24.123387!2d-46.6967222!3f24!4f6!5f1.35",
+   "ordem": 11,
+   "publicado": true
+  },
+  {
+   "id": "c3582d60-6c7a-56c8-8889-0d4edd7d71d3",
+   "slug": "vera-cruz",
+   "nome": "Vera Cruz",
+   "endereco": "R. dos Funcionários Públicos, 70",
+   "bairro": "Vila Vera Cruz",
+   "cidade": "Mongaguá",
+   "uf": "SP",
+   "cep": "11730-612",
+   "dia_mocidade": "",
+   "horarios": "Cultos todos os dias, a partir das 19h",
+   "descricao": "",
+   "lat": -24.10203,
+   "lng": -46.6409,
+   "capa_id": null,
+   "vista_rua": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sXuQ33XEnAOhKLsa7eVi9ww!2m2!1d-24.101957!2d-46.640871!3f202!4f9!5f1.38",
+   "ordem": 12,
    "publicado": true
   }
  ],

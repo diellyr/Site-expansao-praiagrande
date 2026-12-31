@@ -1,53 +1,97 @@
 ---
 import type { Congregacao } from '../dominio/tipos';
-import { ALTURA, CONTORNO, LARGURA, LITORAL, projetar } from '../dados/mapa';
+import { projetar, quadroPara, type Ponto } from '../dados/mapa';
 
 interface Props { congregacoes: Congregacao[]; destaque?: string; links?: boolean }
 const { congregacoes, destaque, links = true } = Astro.props;
-const pinos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((c) => ({ c, p: projetar(c.lat!, c.lng!) }));
+const todos = congregacoes.filter((c) => c.lat !== null && c.lng !== null).map((c) => ({ c, p: projetar(c.lat!, c.lng!) }));
+const quadro = quadroPara(todos.map(({ p }) => p), todos.find(({ c }) => c.slug === destaque)?.p);
+const [x, y, largura, altura] = quadro.caixa;
+const duas = Boolean(quadro.divisa);
+/** O que fica fora do desenho não entra: no mapa de uma cidade só, as da outra. */
+const cabe = (p: Ponto) => p[0] >= x && p[0] <= x + largura && p[1] >= y && p[1] <= y + altura && (duas || quadroPara([], p) === quadro);
+const pinos = todos.filter(({ p }) => cabe(p));
 /** Ordem de chegada na entrada do mapa: de uma ponta da praia à outra. */
 const chegada = new Map([...pinos].sort((a, b) => a.p[0] - b.p[0]).map(({ c }, i) => [c.id, i]));
 ---
-<svg class:list={['mapa', { unico: destaque }]} viewBox={`0 0 ${LARGURA} ${ALTURA + 40}`} role={links ? 'group' : 'img'} aria-label="Mapa de Praia Grande com as congregações" data-mapa data-entra="mapa">
-  <g class="mapa-mar" aria-hidden="true">
-    {[14, 30, 48, 68].map((n, i) => <path d={LITORAL} pathLength="1" transform={`translate(${n * 0.36} ${n * 0.93})`} style={`opacity:${0.75 - i * 0.17}`} />)}
-  </g>
-  <path class="mapa-terra" d={CONTORNO} />
-  {!destaque && (
-    <g class="mapa-vizinhos" aria-hidden="true">
-      <text x="430" y="640" transform="rotate(-23 430 640)">Oceano Atlântico</text>
-      <text x="972" y="140" text-anchor="end">São Vicente</text>
+<div class:list={['mapa-quadro', { duas }]} style={`--e:${duas ? 1 : largura / 1000}`}>
+  <svg class:list={['mapa', { unico: destaque }]} viewBox={`${x} ${y} ${largura} ${altura}`} role={links ? 'group' : 'img'} aria-label={`Mapa de ${quadro.nome} com as congregações`} data-mapa data-entra="mapa">
+    <g class="mapa-mar" aria-hidden="true">
+      {[14, 30, 48, 68].map((n, i) => <path d={quadro.litoral} pathLength="1" transform={`translate(${n * 0.36} ${n * 0.93})`} style={`opacity:${0.75 - i * 0.17}`} />)}
     </g>
-  )}
-  {pinos.map(({ c, p }) => {
-    const Tag = links ? 'a' : 'g';
-    return (
-      <Tag class:list={['pino', { atual: destaque === c.slug }]} href={links ? `/congregacoes/${c.slug}` : undefined} data-pino={c.slug} aria-label={links ? `Congregação ${c.nome}` : undefined} transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`} style={`--n:${chegada.get(c.id)}`}>
-        <circle class="pino-area" r="22" cy="-14" />
-        <path class="pino-seta" d="M-15 -31.8V-18.4L0 0L15 -18.4V-31.8L0 -16.6Z" />
-        <text class="pino-nome" y="-42" text-anchor="middle" aria-hidden="true">{c.nome}</text>
-      </Tag>
-    );
-  })}
-</svg>
+    <path class="mapa-terra" d={quadro.contorno} />
+    {quadro.divisa && <path class="mapa-divisa" d={quadro.divisa} />}
+    {!destaque && (
+      <g class="mapa-vizinhos" aria-hidden="true">
+        {duas
+          ? <Fragment><text x="400" y="716" transform="rotate(-25 400 716)">Oceano Atlântico</text><text x="-598" y="968">Itanhaém</text></Fragment>
+          : <text x="430" y="640" transform="rotate(-23 430 640)">Oceano Atlântico</text>}
+        <text x="972" y="140" text-anchor="end">São Vicente</text>
+      </g>
+    )}
+    {duas && <g class="mapa-cidades" aria-hidden="true"><text x="-262" y="560">Mongaguá</text><text x="298" y="264">Praia Grande</text></g>}
+    {pinos.map(({ c, p }) => {
+      const Tag = links ? 'a' : 'g';
+      return (
+        <Tag class:list={['pino', { atual: destaque === c.slug }]} href={links ? `/congregacoes/${c.slug}` : undefined} data-pino={c.slug} aria-label={links ? `Congregação ${c.nome}` : undefined} transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`} style={`--n:${chegada.get(c.id)}`}>
+          <circle class="pino-area" r="22" cy="-14" />
+          <path class="pino-seta" d="M-15 -31.8V-18.4L0 0L15 -18.4V-31.8L0 -16.6Z" />
+          <text class="pino-nome" y="-42" text-anchor="middle" aria-hidden="true">{c.nome}</text>
+        </Tag>
+      );
+    })}
+  </svg>
+</div>
 
 <style is:global>
-  .mapa { width: 100%; height: auto; overflow: visible; }
-  .mapa-terra { fill: var(--mapa-terra, #fff); stroke: var(--preto); stroke-width: 2; stroke-linejoin: round; }
-  .mapa-mar path { fill: none; stroke: var(--mapa-mar, #c99300); stroke-width: 2.5; }
+  /* --e deixa as linhas e as letras do mesmo tamanho nos dois quadros de uma cidade só. --pino é o tamanho do pino, e o nome sobe com ele. */
+  .mapa-quadro { width: 100%; }
+  .mapa { width: 100%; height: auto; overflow: visible; --pino: var(--e, 1); }
+  .mapa-terra { fill: var(--mapa-terra, #fff); stroke: var(--preto); stroke-width: calc(2px * var(--e, 1)); stroke-linejoin: round; }
+  .mapa-divisa { fill: none; stroke: var(--cinza); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; }
+  .mapa-mar path { fill: none; stroke: var(--mapa-mar, #c99300); stroke-width: calc(2.5px * var(--e, 1)); }
   .mapa-vizinhos text { font-family: var(--biblia); font-style: italic; font-size: 25px; fill: var(--cinza); }
-  .pino { cursor: pointer; }
-  .pino-area { fill: transparent; }
-  .pino-seta { fill: var(--preto); stroke: none; transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s var(--suave), fill 0.2s; }
-  .pino-nome { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; fill: var(--preto); stroke: var(--mapa-terra, #fff); stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
-  .pino:is(:focus-visible, .atual, .ligado) .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; transform: scale(1.65); }
-  .pino:is(:focus-visible, .atual, .ligado) .pino-nome { opacity: 1; transform: translateY(-20px); }
+  .mapa-cidades text { font-family: var(--sans); font-weight: 680; font-size: 46px; letter-spacing: -0.04em; fill: var(--preto); text-anchor: middle; }
+  .pino { cursor: pointer; --sobe: calc(-52px * (var(--pino) - 1)); }
+  .pino-area { fill: transparent; transform: scale(var(--pino)); }
+  .pino-seta { fill: var(--preto); stroke: none; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--pino)); transition: transform 0.35s var(--suave), fill 0.2s; }
+  .pino-nome { font-family: var(--sans); font-size: calc(26px * var(--e, 1)); font-weight: 700; letter-spacing: -0.03em; fill: var(--preto); stroke: var(--mapa-terra, #fff); stroke-width: calc(9px * var(--e, 1)); paint-order: stroke; stroke-linejoin: round; opacity: 0; transform: translateY(var(--sobe)); transition: opacity 0.2s; pointer-events: none; }
+  @media (max-width: 700px) { .pino-nome { font-size: calc(40px * var(--e, 1)); stroke-width: calc(14px * var(--e, 1)); } .mapa-vizinhos text { font-size: 34px; } }
+
+  /* As duas cidades: o desenho encolhe para caber na tela, e o que se lê e se toca cresce para não encolher junto. */
+  .duas { container-type: inline-size; }
+  .duas .mapa { --pino: 1.1; }
+  .duas .pino-seta { stroke: var(--mapa-terra, #fff); stroke-width: 5; paint-order: stroke; }
+  .duas .pino-nome { font-size: 32px; stroke-width: 11px; }
+  .duas .mapa-vizinhos text { font-size: 30px; }
+  @container (max-width: 1050px) {
+    .duas .mapa { --pino: 1.4; }
+    .duas .mapa-terra { stroke-width: 3; }
+    .duas .mapa-divisa { stroke-width: 3; stroke-dasharray: 2 12; }
+    .duas .mapa-mar path { stroke-width: 3.5; }
+    .duas .pino-nome { font-size: 42px; stroke-width: 14px; }
+    .duas .mapa-vizinhos text { font-size: 36px; }
+    .duas .mapa-cidades text { font-size: 54px; }
+  }
+  @container (max-width: 600px) {
+    .duas .mapa { --pino: 1.45; }
+    .duas .mapa-terra { stroke-width: 4; }
+    .duas .mapa-divisa { stroke-width: 4; stroke-dasharray: 2 15; }
+    .duas .mapa-mar path { stroke-width: 4; }
+    .duas .pino-nome { font-size: 58px; stroke-width: 20px; }
+    .duas .mapa-vizinhos text { font-size: 42px; }
+    .duas .mapa-cidades text { font-size: 58px; }
+  }
+  /* No celular elas usam a tela de ponta a ponta. */
+  @media (max-width: 700px) { .duas { width: auto; margin-inline: calc(-0.7 * var(--margem)); } }
+
+  .pino:is(:focus-visible, .atual, .ligado) .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; paint-order: normal; transform: scale(calc(1.65 * var(--pino))); }
+  .pino:is(:focus-visible, .atual, .ligado) .pino-nome { opacity: 1; transform: translateY(calc(var(--sobe) - 20px)); }
   @media (hover: hover) {
-    .pino:hover .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; transform: scale(1.65); }
-    .pino:hover .pino-nome { opacity: 1; transform: translateY(-20px); }
+    .pino:hover .pino-seta { fill: var(--ouro); stroke: var(--preto); stroke-width: 2.5; paint-order: normal; transform: scale(calc(1.65 * var(--pino))); }
+    .pino:hover .pino-nome { opacity: 1; transform: translateY(calc(var(--sobe) - 20px)); }
   }
   .pino:focus-visible { outline: none; }
-  @media (max-width: 700px) { .pino-nome { font-size: 40px; stroke-width: 14px; } .mapa-vizinhos text { font-size: 34px; } }
   .pino.ligado .pino-nome { pointer-events: auto; }
   .mapa.unico .pino:not(.atual, .ligado) .pino-seta { opacity: 0.28; }
   .mapa:has(.ligado) .pino.atual:not(.ligado) .pino-nome { opacity: 0; }

@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type R
 import type { Bloco, TipoBloco } from '../../dominio/tipos';
 import { formatarTexto, criarSlug, textoPuro } from '../../dominio/texto';
 import { idYoutube } from '../../dominio/youtube';
+import { faltaNaVista, vistaDaRua } from '../../dominio/vista';
 import { urlMidia } from '../../dominio/midia';
 import { BLOCOS, ORDEM_DOS_BLOCOS } from '../blocos';
 import { alterar, listar, usarDados, usarTabela } from '../dados';
@@ -123,6 +124,18 @@ function CampoYoutube({ id, valor, mudar, travado, invalido }: Props<'youtube'>)
     <div className="youtube">
       <input id={id} value={valor ?? ''} disabled={travado} placeholder="https://youtu.be/…" autoCapitalize="none" spellCheck={false} aria-invalid={invalido || undefined} onChange={(e) => mudar(e.target.value.trim())} />
       {codigo && <a href={`https://www.youtube.com/watch?v=${codigo}`} target="_blank" rel="noopener"><img src={`https://i.ytimg.com/vi/${codigo}/mqdefault.jpg`} alt="Capa do vídeo no YouTube" width="160" height="90" /></a>}
+    </div>
+  );
+}
+
+/** A frente da igreja no Street View. O endereço da página vira na hora o da janela que o Google deixa pôr no site. */
+function CampoVista({ campo, id, valor, mudar, travado, invalido }: Props<'vista'>) {
+  const vista = vistaDaRua(valor);
+  return (
+    <div className="vista-rua">
+      <input id={id} value={valor ?? ''} disabled={travado} placeholder="https://www.google.com/maps/@…" autoCapitalize="none" spellCheck={false} aria-invalid={invalido || undefined} aria-describedby={`${id}-ajuda`} onChange={(e) => mudar(vistaDaRua(e.target.value) || e.target.value.trim())} />
+      {valor && !vista && !invalido && <p className="erro-campo">{faltaNaVista(valor)}</p>}
+      {vista && <iframe key={vista} src={vista} title={campo.rotulo} inert loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />}
     </div>
   );
 }
@@ -429,7 +442,7 @@ function CampoDataHora({ id, valor, mudar, travado, invalido }: Props<'datahora'
 /** Campos com editor próprio. Os simples (texto, número, data) ficam direto em Editor. */
 const EDITORES: { [T in Campo['tipo']]?: ComponentType<Props<T>> } = {
   datahora: CampoDataHora, rico: CampoRico, escolha: CampoEscolha, cor: CampoCor, relacao: CampoRelacao, imagem: CampoImagem, imagens: CampoImagens, arquivo: CampoArquivo,
-  anexo: CampoAnexo, endereco: CampoEndereco, link: CampoLink, youtube: CampoYoutube, mapa: CampoMapa, lista: CampoLista, textos: CampoTextos, blocos: CampoBlocos,
+  anexo: CampoAnexo, endereco: CampoEndereco, link: CampoLink, youtube: CampoYoutube, vista: CampoVista, mapa: CampoMapa, lista: CampoLista, textos: CampoTextos, blocos: CampoBlocos,
 };
 
 const SEM_LABEL = new Set<Campo['tipo']>(['escolha', 'cor', 'lista', 'textos', 'blocos', 'imagem', 'imagens', 'arquivo', 'anexo']);

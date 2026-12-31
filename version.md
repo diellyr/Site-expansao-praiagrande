@@ -18,6 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.12.0 | 31/12/2026 | Entram as duas congregações de Mongaguá, Agenor de Campos e Vera Cruz, com endereço, ponto no mapa e a frente da igreja pelo Google Street View, que gira com o dedo ou com o mouse. O mapa das congregações cresce para a esquerda com o desenho de Mongaguá. No painel, cada congregação sem foto da fachada ganha o campo Frente da igreja no Street View |
 | 2.11.0 | 30/12/2026 | O site se move ao rolar, igual no computador e no celular: os títulos sobem linha por linha, as fotos se abrem, as linhas se desenham e as congregações pousam no mapa uma a uma. Na galeria, a foto da vez se alarga, e a foto ampliada e o vídeo crescem do lugar deles até a tela cheia. A tela Fotos e transições, no painel, escolhe como as fotos e os vídeos são mostrados, aparecem e se trocam, com prévia antes de salvar. Abrir uma foto não leva mais a página de trás para o topo |
 | 2.10.0 | 30/12/2026 | As animações que dependiam do mouse chegam ao celular: ao rolar, as fotos aproximam, as setas andam, as linhas douradas crescem e o pino da congregação acende no mapa quando chegam ao meio da tela. Os botões respondem na hora do toque, o cabeçalho encolhe e os confetes têm o tamanho dos do computador |
 | 2.9.0 | 30/12/2026 | Tela Saúde do banco no painel: espaço usado no Supabase, quanto cresce, as maiores tabelas e um aviso se alguma ficar aberta. O banco se mede sozinho todo dia |
