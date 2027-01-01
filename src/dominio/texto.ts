@@ -60,6 +60,17 @@ export function formatarTexto(texto: string | null | undefined, titulo = 'h2'): 
   return saida.join('\n');
 }
 
+/** Separa um texto comprido nas partes abertas por "# Título". O que vem antes do primeiro título é uma parte sem nome. */
+export function emPartes(texto: string | null | undefined): { titulo: string; corpo: string }[] {
+  const partes = [{ titulo: '', corpo: '' }];
+  for (const linha of (texto ?? '').replace(/\r/g, '').split('\n')) {
+    const t = linha.trim().match(/^#{1,3}\s+(.+)$/);
+    if (t) partes.push({ titulo: textoPuro(t[1]), corpo: '' });
+    else partes[partes.length - 1].corpo += `${linha}\n`;
+  }
+  return partes.filter((p) => p.titulo || p.corpo.trim());
+}
+
 /** Tira a formatação, para resumos e metadados. */
 export function textoPuro(texto: string | null | undefined, limite = 0): string {
   const t = (texto ?? '').replace(/[*_#]/g, '').replace(/^\s*[-•]\s+/gm, '').replace(/\s+/g, ' ').trim();

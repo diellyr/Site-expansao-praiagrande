@@ -5,7 +5,7 @@ import Retrato from '../../componentes/Retrato.astro';
 import Repertorio from '../../componentes/Repertorio.astro';
 import Siga from '../../componentes/Siga.astro';
 import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
-import { formatarTexto, formatarVersiculo } from '../../dominio/texto';
+import { emPartes, formatarTexto, formatarVersiculo } from '../../dominio/texto';
 
 const site = await Astro.locals.site();
 const todos = site.departamentos();
@@ -20,6 +20,9 @@ const repertorio = d ? site.videos('repertorio', d.id) : [];
 const outros = todos.filter((x) => !x.pai_id && x.id !== d?.id && x.id !== pai?.id);
 const conselho = d?.slug === 'conselheiros';
 const papel = (f: string) => (f === 'Equipe' ? '' : f);
+const partes = d ? emPartes(d.texto) : [];
+/** Um parágrafo todo em itálico vira frase de destaque, e a referência bíblica não quebra de linha. Cada parágrafo e cada item entra por sua vez ao rolar. */
+const corpo = (t: string) => formatarTexto(t, 'h3').replace(/<p><em>([^<]+)<\/em><\/p>/g, '<p class="frase" data-entra="texto">$1</p>').replace(/<(p|li)>/g, '<$1 data-entra="texto">').replace(/(\p{L}) (\d+:\d)/gu, '$1&nbsp;$2');
 ---
 <Base site={site} titulo={d ? d.nome : 'Departamento não encontrado'} descricao={d ? `${d.lema}. ${d.descricao}` : ''} imagem={d && site.midia(d.capa_id)} semIndice={!d} editar={d && `/painel/departamentos/${d.id}`}>
   {!d ? <NaoEncontrada titulo="Departamento não encontrado" href="/departamentos" botao="Ver os departamentos" /> : (
@@ -69,6 +72,17 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
         </section>
       )}
 
+      {partes.length > 0 && (
+        <section class:list={['faixa partes', repertorio.length > 0 ? 'branco' : 'papel']}>
+          {partes.map((x) => (
+            <div class="parte">
+              {x.titulo && <h2 data-entra="titulo">{x.titulo}</h2>}
+              <div class="texto" set:html={corpo(x.corpo)} />
+            </div>
+          ))}
+        </section>
+      )}
+
       <nav class="faixa preto outros" aria-label="Outros departamentos">
         <h2>Outros departamentos</h2>
         <ul>{outros.map((o) => <li data-entra="texto"><a href={`/departamentos/${o.slug}`} data-par={`logo-${o.slug}`}><LogoDepartamento departamento={o} site={site} /></a></li>)}</ul>
@@ -97,11 +111,31 @@ const papel = (f: string) => (f === 'Equipe' ? '' : f);
   .filho > div h3 { font-size: clamp(1.6rem, 2.6vw, 2.35rem); letter-spacing: -0.045em; }
   .filho p { color: var(--texto-2); }
   @media (min-width: 900px) { .filho { grid-template-columns: 4fr 8fr; } .filho .equipe { grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr)); } }
+  /* Texto comprido: o título da parte acompanha a leitura, e a lista numerada vira uma grade */
+  .partes { display: grid; gap: clamp(3.25rem, 6vw, 5.5rem); }
+  .parte { display: grid; gap: 1.75rem clamp(2.5rem, 6.25vw, 5.625rem); }
+  .parte + .parte { padding-top: clamp(3.25rem, 6vw, 5.5rem); border-top: 1px solid var(--linha); }
+  .parte h2 { font-size: clamp(2rem, 3.4vw, 3.125rem); }
+  .parte .texto { max-width: none; }
+  .parte .texto :global(:is(p, ul)) { max-width: 40rem; }
+  .parte .texto :global(ol) { display: grid; gap: 1.5rem clamp(2rem, 3.6vw, 3.25rem); font-size: clamp(1rem, 1.15vw, 1.0625rem); line-height: 1.6; }
+  .parte .texto :global(* + ol) { margin-top: 2rem; }
+  .parte .texto :global(ol li) { margin: 0; padding: 1.125rem 0 0 2.125rem; border-top: 1px solid var(--linha); color: var(--texto-2); }
+  .parte .texto :global(ol li::before) { top: 1.125rem; }
+  .parte .texto :global(ol li::before), .parte .texto :global(li > strong:first-child) { font-family: var(--sans); font-size: 1.0625rem; font-weight: 680; line-height: 1.25; letter-spacing: -0.03em; word-spacing: 0.05em; }
+  .parte .texto :global(li > strong:first-child) { display: block; margin-bottom: 0.4rem; color: var(--preto); }
+  .parte .texto :global(.frase) { font-family: var(--sans); font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 660; line-height: 1.18; letter-spacing: -0.04em; word-spacing: 0.06em; max-width: 24em; margin-top: 1.6em; text-wrap: balance; }
+  @media (min-width: 900px) {
+    .parte:has(h2) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    .parte h2 { position: sticky; top: calc(var(--topo) + 2.5rem); align-self: start; }
+  }
+  @media (min-width: 1100px) { .parte .texto :global(ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .outros h2 { font-size: 1.25rem; letter-spacing: -0.03em; color: var(--texto-2); font-weight: 580; }
   .outros ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem clamp(2rem, 4vw, 4rem); margin-top: 1.75rem; }
   .outros a { display: flex; align-items: center; min-height: 2.75rem; }
   .outros :global(:is(svg, img)) { height: 2.4rem; width: auto; transition: color 0.2s; }
-  .outros :global(svg[aria-label='Criative']) { height: 3.5rem; }
-  .outros :global(:is(svg[aria-label='Simplifique'], svg[aria-label='Conselheiros'])) { height: 1.85rem; }
+  .outros :global(svg[data-logo='criative']) { height: 3.5rem; }
+  .outros :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'])) { height: 1.85rem; }
+  .outros :global(svg[data-logo='intercessores']) { height: 2rem; }
   .outros a:is(:hover, [data-toque], [data-aceso]) :global(svg) { color: var(--ouro); }
 </style>

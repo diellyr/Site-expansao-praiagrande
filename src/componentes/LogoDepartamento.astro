@@ -6,12 +6,12 @@ import Adore from '../marca/adore.svg';
 import Criative from '../marca/criative.svg';
 import Reacao from '../marca/reacao.svg';
 import Simplifique from '../marca/simplifique.svg';
-import Discipulus from '../marca/discipulus.svg';
+import Intercessores from '../marca/intercessores.svg';
 import Conselheiros from '../marca/conselheiros.svg';
 
 interface Props { departamento: Departamento; site: Site; class?: string }
 const { departamento: d, site, class: classe } = Astro.props;
-const MARCAS: Record<string, any> = { adore: Adore, criative: Criative, reacao: Reacao, simplifique: Simplifique, discipulus: Discipulus, conselheiros: Conselheiros };
+const MARCAS: Record<string, any> = { adore: Adore, criative: Criative, reacao: Reacao, simplifique: Simplifique, intercessores: Intercessores, conselheiros: Conselheiros };
 const enviada = site.midia(d.logo_id);
 const Marca = MARCAS[d.logo];
 ---

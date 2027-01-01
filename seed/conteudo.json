@@ -148,8 +148,8 @@
   },
   {
    "id": "7fa744ab-fdb2-5f6b-815f-4f8a26fb1216",
-   "rotulo": "Discipulus",
-   "url": "/departamentos/discipulus",
+   "rotulo": "Intercessores",
+   "url": "/departamentos/intercessores",
    "pai_id": "981e079d-33bc-544e-bb37-40b5d3aa6167",
    "ordem": 6,
    "visivel": true,
@@ -3041,26 +3041,6 @@
     50
    ],
    "cor": "#a3a3a3"
-  },
-  {
-   "id": "20bf8990-7277-5425-9e9a-80decfb50b06",
-   "caminho": "pessoas/discipulus",
-   "origem": "site",
-   "tipo": "imagem",
-   "ext": "webp",
-   "larguras": [
-    160,
-    320,
-    640
-   ],
-   "w": 640,
-   "h": 800,
-   "alt": "Líder do departamento Discipulus",
-   "foco": [
-    50,
-    50
-   ],
-   "cor": "#6b6164"
   }
  ],
  "congregacoes": [
@@ -3450,7 +3430,7 @@
    "id": "d9e7bbb2-357b-5c86-86f1-9146678b54e3",
    "slug": "alexandre",
    "nome": "Alexandre",
-   "funcao": "Equipe Reação",
+   "funcao": "Líder Intercessores",
    "foto_id": "b975e736-2aba-5480-8624-fefb899375b7",
    "congregacao_id": null,
    "ordem": 15,
@@ -3685,6 +3665,7 @@
    "pai_id": null,
    "lema": "O louvor da mocidade",
    "descricao": "O Adore conduz a mocidade em adoração. Aqui ficam a equipe e o repertório de cada encontro, para você ensaiar em casa e chegar cantando.",
+   "texto": "",
    "versiculo_ref": "João 4:23",
    "versiculo_texto": "Os verdadeiros adoradores adorarão o Pai em espírito e em verdade, porque o Pai procura a tais que assim o adorem.",
    "palavras_de_jesus": true,
@@ -3701,6 +3682,7 @@
    "pai_id": "089e3fa7-7414-5e90-aeca-3dd76ea03725",
    "lema": "Quem toca para o Rei",
    "descricao": "Os músicos que acompanham o Adore nos cultos, nas ignições e nas imersões.",
+   "texto": "",
    "versiculo_ref": "Salmos 33:3",
    "versiculo_texto": "Cantai-lhe um cântico novo; tocai bem e com júbilo.",
    "palavras_de_jesus": false,
@@ -3717,6 +3699,7 @@
    "pai_id": null,
    "lema": "Criatividade a serviço do Reino",
    "descricao": "A equipe criativa da Expansão: dons e talentos colocados nas mãos de Deus para comunicar a Palavra.",
+   "texto": "",
    "versiculo_ref": "Êxodo 35:31",
    "versiculo_texto": "E o Espírito de Deus o encheu de sabedoria, entendimento e ciência em todo artifício.",
    "palavras_de_jesus": false,
@@ -3733,6 +3716,7 @@
    "pai_id": null,
    "lema": "Fé que vira atitude",
    "descricao": "Um departamento para quem não quer só ouvir a Palavra, mas responder a ela com a vida.",
+   "texto": "",
    "versiculo_ref": "Tiago 1:22",
    "versiculo_texto": "Sede cumpridores da palavra e não somente ouvintes.",
    "palavras_de_jesus": false,
@@ -3749,6 +3733,7 @@
    "pai_id": null,
    "lema": "A Palavra ao alcance de todos",
    "descricao": "Viver e compartilhar o evangelho com simplicidade, para que todo jovem entenda e pratique.",
+   "texto": "",
    "versiculo_ref": "Salmos 119:130",
    "versiculo_texto": "A exposição das tuas palavras dá luz e dá entendimento aos símplices.",
    "palavras_de_jesus": false,
@@ -3760,15 +3745,16 @@
   },
   {
    "id": "2aebfc91-18f4-5dec-ad87-e22f24b32577",
-   "slug": "discipulus",
-   "nome": "Discipulus",
+   "slug": "intercessores",
+   "nome": "Intercessores",
    "pai_id": null,
-   "lema": "Caminhar junto, aprender de Jesus",
-   "descricao": "Discipulado: seguir a Cristo de perto e ajudar quem está chegando a dar os próximos passos.",
-   "versiculo_ref": "Mateus 28:19",
-   "versiculo_texto": "Ide, ensinai todas as nações, batizando-as em nome do Pai, e do Filho, e do Espírito Santo.",
-   "palavras_de_jesus": true,
-   "logo": "discipulus",
+   "lema": "Orar até que algo aconteça",
+   "descricao": "Interceder é colocar-se na brecha em oração por outra pessoa, causa, cidade ou nação. É falar com Deus em favor de alguém, mesmo que essa pessoa nem saiba.",
+   "texto": "# O que é interceder?\nÉ um ato de amor e entrega, em que o intercessor se torna uma “ponte” entre a necessidade e o agir de Deus. Na Bíblia, muitos homens e mulheres intercederam:\n\n- Abraão intercedeu por Sodoma (Gênesis 18:22-33).\n- Moisés intercedia pelo povo constantemente.\n- Ester intercedeu pelo povo judeu.\n- Jesus é o maior exemplo, pois vive para interceder por nós (Hebreus 7:25).\n\n# Por que interceder?\n1. *Porque é um chamado bíblico.* Deus procura intercessores (Ezequiel 22:30). Interceder não é opção, é missão.\n2. *Porque a intercessão libera o agir de Deus.* Quando alguém intercede, ambientes mudam, pessoas são alcançadas, guerras espirituais são vencidas. A oração abre portas que o esforço humano não consegue.\n3. *Porque expressa amor ao próximo.* Quem intercede não pensa apenas em si. É o amor em ação. É carregar o fardo uns dos outros, como ensina Gálatas 6:2.\n4. *Porque fortalece o intercessor espiritualmente.* Quem ora cresce, amadurece, reconhece a voz de Deus e desenvolve sensibilidade espiritual.\n5. *Porque Jesus nos ensinou a fazer isso.* Se queremos ser como Cristo, precisamos interceder como Cristo. Ele é o modelo.\n\n# O que é ser um intercessor?\nÉ assumir a posição espiritual de quem ora em favor de outras pessoas, situações, ministérios, cidades ou nações. É alguém com quem Deus pode contar para “ficar na brecha” e lutar espiritualmente por aquilo que está no coração d’Ele.\n\n1. *É alguém chamado para orar por outros.* O intercessor não ora apenas por si mesmo: ele se dedica a clamar pela vida das pessoas, pela igreja, pela família, pelos líderes, por causas espirituais e sociais.\n2. *É alguém sensível à voz de Deus.* O intercessor percebe quando Deus o move a orar por algo específico. Ele desenvolve sensibilidade espiritual, discernimento e vigilância.\n3. *É um guerreiro espiritual.* A intercessão não é só pedir, é batalhar. O intercessor enfrenta resistências espirituais, combate nas regiões celestiais (Efésios 6:12) e se posiciona com autoridade.\n4. *É alguém que ama e se importa.* A motivação do intercessor é o amor. Ele carrega o peso de pessoas e situações, mesmo quando ninguém vê. Ele sente a dor do outro e a entrega a Deus em oração.\n5. *É um guardião.* Intercessores funcionam como sentinelas espirituais. Eles vigiam, protegem, alertam e cobrem o ambiente com oração.\n6. *É alguém constante e comprometido.* Intercessão exige continuidade. O intercessor não ora apenas quando sente vontade, mas mantém disciplina, compromisso e fidelidade.\n7. *É alguém que trabalha junto com o Espírito Santo.* O intercessor entende que não está sozinho. Ele ora alinhado ao Espírito, deixando Deus conduzir suas palavras, gemidos, lágrimas e declarações.\n\n_“Ser a ponte entre Deus e a necessidade; ser um guerreiro no secreto; ser alguém que carrega o coração de Deus e ora até que algo aconteça.”_\n\n# Propósito do intercessor\n1. *Levar as necessidades das pessoas até Deus.* O intercessor existe para apresentar diante do Senhor aquilo que muitos não conseguem expressar, percebendo dores e necessidades espirituais que passam despercebidas aos olhos humanos.\n2. *Gerar ambientes espirituais saudáveis.* Onde há intercessão, há paz, direção, vigilância e proteção espiritual. Intercessores sustentam o ambiente para que a obra de Deus avance.\n3. *Cooperar com a vontade de Deus na Terra.* Intercessores são parceiros do Espírito Santo. Eles alinham suas orações ao coração de Deus e estabelecem na Terra o que Deus deseja do Céu.\n4. *Combater batalhas espirituais.* Interceder é lutar pelas almas, famílias, ministérios e pela igreja como um todo. É colocar-se como guerreiro nas brechas espirituais.\n5. *Sustentar líderes e ministérios.* Nenhum ministério permanece de pé sem intercessores. Eles são a cobertura invisível que guarda os líderes e abre caminho para a visão de Deus fluir.\n6. *Ser instrumento de cura, libertação e transformação.* A oração do intercessor destrava destinos, quebra cadeias, gera arrependimento, fortalece o fraco e sustenta o caído.\n\n# Perfil do intercessor\n1. *Sensibilidade ao Espírito Santo.* Um intercessor percebe o que os outros não percebem. Ele sente quando deve orar por alguém ou por algo, mesmo sem explicações naturais.\n2. *Disciplina e constância.* Intercessão não é apenas “quando dá vontade”. O intercessor é fiel, dedicado e comprometido, mesmo nos dias difíceis.\n3. *Coração quebrantado e humilde.* Ele reconhece que a força não está nele, mas em Deus. Não busca títulos, palco ou reconhecimento.\n4. *Amor e compaixão.* Sua motivação é o amor: pelas pessoas, pela igreja, pela cidade e pela vontade de Deus.\n5. *Vida de santidade e renúncia.* A intercessão exige um coração que cultive a santidade e a pureza. Um intercessor de espírito íntegro torna-se um canal sem barreiras para o agir de Deus.\n6. *Discrição e maturidade emocional.* O intercessor guarda confidências, não expõe vidas e não se deixa levar por fofocas ou julgamentos.\n7. *Espírito de vigilância.* Ele é atento: vigia, percebe ataques, discerne ambientes e identifica movimentos espirituais.\n8. *Perseverança e resistência espiritual.* Intercessores enfrentam pressões, lutas, cansaço e resistência espiritual, mas permanecem firmes.",
+   "versiculo_ref": "Ezequiel 22:30",
+   "versiculo_texto": "Busquei dentre eles um homem que estivesse tapando o muro e estivesse na brecha perante mim por esta terra.",
+   "palavras_de_jesus": false,
+   "logo": "intercessores",
    "logo_id": null,
    "capa_id": null,
    "ordem": 6,
@@ -3781,6 +3767,7 @@
    "pai_id": null,
    "lema": "Alguém para ouvir você",
    "descricao": "Casais que acompanham a mocidade com conselho, oração e presença. Se você precisa conversar, procure um deles.",
+   "texto": "",
    "versiculo_ref": "Provérbios 11:14",
    "versiculo_texto": "Não havendo sábia direção, o povo cai, mas, na multidão de conselheiros, há segurança.",
    "palavras_de_jesus": false,
@@ -3893,16 +3880,6 @@
    "ordem": 1
   },
   {
-   "id": "78bc6ccc-651b-5c1b-aca8-fcfc3800efda",
-   "departamento_id": "0f42d41b-29df-528b-861b-65a72c76189a",
-   "integrante_id": "d9e7bbb2-357b-5c86-86f1-9146678b54e3",
-   "nome": null,
-   "foto_id": null,
-   "funcao": "Equipe",
-   "lider": false,
-   "ordem": 2
-  },
-  {
    "id": "aefb9752-661a-5796-b973-eca72d735a36",
    "departamento_id": "0f42d41b-29df-528b-861b-65a72c76189a",
    "integrante_id": "f167a972-e643-5c96-b73d-f3f5cf5b6b9e",
@@ -3925,9 +3902,9 @@
   {
    "id": "a807f85f-a1e2-5ab9-9824-b37013a795d1",
    "departamento_id": "2aebfc91-18f4-5dec-ad87-e22f24b32577",
-   "integrante_id": null,
+   "integrante_id": "d9e7bbb2-357b-5c86-86f1-9146678b54e3",
    "nome": null,
-   "foto_id": "20bf8990-7277-5425-9e9a-80decfb50b06",
+   "foto_id": null,
    "funcao": "Líder",
    "lider": true,
    "ordem": 1

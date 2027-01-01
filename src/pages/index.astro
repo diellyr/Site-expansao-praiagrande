@@ -189,13 +189,14 @@ const { config } = site;
   .marcas :global(:is(svg, img)) { height: 3.75rem; width: auto; max-width: 100%; justify-self: start; }
   .marcas :global(svg[data-logo='criative']) { height: 5.2rem; margin-top: -0.75rem; }
   .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'])) { height: 2.8rem; }
+  .marcas :global(svg[data-logo='intercessores']) { height: 3rem; }
   .marcas span { color: var(--texto-2); }
   @media (min-width: 900px) { .marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 700px) {
     .marcas a { padding: 1.5rem 0 1.25rem; gap: 1rem; }
     .marcas :global(:is(svg, img)) { height: 2.4rem; }
     .marcas :global(svg[data-logo='criative']) { height: 3.6rem; margin-top: 0; }
-    .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'])) { height: 1.55rem; margin-top: 0.4rem; }
+    .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'], [data-logo='intercessores'])) { height: 1.55rem; margin-top: 0.4rem; }
     .marcas span { font-size: 0.9688rem; line-height: 1.35; }
   }
   .retratos { --lado: clamp(7.25rem, 12.4vw, 13rem); display: flex; justify-content: center; gap: clamp(0.5rem, 0.85vw, 0.875rem); }

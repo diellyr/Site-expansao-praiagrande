@@ -129,6 +129,8 @@ export interface Departamento {
   pai_id: string | null;
   lema: string;
   descricao: string;
+  /** Texto comprido da página, em partes abertas por "# Título". */
+  texto: string;
   versiculo_ref: string;
   versiculo_texto: string;
   palavras_de_jesus: boolean;

@@ -18,6 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 2.14.0 | 31/12/2026 | Entra o departamento Intercessores, no lugar do que saiu, com logotipo, versículo e uma página que explica o que é interceder, por que interceder e o perfil de quem serve. Alexandre deixa a equipe do Reação e passa a liderar os Intercessores. No painel, cada departamento ganha o campo Texto da página, que aparece depois da equipe e se divide pelos títulos |
 | 2.13.0 | 31/12/2026 | As dez congregações de Praia Grande ganham a frente da igreja pelo Google Street View, que gira com o dedo ou com o mouse, como as de Mongaguá. A foto da fachada aparece na hora e a rua entra por cima quando fica pronta. Esmeralda e Jardim Princesa vão para o lugar certo no mapa, e Jardim Princesa ganha a rua e o CEP certos. O botão do Waze leva direto à porta de cada igreja. No painel, a congregação pode ter a vista da rua e uma foto ao mesmo tempo |
 | 2.12.2 | 31/12/2026 | Os títulos de duas linhas sobem uma vez só, e o pino do mapa acende no lugar dele. Antes, o título sumia e subia de novo, e o pino ficava um instante apagado |
 | 2.12.1 | 31/12/2026 | A página inicial passa a falar das doze congregações, de Praia Grande e Mongaguá, e os cultos aparecem a partir das 19h |
