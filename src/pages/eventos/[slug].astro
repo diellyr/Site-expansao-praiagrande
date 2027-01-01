@@ -24,6 +24,8 @@ const passou = e ? site.fimDe(e) < Date.now() : false;
 const capa = e && site.midia(e.capa_id);
 const outros = e ? site.proximos().filter((x) => x.id !== e.id).slice(0, 4) : [];
 const enderecoMapa = e ? enderecoDoEvento(e, site) : '';
+/** Encontro na própria igreja, e não em outro endereço. */
+const igreja = lugar?.congregacao?.endereco === lugar?.endereco ? lugar?.congregacao : undefined;
 const quando = d && `${diaDaSemana(e!.inicio)}, ${d.dia} de ${MESES[d.mes - 1]} de ${d.ano}`;
 const dadosEstruturados = e && {
   '@context': 'https://schema.org', '@type': 'Event', name: e.titulo, startDate: e.inicio, endDate: new Date(site.fimDe(e)).toISOString(),
@@ -75,7 +77,7 @@ const dadosEstruturados = e && {
             {lugar.congregacao && <Mapa congregacoes={[lugar.congregacao]} destaque={lugar.congregacao.slug} links={false} />}
             <div class="acoes">
               {e.online ? (e.link && <Siga href={e.link}>Abrir a transmissão</Siga>) : lugar.completo && (
-                <Fragment><Siga href={linkMapa(enderecoMapa)}>Abrir no Google Maps</Siga><Siga href={linkWaze(enderecoMapa)}>Ir com o Waze</Siga></Fragment>
+                <Fragment><Siga href={linkMapa(enderecoMapa)}>Abrir no Google Maps</Siga><Siga href={linkWaze(enderecoMapa, igreja)}>Ir com o Waze</Siga></Fragment>
               )}
               {lugar.congregacao && <Siga href={`/congregacoes/${lugar.congregacao.slug}`}>Conhecer a congregação</Siga>}
             </div>

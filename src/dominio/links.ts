@@ -1,4 +1,4 @@
-import type { Evento } from './tipos';
+import type { Congregacao, Evento } from './tipos';
 import type { Site } from '../servicos/site';
 import { diaDaSemana, faixaDeHorario, local, MESES } from './datas';
 import { textoPuro } from './texto';
@@ -7,7 +7,9 @@ const enc = encodeURIComponent;
 const utc = (i: string | number) => new Date(i).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 export const linkMapa = (endereco: string) => `https://www.google.com/maps/search/?api=1&query=${enc(endereco)}`;
-export const linkWaze = (endereco: string) => `https://waze.com/ul?q=${enc(endereco)}&navigate=yes`;
+/** Com o ponto da congregação, o Waze vai direto à porta. O endereço escrito depende do nome que ele dá à rua, que pode ser outro. */
+export const linkWaze = (endereco: string, c?: Pick<Congregacao, 'lat' | 'lng'>) =>
+  `https://waze.com/ul?${c?.lat && c.lng ? `ll=${c.lat},${c.lng}` : `q=${enc(endereco)}`}&navigate=yes`;
 export const linkWhatsApp = (texto: string) => `https://wa.me/?text=${enc(texto)}`;
 
 /** Conversa com um número. Só com DDD, ganha o código do Brasil; número incompleto não vira link. */

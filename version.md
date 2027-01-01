@@ -18,7 +18,7 @@ Textos, fotos e eventos mudados pelo painel não trocam a versão. Eles ficam na
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
-| 2.13.0 | 31/12/2026 | As dez congregações de Praia Grande ganham a frente da igreja pelo Google Street View, que gira com o dedo ou com o mouse, como as de Mongaguá. A foto da fachada aparece na hora e a rua entra por cima quando fica pronta. Esmeralda e Jardim Princesa vão para o lugar certo no mapa, e Jardim Princesa ganha a rua e o CEP certos. No painel, a congregação pode ter a vista da rua e uma foto ao mesmo tempo |
+| 2.13.0 | 31/12/2026 | As dez congregações de Praia Grande ganham a frente da igreja pelo Google Street View, que gira com o dedo ou com o mouse, como as de Mongaguá. A foto da fachada aparece na hora e a rua entra por cima quando fica pronta. Esmeralda e Jardim Princesa vão para o lugar certo no mapa, e Jardim Princesa ganha a rua e o CEP certos. O botão do Waze leva direto à porta de cada igreja. No painel, a congregação pode ter a vista da rua e uma foto ao mesmo tempo |
 | 2.12.2 | 31/12/2026 | Os títulos de duas linhas sobem uma vez só, e o pino do mapa acende no lugar dele. Antes, o título sumia e subia de novo, e o pino ficava um instante apagado |
 | 2.12.1 | 31/12/2026 | A página inicial passa a falar das doze congregações, de Praia Grande e Mongaguá, e os cultos aparecem a partir das 19h |
 | 2.12.0 | 31/12/2026 | Entram as duas congregações de Mongaguá, Agenor de Campos e Vera Cruz, com endereço, ponto no mapa e a frente da igreja pelo Google Street View, que gira com o dedo ou com o mouse. O mapa das congregações cresce para a esquerda com o desenho de Mongaguá. No painel, cada congregação sem foto da fachada ganha o campo Frente da igreja no Street View |

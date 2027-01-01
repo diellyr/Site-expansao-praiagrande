@@ -33,7 +33,7 @@ const outraFoto = c && !fachada && site.midia(c.capa_id);
         <address>{c.endereco}<br />{c.bairro}, {c.cidade}{c.uf && `, ${c.uf}`}{c.cep && <span class="cep">CEP {c.cep}</span>}</address>
         <div class="acoes">
           <a class="botao" href={linkMapa(`Igreja Pentecostal Deus é Amor, ${endereco}`)} target="_blank" rel="noopener">Como chegar</a>
-          <Siga href={linkWaze(endereco)}>Ir com o Waze</Siga>
+          <Siga href={linkWaze(endereco, c)}>Ir com o Waze</Siga>
         </div>
       </Entrada>
 

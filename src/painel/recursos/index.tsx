@@ -115,7 +115,7 @@ const congregacoes: Recurso = {
       campos: [
         { nome: 'endereco', rotulo: 'Rua e número', tipo: 'texto', max: 160, obrigatorio: true }, { nome: 'bairro', rotulo: 'Bairro', tipo: 'texto', max: 80, largura: 'meia' }, { nome: 'cidade', rotulo: 'Cidade', tipo: 'texto', max: 80, largura: 'meia' },
         { nome: 'uf', rotulo: 'Estado', tipo: 'texto', max: 2, largura: 'terco' }, { nome: 'cep', rotulo: 'CEP', tipo: 'texto', max: 9, largura: 'terco' },
-        { nome: 'mapa', rotulo: 'Ponto no mapa', tipo: 'mapa', lat: 'lat', lng: 'lng', ajuda: 'No Google Maps, segure o dedo no lugar (ou clique com o botão direito) e copie os dois números. É assim que a congregação entra no mapa do site.' },
+        { nome: 'mapa', rotulo: 'Ponto no mapa', tipo: 'mapa', lat: 'lat', lng: 'lng', ajuda: 'No Google Maps, segure o dedo no lugar (ou clique com o botão direito) e copie os dois números. É assim que a congregação entra no mapa do site e que o Waze leva até a porta.' },
       ],
     },
     publicacao('Congregação no site', '/congregacoes/', 'nome'),
