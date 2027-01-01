@@ -1,3 +1,5 @@
+import type { Congregacao } from './tipos';
+
 /**
  * A frente da igreja no Google Street View. O Google deixa mostrar a imagem só dentro da janela dele, sem copiar. Por isso o banco
  * guarda o endereço dessa janela, sempre montado aqui a partir dos números: a imagem, o ponto, para onde olha e a aproximação.
@@ -28,6 +30,12 @@ export function vistaDaRua(texto: string | null | undefined): string {
   return `https://www.google.com/maps/embed?pb=!6m8!1m7!1s${imagem}!2m2!1d${casas(Number(lat), 7)}!2d${casas(Number(lng), 7)}`
     + `!3f${casas(giro, 2)}!4f${casas(entre(Number(inclinacao), -90, 90), 2)}!5f${casas(entre(Number(zoom), 0, 5), 3)}`;
 }
+
+/**
+ * A foto que representa a igreja na lista e no alto da página. Uma foto de culto ou do interior só faz esse papel quando não há
+ * vista da rua para mostrar a frente.
+ */
+export const fotoDaFachada = (c: Pick<Congregacao, 'capa_id' | 'capa_fachada' | 'vista_rua'>) => (c.capa_fachada !== false || !c.vista_rua ? c.capa_id : null);
 
 /** O que dizer a quem colou outra coisa. */
 export function faltaNaVista(texto: string): string {

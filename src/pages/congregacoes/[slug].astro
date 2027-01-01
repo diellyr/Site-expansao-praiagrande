@@ -10,6 +10,7 @@ import LinhaEvento from '../../componentes/LinhaEvento.astro';
 import NaoEncontrada from '../../componentes/NaoEncontrada.astro';
 import { linkMapa, linkWaze } from '../../dominio/links';
 import { formatarTexto } from '../../dominio/texto';
+import { fotoDaFachada } from '../../dominio/vista';
 import { local } from '../../dominio/datas';
 
 const site = await Astro.locals.site();
@@ -22,6 +23,8 @@ const seguinte = c && igrejas[(n + 1) % igrejas.length];
 const eventos = c ? site.proximos().filter((e) => e.congregacao_id === c.id) : [];
 const endereco = c ? [c.endereco, c.bairro, c.cidade, c.uf, c.cep].filter(Boolean).join(', ') : '';
 const anoAtual = local(new Date()).ano;
+const fachada = c && site.midia(fotoDaFachada(c));
+const outraFoto = c && !fachada && site.midia(c.capa_id);
 ---
 <Base site={site} titulo={c ? `Congregação ${c.nome}` : 'Congregação não encontrada'} descricao={c ? `${endereco}. ${c.dia_mocidade ? `Culto de mocidade: ${c.dia_mocidade.toLowerCase()}.` : c.horarios}` : ''} imagem={c && site.midia(c.capa_id)} semIndice={!c} editar={c && `/painel/congregacoes/${c.id}`}>
   {!c ? <NaoEncontrada titulo="Congregação não encontrada" href="/congregacoes" botao="Ver todas" /> : (
@@ -36,13 +39,14 @@ const anoAtual = local(new Date()).ano;
 
       <section class="corpo branco">
         <div class="coluna">
-          {c.capa_id
-            ? <figure class="fachada" data-entra="foto" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 900px) 100vw, 45vw" largura={960} prioridade alt={`Fachada da congregação ${c.nome}`} /></figure>
-            : <VistaRua vista={c.vista_rua} nome={c.nome} />}
+          {c.vista_rua
+            ? <VistaRua vista={c.vista_rua} nome={c.nome} foto={fachada} par={fachada && `foto-${c.slug}`} />
+            : fachada && <figure class="fachada" data-entra="foto" data-par={`foto-${c.slug}`}><Foto midia={fachada} tamanhos="(max-width: 900px) 100vw, 45vw" prioridade /></figure>}
           <dl data-entra="texto">
             {c.horarios && <div><dt>Cultos</dt><dd>{c.horarios.replace(/^Cultos\s+/i, '').replace(/^./, (l) => l.toUpperCase())}</dd></div>}
             <div><dt>Culto de mocidade</dt><dd>{c.dia_mocidade || 'Consulte a liderança da congregação'}</dd></div>
           </dl>
+          {outraFoto && <figure class="fachada" data-entra="foto"><Foto midia={outraFoto} tamanhos="(max-width: 900px) 100vw, 45vw" /></figure>}
           {c.descricao && <div class="texto" data-entra="texto" set:html={formatarTexto(c.descricao)} />}
         </div>
         <div class="coluna-mapa papel"><Mapa congregacoes={igrejas} destaque={c.slug} /></div>

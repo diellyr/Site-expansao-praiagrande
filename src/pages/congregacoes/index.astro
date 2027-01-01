@@ -6,10 +6,12 @@ import Foto from '../../componentes/Foto.astro';
 import VistaRua from '../../componentes/VistaRua.astro';
 import Siga from '../../componentes/Siga.astro';
 import { formatarTexto } from '../../dominio/texto';
+import { fotoDaFachada } from '../../dominio/vista';
 
 const site = await Astro.locals.site();
 const p = site.pagina('congregacoes')!;
 const igrejas = site.congregacoes();
+const lista = igrejas.map((c) => ({ ...c, fachada: site.midia(fotoDaFachada(c)) }));
 ---
 <Base site={site} pagina={p}>
   <Entrada titulo={p.titulo} texto={p.conteudo.texto} />
@@ -18,18 +20,18 @@ const igrejas = site.congregacoes();
 
   <section class="faixa branco">
     <ul class="lista">
-      {igrejas.map((c) => (
+      {lista.map((c) => (
         <li data-entra="lista">
           <a href={`/congregacoes/${c.slug}`} data-lugar={c.slug}>
-            {c.capa_id
-              ? <span class="fachada" data-par={`foto-${c.slug}`}><Foto midia={site.midia(c.capa_id)} tamanhos="(max-width: 700px) 110px, 200px" largura={480} alt="" /></span>
+            {c.fachada
+              ? <span class="fachada" data-par={`foto-${c.slug}`}><Foto midia={c.fachada} tamanhos="(max-width: 700px) 110px, 200px" largura={480} alt="" /></span>
               : <span class="fachada"><VistaRua vista={c.vista_rua} nome={c.nome} mini /></span>}
             <span class="dados">
               <h2>{c.nome}</h2>
               <span>{c.endereco}</span>
               <span>{[c.bairro !== c.nome && c.bairro, c.cidade !== 'Praia Grande' && c.cidade].filter(Boolean).join(', ')}</span>
               {c.dia_mocidade && <strong>Mocidade: {c.dia_mocidade.toLowerCase()}</strong>}
-              {!c.capa_id && c.vista_rua && <small>Imagem: Google Street View</small>}
+              {!c.fachada && c.vista_rua && <small>Imagem: Google Street View</small>}
             </span>
           </a>
         </li>

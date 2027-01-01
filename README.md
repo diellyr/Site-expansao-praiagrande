@@ -30,7 +30,7 @@ O que cada função vê ou muda é ajustado em **Permissões**, tela por tela. S
 | Colocar um evento | **Eventos** |
 | Incluir ou corrigir um aniversariante | **Aniversariantes**. Basta o nome, o dia e o mês: a lista vale para todos os anos |
 | Ver a festa do aniversário antes do dia | **Aniversariantes**, botão **Ver a festa**. No dia, o site abre com confetes e o nome aparece na página inicial com bexigas em volta |
-| Mostrar a frente de uma igreja que ainda não tem foto | **Congregações**, campo **Frente da igreja no Street View**. Cole o endereço da página do Google Maps. Quando houver foto da fachada, ela entra no lugar |
+| Mostrar a frente de uma igreja pelo Street View | **Congregações**, campo **Frente da igreja no Street View**. Cole o endereço da página do Google Maps. A vista abre a página da congregação. Na lista, ela só aparece quando não há foto da fachada |
 | Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
 | Colocar um vídeo | **Vídeos**, com o link do YouTube ou um arquivo |
 | Escolher como as fotos e os vídeos aparecem e se trocam | **Fotos e transições**, só para administradores. A prévia mostra o site com a escolha antes de salvar. Cada álbum pode ter um jeito só dele |

@@ -105,8 +105,9 @@ const congregacoes: Recurso = {
       campos: [
         { nome: 'nome', rotulo: 'Nome', tipo: 'texto', max: 80, obrigatorio: true }, { nome: 'dia_mocidade', rotulo: 'Culto de mocidade', tipo: 'texto', max: 80, exemplo: 'Sábado', largura: 'meia' },
         { nome: 'horarios', rotulo: 'Cultos', tipo: 'texto', max: 160, exemplo: 'Cultos todos os dias, a partir das 19h30', largura: 'meia' }, { nome: 'descricao', rotulo: 'Sobre a congregação', tipo: 'rico', linhas: 5 },
-        { nome: 'capa_id', rotulo: 'Foto da fachada', tipo: 'imagem' },
-        { nome: 'vista_rua', rotulo: 'Frente da igreja no Street View', tipo: 'vista', quando: (v) => !v.capa_id, ajuda: 'Aparece no site enquanto não houver foto da fachada. No computador, abra o Google Maps, entre no Street View de frente para a igreja, copie o endereço da página e cole aqui.' },
+        { nome: 'vista_rua', rotulo: 'Frente da igreja no Street View', tipo: 'vista', ajuda: 'Abre a página da congregação, e quem visita pode olhar em volta. No computador, abra o Google Maps, entre no Street View de frente para a igreja, copie o endereço da página e cole aqui.' },
+        { nome: 'capa_id', rotulo: 'Foto da congregação', tipo: 'imagem', ajuda: 'Aparece na lista de congregações e quando alguém compartilha a página.' },
+        { nome: 'capa_fachada', rotulo: 'A foto mostra a frente da igreja', tipo: 'sim_nao', quando: (v) => Boolean(v.capa_id), ajuda: 'Desligue se ela for de um culto ou do interior. Assim, a lista mostra a frente da igreja pelo Street View, e a foto fica na página da congregação.' },
       ],
     },
     {
@@ -119,7 +120,7 @@ const congregacoes: Recurso = {
     },
     publicacao('Congregação no site', '/congregacoes/', 'nome'),
   ],
-  padrao: () => ({ nome: '', dia_mocidade: '', horarios: 'Cultos todos os dias, a partir das 19h30', descricao: '', capa_id: null, vista_rua: '', endereco: '', bairro: '', cidade: 'Praia Grande', uf: 'SP', cep: '', lat: null, lng: null, publicado: true, slug: '' }),
+  padrao: () => ({ nome: '', dia_mocidade: '', horarios: 'Cultos todos os dias, a partir das 19h30', descricao: '', capa_id: null, capa_fachada: true, vista_rua: '', endereco: '', bairro: '', cidade: 'Praia Grande', uf: 'SP', cep: '', lat: null, lng: null, publicado: true, slug: '' }),
   nomeDe: (l) => l.nome, site: (l) => (l.publicado ? `/congregacoes/${l.slug}` : null),
 };
 

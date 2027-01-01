@@ -199,6 +199,7 @@ button.linha[disabled] { cursor: default; }
 .chave input:checked { background: var(--preto); }
 .chave input:checked::before { transform: translateX(1.3rem); background: var(--ouro); }
 .chave input:disabled { opacity: 0.5; cursor: default; }
+@media (pointer: coarse) { .chave { min-height: 2.75rem; } }
 .opcoes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .opcoes[data-explica] { display: grid; gap: 4px; }
 .opcoes label { position: relative; font-weight: 600; cursor: pointer; }
