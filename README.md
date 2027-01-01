@@ -56,7 +56,7 @@ O que se muda no painel aparece sozinho. Só mudanças no código precisam de um
 Para a Cloudflare publicar sozinha a cada envio para a branch `main`, ligue o Worker a este repositório uma única vez:
 
 1. Em **Workers & Pages**, abra `site-expansao-praiagrande` e vá em **Settings > Builds > Connect**.
-2. Escolha **GitHub**, este repositório e a branch `main`. O comando de build é `npm run build` e o de publicação é `npx wrangler deploy`.
+2. Escolha **GitHub**, este repositório e a branch `main`. O comando de build (**Build command**) é `npm run build` e o de publicação (**Deploy command**) é `npx cf deploy --prebuilt`. Não deixe o `npx wrangler deploy` que a Cloudflare sugere: ele para com erro neste projeto.
 
 Para usar o domínio da Expansão, abra **Settings > Domains & Routes > Add > Custom Domain** no mesmo Worker. O domínio precisa estar na mesma conta da Cloudflare.
 

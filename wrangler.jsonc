@@ -1,5 +1,5 @@
-// Usado só quando a publicação roda `npx wrangler deploy` (padrão do painel da Cloudflare).
-// O build do Astro gera a pasta .cloudflare/output; a configuração principal fica em cloudflare.config.ts.
+// A publicação é com `npx cf deploy --prebuilt`, que lê o cloudflare.config.ts. O `npx wrangler deploy` não aceita este projeto.
+// Este arquivo fica porque, sem ele, a Cloudflare tenta configurar o projeto sozinha ao ligar o repositório.
 {
   "name": "site-expansao-praiagrande",
   "main": ".cloudflare/output/v1/workers/default/bundle/entry.mjs",
