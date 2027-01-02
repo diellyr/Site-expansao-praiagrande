@@ -21,7 +21,6 @@ const PROPRIOS: Record<string, Grupo[]> = {
         { nome: c('capa_texto'), rotulo: 'Texto de apoio', tipo: 'paragrafo', linhas: 3, max: 240 },
         foto('capa_foto', 'Trocar a foto da abertura', { ajuda: 'Sem nada aqui, fica a foto do jovem em adoração. Prefira fotos deitadas, escuras e com a pessoa do lado direito.' }),
         texto('capa_botao', 'Botão amarelo', { largura: 'meia', max: 30 } as Partial<Campo>), { nome: c('capa_botao_url'), rotulo: 'Leva para', tipo: 'link', largura: 'meia' },
-        texto('capa_filme', 'Chamada para o filme', { largura: 'meia', max: 30, ajuda: 'Vazia, a chamada sai da abertura.' } as Partial<Campo>),
       ],
     },
     {
@@ -35,7 +34,10 @@ const PROPRIOS: Record<string, Grupo[]> = {
     parte('eventos', 'Eventos', 'Os próximos eventos entram sozinhos.'),
     parte('congregacoes', 'Congregações', 'A lista vem do menu Congregações.'),
     { ...parte('pessoas', 'Integrantes e departamentos', 'As fotos vêm de Integrantes e da equipe de cada departamento.'), atalho: { para: 'transicoes?parte=rostos', nome: 'Escolher como as fotos passam' } },
-    parte('filme', 'Filme e música', 'O filme e a música são trocados em Configurações.'),
+    parte('filme', 'Filme e música', 'O filme e a música são trocados em Configurações.', [
+      { nome: c('mostrar_filme'), rotulo: 'Mostrar o filme', tipo: 'sim_nao', ajuda: 'Desligado, esta parte fica só com a música. Se o texto falar do filme, mude também.' },
+      texto('capa_filme', 'Chamada na abertura', { max: 30, exemplo: 'Assistir ao filme', ajuda: 'Aparece no alto da página, ao lado do botão amarelo, e leva ao filme. Vazia, não aparece.', quando: (v) => Boolean(v.conteudo?.mostrar_filme) } as Partial<Campo>),
+    ]),
     parte('videos', 'Vídeos'),
     parte('aprendizado', 'Aprendizado'),
     parte('testemunhos', 'Testemunhos'),

@@ -26,7 +26,7 @@ const PAGINAS: Record<string, string> = {
 /** Partes da página inicial, na ordem em que aparecem. As que dependem do dia só entram quando alguém as viu. */
 const PARTES: [chave: string, nome: string, asVezes?: true][] = [
   ['proximo', 'Próximo encontro'], ['aniversario', 'Aniversariantes', true], ['avisos', 'Avisos', true], ['palavra', 'Versículo'], ['quem-somos', 'Quem somos'], ['eventos', 'Agenda'],
-  ['congregacoes', 'Congregações'], ['pessoas', 'Pessoas'], ['filme', 'Filme'], ['videos', 'Vídeos'], ['aprendizado', 'Aprendizado'], ['participe', 'Testemunhos e ideias'], ['fale', 'Contato'],
+  ['congregacoes', 'Congregações'], ['pessoas', 'Pessoas'], ['filme', 'Filme e música'], ['videos', 'Vídeos'], ['aprendizado', 'Aprendizado'], ['participe', 'Testemunhos e ideias'], ['fale', 'Contato'],
 ];
 const TOQUES: Record<string, string> = {
   cta: 'Botão da capa', whatsapp: 'WhatsApp', instagram: 'Instagram', youtube: 'YouTube', mapa: 'Mapa ou Waze', calendario: 'Baixar o calendário', email: 'E-mail', telefone: 'Telefone', 'outro-site': 'Outros sites',

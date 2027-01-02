@@ -8,7 +8,7 @@ export const ABERTURA = {
   capa_texto: 'Somos a mocidade da Igreja Pentecostal Deus é Amor. Doze congregações de Praia Grande e Mongaguá unidas em Cristo.',
   capa_botao: 'Ver agenda',
   capa_botao_url: '/eventos',
-  capa_filme: 'Assistir ao filme',
+  capa_filme: '',
 };
 
 type Textos = Record<string, any>;

@@ -28,10 +28,12 @@ const departamentos = site.departamentos().filter((d) => !d.pai_id);
 const videos = site.videos('mensagem').slice(0, 3);
 const testemunhos = site.pagina('testemunhos')?.conteudo ?? {};
 const { config } = site;
+/** O filme só aparece ligado no painel, em Páginas. Sem ele, a parte fica com a música e a chamada sai da abertura. */
+const filme = c.mostrar_filme ? config.filme_url : '';
 ---
 <Base site={site} pagina={p} titulo="">
   <div class="primeira-tela">
-    <Abertura nome={c.capa_nome} titulo={c.capa_titulo} texto={c.capa_texto} foto={site.midia(c.capa_foto)} botao={c.capa_botao} botaoUrl={c.capa_botao_url} filme={config.filme_url && c.capa_filme} />
+    <Abertura nome={c.capa_nome} titulo={c.capa_titulo} texto={c.capa_texto} foto={site.midia(c.capa_foto)} botao={c.capa_botao} botaoUrl={c.capa_botao_url} filme={filme && c.capa_filme} />
     <ProximoEvento evento={site.proximo()} site={site} />
   </div>
   <Aniversario site={site} />
@@ -88,11 +90,13 @@ const { config } = site;
     <Rostos site={site}><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></Rostos>
   </section>
 
-  <section class="preto filme" id="filme" data-secao="filme">
-    <div class="filme-tela" data-filme data-cresce>
-      <video src={config.filme_url} poster={config.filme_capa} preload="none" playsinline aria-label={`Filme da marca ${config.nome}`}></video>
-      <button class="assistir" type="button"><span class="assistir-icone"><Icone nome="tocar" /></span>Assistir ao filme</button>
-    </div>
+  <section class:list={['preto filme', { 'so-musica': !filme }]} id="filme" data-secao="filme">
+    {filme && (
+      <div class="filme-tela" data-filme data-cresce>
+        <video src={filme} poster={config.filme_capa} preload="none" playsinline aria-label={`Filme da marca ${config.nome}`}></video>
+        <button class="assistir" type="button"><span class="assistir-icone"><Icone nome="tocar" /></span>Assistir ao filme</button>
+      </div>
+    )}
     <div class="filme-texto">
       <h2 data-entra="titulo">{c.filme_titulo}</h2>
       <p class="guia" data-entra="texto">{c.filme_texto}</p>
@@ -205,8 +209,13 @@ const { config } = site;
   .botao .r-tocar, .botao[data-tocando] .r-pausar { display: inline-flex; align-items: center; gap: 0.75rem; }
   .botao .r-pausar, .botao[data-tocando] .r-tocar { display: none; }
   .botao :global(.icone) { width: 1.15rem; height: 1.15rem; margin-left: -0.35rem; }
-  @media (min-width: 900px) { .filme { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(3rem, 6.25vw, 5.625rem); } }
-
+  @media (min-width: 900px) {
+    .filme { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(3rem, 6.25vw, 5.625rem); }
+    /* Só com a música, o título fica de um lado e o convite do outro, como no alto das outras partes */
+    .so-musica { grid-template-columns: minmax(0, 1fr); }
+    .so-musica .filme-texto { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; align-items: end; }
+    .so-musica h2 { grid-row: 1 / span 2; }
+  }
 
   .estudos a { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 1.75rem; gap: 0.5rem 3rem; align-items: center; padding: 1.85rem 0; border-top: 1px solid var(--linha); }
   .estudos li:last-child a { border-bottom: 1px solid var(--linha); }

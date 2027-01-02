@@ -334,7 +334,7 @@ const CONFIG: Grupo[] = [
     ],
   },
   { titulo: 'Faixa de aviso', ajuda: 'Uma linha amarela no alto de todas as páginas. Boa para mudança de horário e recado urgente.', campos: [{ nome: 'aviso_topo', rotulo: 'Texto', tipo: 'texto', max: 140, exemplo: 'Hoje o culto começa às 19h' }, { nome: 'aviso_topo_url', rotulo: 'Leva para', tipo: 'link', quando: (v) => Boolean(v.aviso_topo) }] },
-  { titulo: 'Filme e música', campos: [{ nome: 'musica_titulo', rotulo: 'Nome da música', tipo: 'texto', max: 80 }, { nome: 'musica_url', rotulo: 'Música', tipo: 'arquivo', midia: 'audio' }, { nome: 'filme_url', rotulo: 'Filme', tipo: 'arquivo', midia: 'video' }, { nome: 'filme_capa', rotulo: 'Capa do filme', tipo: 'arquivo', midia: 'imagem' }] },
+  { titulo: 'Filme e música', campos: [{ nome: 'musica_titulo', rotulo: 'Nome da música', tipo: 'texto', max: 80 }, { nome: 'musica_url', rotulo: 'Música', tipo: 'arquivo', midia: 'audio' }, { nome: 'filme_url', rotulo: 'Filme', tipo: 'arquivo', midia: 'video', ajuda: 'Aparece na página inicial com a chave “Mostrar o filme” ligada, em Páginas.' }, { nome: 'filme_capa', rotulo: 'Capa do filme', tipo: 'arquivo', midia: 'imagem' }] },
   { titulo: 'Google e compartilhamento', campos: [{ nome: 'aparecer_no_google', rotulo: 'Deixar o Google mostrar o site', tipo: 'sim_nao', ajuda: 'A página de integrantes fica sempre de fora, para proteger os menores de idade.' }, { nome: 'imagem_compartilhar', rotulo: 'Imagem do link compartilhado', tipo: 'arquivo', midia: 'imagem' }] },
 ];
 
