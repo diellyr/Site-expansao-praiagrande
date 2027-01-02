@@ -1,11 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
 import { focoMidia, urlMidia } from '../../dominio/midia';
-import { ajustarLinha, FOTOS_POR_LINHA, lerMovimento, RECOMENDADO, VIDEOS_POR_LINHA, type Limites, type ModoDeFotos, type Mostra, type Movimento } from '../../dominio/movimento';
+import { ajustarLinha, FOTOS_POR_LINHA, lerMovimento, RECOMENDADO, SEM_RITMO, VIDEOS_POR_LINHA, type Limites, type ModoDeFotos, type Mostra, type Movimento, type Rostos } from '../../dominio/movimento';
 import { alterar, obter, usarDados, usarTabela, type Linha } from '../dados';
 import { Miniatura, usarMidias } from '../midias';
-import { ENTRADAS, FORCAS, FOTOS, TROCAS, VIDEOS, type Opcao } from '../movimento';
+import { ENTRADAS, FORCAS, FOTOS, nomeDe, QUEM, RITMOS, ROSTOS, TAMANHOS, TROCAS, VIDEOS, type Opcao } from '../movimento';
+import { Elo, usarRota } from '../rota';
 import { avisar, avisarErro, Botao, Cabecalho, Carregando, confirmar, Dialogo, Falha, Filtros, Icone } from '../ui';
-import { BarraDeSalvar } from './Edicao';
+import { BarraDeSalvar, Indice, irParaParte } from './Edicao';
 
 const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -14,17 +15,19 @@ const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b
 interface Foto { url: string; foco: string }
 
 /** Fotos e capas do próprio site, para os exemplos mostrarem o resultado de verdade. */
-function usarFotosDoSite(): { fotos: Foto[]; capas: Foto[] } {
+function usarFotosDoSite(): { fotos: Foto[]; capas: Foto[]; rostos: Foto[] } {
   const { mapa } = usarMidias();
   const dosAlbuns = usarTabela('album_fotos');
   const videos = usarTabela('videos');
+  const integrantes = usarTabela('integrantes');
   return useMemo(() => {
     const foto = (id: string | null): Foto[] => { const m = id ? mapa.get(id) : undefined; return m?.tipo === 'imagem' ? [{ url: urlMidia(m, 320), foco: focoMidia(m) }] : []; };
     return {
       fotos: (dosAlbuns ?? []).slice(0, 24).flatMap((f) => foto(f.midia_id)).slice(0, 12),
       capas: (videos ?? []).slice(0, 8).flatMap((v) => (v.capa_id ? foto(v.capa_id) : [{ url: `https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg`, foco: '50% 50%' }])),
+      rostos: (integrantes ?? []).filter((i) => i.publicado).flatMap((i) => foto(i.foto_id)).slice(0, 10),
     };
-  }, [mapa, dosAlbuns, videos]);
+  }, [mapa, dosAlbuns, videos, integrantes]);
 }
 
 const FILAS: Record<string, number[][]> = { mosaico: [[1.5, 0.7, 1.2], [0.7, 1.3, 1.5]], linhas: [[0.62, 0.19, 0.19], [0.19, 0.62, 0.19]] };
@@ -32,19 +35,22 @@ const QUANTAS: Record<string, number> = { editorial: 5, quadrados: 12, retratos:
 
 /** O exemplo de cada escolha. Parado, já mostra o que ela faz; com data-toca, faz o movimento uma vez (painel.css). */
 function Cena({ grupo, chave, fotos, desde = 0 }: { grupo: string; chave: string; fotos: Foto[]; desde?: number }) {
-  const quadro = (i: number, g?: number) => {
+  const quadro = (i: number, g?: number, n = i) => {
     const f = fotos[(desde + i) % (fotos.length || 1)];
-    return <i key={i} style={{ '--foto': f && `url("${f.url}")`, '--foco': f?.foco, '--g': g } as CSSProperties} />;
+    return <i key={n} style={{ '--foto': f && `url("${f.url}")`, '--foco': f?.foco, '--g': g, '--n': n } as CSSProperties} />;
   };
+  /** As cinco primeiras e elas de novo: depois de passar cinco, a fileira está como no começo. */
+  const fileira = (de: number) => <b key={de}>{Array.from({ length: 10 }, (_, i) => quadro(de + (i % 5), undefined, i))}</b>;
   const varios = (n: number) => Array.from({ length: n }, (_, i) => quadro(i));
   const galeria = grupo === 'fotos' || grupo === 'videos';
   return (
     <span data-grupo={galeria ? 'galeria' : grupo} data-cena={chave} data-video={grupo === 'videos' || undefined}>
       {grupo === 'entrada' ? varios(3) : grupo === 'troca' ? varios(2) : grupo === 'forca' ? <><b><s /><s /><s /></b>{quadro(0)}</>
+        : grupo === 'rostos' ? (chave === 'lugar' ? [0, 1, 2, 3].map((i) => <b key={i}>{quadro(i)}{i % 2 === 1 && quadro(i + 4)}</b>) : <>{fileira(0)}{chave === 'duas' && fileira(5)}</>)
         : FILAS[chave] ? FILAS[chave].map((fila, k) => <b key={k}>{fila.map((g, i) => quadro(k * fila.length + i, g))}</b>)
           : chave === 'destaque' ? <><b>{varios(2)}</b><b>{varios(5)}</b></>
             : varios(QUANTAS[chave])}
-      {grupo === 'fotos' && <u />}
+      {(grupo === 'fotos' || grupo === 'rostos') && <u />}
     </span>
   );
 }
@@ -91,17 +97,21 @@ function Cartoes<T extends string>({ grupo, rotulo, opcoes, valor, recomendado, 
 
 const numeros = ([menor, maior]: readonly number[]) => Array.from({ length: maior - menor + 1 }, (_, i) => menor + i);
 
-function PorLinha<M extends string>({ rotulo, mostra, limites, escolher }: { rotulo: string; mostra: Mostra<M>; limites: Limites<M>; escolher: (linha: number) => void }) {
+/** Escolha curta, em botões lado a lado. */
+function Botoes<T extends string | number>({ rotulo, opcoes, valor, escolher, ajuda }: { rotulo: string; opcoes: readonly (readonly [valor: T, nome: string, ...resto: unknown[]])[]; valor: T; escolher: (v: T) => void; ajuda: string }) {
   const nome = useId();
-  const l = limites[mostra.modo];
-  if (!l) return null;
   return (
     <div className="campo">
       <span className="rotulo" id={nome}>{rotulo}</span>
-      <div className="opcoes" role="radiogroup" aria-labelledby={nome}>{numeros(l).map((n) => <label key={n}><input type="radio" name={nome} checked={mostra.linha === n} onChange={() => escolher(n)} /><span><b>{n}</b></span></label>)}</div>
-      <p className="ajuda">O recomendado é {l[2]}. No celular o site ajusta sozinho ao tamanho da tela.</p>
+      <div className="opcoes" role="radiogroup" aria-labelledby={nome} aria-describedby={`${nome}-ajuda`}>{opcoes.map(([v, texto]) => <label key={v}><input type="radio" name={nome} checked={v === valor} onChange={() => escolher(v)} /><span><b>{texto}</b></span></label>)}</div>
+      <p className="ajuda" id={`${nome}-ajuda`}>{ajuda}</p>
     </div>
   );
+}
+
+function PorLinha<M extends string>({ rotulo, mostra, limites, escolher }: { rotulo: string; mostra: Mostra<M>; limites: Limites<M>; escolher: (linha: number) => void }) {
+  const l = limites[mostra.modo];
+  return l ? <Botoes rotulo={rotulo} opcoes={numeros(l).map((n) => [n, String(n)] as const)} valor={mostra.linha} escolher={escolher} ajuda={`O recomendado é ${l[2]}. No celular o site ajusta sozinho ao tamanho da tela.`} /> : null;
 }
 
 // ---------------------------------------------------------------- prévia do site
@@ -110,14 +120,24 @@ const PAGINAS = [
   { chave: '/galeria', nome: 'Galeria', dica: 'Role a página para ver as fotos chegando e toque em uma para ver a troca.' },
   { chave: '/videos', nome: 'Vídeos', dica: 'Role a página para ver as capas chegando e toque em uma para abrir.' },
   { chave: '/', nome: 'Início', dica: 'Role a página para ver tudo chegando.' },
+  { chave: '/#rostos', nome: 'Integrantes', dica: 'Arraste as fotos para o lado e toque no botão de pausar para ver como respondem.' },
 ];
+
+/** Rola a prévia, e só ela, até a parte pedida. Com a parte no endereço, o navegador rolaria o painel junto. */
+function rolarPrevia(janela: Window, ancora: string) {
+  const alvo = ancora ? janela.document.getElementById(ancora) : null;
+  const folga = alvo ? [parseFloat(janela.getComputedStyle(alvo).scrollMarginTop), parseFloat(janela.getComputedStyle(janela.document.documentElement).scrollPaddingTop)].reduce((a, b) => a + (b || 0), 0) : 0;
+  janela.scrollTo({ top: alvo ? alvo.getBoundingClientRect().top + janela.scrollY - folga : 0, behavior: 'instant' });
+}
 
 /** O site com as escolhas da tela, antes de salvar. A página nova carrega atrás da que está à vista e assume o lugar na mesma altura. */
 function Quadro({ caminho, consulta }: { caminho: string; consulta: string }) {
   const [pagina, ancora = ''] = caminho.split('#');
-  const endereco = `${pagina}?${consulta}${ancora && `#${ancora}`}`;
+  const endereco = `${pagina}?${consulta}`;
   const [telas, setTelas] = useState([endereco]);
   const area = useRef<HTMLDivElement>(null);
+  // Outra parte da página que já está aberta
+  useEffect(() => { const j = area.current!.querySelector('iframe')!.contentWindow; if (j?.document.readyState === 'complete') rolarPrevia(j, ancora); }, [caminho]);
   useEffect(() => {
     const espera = setTimeout(() => setTelas(([atual]) => (atual === endereco ? [atual] : [atual, endereco])), 250);
     return () => clearTimeout(espera);
@@ -130,6 +150,7 @@ function Quadro({ caminho, consulta }: { caminho: string; consulta: string }) {
       const a = (c.target as Element).closest<HTMLAnchorElement>('a[href]');
       if (a && a.origin === location.origin && !a.target && !a.hash) a.search = consulta;
     }, true);
+    if (ancora) rolarPrevia(nova.contentWindow!, ancora);
     if (velha === nova) return;
     if (!ancora && velha.contentWindow?.location.pathname === nova.contentWindow?.location.pathname) nova.contentWindow?.scrollTo({ top: velha.contentWindow!.scrollY, behavior: 'instant' });
     setTelas([telas[telas.length - 1]]);
@@ -138,7 +159,7 @@ function Quadro({ caminho, consulta }: { caminho: string; consulta: string }) {
 }
 
 function Previa({ caminho, aoMudar, consulta, celular }: { caminho: string; aoMudar: (c: string) => void; consulta: string; celular?: boolean }) {
-  const pagina = PAGINAS.find((p) => p.chave === caminho.split('#')[0])!;
+  const pagina = PAGINAS.find((p) => p.chave === caminho) ?? PAGINAS.find((p) => p.chave === caminho.split('#')[0])!;
   return (
     <>
       <Filtros rotulo="Página da prévia" valor={pagina.chave} aoMudar={aoMudar} opcoes={PAGINAS} />
@@ -161,26 +182,34 @@ export function Transicoes() {
   return dados ? <Escolhas linha={dados} /> : <><Cabecalho titulo="Fotos e transições" /><Carregando /></>;
 }
 
-function Parte({ titulo, texto, children }: { titulo: string; texto: string; children: ReactNode }) {
-  return <section className="grupo"><header><h2>{titulo}</h2><p>{texto}</p></header><div className="escolhas">{children}</div></section>;
+/** As partes da tela. Outras telas chegam direto em uma delas com ?parte=<chave>. */
+const PARTES = { fotos: 'Fotos', videos: 'Vídeos', rostos: 'Integrantes e departamentos', entrada: 'Como aparecem', troca: 'Como se trocam', forca: 'Movimento do site', albuns: 'Álbuns' };
+type Chave = keyof typeof PARTES;
+const idDaParte = (chave: string) => `parte-${chave}`;
+
+function Parte({ chave, texto, children }: { chave: Chave; texto: string; children: ReactNode }) {
+  return <section id={idDaParte(chave)} tabIndex={-1} className="grupo"><header><h2>{PARTES[chave]}</h2><p>{texto}</p></header><div className="escolhas">{children}</div></section>;
 }
 
 function Escolhas({ linha }: { linha: Linha }) {
   const salvo = useMemo(() => lerMovimento(linha.dados.movimento), [linha]);
   const [rascunho, setRascunho] = useState<Movimento | null>(null);
   const [ocupado, setOcupado] = useState(false);
-  const [caminho, setCaminho] = useState('/galeria');
+  const pedida = usarRota().busca.get('parte');
+  const [caminho, setCaminho] = useState(pedida === 'rostos' ? '/#rostos' : '/galeria');
   const [celular, setCelular] = useState(true);
   const [aberta, setAberta] = useState(false);
   const espaco = usarEspaco();
   const albuns = usarTabela('albuns');
-  const { fotos, capas } = usarFotosDoSite();
+  const { fotos, capas, rostos } = usarFotosDoSite();
   const v = rascunho ?? salvo;
   const mudou = !igual(v, salvo);
   useEffect(() => { setRascunho((r) => (r && igual(r, salvo) ? null : r)); }, [salvo]);
+  useEffect(() => { if (pedida) irParaParte(idDaParte(pedida), 'instant'); }, [pedida]);
 
   /** Muda uma escolha e leva a prévia para a página em que ela aparece. */
   const mudar = (m: Partial<Movimento>, onde?: string) => { setRascunho({ ...v, ...m }); if (onde) setCaminho(onde); };
+  const nosRostos = (r: Partial<Rostos>) => mudar({ rostos: { ...v.rostos, ...r } }, '/#rostos');
   const noAlbum = (a: Linha, jeito: Mostra<ModoDeFotos> | null) => {
     const { [a.id]: _, ...outros } = v.albuns;
     mudar({ albuns: jeito ? { ...outros, [a.id]: jeito } : outros }, a.publicado ? `/galeria#${a.slug}` : undefined);
@@ -209,36 +238,47 @@ function Escolhas({ linha }: { linha: Linha }) {
         <Cabecalho titulo="Fotos e transições" texto="Como o site mostra as fotos e os vídeos, e o movimento deles. Cada escolha vale para o computador e para o celular.">
           {!igual(v, RECOMENDADO) && <Botao icone="desfazer" onClick={() => setRascunho(RECOMENDADO)}>Voltar ao recomendado</Botao>}
         </Cabecalho>
+        <Indice partes={Object.entries(PARTES).filter(([k]) => k !== 'albuns' || !albuns || albuns.length > 0).map(([k, nome]) => [idDaParte(k), nome])} />
 
-        <Parte titulo="Fotos" texto="O jeito de mostrar as fotos na galeria e nas páginas.">
+        <Parte chave="fotos" texto="O jeito de mostrar as fotos na galeria e nas páginas.">
           <Cartoes grupo="fotos" rotulo="Jeito de mostrar as fotos" opcoes={FOTOS} valor={v.fotos.modo} recomendado={RECOMENDADO.fotos.modo} fotos={fotos} escolher={(modo) => mudar({ fotos: { modo, linha: ajustarLinha(modo, undefined, FOTOS_POR_LINHA) } }, '/galeria')} />
           <PorLinha rotulo="Fotos por linha no computador" mostra={v.fotos} limites={FOTOS_POR_LINHA} escolher={(n) => mudar({ fotos: { ...v.fotos, linha: n } }, '/galeria')} />
         </Parte>
 
-        <Parte titulo="Vídeos" texto="O jeito de mostrar as mensagens em vídeo, no início e na página de vídeos.">
+        <Parte chave="videos" texto="O jeito de mostrar as mensagens em vídeo, no início e na página de vídeos.">
           <Cartoes grupo="videos" rotulo="Jeito de mostrar os vídeos" opcoes={VIDEOS} valor={v.videos.modo} recomendado={RECOMENDADO.videos.modo} fotos={capas} escolher={(modo) => mudar({ videos: { modo, linha: ajustarLinha(modo, undefined, VIDEOS_POR_LINHA) } }, '/videos')} />
           <PorLinha rotulo="Vídeos por linha no computador" mostra={v.videos} limites={VIDEOS_POR_LINHA} escolher={(n) => mudar({ videos: { ...v.videos, linha: n } }, '/videos')} />
         </Parte>
 
-        <Parte titulo="Como aparecem" texto="O que acontece quando a rolagem chega em uma foto ou em um vídeo.">
+        <Parte chave="rostos" texto="A fileira de fotos da página inicial: como ela passa, de que tamanho e quem aparece.">
+          <Cartoes grupo="rostos" rotulo="Como as fotos dos integrantes passam" opcoes={ROSTOS} valor={v.rostos.modo} recomendado={RECOMENDADO.rostos.modo} fotos={rostos} escolher={(modo) => nosRostos({ modo })} />
+          {parado}
+          {v.rostos.modo === 'lugar' && <Botoes rotulo="Como uma dá lugar à outra" opcoes={TROCAS} valor={v.rostos.troca} escolher={(troca) => nosRostos({ troca })} ajuda={`O recomendado é ${nomeDe(TROCAS, RECOMENDADO.rostos.troca)}.`} />}
+          {!SEM_RITMO.includes(v.rostos.modo) && <Botoes rotulo="Velocidade" opcoes={RITMOS} valor={v.rostos.ritmo} escolher={(ritmo) => nosRostos({ ritmo })} ajuda={`O recomendado é ${nomeDe(RITMOS, RECOMENDADO.rostos.ritmo)}. Com o mouse em cima ou o dedo nas fotos, elas esperam. Quem visita também pode pausar.`} />}
+          <Botoes rotulo="Tamanho das fotos" opcoes={TAMANHOS} valor={v.rostos.tamanho} escolher={(tamanho) => nosRostos({ tamanho })} ajuda={`O recomendado é ${nomeDe(TAMANHOS, RECOMENDADO.rostos.tamanho)}.`} />
+          <Botoes rotulo="Quem aparece" opcoes={QUEM} valor={v.rostos.quem} escolher={(quem) => nosRostos({ quem })} ajuda={`O recomendado é ${nomeDe(QUEM, RECOMENDADO.rostos.quem)}. Só entra quem tem foto.`} />
+          <p className="ajuda">Para trocar uma foto, abra <Elo className="atalho" para="integrantes">Integrantes</Elo>. A de quem só está na equipe de um departamento fica em <Elo className="atalho" para="departamentos">Departamentos</Elo>. O título e o texto desta parte ficam em <Elo className="atalho" para="paginas">Páginas</Elo>, na Página inicial.</p>
+        </Parte>
+
+        <Parte chave="entrada" texto="O que acontece quando a rolagem chega em uma foto ou em um vídeo.">
           <Cartoes grupo="entrada" rotulo="Como as fotos e os vídeos aparecem" opcoes={ENTRADAS} valor={v.entrada} recomendado={RECOMENDADO.entrada} fotos={fotos} escolher={(entrada) => mudar({ entrada })} />
           {parado}
         </Parte>
 
-        <Parte titulo="Como se trocam" texto="A passagem de uma para a outra na foto ampliada, no carrossel e no destaque com miniaturas.">
+        <Parte chave="troca" texto="A passagem de uma para a outra na foto ampliada, no carrossel e no destaque com miniaturas.">
           <Cartoes grupo="troca" rotulo="Como uma foto dá lugar à outra" opcoes={TROCAS} valor={v.troca} recomendado={RECOMENDADO.troca} fotos={fotos} escolher={(troca) => mudar({ troca })} />
           {parado}
           <label className="chave"><input type="checkbox" checked={v.sozinho} onChange={(e) => mudar({ sozinho: e.target.checked })} /><span>Passar para a próxima sozinho</span></label>
           <p className="ajuda">Só no carrossel e no destaque com miniaturas, a cada 6 segundos. Quem visita pode pausar.</p>
         </Parte>
 
-        <Parte titulo="Movimento do site" texto="Quanto as páginas se mexem durante a rolagem.">
+        <Parte chave="forca" texto="Quanto as páginas se mexem durante a rolagem.">
           <Cartoes grupo="forca" rotulo="Movimento do site" opcoes={FORCAS} valor={v.forca} recomendado={RECOMENDADO.forca} fotos={fotos} escolher={(forca) => mudar({ forca })} />
           <p className="ajuda">Quem liga a opção de reduzir movimento no próprio aparelho vê o site parado em qualquer uma das três.</p>
         </Parte>
 
         {albuns && albuns.length > 0 && (
-          <Parte titulo="Álbuns" texto="Um álbum pode ter um jeito só dele. Os outros seguem o que está escolhido em Fotos.">
+          <Parte chave="albuns" texto="Um álbum pode ter um jeito só dele. Os outros seguem o que está escolhido em Fotos.">
             <ul className="linhas">
               {albuns.map((a) => {
                 const jeito = v.albuns[a.id];

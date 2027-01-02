@@ -9,6 +9,7 @@ import LinhaEvento from '../componentes/LinhaEvento.astro';
 import Mapa from '../componentes/Mapa.astro';
 import GradeVideos from '../componentes/GradeVideos.astro';
 import LogoDepartamento from '../componentes/LogoDepartamento.astro';
+import Rostos from '../componentes/Rostos.astro';
 import Foto from '../componentes/Foto.astro';
 import Siga from '../componentes/Siga.astro';
 import Icone from '../componentes/Icone.astro';
@@ -24,7 +25,6 @@ const agenda = proximos.slice(0, 5);
 const anoAtual = local(new Date()).ano;
 const igrejas = site.congregacoes();
 const departamentos = site.departamentos().filter((d) => !d.pai_id);
-const retratos = site.retratosDasEquipes();
 const videos = site.videos('mensagem').slice(0, 3);
 const testemunhos = site.pagina('testemunhos')?.conteudo ?? {};
 const { config } = site;
@@ -85,10 +85,7 @@ const { config } = site;
         {departamentos.map((d) => <li data-entra="lista"><a href={`/departamentos/${d.slug}`} data-par={`logo-${d.slug}`}><LogoDepartamento departamento={d} site={site} /><span>{d.lema}</span></a></li>)}
       </ul>
     </div>
-    <a class="retratos" data-entra="fila" data-corre href="/integrantes" aria-label={`Conheça os ${site.integrantes().length} integrantes`}>
-      {retratos.map((foto) => <Foto midia={foto} tamanhos="(max-width: 899px) 8rem, 13rem" largura={480} alt="" />)}
-    </a>
-    <div class="acoes pessoas-pe" data-entra="texto"><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></div>
+    <Rostos site={site}><a class="botao" href="/integrantes">Conheça cada integrante</a><Siga href="/departamentos">Ver os departamentos</Siga></Rostos>
   </section>
 
   <section class="preto filme" id="filme" data-secao="filme">
@@ -199,9 +196,6 @@ const { config } = site;
     .marcas :global(svg:is([data-logo='simplifique'], [data-logo='conselheiros'], [data-logo='intercessores'])) { height: 1.55rem; margin-top: 0.4rem; }
     .marcas span { font-size: 0.9688rem; line-height: 1.35; }
   }
-  .retratos { --lado: clamp(7.25rem, 12.4vw, 13rem); display: flex; justify-content: center; gap: clamp(0.5rem, 0.85vw, 0.875rem); }
-  .retratos :global(img) { flex: 0 0 var(--lado); width: var(--lado); min-width: 0; height: auto; aspect-ratio: 4 / 5; border-radius: var(--raio); }
-  .pessoas-pe { padding: 2.25rem var(--margem) 0; }
 
   .filme { display: grid; gap: 2.5rem; padding: var(--secao) var(--margem); align-items: center; }
   .filme-tela { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--linha); }

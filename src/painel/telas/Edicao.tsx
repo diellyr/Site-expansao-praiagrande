@@ -5,7 +5,7 @@ import { alterar, criar, desfazer, ErroDeDados, excluir, listar, obter, type Lin
 import { Campos } from '../formulario/Campos';
 import { gravarCampo, validar, type Grupo, type Valores } from '../formulario/tipos';
 import type { Recurso } from '../recursos/tipos';
-import { guardarSaida, irPara } from '../rota';
+import { Elo, guardarSaida, irPara } from '../rota';
 import { avisar, avisarErro, Botao, Cabecalho, Carregando, confirmar, Falha, Icone, Vazio } from '../ui';
 
 const FIXOS = new Set(['id', 'criado_em', 'atualizado_em']);
@@ -30,19 +30,28 @@ async function copiarFilhos(f: NonNullable<Recurso['filhos']>, de: string, para:
 
 const enderecoOcupado = (e: unknown) => e instanceof ErroDeDados && e.codigo === '23505' && /endereço/.test(e.message);
 
+/** Rola até uma parte da tela e põe o foco nela. */
+export function irParaParte(id: string, jeito: ScrollBehavior = 'smooth') {
+  const s = document.getElementById(id);
+  s?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : jeito });
+  s?.focus({ preventScroll: true });
+}
+
+/** No alto das telas compridas: o nome de cada parte, para ir direto a ela. */
+export function Indice({ partes }: { partes: (readonly [id: string, nome: string])[] }) {
+  return <nav className="indice" aria-label="Partes desta tela"><ul>{partes.map(([id, nome]) => <li key={id}><button type="button" onClick={() => irParaParte(id)}>{nome}</button></li>)}</ul></nav>;
+}
+
 /** Seções do formulário, com o título de um lado e os campos do outro. Formulário comprido ganha um índice no alto. */
 export function Grupos({ grupos, ...resto }: { grupos: Grupo[] } & Omit<React.ComponentProps<typeof Campos>, 'campos'>) {
   const base = useId();
+  const acesso = usarAcesso();
   const vistos = grupos.filter((g) => !g.quando || g.quando(resto.valores));
-  const ir = (i: number) => {
-    const s = document.getElementById(`${base}${i}`);
-    s?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    s?.focus({ preventScroll: true });
-  };
+  const atalho = ({ atalho: a }: Grupo) => a && acesso.nivel(a.para.split('?')[0]) > 0 && <Elo className="atalho" para={a.para}>{a.nome}</Elo>;
   return (
     <>
-      {vistos.length > 7 && <nav className="indice" aria-label="Partes desta tela"><ul>{vistos.map((g, i) => <li key={g.titulo}><button type="button" onClick={() => ir(i)}>{g.titulo}</button></li>)}</ul></nav>}
-      {vistos.map((g, i) => <section key={g.titulo} id={`${base}${i}`} tabIndex={-1} className="grupo"><header><h2>{g.titulo}</h2>{g.ajuda && <p>{g.ajuda}</p>}</header><Campos campos={g.campos} {...resto} /></section>)}
+      {vistos.length > 7 && <Indice partes={vistos.map((g, i) => [`${base}${i}`, g.titulo])} />}
+      {vistos.map((g, i) => <section key={g.titulo} id={`${base}${i}`} tabIndex={-1} className="grupo"><header><h2>{g.titulo}</h2>{g.ajuda && <p>{g.ajuda}</p>}{atalho(g)}</header><Campos campos={g.campos} {...resto} /></section>)}
     </>
   );
 }

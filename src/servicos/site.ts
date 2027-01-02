@@ -150,12 +150,13 @@ export class Site {
       });
   }
 
-  /** Rostos de quem serve nos departamentos, líderes primeiro e sem repetir ninguém. */
-  retratosDasEquipes(): Midia[] {
-    const fotos = new Map<string, Midia>();
-    const todos = this.departamentos().flatMap((d) => this.equipe(d.id));
-    for (const p of [...todos.filter((x) => x.lider), ...todos]) if (p.foto) fotos.set(p.foto.id, p.foto);
-    return [...fotos.values()];
+  /** As fotos da fileira do início, sem repetir ninguém: quem serve nos departamentos, líderes primeiro, e, se for a escolha, os outros integrantes. */
+  rostos(): Midia[] {
+    const equipes = this.departamentos().flatMap((d) => this.equipe(d.id));
+    const servem = new Set(equipes.map((p) => p.slug));
+    const outros = this.movimento.rostos.quem === 'todos' ? this.integrantes().filter((i) => !servem.has(i.slug)) : [];
+    const fotos = [...[...equipes.filter((p) => p.lider), ...equipes].map((p) => p.foto), ...outros.map((i) => this.midia(i.foto_id))];
+    return [...new Set(fotos.filter((f) => f !== undefined))];
   }
 
   departamentosDe(integranteId: string): Departamento[] {

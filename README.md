@@ -34,6 +34,7 @@ O que cada função vê ou muda é ajustado em **Permissões**, tela por tela. S
 | Enviar fotos | **Galeria** para álbuns, **Biblioteca de mídia** para o resto |
 | Colocar um vídeo | **Vídeos**, com o link do YouTube ou um arquivo |
 | Escolher como as fotos e os vídeos aparecem e se trocam | **Fotos e transições**, só para administradores. A prévia mostra o site com a escolha antes de salvar. Cada álbum pode ter um jeito só dele |
+| Escolher como passam as fotos dos integrantes na página inicial | **Fotos e transições**, parte **Integrantes e departamentos**: para que lado correm, a velocidade, o tamanho e quem aparece. As fotos são trocadas em **Integrantes**, ou em **Departamentos** quando a pessoa só está na equipe |
 | Aprovar uma conta nova | **Usuários**, aba **Pedidos**. Escolha a função e aprove. Antes, confirme com a pessoa: o site não confere e-mail nem telefone |
 | Dar acesso a alguém sem esperar o cadastro | **Usuários**, botão **Dar acesso a alguém**. O painel cria a senha provisória, que a pessoa troca no primeiro acesso, e a mensagem pronta para enviar |
 | Mudar a função de alguém ou bloquear | **Usuários**, no nome da pessoa |
@@ -122,7 +123,7 @@ O teste cria e apaga usuários e registros, por isso só aceita a cópia local. 
 | `src/pages` | As páginas do site, a entrada e o painel |
 | `src/componentes`, `src/estilos` | As peças visuais e o estilo |
 | `public/midia/capa`, `public/fontes` | A foto da capa em vários tamanhos, com um recorte para o celular, e as letras do site |
-| `src/scripts` | O que roda no navegador de quem visita: menu, formulários, festa, a contagem de visitas (`visitas.ts`), o que aparece ao rolar (`entradas.ts`), a galeria (`galeria.ts`, `palco.ts` e o embalo de quem arrasta, em `rastro.ts`), a foto e o vídeo que crescem até a tela cheia (`voo.ts`) e as animações do celular (`aceso.ts` ao rolar, `toque.ts` ao tocar) |
+| `src/scripts` | O que roda no navegador de quem visita: menu, formulários, festa, a contagem de visitas (`visitas.ts`), o que aparece ao rolar (`entradas.ts`), a galeria (`galeria.ts`, `palco.ts` e o embalo de quem arrasta, em `rastro.ts`), as fotos dos integrantes na página inicial (`rostos.ts`), a foto e o vídeo que crescem até a tela cheia (`voo.ts`) e as animações do celular (`aceso.ts` ao rolar, `toque.ts` ao tocar) |
 | `src/painel` | O painel. `catalogo.ts` é a lista única de módulos: monta o menu, protege as telas e alimenta as permissões |
 | `src/servicos`, `src/dados` | Busca do conteúdo no banco, com `seed/` de reserva, e os endereços do site antigo |
 | `src/dominio` | Regras de datas, eventos, links e textos, e as opções de Fotos e transições (`movimento.ts`) |

@@ -89,9 +89,7 @@
     [data-mov='marcante'] .abertura-foto img { animation: capa-fica linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
     [data-mov='marcante'][data-anima] .abertura-foto img { animation: capa-fica linear both, capa-assenta 2.2s var(--suave) backwards; animation-timeline: scroll(root), auto; animation-range: 0 100svh, normal; }
 
-    /* A fileira de rostos corre de lado e o filme cresce até o tamanho dele */
-    @keyframes correr { from { translate: calc(3% + 2.5rem) 0; } to { translate: calc(-3% - 2.5rem) 0; } }
-    [data-mov='marcante'] [data-corre] { animation: correr linear both; animation-timeline: view(); }
+    /* O filme cresce até o tamanho dele */
     @keyframes crescer { from { scale: 0.9; opacity: 0.35; } }
     [data-mov='marcante'] [data-cresce] { animation: crescer linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
   }
@@ -120,7 +118,7 @@
    Sem JavaScript ele continua, porque é a única resposta. */
 @media (scripting: enabled) { :root { -webkit-tap-highlight-color: transparent; } }
 a[data-toque]:not(.botao, .contorno), .senha button[data-toque] { opacity: 0.65; }
-a:is(.painel, .retratos)[data-toque] { opacity: 0.85; }
+a.painel[data-toque], .rostos:not([data-puxando]) .rostos-fotos[data-toque] { opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-anima] [data-entra]:not([data-entrou]) { opacity: 1; }

@@ -21,8 +21,10 @@ addEventListener('scroll', () => {
   pressa = 0.5 * pressa + (0.5 * Math.abs(agora.y - antes.y) * 1000) / ((agora.t - antes.t) * innerHeight);
   antes = agora;
 }, { passive: true });
+/** O mesmo, agora: a página que parou há um instante não está andando. */
+export const correndo = () => (performance.now() - antes.t > 200 ? 0 : pressa);
 /** Quem rola depressa não espera: a entrada encurta até um terço. Com a página parada, ela tem o tempo inteiro. */
-const encurtar = () => (performance.now() - antes.t > 200 ? 1 : Math.min(1, Math.max(0.34, 1.35 - 0.45 * pressa)));
+const encurtar = () => Math.min(1, Math.max(0.34, 1.35 - 0.45 * correndo()));
 
 // O <head> devolve a página inteira à vista se este arquivo não chegar em 3 segundos (layouts/Base.astro)
 clearTimeout((window as Window & { semScript?: number }).semScript);

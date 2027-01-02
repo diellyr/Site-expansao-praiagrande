@@ -1,0 +1,76 @@
+---
+import '../estilos/galeria.css';
+import { SEM_RITMO, type ModoDeRostos, type Tamanho } from '../dominio/movimento';
+import type { Site } from '../servicos/site';
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+
+/**
+ * A fileira de fotos de "Integrantes e departamentos", no jeito escolhido no painel (Fotos e transições).
+ * O servidor entrega as fotos lado a lado; scripts/rostos.ts faz com que elas corram, se troquem e sigam a mão.
+ * No pé, os links de quem usa a peça e o botão de pausar.
+ */
+interface Props { site: Site }
+const { site } = Astro.props;
+const { modo, ritmo, troca, tamanho } = site.movimento.rostos;
+const fotos = site.rostos();
+// Em duas fileiras, metade das fotos em cada uma: ninguém passa nas duas
+const fileiras = modo === 'duas' ? [0, 1].map((k) => fotos.filter((_, i) => i % 2 === k)) : [fotos];
+
+/** Quanto a foto chega a ocupar, para o navegador escolher o arquivo. Os números são os de --escala e --cresce, no estilo. */
+const ESCALA: Record<Tamanho, number> = { pequeno: 0.75, medio: 1, grande: 1.35 };
+const DO_MODO: Partial<Record<ModoDeRostos, number>> = { duas: 0.84, centro: 1.28, lugar: 1.15 };
+const escala = ESCALA[tamanho] * (DO_MODO[modo] ?? 1);
+const tamanhos = `(max-width: 899px) ${Math.ceil(7.5 * escala)}rem, ${Math.ceil(13 * escala)}rem`;
+---
+<div class="rostos" id="rostos" data-rostos data-modo={modo} data-ritmo={ritmo} data-passagem={troca} data-tamanho={tamanho}>
+  {fotos.length > 0 && (
+    <a class="rostos-fotos" href="/integrantes" aria-label={`Conheça os ${site.integrantes().length} integrantes`}>
+      {fileiras.map((fileira) => (
+        <span class="rostos-fileira" data-fileira data-entra="fila">{fileira.map((f) => <Foto midia={f} tamanhos={tamanhos} largura={480} alt="" />)}</span>
+      ))}
+    </a>
+  )}
+  <div class="acoes rostos-pe" data-entra="texto">
+    <slot />
+    {fotos.length > 0 && !SEM_RITMO.includes(modo) && (
+      <button type="button" class="galeria-botao" data-pausa aria-label="Pausar as fotos"><Icone nome="pausar" class="e-pausar" /><Icone nome="tocar" class="e-tocar" /></button>
+    )}
+  </div>
+</div>
+
+<style is:global>
+  .rostos { --lado: calc(clamp(7.25rem, 12.4vw, 13rem) * var(--escala, 1) * var(--do-modo, 1)); --vao: clamp(0.5rem, 0.85vw, 0.875rem); scroll-margin-top: 20svh; }
+  .rostos[data-tamanho='pequeno'] { --escala: 0.75; }
+  .rostos[data-tamanho='grande'] { --escala: 1.35; }
+  .rostos[data-modo='duas'] { --do-modo: 0.84; }
+  .rostos[data-modo='centro'] { --do-modo: 0.82; }
+
+  /* Sem os scripts ou sem movimento, as fotos ficam quietas e o dedo passa a fileira de lado */
+  .rostos-fotos { display: grid; gap: var(--vao); overflow-x: auto; scrollbar-width: none; outline-offset: -3px; -webkit-user-select: none; user-select: none; }
+  .rostos-fotos::-webkit-scrollbar { display: none; }
+  .rostos-fileira { display: flex; gap: var(--vao); width: max-content; padding-inline: var(--margem); }
+  .rostos-fotos img { flex: none; width: var(--lado); height: auto; aspect-ratio: 4 / 5; border-radius: var(--raio); -webkit-user-drag: none; }
+  .rostos[data-ligada] .rostos-fotos { overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
+  .rostos[data-ligada] .rostos-fileira { will-change: transform; }
+  .rostos[data-puxando] .rostos-fotos { cursor: grabbing; }
+
+  /* A do meio em destaque: o espaço de cima e de baixo já é o da foto aberta */
+  .rostos[data-modo='centro'] .rostos-fotos { --cresce: 0.56; padding-block: calc(var(--lado) * 1.25 * var(--cresce) / 2); }
+
+  /* Trocar no lugar: só a primeira linha aparece, com as fotos inteiras de uma margem à outra. Quantas cabem é a grade que decide, e nunca menos de duas. */
+  .rostos[data-modo='lugar'] .rostos-fotos { overflow: visible; touch-action: auto; }
+  .rostos[data-modo='lugar'] .rostos-fileira { display: grid; grid-template-columns: repeat(var(--casas, auto-fill), minmax(min(calc(var(--lado) * 0.9), calc((100% - var(--vao)) / 2)), 1fr)); grid-auto-rows: 0; grid-template-rows: auto; gap: 0 var(--vao); width: auto; overflow: hidden; will-change: auto; }
+  .rostos[data-modo='lugar'] img { width: 100%; }
+  .rostos-casa { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--raio); overflow: hidden; }
+  .rostos-casa img { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+
+  .rostos-pe { padding: 2.25rem var(--margem) 0; }
+  .rostos-pe .galeria-botao { margin-left: auto; }
+  .rostos:not([data-ligada]) [data-pausa] { visibility: hidden; }
+  @media print { .rostos [data-pausa] { display: none; } }
+</style>
+
+<script>
+  import '../scripts/rostos';
+</script>

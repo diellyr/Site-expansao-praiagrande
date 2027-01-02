@@ -9,12 +9,22 @@ export const ENTRADAS = ['cortina', 'aproximar', 'subir', 'dissolver', 'nenhuma'
 export const TROCAS = ['deslizar', 'dissolver', 'aproximar', 'cortina', 'nenhuma'] as const;
 export const MODOS_DE_FOTOS = ['mosaico', 'linhas', 'editorial', 'quadrados', 'retratos', 'carrossel', 'faixa', 'destaque'] as const;
 export const MODOS_DE_VIDEOS = ['grade', 'linhas', 'carrossel', 'faixa', 'destaque'] as const;
+/** Como passam as fotos de "Integrantes e departamentos", na página inicial. */
+export const MODOS_DE_ROSTOS = ['esquerda', 'direita', 'duas', 'centro', 'passo', 'lugar', 'rolagem', 'parada'] as const;
+export const RITMOS = ['devagar', 'medio', 'rapido'] as const;
+export const TAMANHOS = ['pequeno', 'medio', 'grande'] as const;
+/** De quem são as fotos: só das equipes dos departamentos ou de todos os integrantes. */
+export const QUEM_APARECE = ['equipes', 'todos'] as const;
 
 export type Forca = (typeof FORCAS)[number];
 export type Entrada = (typeof ENTRADAS)[number];
 export type Troca = (typeof TROCAS)[number];
 export type ModoDeFotos = (typeof MODOS_DE_FOTOS)[number];
 export type ModoDeVideos = (typeof MODOS_DE_VIDEOS)[number];
+export type ModoDeRostos = (typeof MODOS_DE_ROSTOS)[number];
+export type Ritmo = (typeof RITMOS)[number];
+export type Tamanho = (typeof TAMANHOS)[number];
+export type QuemAparece = (typeof QUEM_APARECE)[number];
 
 /** Um jeito de mostrar e quantos cabem por linha no computador. */
 export interface Mostra<M extends string> { modo: M; linha: number }
@@ -26,6 +36,18 @@ export const VIDEOS_POR_LINHA: Limites<ModoDeVideos> = { linhas: [2, 3, 3], faix
 
 /** Estes mostram uma foto ou um vídeo por vez e podem passar sozinhos. */
 export const UM_POR_VEZ: readonly string[] = ['carrossel', 'destaque'];
+/** Nestes, as fotos só andam quando alguém mexe: não há velocidade para escolher nem o que pausar. */
+export const SEM_RITMO: readonly ModoDeRostos[] = ['rolagem', 'parada'];
+
+/** A fileira de fotos de "Integrantes e departamentos". */
+export interface Rostos {
+  modo: ModoDeRostos;
+  ritmo: Ritmo;
+  /** Só em "trocar no lugar". As outras fotos do site seguem a `troca` de Movimento. */
+  troca: Troca;
+  tamanho: Tamanho;
+  quem: QuemAparece;
+}
 
 export interface Movimento {
   forca: Forca;
@@ -33,6 +55,7 @@ export interface Movimento {
   troca: Troca;
   fotos: Mostra<ModoDeFotos>;
   videos: Mostra<ModoDeVideos>;
+  rostos: Rostos;
   /** Carrossel e destaque passam sozinhos, com botão de pausar. */
   sozinho: boolean;
   /** Álbuns com um jeito só deles, pelo id. */
@@ -42,6 +65,7 @@ export interface Movimento {
 export const RECOMENDADO: Movimento = {
   forca: 'marcante', entrada: 'cortina', troca: 'deslizar',
   fotos: { modo: 'mosaico', linha: 4 }, videos: { modo: 'grade', linha: 1 },
+  rostos: { modo: 'esquerda', ritmo: 'medio', troca: 'cortina', tamanho: 'medio', quem: 'equipes' },
   sozinho: false, albuns: {},
 };
 
@@ -62,6 +86,18 @@ function lerMostra<M extends string>(v: unknown, modos: readonly M[], limites: L
   return { modo: m.modo as M, linha: ajustarLinha(m.modo as M, m.linha, limites) };
 }
 
+function lerRostos(v: unknown): Rostos {
+  const r = objeto(v);
+  const { modo, ritmo, troca, tamanho, quem } = RECOMENDADO.rostos;
+  return {
+    modo: daLista(MODOS_DE_ROSTOS, r.modo, modo),
+    ritmo: daLista(RITMOS, r.ritmo, ritmo),
+    troca: daLista(TROCAS, r.troca, troca),
+    tamanho: daLista(TAMANHOS, r.tamanho, tamanho),
+    quem: daLista(QUEM_APARECE, r.quem, quem),
+  };
+}
+
 /** O que está guardado (ou veio da prévia do painel), completo e só com valores que existem. */
 export function lerMovimento(v: unknown): Movimento {
   const m = objeto(v);
@@ -75,6 +111,7 @@ export function lerMovimento(v: unknown): Movimento {
     troca: daLista(TROCAS, m.troca, RECOMENDADO.troca),
     fotos: lerMostra(m.fotos, MODOS_DE_FOTOS, FOTOS_POR_LINHA, RECOMENDADO.fotos),
     videos: lerMostra(m.videos, MODOS_DE_VIDEOS, VIDEOS_POR_LINHA, RECOMENDADO.videos),
+    rostos: lerRostos(m.rostos),
     sozinho: m.sozinho === true,
     albuns,
   };

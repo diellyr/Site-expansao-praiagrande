@@ -42,7 +42,14 @@ export type Campo = Base & (
   | { tipo: 'blocos' }
 );
 
-export interface Grupo { titulo: string; ajuda?: string; campos: Campo[]; quando?: (v: Valores) => boolean }
+export interface Grupo {
+  titulo: string;
+  ajuda?: string;
+  /** Outra tela que cuida da mesma parte do site. Só aparece para quem pode abrir. */
+  atalho?: { para: string; nome: string };
+  campos: Campo[];
+  quando?: (v: Valores) => boolean;
+}
 
 export const lerCampo = (v: Valores | undefined, nome: string): any => nome.split('.').reduce<any>((o, k) => o?.[k], v);
 

@@ -34,7 +34,7 @@ const PROPRIOS: Record<string, Grupo[]> = {
     parte('quem', 'Quem somos', undefined, [foto('quem_midia', 'Foto')]),
     parte('eventos', 'Eventos', 'Os próximos eventos entram sozinhos.'),
     parte('congregacoes', 'Congregações', 'A lista vem do menu Congregações.'),
-    parte('pessoas', 'Integrantes e departamentos', 'As fotos vêm das equipes dos departamentos.'),
+    { ...parte('pessoas', 'Integrantes e departamentos', 'As fotos vêm de Integrantes e da equipe de cada departamento.'), atalho: { para: 'transicoes?parte=rostos', nome: 'Escolher como as fotos passam' } },
     parte('filme', 'Filme e música', 'O filme e a música são trocados em Configurações.'),
     parte('videos', 'Vídeos'),
     parte('aprendizado', 'Aprendizado'),
