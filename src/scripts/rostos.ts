@@ -174,6 +174,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
     // Com duas fileiras, a que está na mão vai com ela e a outra vai para o outro lado
     sentido = sentidoDe(e.target);
     puxou = false;
+    delete fotos.dataset.arrastada;
     rastro.comecar(e);
     if (e.pointerType !== 'mouse') licenca.marcar('mao', true);
   }, { signal });
@@ -185,6 +186,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
       inicio = e.clientX;
       de = x.x;
       peca.dataset.puxando = '';
+      fotos.dataset.arrastada = '';
       fotos.setPointerCapture(quem);
       licenca.marcar('mao', true);
     }

@@ -118,7 +118,9 @@
    Sem JavaScript ele continua, porque é a única resposta. */
 @media (scripting: enabled) { :root { -webkit-tap-highlight-color: transparent; } }
 a[data-toque]:not(.botao, .contorno), .senha button[data-toque] { opacity: 0.65; }
-a.painel[data-toque], .rostos:not([data-puxando]) .rostos-fotos[data-toque] { opacity: 0.85; }
+a:is(.painel, .rostos-fotos)[data-toque] { opacity: 0.85; }
+/* Arrastar não é tocar: a luz só baixa em quem vai abrir a página */
+.rostos .rostos-fotos[data-arrastada] { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-anima] [data-entra]:not([data-entrou]) { opacity: 1; }
