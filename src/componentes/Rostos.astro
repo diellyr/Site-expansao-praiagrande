@@ -51,7 +51,9 @@ const tamanhos = `(max-width: 899px) ${Math.ceil(7.5 * escala)}rem, ${Math.ceil(
   .rostos-fotos::-webkit-scrollbar { display: none; }
   .rostos-fileira { display: flex; gap: var(--vao); width: max-content; padding-inline: var(--margem); }
   .rostos-fotos img { flex: none; width: var(--lado); height: auto; aspect-ratio: 4 / 5; border-radius: var(--raio); -webkit-user-drag: none; }
-  .rostos[data-ligada] .rostos-fotos { overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
+  .rostos[data-ligada] .rostos-fotos { overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; }
+  /* O toque é sempre na fileira, nunca numa foto que pode dar lugar a outra no meio dele */
+  .rostos[data-ligada] .rostos-fotos img { pointer-events: none; }
   .rostos[data-ligada] .rostos-fileira { will-change: transform; }
   .rostos[data-puxando] .rostos-fotos { cursor: grabbing; }
 

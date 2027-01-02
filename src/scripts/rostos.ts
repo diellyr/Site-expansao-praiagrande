@@ -19,6 +19,8 @@ const ESPERA: Record<Ritmo, number> = { devagar: 4.5, medio: 3, rapido: 1.8 };
 const DA_ROLAGEM = 0.35;
 /** Com menos fotos que isto, a mesma pessoa apareceria várias vezes na tela: elas ficam paradas. */
 const MINIMO = 4;
+/** Depois destes milésimos com o dedo parado nas fotos, a pessoa está olhando para elas, e não abrindo a página. */
+const OLHAR = 450;
 
 const resto = (a: number, b: number) => ((a % b) + b) % b;
 
@@ -37,7 +39,7 @@ class Licenca {
   }
 }
 
-/** Liga a licença a quem visita: a tela, o botão de pausar, o mouse e o teclado. */
+/** Liga a licença a quem visita: a tela, o botão de pausar, o mouse, o dedo e o teclado. */
 function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: AbortSignal): Desfazer {
   const naTela = new IntersectionObserver((v) => l.marcar('longe', !v[v.length - 1].isIntersecting));
   naTela.observe(fotos);
@@ -54,6 +56,26 @@ function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: Abort
   fotos.addEventListener('pointerleave', () => l.marcar('mouse', false), { signal });
   fotos.addEventListener('focus', () => l.marcar('foco', fotos.matches(':focus-visible')), { signal });
   fotos.addEventListener('blur', () => l.marcar('foco', false), { signal });
+  // O dedo encostado segura as fotos. Se ele fica ali ou se as arrasta (data-segurada), é para olhar: o navegador não abre o menu
+  // dele por cima e soltar não muda de página. O clique do teclado vem com detail 0 e vale sempre.
+  let encostado = 0;
+  const soltou = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    clearTimeout(encostado);
+    l.marcar('mao', false);
+  };
+  fotos.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return;
+    delete fotos.dataset.segurada;
+    if (e.pointerType === 'mouse') return;
+    l.marcar('mao', true);
+    encostado = window.setTimeout(() => { fotos.dataset.segurada = ''; }, OLHAR);
+  }, { signal });
+  fotos.addEventListener('pointerup', soltou, { signal });
+  fotos.addEventListener('pointercancel', soltou, { signal });
+  fotos.addEventListener('contextmenu', (e) => { if (l.tem('mao')) e.preventDefault(); }, { signal });
+  fotos.addEventListener('click', (e) => { if (e.detail && 'segurada' in fotos.dataset) { e.preventDefault(); e.stopPropagation(); } }, { signal, capture: true });
+  fotos.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
   const botao = peca.querySelector<HTMLElement>('[data-pausa]');
   botao?.addEventListener('click', () => {
     const parado = !l.tem('pausa');
@@ -61,7 +83,7 @@ function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: Abort
     botao.setAttribute('aria-label', parado ? 'Passar as fotos' : 'Pausar as fotos');
     l.marcar('pausa', parado);
   }, { signal });
-  return () => { naTela.disconnect(); perto.disconnect(); };
+  return () => { naTela.disconnect(); perto.disconnect(); clearTimeout(encostado); };
 }
 
 // ---------------------------------------------------------------- a fileira que anda
@@ -174,9 +196,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
     // Com duas fileiras, a que está na mão vai com ela e a outra vai para o outro lado
     sentido = sentidoDe(e.target);
     puxou = false;
-    delete fotos.dataset.arrastada;
     rastro.comecar(e);
-    if (e.pointerType !== 'mouse') licenca.marcar('mao', true);
   }, { signal });
   fotos.addEventListener('pointermove', (e) => {
     if (e.pointerId !== quem) return;
@@ -186,7 +206,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
       inicio = e.clientX;
       de = x.x;
       peca.dataset.puxando = '';
-      fotos.dataset.arrastada = '';
+      fotos.dataset.segurada = '';
       fotos.setPointerCapture(quem);
       licenca.marcar('mao', true);
     }
@@ -203,15 +223,11 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
       x.v = Math.max(-14, Math.min(14, v));
       x.alvo = x.x + 0.4 * x.v;
       if (modo === 'passo') x.alvo = Math.round(x.alvo);
-      // O clique que vem junto com a soltura ainda precisa saber que foi um arrasto
-      setTimeout(() => { puxou = false; });
     }
     licenca.marcar('mao', false);
   };
   fotos.addEventListener('pointerup', soltar, { signal });
   fotos.addEventListener('pointercancel', soltar, { signal });
-  fotos.addEventListener('click', (e) => { if (puxou) { e.preventDefault(); e.stopPropagation(); } }, { signal, capture: true });
-  fotos.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
   // Dois dedos de lado no touchpad. Para cima e para baixo, quem anda é a página.
   fotos.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;

@@ -119,8 +119,8 @@
 @media (scripting: enabled) { :root { -webkit-tap-highlight-color: transparent; } }
 a[data-toque]:not(.botao, .contorno), .senha button[data-toque] { opacity: 0.65; }
 a:is(.painel, .rostos-fotos)[data-toque] { opacity: 0.85; }
-/* Arrastar não é tocar: a luz só baixa em quem vai abrir a página */
-.rostos .rostos-fotos[data-arrastada] { opacity: 1; }
+/* Segurar ou arrastar não é tocar: a luz só baixa para quem vai abrir a página */
+.rostos .rostos-fotos[data-segurada] { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-anima] [data-entra]:not([data-entrou]) { opacity: 1; }
