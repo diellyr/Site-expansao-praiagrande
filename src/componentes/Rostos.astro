@@ -17,11 +17,11 @@ const fotos = site.rostos();
 // Em duas fileiras, metade das fotos em cada uma: ninguém passa nas duas
 const fileiras = modo === 'duas' ? [0, 1].map((k) => fotos.filter((_, i) => i % 2 === k)) : [fotos];
 
-/** Quanto a foto chega a ocupar, para o navegador escolher o arquivo. Os números são os de --escala e --cresce, no estilo. */
+/** Quanto a foto chega a ocupar, para o navegador escolher o arquivo. Os números são os de --lado, --escala e --cresce, no estilo. */
 const ESCALA: Record<Tamanho, number> = { pequeno: 0.75, medio: 1, grande: 1.35 };
 const DO_MODO: Partial<Record<ModoDeRostos, number>> = { duas: 0.84, centro: 1.28, lugar: 1.15 };
 const escala = ESCALA[tamanho] * (DO_MODO[modo] ?? 1);
-const tamanhos = `(max-width: 899px) ${Math.ceil(7.5 * escala)}rem, ${Math.ceil(13 * escala)}rem`;
+const tamanhos = `calc(clamp(7.25rem, 12.4vw, 13rem) * ${escala.toFixed(2)})`;
 ---
 <div class="rostos" id="rostos" data-rostos data-modo={modo} data-ritmo={ritmo} data-passagem={troca} data-tamanho={tamanho}>
   {fotos.length > 0 && (

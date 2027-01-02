@@ -19,6 +19,8 @@ const ESPERA: Record<Ritmo, number> = { devagar: 4.5, medio: 3, rapido: 1.8 };
 const DA_ROLAGEM = 0.35;
 /** Com menos fotos que isto, a mesma pessoa apareceria várias vezes na tela: elas ficam paradas. */
 const MINIMO = 4;
+/** Quantas fotos, de cada lado da tela, já vão chegando. Todas de uma vez pesariam para quem só passa por aqui. */
+const ADIANTE = 5;
 /** Depois destes milésimos com o dedo parado nas fotos, a pessoa está olhando para elas, e não abrindo a página. */
 const OLHAR = 450;
 
@@ -39,15 +41,15 @@ class Licenca {
   }
 }
 
-/** Liga a licença a quem visita: a tela, o botão de pausar, o mouse, o dedo e o teclado. */
-function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: AbortSignal): Desfazer {
+/** Liga a licença a quem visita: a tela, o botão de pausar, o mouse, o dedo e o teclado. Avisa quando a fileira está para aparecer. */
+function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: AbortSignal, chegando: () => void): Desfazer {
   const naTela = new IntersectionObserver((v) => l.marcar('longe', !v[v.length - 1].isIntersecting));
   naTela.observe(fotos);
   // As fotos que ainda vão entrar pela borda também precisam chegar antes da hora: o navegador não conta com elas
   const perto = new IntersectionObserver((v) => {
     if (!v[v.length - 1].isIntersecting) return;
     perto.disconnect();
-    fotos.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
+    chegando();
   }, { rootMargin: '900px 0px' });
   perto.observe(fotos);
   document.addEventListener('visibilitychange', () => l.marcar('escondida', document.hidden), { signal });
@@ -88,7 +90,7 @@ function vigiar(l: Licenca, peca: HTMLElement, fotos: HTMLElement, signal: Abort
 
 // ---------------------------------------------------------------- a fileira que anda
 
-interface Fileira { el: HTMLElement; n: number; /** 1: o alvo cresce e as fotos vão para a esquerda. */ sentido: 1 | -1; vistas: string[] }
+interface Fileira { el: HTMLElement; n: number; /** 1: o alvo cresce e as fotos vão para a esquerda. */ sentido: 1 | -1; vistas: string[]; /** A da ponta, quando as vizinhas foram chamadas. */ ponta: number }
 
 /** A do meio em destaque: até quantas fotos de distância do centro o crescimento alcança. */
 const ALCANCE = 1.7;
@@ -96,7 +98,7 @@ const ALCANCE = 1.7;
 function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritmo: Ritmo): Desfazer {
   const controle = new AbortController();
   const { signal } = controle;
-  const fileiras: Fileira[] = [...fotos.querySelectorAll<HTMLElement>('[data-fileira]')].map((el, i) => ({ el, n: el.children.length, sentido: (modo === 'direita') === (i === 0) ? -1 : 1, vistas: [] }));
+  const fileiras: Fileira[] = [...fotos.querySelectorAll<HTMLElement>('[data-fileira]')].map((el, i) => ({ el, n: el.children.length, sentido: (modo === 'direita') === (i === 0) ? -1 : 1, vistas: [], ponta: NaN }));
   const corre = !SEM_RITMO.includes(modo) && modo !== 'passo';
   const acompanha = forca() === 'marcante';
   /** Quantas fotos já passaram. A conta é em fotos para a fileira continuar no mesmo lugar quando a tela muda de tamanho. */
@@ -107,13 +109,31 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
   let margem = 0;
   let tela = 0;
   let cresce = 0;
+  let perto = false;
+  let adiante = ADIANTE;
 
   const pintar = () => fileiras.forEach((f, i) => {
     // A segunda começa meia foto adiante, como numa parede de tijolos
     const anda = resto((f.sentido * x.x + i / 2) * passo - margem, f.n * passo) + margem;
     f.el.style.transform = `translate3d(${(-anda).toFixed(2)}px, 0, 0)`;
     if (modo === 'centro') destacar(f, anda);
+    if (perto) chamar(f, Math.floor(anda / passo));
   });
+
+  /** Pede ao navegador as fotos da tela e as vizinhas delas, e também as cópias, que dão a volta. */
+  const chamar = (f: Fileira, ponta: number) => {
+    if (ponta === f.ponta) return;
+    f.ponta = ponta;
+    const todas = f.el.children as HTMLCollectionOf<HTMLImageElement>;
+    for (let k = ponta - adiante; k <= ponta + tela / passo + adiante; k += 1) for (let i = resto(k, f.n); i < todas.length; i += f.n) todas[i].loading = 'eager';
+  };
+
+  /** Um arrasto com embalo leva mais de uma tela de fotos: quem já pôs a mão nelas as recebe com mais folga. */
+  const folgar = () => {
+    if (adiante > ADIANTE) return;
+    adiante += Math.ceil(tela / passo);
+    for (const f of fileiras) f.ponta = NaN;
+  };
 
   /** A foto que passa pelo meio da tela cresce e acende. As vizinhas se apoiam umas nas outras a partir dela, e o vão não muda. */
   const destacar = (f: Fileira, anda: number) => {
@@ -152,7 +172,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
     if (modo === 'passo' && licenca.livre) relogio = window.setTimeout(() => { x.alvo = Math.round(x.alvo) + 1; animar(andar); esperar(); }, ESPERA[ritmo] * 1000);
   };
   const licenca = new Licenca(() => { animar(andar); esperar(); });
-  const cego = vigiar(licenca, peca, fotos, signal);
+  const cego = vigiar(licenca, peca, fotos, signal, () => { perto = true; pintar(); });
 
   const medir = () => {
     const [{ el }] = fileiras;
@@ -163,7 +183,10 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
     tela = fotos.clientWidth;
     cresce = Number(getComputedStyle(fotos).getPropertyValue('--cresce')) || 0;
     // Depois da última vêm as primeiras de novo, até a ponta nunca aparecer
-    for (const f of fileiras) for (let k = f.el.children.length; k < f.n + Math.ceil(tela / passo) + 1; k += 1) f.el.append(f.el.children[k % f.n].cloneNode());
+    for (const f of fileiras) {
+      for (let k = f.el.children.length; k < f.n + Math.ceil(tela / passo) + 1; k += 1) f.el.append(f.el.children[k % f.n].cloneNode());
+      f.ponta = NaN;
+    }
     pintar();
   };
   const regua = new ResizeObserver(medir);
@@ -207,6 +230,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
       de = x.x;
       peca.dataset.puxando = '';
       fotos.dataset.segurada = '';
+      folgar();
       fotos.setPointerCapture(quem);
       licenca.marcar('mao', true);
     }
@@ -232,6 +256,7 @@ function queAnda(peca: HTMLElement, fotos: HTMLElement, modo: ModoDeRostos, ritm
   fotos.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
+    folgar();
     x.alvo += (sentidoDe(e.target) * e.deltaX * (e.deltaMode ? 16 : 1)) / passo;
     animar(andar);
   }, { signal, passive: false });
@@ -259,6 +284,10 @@ function queSeTroca(peca: HTMLElement, fotos: HTMLElement, ritmo: Ritmo, troca: 
   let vez = 0;
   let salto = 1;
   let relogio = 0;
+  let perto = false;
+
+  /** As fotos à vista e as duas próximas da fila, para a troca não esperar por elas. */
+  const chamar = () => { if (perto) for (const f of [...casas.map((c) => c.lastElementChild as HTMLImageElement), ...fila.slice(0, 2)]) f.loading = 'eager'; };
 
   /** Cada lugar da fileira vira uma casa, e quem não coube espera na fila. Refaz quando a tela muda e cabem mais ou menos. */
   const montar = () => {
@@ -275,6 +304,7 @@ function queSeTroca(peca: HTMLElement, fotos: HTMLElement, ritmo: Ritmo, troca: 
     // De salto em salto, para não parecer uma onda que vai da esquerda para a direita
     const divide = (a: number, b: number): number => (b ? divide(b, a % b) : a);
     for (salto = Math.max(1, Math.round(n * 0.6)); divide(salto, n) !== 1;) salto += 1;
+    chamar();
   };
 
   const trocar = async () => {
@@ -302,6 +332,7 @@ function queSeTroca(peca: HTMLElement, fotos: HTMLElement, ritmo: Ritmo, troca: 
     if (!casa.isConnected || !casa.contains(entra)) return;
     sai.remove();
     fila.push(sai);
+    chamar();
   };
 
   const esperar = () => {
@@ -309,7 +340,7 @@ function queSeTroca(peca: HTMLElement, fotos: HTMLElement, ritmo: Ritmo, troca: 
     if (licenca.livre) relogio = window.setTimeout(async () => { await trocar(); esperar(); }, ESPERA[ritmo] * 1000);
   };
   const licenca = new Licenca(esperar);
-  const cego = vigiar(licenca, peca, fotos, controle.signal);
+  const cego = vigiar(licenca, peca, fotos, controle.signal, () => { perto = true; chamar(); });
   const regua = new ResizeObserver(montar);
   regua.observe(fotos);
   montar();

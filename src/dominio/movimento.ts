@@ -13,8 +13,8 @@ export const MODOS_DE_VIDEOS = ['grade', 'linhas', 'carrossel', 'faixa', 'destaq
 export const MODOS_DE_ROSTOS = ['esquerda', 'direita', 'duas', 'centro', 'passo', 'lugar', 'rolagem', 'parada'] as const;
 export const RITMOS = ['devagar', 'medio', 'rapido'] as const;
 export const TAMANHOS = ['pequeno', 'medio', 'grande'] as const;
-/** De quem são as fotos: só das equipes dos departamentos ou de todos os integrantes. */
-export const QUEM_APARECE = ['equipes', 'todos'] as const;
+/** De quem são as fotos: de todos os integrantes ou só das equipes dos departamentos. */
+export const QUEM_APARECE = ['todos', 'equipes'] as const;
 
 export type Forca = (typeof FORCAS)[number];
 export type Entrada = (typeof ENTRADAS)[number];
@@ -65,7 +65,7 @@ export interface Movimento {
 export const RECOMENDADO: Movimento = {
   forca: 'marcante', entrada: 'cortina', troca: 'deslizar',
   fotos: { modo: 'mosaico', linha: 4 }, videos: { modo: 'grade', linha: 1 },
-  rostos: { modo: 'esquerda', ritmo: 'medio', troca: 'cortina', tamanho: 'medio', quem: 'equipes' },
+  rostos: { modo: 'esquerda', ritmo: 'medio', troca: 'cortina', tamanho: 'medio', quem: 'todos' },
   sozinho: false, albuns: {},
 };
 

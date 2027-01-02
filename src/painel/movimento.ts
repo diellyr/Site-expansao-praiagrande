@@ -37,7 +37,7 @@ export const ROSTOS: Opcao<ModoDeRostos>[] = [
 export type Nome<T extends string> = readonly [chave: T, nome: string];
 export const RITMOS: Nome<Ritmo>[] = [['devagar', 'Devagar'], ['medio', 'Média'], ['rapido', 'Rápida']];
 export const TAMANHOS: Nome<Tamanho>[] = [['pequeno', 'Pequenas'], ['medio', 'Médias'], ['grande', 'Grandes']];
-export const QUEM: Nome<QuemAparece>[] = [['equipes', 'Equipes dos departamentos'], ['todos', 'Todos os integrantes']];
+export const QUEM: Nome<QuemAparece>[] = [['todos', 'Todos os integrantes'], ['equipes', 'Equipes dos departamentos']];
 
 export const ENTRADAS: Opcao<Entrada>[] = [
   ['cortina', 'Cortina', 'A foto se abre de cima para baixo.'],
